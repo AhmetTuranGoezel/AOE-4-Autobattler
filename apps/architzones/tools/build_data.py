@@ -366,7 +366,7 @@ def migrate_observations():
     return review
 
 
-def weapons():
+def weapons_legacy():
     # Resolved inheritance is inspected per property. Script defaults unavailable
     # in the published exports are recorded as maintainer-reported assumptions.
     names = {"Anvil": "HandCannon_SingleAction_01", "Ferro": "BattleRifle_BreachAction_01",
@@ -391,6 +391,24 @@ def weapons():
             evidence[key] = primary(path, default["Name"] + ".Properties." + key)
         return inherited, evidence, missing
 
+    def display_info(ident):
+        path = next(SOURCES.rglob(f"DA_UIMetaData_{ident}.json"), None)
+        if not path:
+            return {"ammoType": None, "arcPenetration": None, "displayEvidence": {}}
+        record = next((r for r in read(path) if r.get("Properties", {}).get("UpgradeLevel") == 1), {})
+        props = record.get("Properties", {})
+        icon = props.get("TinyIcon", {}).get("AssetPathName", "")
+        ammo = re.search(r"T_UI_Ammo_([A-Za-z]+)", icon)
+        trait_index = next((i for i, t in enumerate(props.get("Traits", []))
+                            if t.get("HeaderText", {}).get("Key") == "ID_ITEMSTATS_STATIC_ARCARMOREFFICIENCY"), None)
+        trait = props["Traits"][trait_index] if trait_index is not None else {}
+        source = path.relative_to(SOURCES).as_posix()
+        prefix = record.get("Name", "") + ".Properties."
+        return {"ammoType": ammo.group(1) if ammo else None,
+                "arcPenetration": trait.get("DescriptionText", {}).get("SourceString"),
+                "displayEvidence": {"ammoType": primary(source, prefix + "TinyIcon.AssetPathName") if ammo else None,
+                    "arcPenetration": primary(source, prefix + f"Traits[{trait_index}].DescriptionText.SourceString") if trait else None}}
+
     for name, ident in names.items():
         path = next(SOURCES.rglob(f"BP_Item_{ident}.json"))
         props, evidence, missing = resolve(path.relative_to(SOURCES).as_posix())
@@ -412,7 +430,7 @@ def weapons():
                     values[key] = float(match[1])
                     assumptions.append({"field": key, "value": values[key], "status": "maintainer-reported inherited script default",
                                         "file": f"Stats/Weapons/{name}.md", "reason": "Native class defaults are absent from the published JSON exports."})
-        output.append({"id": ident, "name": name, "configuration": "Standard level I; no attachments or skills", **values,
+        output.append({"id": ident, "name": name, "configuration": "Standard level I; no attachments or skills", **values, **display_info(ident),
             "projectiles": count, "projectilesEvidence": evidence.get("MultiShot") or {"status": "maintainer-reported default", "value": 1},
             "channel": "physical", "curve": keys, "curveSource": primary(curve_path, "Properties.FloatCurve.Keys") if curve_path else None,
             "evidence": {key: evidence.get(prop) for key, prop in fields.items()}, "assumptions": assumptions,
@@ -423,6 +441,7 @@ def weapons():
                      if mod["SetByCaller"]["TagName"] == "Attribute.Damage.Explosive")
     radial = next(SOURCES.rglob("Curve_RadialDamageFalloff_Launcher_AntiArc_Medium_01.json"))
     output.append({"id": "Launcher_AntiArc_Medium_01", "name": "Hullcracker", "configuration": "Standard level I; full blast exposure reference",
+        **display_info("Launcher_AntiArc_Medium_01"),
         "channel": "explosive", "baseDamage": explosive, "projectiles": 1, "armorMultiplier": None,
         "weakpointMultiplier": None, "armorPropagationMultiplier": 0, "curve": [],
         "radialCurve": read(radial)[0]["Properties"]["FloatCurve"]["Keys"],
@@ -430,6 +449,11 @@ def weapons():
         "evidence": {"baseDamage": primary(projectile_path.relative_to(SOURCES).as_posix(), "Properties.ImpactEffects[0].DamageEffect.Modifiers[Attribute.Damage.Explosive].Magnitude")},
         "assumptions": [], "documentation": "Stats/Weapons/Hullcracker.md", "configurations": ["standard-I"]})
     write(DATA / "weapons.json", output)
+
+
+def weapons():
+    from weapon_catalog import build_catalog
+    return build_catalog()
 
 
 def main():

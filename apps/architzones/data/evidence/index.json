@@ -612,6 +612,11 @@
       "bytes": 1875
     },
     {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/DA_UIMetaData_AssaultRifle_LowTier_01.json",
+      "gitBlob": "f0d754da9e4f0b7571078f52dd73d0d229202340",
+      "bytes": 25370
+    },
+    {
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Item_AssaultRifle_Pneumatic_01.json",
       "gitBlob": "56c9bc846d8723178dfeb441d363c6cf55a1439d",
       "bytes": 7295
@@ -620,6 +625,11 @@
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Curve_DamageFalloff_AssaultRifle_Pneumatic_01.json",
       "gitBlob": "0474f54fd7414878923428cdadc2335d8886f371",
       "bytes": 2238
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/DA_UIMetaData_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "14889bdd2be1ad244fc6eb3222173d2173ad3ccc",
+      "bytes": 29308
     },
     {
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Item_BattleRifle_BreachAction_01.json",
@@ -632,6 +642,11 @@
       "bytes": 2244
     },
     {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/DA_UIMetaData_BattleRifle_BreachAction_01.json",
+      "gitBlob": "73ec06341d6c7582dd0af128826d79562f65ffb5",
+      "bytes": 27500
+    },
+    {
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Item_HandCannon_SingleAction_01.json",
       "gitBlob": "dccda3381877592df947029886e4abc7873f5fdb",
       "bytes": 5071
@@ -640,6 +655,11 @@
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Curve_DamageFalloff_HandCannon_SingleAction_01.json",
       "gitBlob": "620b2878ea827509d77adcf63223f71396f5e084",
       "bytes": 2241
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/DA_UIMetaData_HandCannon_SingleAction_01.json",
+      "gitBlob": "b66a8f5ce329a6c56fba08cf954a8a4ab02a4d50",
+      "bytes": 29231
     },
     {
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Item_Shotgun_PumpAction_01.json",
@@ -652,9 +672,19 @@
       "bytes": 1505
     },
     {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/DA_UIMetaData_Shotgun_PumpAction_01.json",
+      "gitBlob": "6206c3d8827e1c9720fc16fde17f103fd16b9930",
+      "bytes": 26979
+    },
+    {
       "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Projectile_Launcher_AntiArc_Medium_01.json",
       "gitBlob": "4075c81ef368eac729dc72eb7a0673399c8c6e37",
       "bytes": 10612
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/DA_UIMetaData_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "784933f921ad54614946f52f008653be1fe44c56",
+      "bytes": 27597
     },
     {
       "path": "Stats/Weapons/Anvil.md",

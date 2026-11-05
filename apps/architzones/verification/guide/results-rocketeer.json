@@ -1,0 +1,74 @@
+{
+  "browser": "Chrome / software WebGL, external network blocked",
+  "arcs": [
+    {
+      "arc": "rocketeer",
+      "surfaceClicksVerified": 37,
+      "partsClicked": [
+        "Core_01",
+        "Eye_01",
+        "Frame",
+        "HeavyDrone_01_Missile_Armor_C_01",
+        "HeavyDrone_01_Missile_Armor_L_03",
+        "HeavyDrone_01_Missile_Armor_R_03",
+        "HeavyDrone_01_Missile_Flap_C_01",
+        "HeavyDrone_01_Missile_Flap_L_01",
+        "HeavyDrone_01_Missile_Flap_R_01",
+        "HeavyDrone_01_Missile_Hatch_L_01_A",
+        "HeavyDrone_01_Missile_Hatch_R_01_A",
+        "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+        "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+        "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+        "HeavyDrone_01_Missile_Weapon_Body_01",
+        "HeavyDrone_01_Missile_Weapon_Launcher_L_01",
+        "HeavyDrone_01_Missile_Weapon_Launcher_R_01",
+        "ThrusterArmor_01",
+        "ThrusterArmor_02",
+        "ThrusterArmor_03",
+        "ThrusterArmor_04",
+        "ThrusterArmor_05",
+        "ThrusterArmor_06",
+        "ThrusterArmor_07",
+        "ThrusterArmor_08",
+        "ThrusterArmor_09",
+        "ThrusterArmor_10",
+        "ThrusterArmor_11",
+        "ThrusterArmor_12",
+        "ThrusterArmor_13",
+        "ThrusterArmor_14",
+        "ThrusterArmor_15",
+        "ThrusterArmor_16",
+        "Thruster_L_01",
+        "Thruster_L_02",
+        "Thruster_R_01",
+        "Thruster_R_02"
+      ],
+      "assembledPartsClicked": [
+        "Eye_01",
+        "Frame",
+        "HeavyDrone_01_Missile_Armor_C_01",
+        "HeavyDrone_01_Missile_Armor_L_03"
+      ],
+      "checks": [
+        "alphabetical searchable overlay",
+        "real WebGL",
+        "geometry filter",
+        "all records",
+        "all damage maps",
+        "compact hover",
+        "click pin",
+        "grouped keyboard parts",
+        "drag guard",
+        "camera controls",
+        "cutaway",
+        "mobile touch",
+        "no overflow"
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "httpErrors": [],
+  "representativeFlows": [
+    "rocketeer"
+  ]
+}

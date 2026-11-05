@@ -8,13 +8,40 @@ All 25 inspection models in the pinned archive are available on demand. Search
 the ARC selector to find a machine. Frigate Cannon is listed as unavailable
 because the archive supplies stats but no model.
 
-The initial part filter is **Parts with model geometry**, and the initial
-display is **Hitzone colors**. The All parts filter still exposes every socket,
-proxy and record without geometry. Hover a model surface or part-list button
-to see a shot preview for the current weapon, distance and projectile count.
-Keyboard focus also opens the card; Escape dismisses it. Hover does not change
-selection and is disabled while dragging or using touch camera gestures.
-Unavailable values remain unknown, and explosive previews show both scenarios.
+The default screen is one compact ARC/weapon/type toolbar, the model, a short
+practical hint, and a selected-part card under 40 words. Ammo and penetration
+appear only beside the weapon. The card shows the effective multiplier once,
+one percentage change, HP or Indestructible, and at most one established effect.
+`src/part-card.mjs` is shared by the selected card and compact hover.
+
+Parts is a closed searchable drawer. It lists model parts unless Include
+technical parts is checked. Grouped components remain individually selectable;
+the grouping never claims shared health. Show weak points outlines explicit
+WeakPoint/Critical assignments without removing armor.
+
+Compare types opens the other four responses, without duplicating the selected
+type in another tile. Model tools contains isolation, hide, focus, armor
+inspection, cutaway, explosion, original materials, class colors and the legend.
+Basic camera controls stay visible. Camera state is remembered per ARC and reset
+fits the complete model to the viewport.
+
+How it works opens the existing machine-specific guide. More details is the
+single entry for formulas, technical records, source provenance, calculator and
+field notes. All these disclosures start closed; selection never opens them.
+`src/machine-guides.mjs` owns the source-grounded advice; `src/damage-guide.mjs`
+owns comparisons/grouping. No machine combat JSON or model was changed by the
+visual simplification.
+
+Bullet responses use the actual weapon's modifiers, not an ammo-tier factor.
+Distance and projectile counts affect only the optional calculator, not the
+resistance map. Explosive live settings remain unknown; OFF/ON are explicitly
+labeled inspection scenarios. Indestructible is a destruction tag, not proof
+of zero surface damage or zero machine-health transfer.
+
+**Look under armor** hides Armor-class surfaces for inspection only. It does not
+destroy the component underneath. Gameplay previews hide only the explicit
+targets of recovered threshold rules; parentage, visualization removal settings
+and break-off probability are never used to invent a destruction sequence.
 
 ## Run
 
@@ -60,8 +87,11 @@ The source must include an inspection `.blend` and its game
 exports. Run the pipeline and review its generated coverage report, unknowns,
 source warnings and source-version differences before considering it supported.
 Extend `part_name()` for any gameplay labels that need hand interpretation.
-The UI builds its ARC selector from `data/catalog.json`; no viewer changes are
-needed for another compatible rigid-part model.
+Add a source-grounded entry to `MACHINE_GUIDES` in `src/machine-guides.mjs`.
+Review each highlight pattern against actual geometry and distinguish unknown
+exposure/takedown conditions. The guide coverage test rejects empty targets.
+The UI builds its alphabetical picker from `data/catalog.json`; no rendering
+changes are needed for another compatible rigid-part model.
 
 Tick's visual regions explicitly reference the shared static Frame configuration
 instead of claiming independent limb HP. Hydra's separate base component is
@@ -101,6 +131,13 @@ indestructible.
 unchanged bytes, with Git blob hashes verified against the source lock. Focused
 tests run on a fresh checkout using these local files; the large Blender input
 cache is only required when re-exporting models or rebuilding normalized data.
+
+Weapon ammo categories and ARC penetration ratings are imported from the actual
+level-I `DA_UIMetaData_*` records: `TinyIcon.AssetPathName` and the
+`ID_ITEMSTATS_STATIC_ARCARMOREFFICIENCY` trait's `DescriptionText.SourceString`.
+All six UI exports are retained with the same pinned Git blob verification.
+These displayed labels are distinct from numeric `AiArmorDamageMultiplier` and
+`AiWeakpointDamageMultiplier` properties used by the calculation.
 
 `breakDamage` is extra part-break damage, separate from `partHp` and shot damage.
 Conditional health-group destruction has its own `destructionDamage` and trigger.
@@ -142,7 +179,7 @@ machines without an interactive model. It never labels ambiguous zeros immunity.
 
 ```powershell
 python apps/architzones/tools/test_import.py
-node --test apps/architzones/tools/combat.test.mjs apps/architzones/tools/shot-tooltip.test.mjs
+node --test apps/architzones/tools/combat.test.mjs apps/architzones/tools/shot-tooltip.test.mjs apps/architzones/tools/damage-guide.test.mjs apps/architzones/tools/part-card.test.mjs
 python apps/architzones/tools/browser_check.py
 ```
 
@@ -150,10 +187,21 @@ The Python tests exercise query semantics, lossless migration, primary health
 rules, conditional zero-valued events, and full record coverage. Node checks all
 GLB nodes/primitives, direct damage against independent source examples, falloff,
 pellets, unknown-vs-zero, frame separation, explosive scenarios and pointer guards.
-The browser harness blocks external network requests, physically clicks every
-selectable part, exercises controls and mobile touch, and writes screenshots plus
-`verification/browser-results.json`. Reports cover published named records and
+The browser harness blocks external requests and checks real WebGL. Fresh Hydra
+loads produce default, selected and hover captures at desktop and mobile sizes;
+no panels are manually collapsed to manufacture those screenshots. It checks
+closed-state invariants, complete-model framing, type/color updates, comparison,
+technical opt-in, keyboard/touch, camera controls, guide, tools and evidence.
+The full run hovers/clicks every model part and checks retained Bastion/Rocketeer
+destruction/inspection behavior. A focused pass is available with
+`--arc hydra --all-parts`.
+
+The stable `browser_check.py` entry delegates to `simplify_browser_check.py`.
+Current results and before/after images are in `verification/simplification/`.
+`verification/guide/` and `verification/screenshots/` retain earlier UI captures.
+Reports cover published named records and
 render surfaces; they do not establish unexported runtime behavior or collision.
 
-See `verification/REPORT.md` for coverage, screenshots, validation and specific
+See `verification/SIMPLIFICATION.md` for current layout validation and before/after
+screenshots, and `verification/REPORT.md` for source coverage and specific
 gaps. See `CREDITS.md` for requested asset attribution and ownership.

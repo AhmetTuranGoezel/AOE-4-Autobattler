@@ -1,5 +1,8 @@
 import { GROUP_COLORS, calculateDamage, visiblePart } from './combat.mjs';
 import { shotTooltipHtml, tooltipPosition } from './shot-tooltip.mjs';
+import { analyzeMultiplier, DAMAGE_TYPES, MULTIPLIER_COLORS, formatMultiplier, destructionPreview, groupParts, displayPartName } from './damage-guide.mjs';
+import { guideSteps } from './machine-guides.mjs';
+import { partCardHtml, percentageChange } from './part-card.mjs';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9,9 +12,11 @@ const badge = (label, type = '') => `<span class="badge ${type}">${escape(label)
 const stat = (value, label) => `<div class="stat"><strong>${escape(value)}</strong><small>${escape(label)}</small></div>`;
 const fact = (label, value) => `<div class="fact"><span>${escape(label)}</span>${value}</div>`;
 let catalog, data, observations, review, weapons, viewer, loadSequence = 0, modelReady = false;
-const defaults = () => ({ selected: null, mode: 'hitzones', hidden: new Set(), previewHidden: new Set(), isolated: false, reveal: false, cutaway: false, cutPosition: 0, explode: 0 });
+const defaults = () => ({ selected: null, mode: 'damage', damageType: 'physical', explosiveFlag: null, highlighted: new Set(), hidden: new Set(), previewHidden: new Set(), isolated: false, reveal: false, cutaway: false, cutPosition: 0, explode: 0 });
 let state = defaults();
 let hovered = null, tooltipTarget = null;
+const cameraViews = new Map(), disclosure = new Map();
+const selectedWeapon = () => weapons?.find(w => w.id === $('weapon').value);
 
 function shotOptions() {
   return { mode: $('damage-mode').value, distance: $('distance').value === '' ? NaN : Number($('distance').value), pellets: Number($('pellets').value) };
@@ -27,11 +32,10 @@ function hideShotTooltip() {
 function showShotTooltip(id, point, target = $('model-canvas'), refresh = false) {
   const part = modelReady && data?.parts.find(p => p.id === id);
   const weapon = weapons?.find(w => w.id === $('weapon').value);
-  if (!part || !weapon || !point) { hideShotTooltip(); return; }
+  if (!part || !weapon || !point || id === state.selected) { hideShotTooltip(); return; }
   const box = $('shot-tooltip');
   if (refresh || hovered?.id !== id) {
-    const observed = data.id === 'bastion' && id === 'Weakpoint_02' ? observations.arcs.Bastion?.hitzones.find(row => /can+ister/i.test(row.name))?.breakDamage ?? null : null;
-    box.innerHTML = shotTooltipHtml({ part, weapon, arc: data, options: shotOptions(), observedBreakDamage: observed });
+    box.innerHTML = shotTooltipHtml({ part, weapon, arc: data, type: state.damageType, explosiveFlag: state.explosiveFlag });
     box.dataset.part = id;
   }
   if (tooltipTarget !== target) tooltipTarget?.removeAttribute('aria-describedby');
@@ -60,6 +64,8 @@ function selectPart(id, fromModel = false) {
   state.selected = id;
   state.previewHidden.clear();
   history.replaceState(null, '', `#${data.id}/${encodeURIComponent(id)}`);
+  const panel = document.querySelector('.details-panel');
+  panel.scrollTop = 0;
   renderParts(); renderDetails(); renderDamage(); updateView();
   if (fromModel) {
     $('part-search').value = '';
@@ -78,14 +84,28 @@ function selectPart(id, fromModel = false) {
 function renderParts() {
   if (!data) return;
   const search = $('part-search').value.toLowerCase().trim(), filter = $('part-filter').value;
-  const parts = data.parts.filter(p => `${p.name} ${p.id} ${p.resistanceGroup || ''} ${p.tags.join(' ')}`.toLowerCase().includes(search) &&
-    (filter === 'all' || filter === 'visible' && p.geometry || filter === 'unknown' && !p.resistanceGroup || p.resistanceGroup === filter));
-  $('part-count').textContent = `${parts.length} / ${data.parts.length}`;
+  const parts = data.parts.filter(p => `${displayPartName(p, data.id)} ${p.name} ${p.id} ${p.resistanceGroup || ''} ${p.tags.join(' ')}`.toLowerCase().includes(search) &&
+    ($('include-technical').checked || p.geometry) &&
+    (filter === 'visible' || filter === 'all' || filter === 'unknown' && !p.resistanceGroup || p.resistanceGroup === filter));
+  $('part-count').textContent = `${parts.length} parts`;
   const activeId = document.activeElement?.dataset?.part;
-  $('part-list').innerHTML = parts.length ? parts.map(p => {
-    const shown = visiblePart(p, state), status = !p.geometry ? 'No visible geometry' : shown ? `${number(p.partHp)} HP` : 'Hidden in this view';
-    return `<button class="part-button${!shown ? ' is-hidden' : ''}" data-part="${escape(p.id)}" aria-pressed="${p.id === state.selected}"><i class="dot" style="background:${GROUP_COLORS[p.resistanceGroup] || GROUP_COLORS.Unknown}" aria-hidden="true"></i><span class="part-label">${escape(p.name)}<small>${escape(p.resistanceGroup || 'Unknown class')} &middot; ${escape(status)}</small></span></button>`;
-  }).join('') : '<p class="muted">No parts match. Clear the search or choose All parts.</p>';
+  $('part-list').querySelectorAll('details[data-group]').forEach(d => disclosure.set(d.dataset.group, d.open));
+  const partButton = p => {
+    const shown = visiblePart(p, state), status = !p.geometry ? 'Technical record' : shown ? '' : 'Hidden';
+    const analysis = analyzeMultiplier(p, selectedWeapon(), data, state.damageType, state.explosiveFlag);
+    const color = state.mode === 'hitzones' ? GROUP_COLORS[p.resistanceGroup] || GROUP_COLORS.Unknown : analysis.color;
+    return `<button class="part-button${!shown ? ' is-hidden' : ''}" data-part="${escape(p.id)}" aria-pressed="${p.id === state.selected}"><i class="dot" style="background:${color}" aria-hidden="true"></i><span class="part-label">${escape(displayPartName(p, data.id))}${p.indestructibleTag || status ? `<small>${p.indestructibleTag ? 'Indestructible' : escape(status)}</small>` : ''}</span></button>`;
+  };
+  $('part-list').innerHTML = groupParts(parts).map(region => {
+    const regionKey = `${data.id}/region/${region.name}`;
+    const regionOpen = disclosure.get(regionKey) !== false || region.families.some(f => f.parts.some(p => p.id === state.selected));
+    return `<details class="part-region" data-group="${escape(regionKey)}" ${regionOpen ? 'open' : ''}><summary>${escape(region.name)}</summary>${region.families.map(family => {
+      if (family.parts.length === 1) return partButton(family.parts[0]);
+      const key = `${data.id}/${family.key}`;
+      const open = search || family.parts.some(p => p.id === state.selected) || disclosure.get(key);
+      return `<details class="part-family" data-group="${escape(key)}" ${open ? 'open' : ''}><summary>${escape(family.name)} <small>${family.parts.length} similar</small></summary>${family.parts.map(partButton).join('')}</details>`;
+    }).join('')}</details>`;
+  }).join('') || '<p class="muted">No matching parts. Clear search or choose All parts.</p>';
   if (activeId) [...$('part-list').querySelectorAll('button')].find(b => b.dataset.part === activeId)?.focus({ preventScroll: true });
 }
 
@@ -94,39 +114,50 @@ function selectedPart() { return data?.parts.find(p => p.id === state.selected);
 function renderDetails() {
   const part = selectedPart();
   if (!part) return;
-  const channels = data.damageModel.data.groups[part.resistanceGroup];
-  const resistanceRows = channels ? ['physical', 'fire', 'electric', 'melee'].map(channel => `<tr><td>${escape(channel)}</td><td>${number(channels[channel].resistance * 100)}%</td><td>${number(channels[channel].damage_taken_multiplier)}x</td></tr>`).join('') : '<tr><td colspan="3">No resistance assignment available</td></tr>';
+  const active = $('part-evidence').contains(document.activeElement) || $('type-comparison').contains(document.activeElement) ? document.activeElement : null;
+  const focusedType = active?.dataset.compareType, focusedPreview = active?.id === 'preview-break';
+  const weapon = selectedWeapon(), result = analyzeMultiplier(part, weapon, data, state.damageType, state.explosiveFlag);
+  const opened = new Set([...$('part-evidence').querySelectorAll('details[open]')].map(d => d.dataset.detail));
+  const keep = name => opened.has(name) ? 'open' : '';
   const names = ids => ids.map(id => data.parts.find(p => p.id === id)?.name || id).join(', ');
-  const events = part.chainDestruction.map(event => `<p>${escape(event.trigger.Comment || 'Chain destruction')}: <strong>${escape(names(event.destinations))}</strong>. ${event.trigger.bHealthThresholdTrigger ? `Threshold: ${number(event.trigger.HealthThreshold * 100)}% remaining HP.` : 'See trigger conditions in technical details.'}</p>`).join('');
-  const stuns = part.stunPropagation.map(rule => `<p>Stun propagation to ${escape(names(rule.destinations))}.</p>`).join('');
-  const groupEvents = part.otherConsequences.events.map(event => `<p class="notice"><strong>${number(event.destructionDamage)} configured destruction damage</strong> ${badge('extracted group event', 'extracted')}<br>Condition: destruction of health group ${escape(event.id)} (${escape(names(event.members))}). This is extra group-event damage, separate from the hit. A member's break does not by itself establish that this event fires. Its parent destination and final damage transfer remain unresolved. ${sourceLink(event.source, 'Source rule')}</p>`).join('');
+  const events = part.chainDestruction.map(event => `<p>${event.trigger.bHealthThresholdTrigger ? `At ${number(event.trigger.HealthThreshold * 100)}% remaining HP` : 'Conditional trigger'}: destroys <strong>${escape(names(event.destinations))}</strong>. ${sourceLink(event.source, 'Rule')}</p>`).join('');
+  const stuns = part.stunPropagation.map(rule => `<p>Stun propagation to ${escape(names(rule.destinations)) || 'an unresolved target'}. This does not change electric damage resistance.</p>`).join('');
+  const groupEvents = part.otherConsequences.events.map(event => `<p>Health-group destruction: <strong>${number(event.destructionDamage)} extra damage</strong>. The group must be destroyed; this is not added to ordinary shots. Parent destination unresolved. ${sourceLink(event.source, 'Group rule')}</p>`).join('');
   const observedRear = data.id === 'bastion' && part.id === 'Weakpoint_02' ? observations.arcs.Bastion?.hitzones.find(row => /can+ister/i.test(row.name)) : null;
-  $('part-details').innerHTML = `
-    <div class="part-title"><div class="badges">${badge(part.resistanceGroup || 'Unknown class')}${badge(part.evidence, part.evidence === 'extracted' ? 'extracted' : '')}</div><h3>${escape(part.name)}</h3><p class="muted">${escape(part.kind)}${!part.geometry ? ' / no visible surface in this model' : ''}</p></div>
-    <div class="stat-grid">${stat(number(part.partHp), 'Configured part HP')}${stat(number(part.breakDamage), 'Extra Break DMG')}</div>
-    <div>${fact('Health pool', part.healthPool.kind === 'shared-frame' ? `Shared Frame configuration: ${number(part.healthPool.configuredHp)} HP; no independent limb HP` : part.healthPool.kind === 'frame' ? 'Frame-tagged surface; pool behavior unresolved' : 'Independent or shared: unresolved')}${fact('Damage reaching the frame', part.frameTransfer.factor === 1 ? 'Verified direct frame transfer' : 'Unknown transfer / propagation')}${fact('Damage / break / target behavior', part.indestructibleTag ? 'Explicit indestructible tag present' : 'Configured values available below; runtime damageability and break rules unresolved')}${fact('Covering parts / parts exposed on break', 'Exact gameplay relationships unknown. Use armor removal and cutaway to inspect visual overlap.')}</div>
-    <div class="part-consequences"><h3>Break Consequences</h3>${events || '<p class="muted">No resolved chain-destruction rule for this part. This does not establish that breaking it has no effect.</p>'}${stuns}${groupEvents}
-      ${observedRear ? `<p class="notice">Your rear-canister observation: <strong>${number(observedRear.breakDamage)} extra Break DMG</strong> ${badge('observed / unverified', 'observed')}. This is separate from the extracted ${number(part.partHp)} part HP. Exact measurement conditions and version are unknown.</p>` : ''}
-      <button id="preview-break" ${!part.chainDestruction.some(r => r.destinations.length) || !modelReady ? 'disabled' : ''} aria-pressed="${state.previewHidden.size > 0}">Preview chain consequences</button>
-      <p class="muted">Preview hides the rule's destination geometry. Trigger conditions still apply; detachment and extra frame damage are not simulated.</p>
-    </div>
-    <details><summary>Resistance by damage channel</summary><p class="muted">Calculated from the maintainer's recovered script rules. Physical Armor and WeakPoint factors also depend on the selected weapon.</p><table class="resistance-table"><thead><tr><th>Channel</th><th>Resistance</th><th>Base factor</th></tr></thead><tbody>${resistanceRows}</tbody></table>${channels ? `<p class="muted">Explosive factor: ${number(channels.explosive.damage_squish_disabled.damage_taken_multiplier)}x (setting off) / ${number(channels.explosive.damage_squish_enabled.damage_taken_multiplier)}x (setting on). Live state unknown.</p>` : ''}</details>
-    <details><summary>Technical details &amp; evidence</summary><p><code>${escape(part.id)}</code></p><p class="muted">${escape(part.healthPool.reason)} ${escape(part.frameTransfer.reason)}</p>${part.unknowns.map(s => `<p class="notice">${escape(s)}</p>`).join('')}
-      <div class="technical-links">${sourceLink(part.tagSource, 'Part tags / assembly')}${sourceLink(part.resistanceSource, 'Resistance assignment')}${sourceLink(part.hpRules[0]?.source, 'Health assignment')}${sourceLink(`Stats/ARC/${data.name}.md`, 'Maintainer interpretation')}</div>
-      <pre>${json({ identifier: part.id, version: data.version, healthRules: part.hpRules, resistanceSource: part.resistanceSource, rawTags: part.tags,
-        healthGroupTags: part.healthGroupTags, parent: part.parent, geometry: part.geometry, proxy: part.proxyDefinition,
-        frameTransfer: part.frameTransfer, chainDestruction: part.chainDestruction, stunPropagation: part.stunPropagation,
-        dismemberment: part.dismemberment, otherConsequences: part.otherConsequences, layout: part.layoutLayer })}</pre>
-    </details>`;
+  const comparison = Object.entries(DAMAGE_TYPES).filter(([type]) => type !== state.damageType).map(([type, label]) => {
+    const a = analyzeMultiplier(part, weapon, data, type, type === 'explosive' ? state.explosiveFlag : null);
+    const value = type === 'explosive' && state.explosiveFlag === null ? a.scenarios.map(s => formatMultiplier(s.factor)).join(' / ') : formatMultiplier(a.factor);
+    return `<tr style="--factor-color:${a.color}"><td><button data-compare-type="${type}">${label}</button></td><td><strong>${value}</strong>${type === 'explosive' ? `<small>${state.explosiveFlag === null ? 'OFF / ON scenarios' : `${state.explosiveFlag ? 'ON' : 'OFF'} scenario`}</small>` : ''}</td><td>${type === 'explosive' && state.explosiveFlag === null ? 'Setting unknown' : percentageChange(a.factor)}</td></tr>`;
+  }).join('');
+  const hp = part.indestructibleTag ? 'Indestructible-tagged. This does not establish zero surface damage or zero machine-health transfer.'
+    : part.healthPool.kind === 'shared-frame' ? `${number(part.healthPool.configuredHp)} shared Frame HP; no independent limb HP`
+    : `<span>Part HP:</span> <strong>${number(part.partHp)}</strong>${part.partHp >= data.frameHp ? '<small>Local setting, not an additional machine-health pool.</small>' : ''}`;
+  const breakdown = `<p>Part ${escape(part.resistanceGroup || 'unknown')} response: <strong>${formatMultiplier(result.base)}</strong>.</p>${result.modifierApplies ? `<p>${escape(result.modifierLabel)}: <strong>${formatMultiplier(result.modifier)}</strong>.</p><p>${formatMultiplier(result.base)} &times; ${formatMultiplier(result.modifier)} = <strong>${formatMultiplier(result.factor)}</strong>${result.capped ? ' (capped at 1\u00d7)' : ''}.</p>` : '<p>No weapon bullet modifier applies to this response.</p>'}
+    <p>Armor-only modifiers do not apply to Sturdy. ARC weak-point modifiers are not Raider headshot multipliers. Ammo type and the displayed penetration rating are not calculation factors.</p>`;
+  $('part-details').innerHTML = partCardHtml({ part, weapon, arc: data, type: state.damageType, explosiveFlag: state.explosiveFlag });
+  $('type-comparison').innerHTML = `<table class="comparison-table"><thead><tr><th>Other types</th><th>Multiplier</th><th>Change</th></tr></thead><tbody>${comparison}</tbody></table>`;
+  $('part-evidence').innerHTML = `<p>${hp}</p>
+    <details data-detail="breakdown" ${keep('breakdown')}><summary>Why this multiplier?</summary><div class="breakdown">${breakdown}</div></details>
+    <details data-detail="effects" ${keep('effects')}><summary>Destruction, exposure &amp; extra damage</summary><div class="breakdown">${events}${stuns}${groupEvents}${!events && !groupEvents ? '<p>Destruction effect not established.</p>' : ''}
+      <button id="preview-break" ${!destructionPreview(part).length || !modelReady ? 'disabled' : ''} aria-pressed="${state.previewHidden.size > 0}">Preview explicit rule targets</button>
+      <p>Gameplay preview hides only named game-rule targets at the stated trigger. Attached meshes and shared armor breaks are not inferred from model hierarchy.${data.id === 'rocketeer' ? ' Rocketeer plate removal and thruster destruction are separate; its takedown conditions are unresolved.' : ''}</p>
+      ${observedRear ? `<p>${badge('Observed / unverified', 'observed')} Rear canister: ${number(observedRear.breakDamage)} extra Break DMG. Measurement version and conditions unknown.</p>` : ''}
+      <p>Extra part Break DMG: ${number(part.breakDamage)}. Part HP, the hit's normal damage and conditional group-event damage are separate.</p>
+      <p>${escape(part.obstructionStatus)}</p></div></details>
+    <details data-detail="technical" ${keep('technical')}><summary>Technical details &amp; evidence</summary><p><code>${escape(part.id)}</code></p>${fact('Configured local part HP', number(part.partHp))}${fact('Machine HP', number(data.frameHp))}${fact('Health pool', escape(part.healthPool.reason))}${fact('Damage reaching machine health', escape(part.frameTransfer.reason))}
+      ${part.unknowns.map(s => `<p class="notice">${escape(s)}</p>`).join('')}<div class="technical-links">${sourceLink(part.tagSource, 'Part tags / assembly')}${sourceLink(part.resistanceSource, 'Resistance assignment')}${sourceLink(part.hpRules[0]?.source, 'Health assignment')}${sourceLink(weapon.displayEvidence?.arcPenetration, 'In-game ARC penetration label')}${sourceLink(weapon.displayEvidence?.ammoType, 'In-game ammo category')}${sourceLink(`Stats/ARC/${data.name}.md`, 'Maintainer interpretation')}</div>
+      <p>Classification and HP are ${escape(part.evidence)}. Multipliers use the recovered script interpretation; unpublished defaults remain labeled. Model hierarchy and visualization layer settings are not destruction rules. ProbabilityOfBreakingOff is not damage, an HP threshold or a per-bullet chance.</p><pre>${json({ version: data.version, part, weapon })}</pre></details>`;
   $('preview-break')?.addEventListener('click', () => {
     if (state.previewHidden.size) state.previewHidden.clear();
-    else { state.isolated = false; part.chainDestruction.forEach(rule => rule.destinations.forEach(id => state.previewHidden.add(id))); }
+    else { state.isolated = false; destructionPreview(part).forEach(id => state.previewHidden.add(id)); }
     renderParts(); renderDetails(); updateView();
   });
+  if (focusedType) document.querySelector(`[data-damage-type="${state.damageType}"]`)?.focus({ preventScroll: true });
+  if (focusedPreview) $('preview-break')?.focus({ preventScroll: true });
 }
 
 function renderDamage() {
-  const part = selectedPart(), weapon = weapons?.find(w => w.id === $('weapon').value);
+  const part = selectedPart(), weapon = selectedWeapon();
   if (!part || !weapon) return;
   const mode = $('damage-mode').value;
   $('distance').disabled = mode !== 'distance' || weapon.channel === 'explosive';
@@ -135,38 +166,79 @@ function renderDamage() {
   if (weapon.channel === 'explosive') {
     const off = calculateDamage(part, weapon, data.damageModel.data, { ...options, explosiveFlag: false });
     const on = calculateDamage(part, weapon, data.damageModel.data, { ...options, explosiveFlag: true });
-    $('damage-results').innerHTML = `<div class="scenario"><strong>Explosive setting OFF scenario:</strong> ${number(off.damage)} damage to the selected part.</div><div class="scenario"><strong>Explosive setting ON scenario:</strong> ${number(on.damage)} damage to the selected part.</div><p class="notice">Live setting is unknown. These are full-exposure direct-stage scenarios. Blast radius, surface exposure, frame transfer and final per-shot blast damage are unresolved. ${escape(weapon.radialNote)}</p>`;
+    $('damage-results').innerHTML = `<div class="scenario"><strong>Explosive setting OFF scenario:</strong> ${number(off.damage)} damage to this part.</div><div class="scenario"><strong>Explosive setting ON scenario:</strong> ${number(on.damage)} damage to this part.</div><p class="notice">Live setting unknown. These scenarios assume full blast exposure, not verified final shot damage. Shooter distance is not blast distance.</p>`;
   } else {
-    $('damage-results').innerHTML = `<div class="damage-results">${stat(number(result.damage), `${mode === 'baseline' ? 'Baseline' : 'At distance'} part damage / shot`)}${stat(number(result.frameDamage), 'Damage reaching frame')}${stat(number(result.referenceHits), 'Reference hits to configured HP')}${stat(number(result.breakDamage), 'Extra Break DMG')}</div>
-      <p class="calculation-note">${badge('calculated reference', 'calculated')} ${escape(weapon.name)} &middot; ${escape(weapon.configuration)} &middot; ${number(weapon.baseDamage)} baseline damage / projectile &middot; ${number(options.pellets)} of ${weapon.projectiles} projectile(s) on this part &middot; falloff ${number(result.falloff)}x. Uses recovered damage rules${weapon.assumptions.length ? ' and maintainer-reported inherited defaults' : ''}; expand the evidence for details.</p>
-      <p class="notice">${escape(result.caveat)} Actual shots to break: <strong>unavailable</strong>. A breaking shot's normal damage and any extra Break DMG are separate.</p>${part.otherConsequences.events.map(event => `<p class="muted">Conditional health-group event: ${number(event.destructionDamage)} configured destruction damage. See Part Intel for the trigger; it is not added to this shot.</p>`).join('')}${result.reasons.map(s => `<p class="muted">${escape(s)}</p>`).join('')}`;
+    $('damage-results').innerHTML = `<p>${escape(weapon.name)} fires bullets. Elemental inspection does not alter its damage type.</p><div class="damage-results">${stat(number(result.damage), `Part damage / shot${mode === 'distance' ? ` at ${number(options.distance)} m` : ' / range ignored'}`)}${stat(number(result.frameDamage), 'Damage reaching machine health')}</div>
+      <p class="muted">${number(weapon.baseDamage)} weapon damage &times; ${formatMultiplier(result.factor)} part response &times; ${number(result.falloff)} range factor &times; ${number(options.pellets)} projectile(s).</p>
+      <p class="muted">Frame transfer and actual shots to break or kill are not established. Pellet hits assume the same surface before destruction changes the target.</p>${result.reasons.map(s => `<p class="muted">${escape(s)}</p>`).join('')}`;
   }
-  $('damage-results').insertAdjacentHTML('beforeend', `<details><summary>Calculation evidence &amp; limits</summary><p>Damage formula: ${sourceLink(`Stats/ARC/Damage_Model.md`, 'recovered script interpretation')}. The underlying script cache is not published. Weapon properties are read through exported inheritance; missing native defaults are labeled below. Only the listed standard configuration is supported.</p><p>No whole-machine shots-to-kill estimate is made. For pellet weapons, the direct-stage result assumes the selected projectiles strike this part with the same resistance before destruction changes the surface.</p><pre>${json({ weapon, model: data.damageModel, result })}</pre></details>`);
+  $('damage-results').insertAdjacentHTML('beforeend', `<details><summary>Calculation evidence &amp; limits</summary><p>${sourceLink('Stats/ARC/Damage_Model.md', 'Recovered damage rules')}. The underlying script cache is not published; absent native defaults are labeled in the weapon record. Conditional arithmetic hit counts in raw records are not verified shots-to-break.</p><pre>${json({ weapon, model: data.damageModel, result })}</pre></details>`);
   if (hovered) showShotTooltip(hovered.id, hovered.point, hovered.target, true);
 }
 
 function updateView() {
   hideShotTooltip();
   const part = selectedPart();
-  viewer?.update(state);
-  $('original-mode').setAttribute('aria-pressed', state.mode === 'original');
-  $('hitzone-mode').setAttribute('aria-pressed', state.mode === 'hitzones');
+  viewer?.update(state, selectedWeapon());
+  $('display-mode').value = state.mode;
+  document.querySelectorAll('[data-damage-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.damageType === state.damageType));
+  $('explosive-control').hidden = state.damageType !== 'explosive';
+  $('explosive-setting').value = state.explosiveFlag === null ? 'unknown' : state.explosiveFlag ? 'on' : 'off';
+  $('channel-note').textContent = state.damageType === 'physical' ? 'Part damage after this weapon\'s ARC modifiers. Range does not change this resistance multiplier.'
+    : state.damageType === 'explosive' ? 'Explosive response / the live setting is unknown. Choose a labeled scenario to color the model.'
+    : `${DAMAGE_TYPES[state.damageType]} response only / weapon bullet modifiers do not apply. This does not give your weapon elemental damage.`;
+  const weapon = selectedWeapon();
+  $('weapon-info').innerHTML = `<strong>${escape(weapon.ammoType || 'Unknown')} ammo</strong> &middot; ${escape(weapon.arcPenetration || 'Unknown')} ARC penetration`;
+  $('damage-types').title = $('channel-note').textContent;
+  const weakIds = data.parts.filter(p => p.geometry && ['WeakPoint', 'Critical'].includes(p.resistanceGroup)).map(p => p.id);
+  $('show-weak-points').disabled = !modelReady || !weakIds.length;
+  $('show-weak-points').setAttribute('aria-pressed', weakIds.length > 0 && weakIds.every(id => state.highlighted.has(id)));
+  const labels = { increased: 'Increased >1\u00d7', normal: 'Normal 1\u00d7', reduced: 'Reduced <1\u00d7 / darker = less', zero: 'Verified zero', unknown: 'Unknown' };
+  $('legend').innerHTML = state.mode === 'original' ? '<span>Original materials / compare damage in the part panel</span>'
+    : Object.entries(state.mode === 'hitzones' ? GROUP_COLORS : MULTIPLIER_COLORS).map(([name, color]) => `<span><i class="dot" style="background:${color}"></i>${escape(state.mode === 'hitzones' ? name : labels[name])}</span>`).join('');
   for (const name of ['isolate', 'reveal', 'cutaway']) $(name).setAttribute('aria-pressed', name === 'isolate' ? state.isolated : state[name]);
   for (const name of ['isolate', 'hide-part', 'focus-part']) $(name).disabled = !part?.geometry || !modelReady;
   $('hide-part').textContent = state.hidden.has(state.selected) ? 'Show part' : 'Hide part';
   $('cutaway-control').hidden = !state.cutaway;
   $('explode-value').textContent = `${Math.round(state.explode * 100)}%`;
-  $('selection-label').textContent = part ? `${part.name}${!part.geometry ? ' / no visible geometry' : !visiblePart(part, state) ? ' / hidden' : ''}` : 'Choose a part';
-  const statuses = [state.isolated ? 'Selected part isolated.' : state.reveal ? 'Armor surfaces removed for inspection.' : 'Full assembly view.',
-    state.hidden.size ? `${state.hidden.size} part(s) manually hidden.` : '', state.previewHidden.size ? `Chain preview: ${state.previewHidden.size} destination(s) hidden.` : '', state.cutaway ? 'Visual cutaway active.' : '', state.explode ? 'Exploded layout; offsets are illustrative.' : ''];
-  $('view-status').textContent = statuses.filter(Boolean).join(' ');
+  $('selection-label').textContent = part ? `${displayPartName(part, data.id)}${!part.geometry ? ' / no visible geometry' : !visiblePart(part, state) ? ' / hidden' : ''}` : 'Choose a part';
+  const statuses = [state.reveal ? 'Armor hidden for inspection only; underlying parts are not destroyed.' : '',
+    state.isolated ? 'Part isolated.' : '', state.hidden.size ? `${state.hidden.size} manually hidden.` : '', state.previewHidden.size ? `Rule preview: ${state.previewHidden.size} targets hidden at the stated trigger.` : '', state.cutaway ? 'Visual cutaway.' : '', state.explode ? 'Illustrative offsets.' : '', state.highlighted.size ? `${state.highlighted.size} guide targets outlined through covers.` : ''];
+  $('view-status').textContent = statuses.filter(Boolean).join(' ') || 'No inspection changes.';
 }
 
 function restore() {
-  const selected = state.selected, mode = state.mode;
-  state = { ...defaults(), selected, mode };
+  const { selected, mode, damageType, explosiveFlag } = state;
+  state = { ...defaults(), selected, mode, damageType, explosiveFlag };
   $('explode').value = 0; $('cut-position').value = 0;
-  renderParts(); renderDetails(); updateView();
+  renderParts(); renderDetails(); renderGuide(); updateView();
+}
+
+function renderGuide() {
+  const focusedStep = document.activeElement?.dataset.guideStep;
+  const steps = guideSteps(data);
+  $('arc-hint').textContent = steps[0]?.title || '';
+  $('machine-guide').innerHTML = steps.map((s, i) => `<div class="guide-step"><span class="step-number">${i + 1}</span><div><strong>${escape(s.title)}</strong><p>${escape(s.text)}</p><button data-guide-step="${i}" aria-pressed="${s.parts.length > 0 && s.parts.every(id => state.highlighted.has(id))}" ${!s.parts.length ? 'disabled' : ''}>Highlight targets${s.evidence === 'inspection' ? ' / inspection' : ''}</button></div></div>`).join('');
+  $('guide-evidence').innerHTML = steps.map((s, i) => {
+    const sources = new Map();
+    for (const id of s.parts) {
+      const p = data.parts.find(p => p.id === id);
+      for (const source of [p.tagSource, p.resistanceSource, ...p.hpRules.map(r => r.source), ...p.chainDestruction.map(r => r.source), ...p.stunPropagation.map(r => r.source), ...p.otherConsequences.events.map(r => r.source)].filter(Boolean)) sources.set(`${source.file}/${source.property}`, source);
+    }
+    return `<details><summary>${i + 1}. ${escape(s.title)} / ${s.evidence === 'inspection' ? 'visual inspection + extracted assignments' : 'extracted assignments / rules'}</summary><p>Target order is editorial advice; multipliers use recovered rules, not a verified kill simulation. No model-parent relationship is treated as exposure, health sharing or destruction.</p>${[...sources.values()].map(source => `<p>${sourceLink(source, source.property)}</p>`).join('')}</details>`;
+  }).join('');
+  if (focusedStep !== undefined) $('machine-guide').querySelector(`[data-guide-step="${focusedStep}"]`)?.focus({ preventScroll: true });
+}
+
+function refreshAnalysis() {
+  renderParts(); renderDetails(); renderDamage(); updateView();
+}
+
+function setDamageType(type) {
+  if (!DAMAGE_TYPES[type]) return;
+  state.damageType = type;
+  state.mode = 'damage';
+  refreshAnalysis();
 }
 
 function renderEvidence() {
@@ -194,7 +266,12 @@ function renderObservations() {
 async function switchArc(id, desiredPart = null) {
   const entry = catalog.arcs.find(arc => arc.id === id);
   if (!entry) return;
+  const previousView = modelReady ? viewer?.cameraView() : null;
+  if (previousView && data) cameraViews.set(data.id, previousView);
+  const { mode, damageType, explosiveFlag } = state;
   const sequence = ++loadSequence;
+  closePicker();
+  $('picker-name').textContent = entry.name;
   hideShotTooltip();
   modelReady = false;
   viewer?.disposeModel();
@@ -206,12 +283,15 @@ async function switchArc(id, desiredPart = null) {
   try {
     const next = await fetchJSON(entry.data);
     if (sequence !== loadSequence) return;
-    data = next; state = defaults();
+    data = next; state = { ...defaults(), mode, damageType, explosiveFlag };
+    $('part-details').replaceChildren();
+    $('part-evidence').replaceChildren();
+    $('include-technical').checked = false;
     $('part-search').value = ''; $('part-filter').value = 'visible'; $('explode').value = 0; $('cut-position').value = 0;
     $('machine-name').textContent = data.name; $('frame-hp').textContent = number(data.frameHp);
     if (observations.arcs[data.name]) { $('observation-arc').value = data.name; renderObservations(); }
     const first = data.parts.find(p => p.id === desiredPart) || data.parts.find(p => p.geometry && p.resistanceGroup === 'WeakPoint') || data.parts.find(p => p.geometry) || data.parts[0];
-    selectPart(first.id); renderEvidence();
+    selectPart(first.id); renderEvidence(); renderGuide();
     if (!viewer) {
       const { ArcViewer } = await import('./viewer.mjs');
       if (sequence !== loadSequence) return;
@@ -219,9 +299,10 @@ async function switchArc(id, desiredPart = null) {
     }
     const loaded = await viewer.load(data, percent => { if (sequence === loadSequence) $('loading').textContent = `Loading ${entry.name}${percent === null ? '...' : ` / ${percent}%`}`; });
     if (sequence !== loadSequence || !loaded) return;
+    viewer.restoreCameraView(cameraViews.get(id) || previousView, !cameraViews.has(id));
     modelReady = true; $('loading').hidden = true;
-    $('app-status').textContent = `${data.name} / ${coverageText(data.coverage)} / stats ${data.version.stats.split(' ')[0]}, model ${data.version.model.replace('Unpack_', '')}`;
-    renderParts(); renderDetails(); updateView();
+    $('app-status').textContent = `${data.name} / ${data.coverage.partsWithGeometry} model parts / click a surface to pin analysis`;
+    renderParts(); renderDetails(); renderDamage(); updateView();
   } catch (error) {
     if (sequence !== loadSequence) return;
     $('loading').textContent = `Model unavailable: ${error.message}. The part list and field notes remain usable. Reload to retry.`;
@@ -230,12 +311,82 @@ async function switchArc(id, desiredPart = null) {
   }
 }
 
-function coverageText(c) { return `${c.gameParts} game records, ${c.partsWithGeometry} selectable parts`; }
+function closePicker(returnFocus = false) {
+  $('arc-picker-menu').hidden = true;
+  $('arc-picker-button').setAttribute('aria-expanded', 'false');
+  if (returnFocus) $('arc-picker-button').focus({ preventScroll: true });
+}
+
+function openPicker() {
+  document.querySelectorAll('.overlay-menu[open]').forEach(menu => { menu.open = false; });
+  $('arc-picker-menu').hidden = false;
+  $('arc-picker-button').setAttribute('aria-expanded', 'true');
+  $('arc-search').value = '';
+  document.querySelectorAll('[data-arc]').forEach(b => { b.hidden = false; });
+  $('arc-search').focus({ preventScroll: true });
+}
 
 function wireControls() {
-  $('arc-selector').addEventListener('click', e => { const b = e.target.closest('[data-arc]'); if (b) switchArc(b.dataset.arc); });
+  $('arc-picker-button').addEventListener('click', () => $('arc-picker-menu').hidden ? openPicker() : closePicker(true));
+  $('arc-selector').addEventListener('click', e => { const b = e.target.closest('[data-arc]'); if (b) { closePicker(true); switchArc(b.dataset.arc); } });
+  $('arc-picker').addEventListener('keydown', event => {
+    const buttons = [...document.querySelectorAll('[data-arc]:not([hidden])')];
+    if (event.key === 'Escape') { closePicker(true); return; }
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) && !$('arc-picker-menu').hidden) {
+      event.preventDefault();
+      if (!buttons.length) return;
+      const i = buttons.indexOf(document.activeElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
+        : i < 0 ? event.key === 'ArrowUp' ? buttons.length - 1 : 0
+        : (i + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
+      buttons[next]?.focus({ preventScroll: true });
+      if (buttons[next]) {
+        const list = $('arc-selector'), rect = buttons[next].getBoundingClientRect(), bounds = list.getBoundingClientRect();
+        list.scrollBy({ top: rect.top < bounds.top ? rect.top - bounds.top : rect.bottom > bounds.bottom ? rect.bottom - bounds.bottom : 0, behavior: 'instant' });
+      }
+    }
+  });
+  $('arc-picker').addEventListener('focusout', event => { if (!$('arc-picker').contains(event.relatedTarget)) closePicker(); });
+  document.addEventListener('pointerdown', e => { if (!$('arc-picker').contains(e.target)) closePicker(); });
   $('part-list').addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b) selectPart(b.dataset.part); });
+  $('type-comparison').addEventListener('click', e => { const b = e.target.closest('[data-compare-type]'); if (b) setDamageType(b.dataset.compareType); });
+  $('show-weak-points').addEventListener('click', () => {
+    const ids = data.parts.filter(p => p.geometry && ['WeakPoint', 'Critical'].includes(p.resistanceGroup)).map(p => p.id);
+    state.highlighted = ids.every(id => state.highlighted.has(id)) ? new Set() : new Set(ids);
+    state.isolated = false; state.previewHidden.clear();
+    ids.forEach(id => state.hidden.delete(id));
+    renderGuide(); renderParts(); updateView();
+  });
+  const positionMenu = menu => {
+    const bounds = menu.querySelector('summary').getBoundingClientRect();
+    menu.style.setProperty('--popup-top', `${Math.max(8, Math.min(bounds.bottom + 8, innerHeight - 280))}px`);
+  };
+  document.querySelectorAll('.overlay-menu').forEach(menu => menu.addEventListener('toggle', () => {
+    if (!menu.open) return;
+    closePicker(); hideShotTooltip(); positionMenu(menu);
+    document.querySelectorAll('.overlay-menu[open]').forEach(other => { if (other !== menu) other.open = false; });
+  }));
+  document.addEventListener('pointerdown', event => {
+    document.querySelectorAll('.overlay-menu[open]').forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.overlay-menu[open]').forEach(menu => { menu.open = false; menu.querySelector('summary').focus({ preventScroll: true }); });
+  });
+  window.addEventListener('resize', () => document.querySelectorAll('.overlay-menu[open]').forEach(positionMenu));
+  $('machine-guide').addEventListener('click', e => {
+    const b = e.target.closest('[data-guide-step]');
+    if (!b) return;
+    const ids = guideSteps(data)[Number(b.dataset.guideStep)].parts;
+    state.highlighted = ids.every(id => state.highlighted.has(id)) ? new Set() : new Set(ids);
+    state.isolated = false;
+    state.previewHidden.clear();
+    if (ids.some(id => data.parts.find(p => p.id === id).resistanceGroup === 'Armor')) state.reveal = false;
+    ids.forEach(id => state.hidden.delete(id));
+    renderGuide(); updateView();
+  });
   $('part-search').addEventListener('input', renderParts); $('part-filter').addEventListener('change', renderParts);
+  $('include-technical').addEventListener('change', renderParts);
   $('arc-search').addEventListener('input', () => {
     const search = $('arc-search').value.trim().toLowerCase();
     document.querySelectorAll('[data-arc]').forEach(button => { button.hidden = !button.textContent.toLowerCase().includes(search); });
@@ -254,7 +405,9 @@ function wireControls() {
   document.addEventListener('keydown', event => { if (event.key === 'Escape') { viewer?.clearHover(); hideShotTooltip(); } });
   window.addEventListener('resize', hideShotTooltip);
   window.addEventListener('scroll', hideShotTooltip, true);
-  for (const mode of ['original', 'hitzone']) $(`${mode}-mode`).addEventListener('click', () => { state.mode = mode === 'hitzone' ? 'hitzones' : 'original'; updateView(); });
+  $('display-mode').addEventListener('change', () => { state.mode = $('display-mode').value; renderParts(); updateView(); });
+  $('damage-types').addEventListener('click', e => { const b = e.target.closest('[data-damage-type]'); if (b) setDamageType(b.dataset.damageType); });
+  $('explosive-setting').addEventListener('change', () => { state.explosiveFlag = $('explosive-setting').value === 'unknown' ? null : $('explosive-setting').value === 'on'; refreshAnalysis(); });
   $('isolate').addEventListener('click', () => { state.isolated = !state.isolated; renderParts(); updateView(); });
   $('hide-part').addEventListener('click', () => { state.isolated = false; state.hidden.has(state.selected) ? state.hidden.delete(state.selected) : state.hidden.add(state.selected); renderParts(); updateView(); });
   $('focus-part').addEventListener('click', () => viewer?.focusPart(state.selected));
@@ -265,9 +418,13 @@ function wireControls() {
   $('explode').addEventListener('input', () => { state.explode = Number($('explode').value); updateView(); });
   $('reset-camera').addEventListener('click', () => viewer?.resetCamera());
   $('zoom-in').addEventListener('click', () => viewer?.zoom(0.8)); $('zoom-out').addEventListener('click', () => viewer?.zoom(1.25));
-  for (const id of ['weapon', 'weapon-config', 'damage-mode', 'distance', 'pellets']) $(id).addEventListener(id === 'distance' || id === 'pellets' ? 'input' : 'change', () => {
-    if (id === 'weapon') { const w = weapons.find(w => w.id === $('weapon').value); $('pellets').max = w.projectiles; $('pellets').value = 1; }
-    renderDamage();
+  for (const id of ['weapon', 'damage-mode', 'distance', 'pellets']) $(id).addEventListener(id === 'distance' || id === 'pellets' ? 'input' : 'change', () => {
+    if (id === 'weapon') {
+      const w = selectedWeapon(); $('pellets').max = w.projectiles; $('pellets').value = 1;
+      if (w.channel === 'explosive') state.damageType = 'explosive';
+      else if (state.damageType === 'explosive') state.damageType = 'physical';
+      refreshAnalysis();
+    } else renderDamage();
   });
   $('observation-arc').addEventListener('change', renderObservations);
   $('stage').addEventListener('viewererror', e => { $('loading').textContent = e.detail; $('loading').hidden = false; $('loading').classList.add('error'); });
@@ -275,9 +432,9 @@ function wireControls() {
 
 async function init() {
   [catalog, observations, review, weapons] = await Promise.all(['data/catalog.json', 'arc_hitzones.json', 'data/observations/review.json', 'data/weapons.json'].map(fetchJSON));
-  $('arc-selector').innerHTML = catalog.arcs.map(a => `<button class="arc-choice" data-arc="${a.id}" aria-pressed="false"><strong>${escape(a.name)}</strong><small>${a.coverage.partsWithGeometry} visible parts &middot; ${number(a.frameHp)} frame HP</small></button>`).join('');
-  $('catalog-summary').textContent = `${catalog.arcs.length} models available${catalog.withoutModels?.length ? ` / ${catalog.withoutModels.map(a => `${a.name}: no supplied model`).join(', ')}` : ''}`;
-  $('legend').innerHTML = Object.entries(GROUP_COLORS).map(([name, color]) => `<span><i class="dot" style="background:${color}" aria-hidden="true"></i>${escape(name === 'WeakPoint' ? 'Weak point' : name)}</span>`).join('');
+  catalog.arcs.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  $('arc-selector').innerHTML = catalog.arcs.map(a => `<button class="arc-choice" data-arc="${a.id}" aria-pressed="false"><strong>${escape(a.name)}</strong><small>${a.coverage.partsWithGeometry} parts</small></button>`).join('');
+  $('catalog-summary').textContent = `${catalog.arcs.length} models / ${catalog.withoutModels?.map(a => `${a.name}: no supplied model`).join(', ') || 'pinned source snapshot'}`;
   $('weapon').innerHTML = weapons.map(w => `<option value="${w.id}">${escape(w.name)}</option>`).join('');
   $('observation-arc').innerHTML = Object.keys(observations.arcs).map(name => `<option>${escape(name)}</option>`).join('');
   renderObservations(); wireControls();
@@ -286,6 +443,6 @@ async function init() {
 }
 
 if (new URLSearchParams(location.search).has('test')) {
-  window.arcTest = { get viewer() { return viewer; }, get state() { return state; }, get data() { return data; }, get ready() { return modelReady; }, switchArc, selectPart };
+  window.arcTest = { get viewer() { return viewer; }, get state() { return state; }, get data() { return data; }, get ready() { return modelReady; }, switchArc, selectPart, setDamageType };
 }
 init().catch(error => { $('app-status').textContent = `Unable to load field guide: ${error.message}. Serve this folder through HTTP and reload.`; $('loading').textContent = 'Field guide data unavailable.'; });

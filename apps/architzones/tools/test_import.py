@@ -37,6 +37,18 @@ class TagQueryTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_weapon_ammo_and_penetration_labels_against_level_one_ui_exports(self):
+        for weapon in read(APP / 'data/weapons.json'):
+            evidence = weapon['displayEvidence']
+            source = APP / 'data/evidence' / evidence['arcPenetration']['file']
+            record = next(r for r in read(source) if r.get('Properties', {}).get('UpgradeLevel') == 1)
+            props = record['Properties']
+            self.assertEqual(props['ItemName']['SourceString'], weapon['name'])
+            trait = next(t for t in props['Traits'] if t['HeaderText']['Key'] == 'ID_ITEMSTATS_STATIC_ARCARMOREFFICIENCY')
+            self.assertEqual(trait['DescriptionText']['SourceString'], weapon['arcPenetration'])
+            self.assertIn('T_UI_Ammo_' + weapon['ammoType'] + '.', props['TinyIcon']['AssetPathName'])
+            self.assertEqual(evidence['arcPenetration']['status'], 'extracted')
+
     def test_retained_evidence_matches_pinned_git_blobs(self):
         evidence = read(APP / "data/evidence/index.json")
         locked = {e["path"]: e for e in read(APP / "data/upstream-lock.json")["files"]}

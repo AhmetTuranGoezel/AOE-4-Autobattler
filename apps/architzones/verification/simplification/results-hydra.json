@@ -1,0 +1,84 @@
+{
+  "browser": "Chrome / real software WebGL, external requests blocked",
+  "views": [
+    {
+      "viewport": "desktop",
+      "wordCount": 8,
+      "checks": [
+        "fresh closed default",
+        "whole-model fit",
+        "actual surface selection",
+        "compact hover",
+        "immediate types and colors",
+        "weapon modifiers",
+        "other-types comparison",
+        "keyboard directory",
+        "technical opt-in",
+        "unknown and indestructible",
+        "weak-point highlight",
+        "inspection tools",
+        "full guide",
+        "evidence disclosure",
+        "calculator",
+        "ARC switching",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "wordCount": 8,
+      "checks": [
+        "fresh closed default",
+        "whole-model fit",
+        "actual surface selection",
+        "compact hover",
+        "immediate types and colors",
+        "weapon modifiers",
+        "other-types comparison",
+        "keyboard directory",
+        "technical opt-in",
+        "unknown and indestructible",
+        "weak-point highlight",
+        "inspection tools",
+        "full guide",
+        "evidence disclosure",
+        "calculator",
+        "ARC switching",
+        "no horizontal overflow"
+      ]
+    }
+  ],
+  "arcs": [
+    {
+      "arc": "hydra",
+      "mappedParts": 22,
+      "surfaceClicksVerified": 22,
+      "partsClicked": [
+        "Armor_01",
+        "Armor_02",
+        "Armor_03",
+        "BaseCover_01",
+        "BaseCover_02",
+        "CenterAxis_01",
+        "DummyFrame",
+        "Frame_01",
+        "GunBot_L_01",
+        "GunBot_R_01",
+        "GunMid_L_01",
+        "GunMid_R_01",
+        "GunTop_L_01",
+        "GunTop_R_01",
+        "Head_01",
+        "Main",
+        "Turret_01",
+        "Turret_02",
+        "Turret_03",
+        "Weakpoint_01",
+        "Weakpoint_02",
+        "Weakpoint_03"
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "httpErrors": []
+}

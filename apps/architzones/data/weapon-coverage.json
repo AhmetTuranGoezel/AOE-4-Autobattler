@@ -1,0 +1,297 @@
+{
+  "configuration": "Level I where levelled; standard unlevelled otherwise",
+  "scope": "All 26 standard profiles in pinned Stats/Weapons; no Amplified or attachments",
+  "weapons": [
+    {
+      "name": "Anvil",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -450.0,
+          "maintainerLevelI": 40.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Aphelion",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "burst-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Arpeggio",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "burst-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Bantam",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -2700.0,
+          "maintainerLevelI": 300.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Bettina",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -3990.0,
+          "maintainerLevelI": 270.0,
+          "status": "unresolved; excluded from performance"
+        },
+        {
+          "field": "reloadTimeStat",
+          "primaryLevelI": 4.0,
+          "maintainerLevelI": 4.5,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Bobcat",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Burletta",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Canto",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Dolabra",
+      "status": "imported",
+      "damagePath": "hit-normalized-unresolved",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Equalizer",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "charge-or-cooldown-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Ferro",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "single-round-reload-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Hairpin",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -210.0,
+          "maintainerLevelI": 55.5,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Hullcracker",
+      "status": "imported",
+      "damagePath": "full-exposure-scenario",
+      "timing": "charge-or-cooldown-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Il Toro",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Jupiter",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "charge-or-cooldown-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Kettle",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "reloadTimeStat",
+          "primaryLevelI": 4.5,
+          "maintainerLevelI": 5.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Osprey",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "charge-or-cooldown-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Rascal",
+      "status": "imported",
+      "damagePath": "full-exposure-scenario",
+      "timing": "charge-or-cooldown-cycle-unresolved",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Rattler",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Renegade",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -840.0,
+          "maintainerLevelI": 45.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Stiletto",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -2660.0,
+          "maintainerLevelI": 175.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Stitcher",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": []
+    },
+    {
+      "name": "Tempest",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "reloadTimeStat",
+          "primaryLevelI": 2.75,
+          "maintainerLevelI": 3.75,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Torrente",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "configured-cadence",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "reloadTimeStat",
+          "primaryLevelI": 7.0,
+          "maintainerLevelI": 8.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Venator",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "rpm",
+          "primaryLevelI": -7395.0,
+          "maintainerLevelI": 225.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    },
+    {
+      "name": "Vulcano",
+      "status": "imported",
+      "damagePath": "projectile",
+      "timing": "level-I-conflict",
+      "reload": "unavailable",
+      "conflicts": [
+        {
+          "field": "magazine",
+          "primaryLevelI": 4.0,
+          "maintainerLevelI": 6.0,
+          "status": "unresolved; excluded from performance"
+        }
+      ]
+    }
+  ]
+}

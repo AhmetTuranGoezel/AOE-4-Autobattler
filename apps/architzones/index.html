@@ -4,84 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161c2b">
-  <meta name="description" content="Inspect ARC models, armor layers and combat evidence, with preserved Owl Tools hitzone observations.">
-  <title>ARC Field Guide | Owl Tools</title>
+  <meta name="description" content="Inspect ARC models and compare weapon damage on individual parts.">
+  <title>ARC Damage Guide | Owl Tools</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#part-search">Skip to part search</a>
-  <header class="page-header">
-    <a class="hub-link" href="../../index.html">&#8592; Owl Tools</a>
-    <div class="brand"><span class="eyebrow">ARC RAIDERS / FIELD REFERENCE</span><h1>Know Where To Hit.</h1></div>
-    <a class="reference-link" href="#observations">Your field notes &#8595;</a>
+  <a class="skip-link" href="#parts-drawer">Skip to parts</a>
+  <header class="inspection-toolbar navigation-bar" aria-label="ARC, weapon and damage type">
+    <a class="hub-link" href="../../index.html" aria-label="Owl Tools" title="Owl Tools">&#8592;</a>
+    <div class="arc-picker" id="arc-picker">
+      <button id="arc-picker-button" aria-expanded="false" aria-controls="arc-picker-menu" aria-label="Choose ARC"><strong id="picker-name">Bastion</strong><span aria-hidden="true">&#9662;</span></button>
+      <div id="arc-picker-menu" class="arc-picker-menu menu-body panel" hidden>
+        <label for="arc-search">Find an ARC</label><input id="arc-search" type="search" placeholder="Search ARCs..." autocomplete="off">
+        <nav id="arc-selector" class="arc-selector" aria-label="ARCs, alphabetically"></nav><p id="catalog-summary" class="muted"></p>
+      </div>
+    </div>
+    <label class="weapon-control" for="weapon"><span class="sr-only">Weapon</span><select id="weapon" title="Supported level I, without attachments or skills"></select></label>
+    <div id="weapon-info" class="weapon-info"></div>
+    <div id="damage-types" class="damage-types" role="group" aria-label="Damage type" aria-describedby="channel-note"><button data-damage-type="physical" aria-pressed="true">Bullets</button><button data-damage-type="fire" aria-pressed="false">Fire</button><button data-damage-type="electric" aria-pressed="false">Electric</button><button data-damage-type="melee" aria-pressed="false">Melee</button><button data-damage-type="explosive" aria-pressed="false">Explosives</button></div>
+    <label id="explosive-control" class="explosive-control" hidden><span class="sr-only">Explosive setting, live state unknown</span><select id="explosive-setting"><option value="unknown">Live setting unknown</option><option value="off">OFF scenario</option><option value="on">ON scenario</option></select></label>
+    <span id="channel-note" class="sr-only"></span><span id="app-status" class="sr-only" role="status" aria-live="polite">Loading...</span>
   </header>
   <main>
-    <div class="catalog-toolbar"><label for="arc-search">Find an ARC <input id="arc-search" type="search" placeholder="Search all ARCs..." autocomplete="off"></label><span id="catalog-summary" class="muted"></span></div>
-    <nav id="arc-selector" class="arc-selector" aria-label="Select an ARC"></nav>
-    <div id="app-status" class="status-line" role="status" aria-live="polite">Loading field guide...</div>
-    <div class="workspace">
-      <aside class="parts-panel panel" aria-label="ARC parts">
-        <div class="panel-heading"><h2>Parts</h2><span id="part-count" class="count"></span></div>
-        <label class="search-label" for="part-search">Find a plate, joint or structure</label>
-        <input id="part-search" type="search" placeholder="Search every part..." autocomplete="off">
-        <select id="part-filter" aria-label="Filter parts"><option value="visible" selected>Parts with model geometry</option><option value="all">All parts, including sockets</option><option value="Armor">Armor</option><option value="WeakPoint">Weak points</option><option value="Critical">Critical parts</option><option value="unknown">Unknown assignment</option></select>
-        <div id="part-list" class="part-list" aria-label="Select a part"></div>
-        <p class="panel-footnote">Hidden parts and records without a visible surface stay in this list.</p>
-      </aside>
-      <section class="model-panel panel" aria-label="3D inspection">
-        <div class="model-heading"><div><span class="eyebrow">MACHINE STUDY</span><h2 id="machine-name">Bastion</h2></div><div class="frame-stat"><span id="frame-hp">?</span><small>FRAME HP</small></div></div>
-        <div class="display-modes" role="group" aria-label="Model display"><button id="original-mode" aria-pressed="false">Original materials</button><button id="hitzone-mode" aria-pressed="true">Hitzone colors</button></div>
-        <div id="stage" class="stage">
-          <div class="stage-crosshair" aria-hidden="true"></div>
-          <div id="loading" class="loading" role="status">Preparing model...</div>
-          <div id="selection-label" class="selection-label">Select a surface or choose a part</div>
-          <div class="camera-tools" aria-label="Camera controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">&#8722;</button><button id="reset-camera" aria-label="Reset camera">Reset view</button></div>
-        </div>
-        <div class="stage-caption"><span>Hover for shot details &middot; Drag to orbit &middot; Scroll to zoom</span><span>Right-drag to pan &middot; Collision hitboxes unverified</span></div>
-        <div id="legend" class="legend" aria-label="Hitzone color legend"></div>
-        <div class="model-tools">
-          <div class="tool-row"><button id="isolate" aria-pressed="false">Isolate part</button><button id="hide-part">Hide part</button><button id="focus-part">Focus part</button><button id="restore" class="accent">Restore model</button></div>
-          <div class="tool-row"><button id="reveal" aria-pressed="false">Remove armor</button><button id="cutaway" aria-pressed="false">Cutaway</button><label class="slider-label" for="explode">Explode <input id="explode" type="range" min="0" max="1" step="0.01" value="0"><output id="explode-value">0%</output></label></div>
+    <section class="workspace model-panel panel" id="workspace" aria-label="Interactive ARC model">
+      <div class="viewer-actions">
+        <details id="parts-drawer" class="overlay-menu parts-drawer"><summary>Parts</summary><div class="menu-body parts-panel panel">
+          <div class="panel-heading"><label for="part-search">Find a part</label><span id="part-count" class="count"></span></div>
+          <input id="part-search" type="search" placeholder="Plate, joint, thruster..." autocomplete="off">
+          <label class="check-label"><input id="include-technical" type="checkbox"> Include technical parts</label>
+          <select id="part-filter" aria-label="Filter parts"><option value="visible" selected>All regions</option><option value="Armor">Armor</option><option value="WeakPoint">Weak points</option><option value="Critical">Critical parts</option><option value="unknown">Unknown assignment</option></select>
+          <div id="part-list" class="part-list" aria-label="Select a part"></div>
+        </div></details>
+        <button id="show-weak-points" aria-pressed="false" title="Highlight classified weak and critical parts; armor stays in place">Show weak points</button>
+        <details id="compare-types" class="overlay-menu"><summary>Compare types</summary><div class="menu-body compare-panel panel"><div id="type-comparison"></div></div></details>
+        <details id="model-tools" class="overlay-menu"><summary>Model tools</summary><div class="menu-body tools-panel panel">
+          <div class="tool-row"><button id="isolate" aria-pressed="false">Isolate part</button><button id="hide-part">Hide part</button><button id="focus-part">Focus part</button><button id="restore">Restore model</button></div>
+          <div class="tool-row"><button id="reveal" aria-pressed="false">Look under armor</button><button id="cutaway" aria-pressed="false">Cutaway</button></div>
+          <label class="slider-label" for="explode">Explode <input id="explode" type="range" min="0" max="1" step="0.01" value="0"><output id="explode-value">0%</output></label>
           <label id="cutaway-control" class="slider-label" for="cut-position" hidden>Cut position <input id="cut-position" type="range" min="-1" max="1" step="0.01" value="0"></label>
-          <p id="view-status" class="muted" role="status">All geometry shown. Inspection controls are visual aids.</p>
-        </div>
-      </section>
-      <aside class="details-panel panel" aria-label="Selected part information">
-        <div class="panel-heading"><h2>Part Intel</h2><span class="live-dot" aria-hidden="true"></span></div>
-        <div id="part-details"><p class="muted">Choose a part to inspect its health, resistance and break behavior.</p></div>
-      </aside>
-    </div>
-    <section class="damage-section panel" aria-labelledby="damage-heading">
-      <div class="section-intro"><div><span class="eyebrow">MAKE THE SHOT COUNT</span><h2 id="damage-heading">Damage Reference</h2></div><p>Part damage, frame damage and extra damage on break are separate measurements.</p></div>
-      <div class="damage-controls">
-        <label>Weapon <select id="weapon"></select></label>
-        <label>Configuration <select id="weapon-config"><option value="standard-I">Standard level I</option></select></label>
-        <label>Reference <select id="damage-mode"><option value="baseline">Baseline / falloff factor 1</option><option value="distance">At selected distance</option></select></label>
-        <label>Distance (m) <input id="distance" type="number" min="0" max="500" step="1" value="5"></label>
-        <label>Projectiles hitting this part <input id="pellets" type="number" min="1" max="1" step="1" value="1"></label>
+          <label class="display-control" for="display-mode">Color by <select id="display-mode"><option value="damage">Damage multiplier</option><option value="hitzones">Resistance class</option><option value="original">Original materials</option></select></label>
+          <div id="legend" class="legend" aria-label="Color legend"></div><p id="view-status" class="muted" role="status"></p>
+        </div></details>
       </div>
-      <div id="damage-results" aria-live="polite"></div>
+      <div class="model-surface">
+        <div id="stage" class="stage"><span id="machine-name" class="sr-only">Bastion</span><div id="loading" class="loading" role="status">Loading model...</div><span id="selection-label" class="sr-only"></span><div class="camera-tools" aria-label="Camera controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">&#8722;</button><button id="reset-camera" aria-label="Reset camera">Reset view</button></div></div>
+        <aside class="details-panel compact-part-card" aria-label="Selected part" aria-live="polite"><div id="part-details"></div></aside>
+      </div>
+      <div class="hint-bar"><p id="arc-hint"></p><details id="how-it-works" class="overlay-menu machine-guide"><summary>How it works</summary><div class="menu-body guide-panel panel"><div id="machine-guide"></div></div></details></div>
     </section>
-    <details class="evidence-section panel" id="source-details">
-      <summary>Sources, versions &amp; coverage <span id="coverage-summary"></span></summary>
-      <div id="evidence-content"></div>
-    </details>
-    <section class="observations panel" id="observations" aria-labelledby="observations-heading">
-      <div class="section-intro"><div><span class="eyebrow">YOUR ORIGINAL FINDINGS</span><h2 id="observations-heading">Field Notes</h2></div><span class="badge observed">Observed / unverified</span></div>
-      <p>Original measurements are preserved for comparison. The old <code>breakHp</code> field meant <strong>extra Break DMG</strong>, never part HP. Missing damage paired with a zero multiplier is ambiguous; it does not establish immunity.</p>
-      <div class="notes-controls"><label>Observation set <select id="observation-arc"></select></label><a href="data/observations/original-arc_hitzones.json" download>Original findings (JSON)</a><a href="data/observations/review.json" download>Individual observation review</a></div>
-      <div id="observation-table" class="table-scroll"></div>
-      <p class="muted">Game version, distance and exact geometry are unknown for these observations. Weapon tier buckets can contain different weapons. Compare like measurements before drawing a conclusion.</p>
-    </section>
+    <details id="more-details" class="more-details"><summary>More details</summary><div class="details-content">
+      <details id="part-evidence-section" class="panel detail-section"><summary>Selected part: formulas &amp; evidence</summary><div id="part-evidence"></div></details>
+      <details id="guide-evidence-section" class="panel detail-section"><summary>Guide evidence &amp; interpretation</summary><p>Machine HP: <strong id="frame-hp">?</strong>. Part HP is a separate local setting, not an additive kill requirement. Multipliers describe the part response, not verified machine-health transfer.</p><p>Indestructible is an explicit destruction tag. It does not establish zero damage received by that surface or zero damage transferred to machine health.</p><p>Fire, electric and melee share class responses in this build. Stun and burn duration are separate mechanics. Rendered surfaces are not collision hitboxes.</p><div id="guide-evidence"></div></details>
+      <details class="damage-section panel detail-section" id="advanced-calculator"><summary>Shot calculator</summary><p>Supported level I, without attachments or skills. Damage-type inspection does not add elemental rounds to a weapon.</p><div class="damage-controls"><label>Range <select id="damage-mode"><option value="baseline">Ignore range</option><option value="distance">Apply distance falloff</option></select></label><label>Distance (m) <input id="distance" type="number" min="0" max="500" step="1" value="5"></label><label>Projectiles hitting <input id="pellets" type="number" min="1" max="1" step="1" value="1"></label></div><div id="damage-results" aria-live="polite"></div></details>
+      <details class="evidence-section panel detail-section" id="source-details"><summary>Sources, versions &amp; coverage <span id="coverage-summary"></span></summary><div id="evidence-content"></div></details>
+      <details class="observations panel detail-section" id="observations"><summary>Field notes</summary><p>Original observations / unverified. <code>breakHp</code> meant extra Break DMG, not part HP. Missing damage with a zero multiplier is not verified immunity.</p><div class="notes-controls"><label>Observation set <select id="observation-arc"></select></label><a href="data/observations/original-arc_hitzones.json" download>Original JSON</a><a href="data/observations/review.json" download>Observation review</a></div><div id="observation-table" class="table-scroll"></div></details>
+      <footer><p>Models and material reconstruction by <a href="https://github.com/Teralix42/ArcRaidersAssets">Teralix42</a>, building on AstroVal0 and Silarious. <a href="CREDITS.md">Full credits</a>.</p><p>Unofficial fan tool. ARC Raiders and game assets belong to Embark Studios.</p></footer>
+    </div></details>
   </main>
   <div id="shot-tooltip" class="shot-tooltip" role="tooltip" hidden></div>
-  <footer>
-    <p>Models and material reconstruction by <a href="https://github.com/Teralix42/ArcRaidersAssets">Teralix42</a>, building on AstroVal0 and Silarious. <a href="CREDITS.md">Full credits</a>.</p>
-    <p>Unofficial fan tool. ARC Raiders and game assets belong to Embark Studios.</p>
-  </footer>
-  <noscript>This viewer requires JavaScript. The <a href="data/catalog.json">data catalog</a> and <a href="arc_hitzones.json">field notes</a> remain available as JSON.</noscript>
+  <noscript>The viewer needs JavaScript. <a href="data/catalog.json">Data catalog</a> / <a href="arc_hitzones.json">Field notes</a>.</noscript>
   <script type="module" src="src/app.mjs"></script>
 </body>
 </html>

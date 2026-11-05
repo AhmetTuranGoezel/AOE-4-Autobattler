@@ -1,86 +1,57 @@
-import { test } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { shotTooltipHtml, tooltipPosition } from '../src/shot-tooltip.mjs';
-
-const app = new URL('../', import.meta.url);
-const read = path => JSON.parse(readFileSync(new URL(path, app), 'utf8'));
-const arc = read('data/bastion.json');
-const weapons = read('data/weapons.json');
+const read = path => JSON.parse(readFileSync(new URL(`../data/${path}.json`, import.meta.url)));
+const arc = read('bastion'), weapons = read('weapons'), weapon = weapons.find(w => w.name === 'Anvil');
 const part = arc.parts.find(p => p.id === 'Weakpoint_02');
-const weapon = weapons.find(w => w.name === 'Anvil');
-const options = { mode: 'baseline', distance: 5, pellets: 1 };
-const preview = extra => shotTooltipHtml({ part, weapon, arc, options, ...extra });
+const html = overrides => shotTooltipHtml({ arc, weapon, part, ...overrides });
 
-test('hover card separates part HP, shot damage, frame damage and observed Break DMG', () => {
-  const html = preview({ observedBreakDamage: 90 });
-  assert.match(html, /<strong>60<\/strong><span>Damage to part \/ shot/);
-  assert.match(html, /<strong>450<\/strong><span>Configured part HP/);
-  assert.match(html, /<strong>Unknown<\/strong><span>Damage reaching frame/);
-  assert.match(html, /<strong>Unknown<\/strong><span>Extra part Break DMG/);
-  assert.match(html, /90 extra Break DMG \/ unverified/);
-  assert.match(html, /Actual shots to break: <strong>Unknown/);
+test('Hover contains only concise part information, not repeated toolbar metadata', () => {
+  const value = html();
+  for (const text of ['Rear canister', '1.5', '50% more damage', 'Part HP 450']) assert.ok(value.includes(text), text);
+  assert.ok(value.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length < 40);
+  assert.doesNotMatch(value, /Anvil|Heavy ammo|penetration|Click to pin|baseline|reference|configuration|Break DMG|base &times;|PrecompiledScript/i);
 });
-
-test('hover card uses selected distance rather than substituting baseline damage', () => {
-  const html = preview({ options: { ...options, mode: 'distance', distance: 5 } });
-  assert.match(html, /<strong>72<\/strong><span>Damage to part \/ shot/);
-  assert.match(html, /5 m \/ distance falloff applied/);
-  assert.match(html, /1.2 falloff/);
-  assert.match(preview(), /Baseline reference \/ distance not applied/);
+test('Hover follows actual weapon and damage type, not range or projectile settings', () => {
+  const armor = arc.parts.find(p => p.resistanceGroup === 'Armor');
+  assert.match(html({ part: armor, weapon: weapons.find(w => w.name === 'Kettle') }), /0.08/);
+  assert.match(html({ part: armor, type: 'fire' }), /0.4/);
+  assert.match(html({ part: armor, options: { distance: 999, pellets: 99 } }), /0.6/);
 });
-
-test('hover card follows the actual weapon and configured projectile hits', () => {
-  const rattler = weapons.find(w => w.name === 'Rattler');
-  assert.match(preview({ weapon: rattler }), /<strong>13.5<\/strong><span>Damage to part/);
-  const shotgun = weapons.find(w => w.name === 'Il Toro');
-  const html = preview({ weapon: shotgun, options: { ...options, pellets: 9 } });
-  assert.match(html, /<strong>94.5<\/strong><span>Damage to part/);
-  assert.match(html, /9 \/ 9 projectile\(s\)/);
+test('Unknown damage is not converted into zero', () => {
+  const value = html({ part: { ...part, resistanceGroup: null, partHp: null } });
+  assert.match(value, /Unknown/); assert.doesNotMatch(value, /0\u00d7|NaN|Infinity/);
 });
-
-test('unavailable damage never renders zero, NaN, or an invented hit count', () => {
-  const html = preview({ part: { ...part, resistanceGroup: null, partHp: null } });
-  assert.match(html, /<strong>Unknown<\/strong><span>Damage to part/);
-  assert.match(html, /Resistance group or required weapon modifier is unavailable/);
-  assert.doesNotMatch(html, /NaN|Infinity/);
-  const far = preview({ options: { ...options, mode: 'distance', distance: 999 } });
-  assert.match(far, /Distance is outside the exported curve/);
+test('Verified zero remains a number in the hover', () => {
+  const changed = structuredClone(arc);
+  changed.damageModel.data.groups.WeakPoint.fire.damage_taken_multiplier = 0;
+  assert.match(html({ arc: changed, type: 'fire' }), /0\u00d7/);
 });
-
-test('verified zero remains a displayed number', () => {
-  const html = preview({ part: { ...part, breakDamage: 0 } });
-  assert.match(html, /<strong>0<\/strong><span>Extra part Break DMG/);
+test('Indestructible labeling replaces a misleading huge foreground HP value', () => {
+  const leaper = read('leaper'), fixed = leaper.parts.find(p => p.id === 'Thruster_01_C_01');
+  const value = html({ arc: leaper, part: fixed });
+  assert.match(value, />Indestructible</); assert.doesNotMatch(value, /5,000/);
 });
-
-test('explosive hover shows both setting branches with no confirmed live result', () => {
-  const html = preview({ part: { ...part, resistanceGroup: 'Armor' }, weapon: weapons.find(w => w.name === 'Hullcracker') });
-  assert.match(html, /setting OFF<\/span><strong>80/);
-  assert.match(html, /setting ON<\/span><strong>121.6/);
-  assert.match(html, /Neither scenario is confirmed live damage/);
+test('Explosive hover shows an unknown state until a scenario is explicitly selected', () => {
+  const value = html({ type: 'explosive' });
+  assert.match(value, /Live setting unknown/); assert.doesNotMatch(value, /3\u00d7|1.92\u00d7/);
+  assert.match(html({ type: 'explosive', explosiveFlag: true }), /1.92\u00d7/);
+  assert.match(html({ type: 'explosive', explosiveFlag: true }), /scenario/);
 });
-
-test('conditional group destruction is displayed separately from ordinary shot damage', () => {
-  const leaper = read('data/leaper.json');
-  const html = preview({ arc: leaper, part: leaper.parts.find(p => p.id === 'Core') });
-  assert.match(html, /1,000 configured extra damage/);
-  assert.match(html, /Conditional group event; not added to this shot/);
-  assert.match(html, /<strong>40<\/strong><span>Damage to part/);
+test('Known consequence is short; technical and observed break records remain out of hover', () => {
+  const value = html();
+  assert.match(value, /At 1% HP:/);
+  assert.doesNotMatch(value, /90 extra|source|query|Property/i);
 });
-
-test('part and weapon names are escaped in the hover card', () => {
-  const html = preview({ part: { ...part, name: '<img src=x onerror=alert(1)>' }, weapon: { ...weapon, name: '<script>bad</script>' } });
-  assert.doesNotMatch(html, /<img|<script>/);
-  assert.match(html, /&lt;img/);
+test('Part and weapon labels are escaped', () => {
+  const value = html({ part: { ...part, id: 'test-unmapped-name', name: '<img src=x onerror=1>' }, weapon: { ...weapon, name: '<script>bad</script>' } });
+  assert.doesNotMatch(value, /<img|<script>/); assert.match(value, /&lt;img/);
 });
-
-test('tooltip flips and clamps at viewport edges', () => {
-  for (const point of [{ x: 0, y: 0 }, { x: 1535, y: 1099 }, { x: 800, y: 600 }]) {
-    const result = tooltipPosition(point, { width: 370, height: 450 }, { width: 1536, height: 1100 });
-    assert.ok(result.x >= 10 && result.x + 370 <= 1526);
-    assert.ok(result.y >= 10 && result.y + 450 <= 1090);
+test('Tooltip stays inside narrow and wide viewport edges', () => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    const p = tooltipPosition({ x: viewport.width - 5, y: viewport.height - 5 }, { width: 265, height: 230 }, viewport);
+    assert.ok(p.x >= 10 && p.x + 265 <= viewport.width - 10);
+    assert.ok(p.y >= 10 && p.y + 230 <= viewport.height - 10);
   }
-  const mobile = tooltipPosition({ x: 380, y: 800 }, { width: 370, height: 500 }, { width: 390, height: 844 });
-  assert.equal(mobile.x, 10);
-  assert.ok(mobile.y + 500 <= 834);
 });

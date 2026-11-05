@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from '../vendor/three/OrbitControls.js';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
 import { GROUP_COLORS, shouldSelectPointer, visiblePart } from './combat.mjs';
+import { analyzeMultiplier, MULTIPLIER_COLORS } from './damage-guide.mjs';
 
 export class ArcViewer {
   constructor(container, onSelect, onHover = () => {}) {
@@ -92,7 +93,7 @@ export class ArcViewer {
     this.root.traverse(obj => {
       if (!obj.isMesh) return;
       geometries.add(obj.geometry);
-      for (const mat of [obj.userData.original, obj.userData.colorMaterial].flat().filter(Boolean)) {
+      for (const mat of [obj.userData.original, obj.userData.colorMaterial, obj.userData.responseMaterial].flat().filter(Boolean)) {
         materials.add(mat);
         for (const value of Object.values(mat)) if (value?.isTexture) textures.add(value);
       }
@@ -142,6 +143,7 @@ export class ArcViewer {
         mesh.userData.original = Array.isArray(mesh.material) ? originals : originals[0];
         mesh.material = mesh.userData.original;
         mesh.userData.colorMaterial = new THREE.MeshStandardMaterial({ color: GROUP_COLORS[byId.get(id).resistanceGroup] || GROUP_COLORS.Unknown, roughness: 0.72, metalness: 0.12, side: THREE.DoubleSide });
+        mesh.userData.responseMaterial = new THREE.MeshStandardMaterial({ color: MULTIPLIER_COLORS.unknown, roughness: 0.72, metalness: 0.12, side: THREE.DoubleSide });
         for (const material of originals) { material.side = THREE.DoubleSide; material.clippingPlanes = []; }
         this.meshes.push(mesh);
       });
@@ -167,7 +169,7 @@ export class ArcViewer {
     this.onHover(null);
   }
 
-  update(state) {
+  update(state, weapon) {
     if (!this.root) return;
     this.state = state;
     const parts = new Map(this.data.parts.map(p => [p.id, p]));
@@ -177,7 +179,12 @@ export class ArcViewer {
       node.position.copy(node.userData.basePosition).addScaledVector(node.userData.explodeDirection, state.explode * this.radius * 0.8);
     });
     this.meshes.forEach(mesh => {
-      mesh.material = state.mode === 'hitzones' ? mesh.userData.colorMaterial : mesh.userData.original;
+      if (weapon) {
+        const result = analyzeMultiplier(parts.get(mesh.userData.partId), weapon, this.data, state.damageType, state.explosiveFlag);
+        mesh.userData.responseMaterial.color.set(result.color);
+        mesh.userData.multiplier = result.factor;
+      }
+      mesh.material = state.mode === 'damage' ? mesh.userData.responseMaterial : state.mode === 'hitzones' ? mesh.userData.colorMaterial : mesh.userData.original;
       for (const mat of [mesh.material].flat()) {
         mat.clippingPlanes = state.cutaway ? [this.clip] : [];
         if (mat.emissive) {
@@ -189,15 +196,33 @@ export class ArcViewer {
     });
     this.clearEdges();
     this.root.updateMatrixWorld(true);
-    const selected = this.nodes.get(state.selected);
-    if (selected?.visible) selected.traverse(mesh => {
+    const outlined = new Set([state.selected, ...(state.highlighted || [])]);
+    for (const id of outlined) {
+      const selected = this.nodes.get(id);
+      if (selected?.visible) selected.traverse(mesh => {
       if (!mesh.isMesh) return;
       const lines = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 32), new THREE.LineBasicMaterial({ color: 0x9afff7, transparent: true, opacity: 0.9, depthTest: false, clippingPlanes: state.cutaway ? [this.clip] : [] }));
       lines.applyMatrix4(mesh.matrixWorld);
       lines.renderOrder = 10;
       this.selectionEdges.add(lines);
-    });
+      });
+    }
     this.render();
+  }
+
+  cameraView() {
+    const r = this.radius || 1;
+    return { target: this.controls.target.clone().divideScalar(r).toArray(),
+      offset: this.camera.position.clone().sub(this.controls.target).divideScalar(r).toArray() };
+  }
+
+  restoreCameraView(view, fullAssembly = false) {
+    if (!view) return;
+    const offset = new THREE.Vector3().fromArray(view.offset);
+    if (fullAssembly) offset.setLength(Math.max(2.6, Math.min(5, offset.length())));
+    this.controls.target.fromArray(fullAssembly ? [0, 0, 0] : view.target).multiplyScalar(this.radius);
+    this.camera.position.copy(this.controls.target).addScaledVector(offset, this.radius);
+    this.controls.update(); this.render();
   }
 
   pick(x, y) {
@@ -215,7 +240,10 @@ export class ArcViewer {
   resetCamera() {
     const r = this.radius || 2;
     this.controls.target.set(0, 0, 0);
-    this.camera.position.set(r * 1.55, r * 1.0, r * 1.9);
+    const vertical = THREE.MathUtils.degToRad(this.camera.fov);
+    const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * this.camera.aspect);
+    const distance = r / Math.sin(Math.min(vertical, horizontal) / 2) * 1.05;
+    this.camera.position.set(1.55, 1, 1.9).normalize().multiplyScalar(distance);
     this.camera.near = r / 1000;
     this.camera.far = r * 100;
     this.camera.updateProjectionMatrix();
