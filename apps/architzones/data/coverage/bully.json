@@ -1,0 +1,193 @@
+{
+  "arc": "Bully",
+  "gameParts": 64,
+  "records": 64,
+  "partsWithGeometry": 56,
+  "nonvisualRecords": [
+    "FirePatchMuzzle",
+    "Foot_L_01",
+    "Foot_L_02",
+    "Foot_R_01",
+    "Foot_R_02",
+    "LauncherMuzzle",
+    "Muzzle",
+    "VisionCone"
+  ],
+  "unmappedGameParts": [],
+  "unmappedSurfaces": [],
+  "sourceFaces": 38862,
+  "exportFaces": 38862,
+  "partHpKnown": 60,
+  "resistanceKnown": 60,
+  "conflicts": [],
+  "inspectorDiscrepancies": [],
+  "warnings": [
+    {
+      "source_path": "Content/Pioneer/Enemies/Tarragon/C_Tarragon_01.json",
+      "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+    }
+  ],
+  "modelOnlyReferences": [],
+  "sharedFrameVisuals": [],
+  "inspectorRenderedWithoutGeometry": [],
+  "excludedObjects": [
+    {
+      "name": "Bully | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "glbBytes": 4713416,
+  "modelSnapshot": "Unpack_2.2.0",
+  "geometryCoverageComplete": true
+}

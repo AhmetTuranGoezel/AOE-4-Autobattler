@@ -1,0 +1,190 @@
+{
+  "arc": "Leaper",
+  "gameParts": 65,
+  "records": 65,
+  "partsWithGeometry": 60,
+  "nonvisualRecords": [
+    "CoreSocket",
+    "SOCKET_Foot_L_01",
+    "SOCKET_Foot_L_02",
+    "SOCKET_Foot_R_01",
+    "SOCKET_Foot_R_02"
+  ],
+  "unmappedGameParts": [],
+  "unmappedSurfaces": [],
+  "sourceFaces": 49118,
+  "exportFaces": 49118,
+  "partHpKnown": 60,
+  "resistanceKnown": 64,
+  "conflicts": [],
+  "inspectorDiscrepancies": [],
+  "warnings": [
+    {
+      "source_path": "Content/Pioneer/Enemies/Bullcrab/C_BullCrab_01.json",
+      "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+    }
+  ],
+  "modelOnlyReferences": [],
+  "sharedFrameVisuals": [],
+  "inspectorRenderedWithoutGeometry": [],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Textured",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "glbBytes": 7032920,
+  "modelSnapshot": "Unpack_2.2.0",
+  "geometryCoverageComplete": true
+}

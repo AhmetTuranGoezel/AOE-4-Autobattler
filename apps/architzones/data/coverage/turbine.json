@@ -1,0 +1,187 @@
+{
+  "arc": "Turbine",
+  "gameParts": 85,
+  "records": 85,
+  "partsWithGeometry": 78,
+  "nonvisualRecords": [
+    "ActiveThrustSocket",
+    "EyeProxy",
+    "MineWeaponProxy",
+    "StrikeWeaponSocket_1",
+    "StrikeWeaponSocket_2",
+    "StrikeWeaponSocket_3",
+    "StrikeWeaponSocket_4"
+  ],
+  "unmappedGameParts": [],
+  "unmappedSurfaces": [],
+  "sourceFaces": 75810,
+  "exportFaces": 75810,
+  "partHpKnown": 78,
+  "resistanceKnown": 78,
+  "conflicts": [],
+  "inspectorDiscrepancies": [],
+  "warnings": [],
+  "modelOnlyReferences": [],
+  "sharedFrameVisuals": [],
+  "inspectorRenderedWithoutGeometry": [],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "glbBytes": 6713384,
+  "modelSnapshot": "Unpack_2.2.0",
+  "geometryCoverageComplete": true
+}

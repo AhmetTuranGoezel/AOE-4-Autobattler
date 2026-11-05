@@ -1,0 +1,750 @@
+{
+  "sourceObject": "Comet | Default Mesh",
+  "sourceRig": "Comet | Default",
+  "sourceComponents": [
+    {
+      "object": "Comet | Default Mesh",
+      "rig": "Comet | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\RollBot\\Boom\\Art\\SK_Boom_01_B.psk",
+      "vertices": 20762,
+      "faces": 18715
+    }
+  ],
+  "vertices": 20762,
+  "sourceFaces": 18715,
+  "bones": [
+    {
+      "id": "DummyParent_Root",
+      "parent": null,
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "DummyFrame",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_L",
+      "parent": "DummyFrame",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_L",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_L",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_L_01",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_L_02",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_L_03",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_L_04",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_L_05",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_L_06",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_01_C",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_02_L",
+      "parent": "Frame_L",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_R",
+      "parent": "DummyFrame",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_R",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_R",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_R_01",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_R_02",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_R_03",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_R_04",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_R_05",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SideCylinder_R_06",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_02_R",
+      "parent": "Frame_R",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "FrameCenterAxis",
+      "parent": "DummyFrame",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_L",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_R",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hull_01",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Comet | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Comet | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Arm_L",
+      "node": "Arm_L",
+      "sourceVertexGroup": "Arm_L",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 627,
+      "faces": 618,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_R",
+      "node": "Arm_R",
+      "sourceVertexGroup": "Arm_R",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 627,
+      "faces": 618,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_01_L",
+      "node": "Armor_01_L",
+      "sourceVertexGroup": "Armor_01_L",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1065,
+      "faces": 948,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_01_R",
+      "node": "Armor_01_R",
+      "sourceVertexGroup": "Armor_01_R",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1065,
+      "faces": 948,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_02_L",
+      "node": "Armor_02_L",
+      "sourceVertexGroup": "Armor_02_L",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1047,
+      "faces": 948,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_02_R",
+      "node": "Armor_02_R",
+      "sourceVertexGroup": "Armor_02_R",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1047,
+      "faces": 948,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_03_L",
+      "node": "Armor_03_L",
+      "sourceVertexGroup": "Armor_03_L",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1043,
+      "faces": 948,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_03_R",
+      "node": "Armor_03_R",
+      "sourceVertexGroup": "Armor_03_R",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1043,
+      "faces": 948,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core",
+      "node": "Core",
+      "sourceVertexGroup": "Core",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 1792,
+      "faces": 1760,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "DummyFrame",
+      "node": "DummyFrame",
+      "sourceVertexGroup": "DummyFrame",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 27,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "DummyParent_Root",
+      "node": "DummyParent_Root",
+      "sourceVertexGroup": "DummyParent_Root",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 27,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "FrameCenterAxis",
+      "node": "FrameCenterAxis",
+      "sourceVertexGroup": "FrameCenterAxis",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 27,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Frame_L",
+      "node": "Frame_L",
+      "sourceVertexGroup": "Frame_L",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Frame_R",
+      "node": "Frame_R",
+      "sourceVertexGroup": "Frame_R",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Hull_01",
+      "node": "Hull_01",
+      "sourceVertexGroup": "Hull_01",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 2949,
+      "faces": 3203,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "SideCylinder_L_01",
+      "node": "SideCylinder_L_01",
+      "sourceVertexGroup": "SideCylinder_L_01",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_L_02",
+      "node": "SideCylinder_L_02",
+      "sourceVertexGroup": "SideCylinder_L_02",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_L_03",
+      "node": "SideCylinder_L_03",
+      "sourceVertexGroup": "SideCylinder_L_03",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_L_04",
+      "node": "SideCylinder_L_04",
+      "sourceVertexGroup": "SideCylinder_L_04",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_L_05",
+      "node": "SideCylinder_L_05",
+      "sourceVertexGroup": "SideCylinder_L_05",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_L_06",
+      "node": "SideCylinder_L_06",
+      "sourceVertexGroup": "SideCylinder_L_06",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_R_01",
+      "node": "SideCylinder_R_01",
+      "sourceVertexGroup": "SideCylinder_R_01",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_R_02",
+      "node": "SideCylinder_R_02",
+      "sourceVertexGroup": "SideCylinder_R_02",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_R_03",
+      "node": "SideCylinder_R_03",
+      "sourceVertexGroup": "SideCylinder_R_03",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_R_04",
+      "node": "SideCylinder_R_04",
+      "sourceVertexGroup": "SideCylinder_R_04",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_R_05",
+      "node": "SideCylinder_R_05",
+      "sourceVertexGroup": "SideCylinder_R_05",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SideCylinder_R_06",
+      "node": "SideCylinder_R_06",
+      "sourceVertexGroup": "SideCylinder_R_06",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 354,
+      "faces": 298,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SubFrame_01_C",
+      "node": "SubFrame_01_C",
+      "sourceVertexGroup": "SubFrame_01_C",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 2412,
+      "faces": 1848,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "SubFrame_02_L",
+      "node": "SubFrame_02_L",
+      "sourceVertexGroup": "SubFrame_02_L",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 834,
+      "faces": 672,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "SubFrame_02_R",
+      "node": "SubFrame_02_R",
+      "sourceVertexGroup": "SubFrame_02_R",
+      "sourceObject": "Comet | Default Mesh",
+      "sourceRig": "Comet | Default",
+      "vertices": 834,
+      "faces": 672,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    }
+  ],
+  "exportFaces": 18715,
+  "glbBytes": 2934460,
+  "glbSha256": "1ed292a6ee9e8cac5a19634ea996b35083bd2fd41962aa34d5e98dbc5418ffb8"
+}

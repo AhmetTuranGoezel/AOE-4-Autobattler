@@ -1,0 +1,195 @@
+{
+  "arc": "Vaporizer",
+  "gameParts": 62,
+  "records": 62,
+  "partsWithGeometry": 47,
+  "nonvisualRecords": [
+    "EyeProxy",
+    "LaserOriginPart",
+    "Muzzle",
+    "ThrusterPart_L_01_Socket",
+    "ThrusterPart_L_02_Socket",
+    "ThrusterPart_L_03_Socket",
+    "ThrusterPart_L_04_Socket",
+    "ThrusterPart_R_01_Socket",
+    "ThrusterPart_R_02_Socket",
+    "ThrusterPart_R_03_Socket",
+    "ThrusterPart_R_04_Socket",
+    "Thruster_L_01_Socket",
+    "Thruster_L_02_Socket",
+    "Thruster_R_01_Socket",
+    "Thruster_R_02_Socket"
+  ],
+  "unmappedGameParts": [],
+  "unmappedSurfaces": [],
+  "sourceFaces": 53089,
+  "exportFaces": 53089,
+  "partHpKnown": 47,
+  "resistanceKnown": 47,
+  "conflicts": [],
+  "inspectorDiscrepancies": [],
+  "warnings": [],
+  "modelOnlyReferences": [],
+  "sharedFrameVisuals": [],
+  "inspectorRenderedWithoutGeometry": [],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "glbBytes": 5427004,
+  "modelSnapshot": "Unpack_2.2.0",
+  "geometryCoverageComplete": true
+}

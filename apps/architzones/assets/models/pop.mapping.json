@@ -1,0 +1,212 @@
+{
+  "sourceObject": "Pop | Default Mesh",
+  "sourceRig": "Pop | Default",
+  "sourceComponents": [
+    {
+      "object": "Pop | Default Mesh",
+      "rig": "Pop | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Pop\\Pop\\Art\\SK_Pop_01.psk",
+      "vertices": 4270,
+      "faces": 4428
+    }
+  ],
+  "vertices": 4270,
+  "sourceFaces": 4428,
+  "bones": [
+    {
+      "id": "DummyParent_Root",
+      "parent": null,
+      "sourceRig": "Pop | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Pop | Default",
+      "properties": {}
+    },
+    {
+      "id": "FrameCenterAxis",
+      "parent": "Frame_01",
+      "sourceRig": "Pop | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hull_01",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Pop | Default",
+      "properties": {}
+    },
+    {
+      "id": "PerceptionPart",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Pop | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Pop | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "DummyParent_Root",
+      "node": "DummyParent_Root",
+      "sourceVertexGroup": "DummyParent_Root",
+      "sourceObject": "Pop | Default Mesh",
+      "sourceRig": "Pop | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "FrameCenterAxis",
+      "node": "FrameCenterAxis",
+      "sourceVertexGroup": "FrameCenterAxis",
+      "sourceObject": "Pop | Default Mesh",
+      "sourceRig": "Pop | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Pop | Default Mesh",
+      "sourceRig": "Pop | Default",
+      "vertices": 579,
+      "faces": 960,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hull_01",
+      "node": "Hull_01",
+      "sourceVertexGroup": "Hull_01",
+      "sourceObject": "Pop | Default Mesh",
+      "sourceRig": "Pop | Default",
+      "vertices": 3643,
+      "faces": 3444,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    }
+  ],
+  "exportFaces": 4428,
+  "glbBytes": 503896,
+  "glbSha256": "c9f7b8271915be29d5324948298b64de12817b224229085796400e99243191f2"
+}

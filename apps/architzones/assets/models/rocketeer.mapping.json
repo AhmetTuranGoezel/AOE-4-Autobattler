@@ -1,0 +1,913 @@
+{
+  "sourceObject": "Rocketeer | Default Mesh",
+  "sourceRig": "Rocketeer | Default",
+  "sourceComponents": [
+    {
+      "object": "Rocketeer | Default Mesh",
+      "rig": "Rocketeer | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\HeavyDrone\\HeavyDroneMissile\\Art\\SK_HeavyDrone_Missile_01.psk",
+      "vertices": 31104,
+      "faces": 29416
+    }
+  ],
+  "vertices": 31104,
+  "sourceFaces": 29416,
+  "bones": [
+    {
+      "id": "Frame",
+      "parent": null,
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Eye_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Armor_C_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Hatch_L_01_A",
+      "parent": "HeavyDrone_01_Missile_Armor_C_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Hatch_R_01_A",
+      "parent": "HeavyDrone_01_Missile_Armor_C_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Armor_L_03",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Flap_L_01",
+      "parent": "HeavyDrone_01_Missile_Armor_L_03",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Armor_R_03",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Flap_R_01",
+      "parent": "HeavyDrone_01_Missile_Armor_R_03",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Flap_C_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "parent": "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+      "parent": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Launcher_L_01",
+      "parent": "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+      "parent": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Launcher_R_01",
+      "parent": "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle",
+      "parent": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_01",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_02",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_03",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_04",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01_Socket",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_05",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_06",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_07",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_08",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02_Socket",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_09",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_10",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_11",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_12",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01_Socket",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02",
+      "parent": "Frame",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_13",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_14",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_15",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_16",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02_Socket",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Rocketeer | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Textured",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Rocketeer | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Core_01",
+      "node": "Core_01",
+      "sourceVertexGroup": "Core_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 188,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Eye_01",
+      "node": "Eye_01",
+      "sourceVertexGroup": "Eye_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 752,
+      "faces": 656,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Frame",
+      "node": "Frame",
+      "sourceVertexGroup": "Frame",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 6445,
+      "faces": 5914,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Armor_C_01",
+      "node": "HeavyDrone_01_Missile_Armor_C_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Armor_C_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 1196,
+      "faces": 1100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Armor_L_03",
+      "node": "HeavyDrone_01_Missile_Armor_L_03",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Armor_L_03",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 1912,
+      "faces": 1550,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Armor_R_03",
+      "node": "HeavyDrone_01_Missile_Armor_R_03",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Armor_R_03",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 1914,
+      "faces": 1550,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Flap_C_01",
+      "node": "HeavyDrone_01_Missile_Flap_C_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Flap_C_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 98,
+      "faces": 80,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Flap_L_01",
+      "node": "HeavyDrone_01_Missile_Flap_L_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Flap_L_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 186,
+      "faces": 114,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Flap_R_01",
+      "node": "HeavyDrone_01_Missile_Flap_R_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Flap_R_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 186,
+      "faces": 114,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Hatch_L_01_A",
+      "node": "HeavyDrone_01_Missile_Hatch_L_01_A",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Hatch_L_01_A",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 166,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Hatch_R_01_A",
+      "node": "HeavyDrone_01_Missile_Hatch_R_01_A",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Hatch_R_01_A",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 166,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+      "node": "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 578,
+      "faces": 528,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+      "node": "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 282,
+      "faces": 240,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+      "node": "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 282,
+      "faces": 240,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "node": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Weapon_Body_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 2089,
+      "faces": 2642,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Launcher_L_01",
+      "node": "HeavyDrone_01_Missile_Weapon_Launcher_L_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Weapon_Launcher_L_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 920,
+      "faces": 798,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeavyDrone_01_Missile_Weapon_Launcher_R_01",
+      "node": "HeavyDrone_01_Missile_Weapon_Launcher_R_01",
+      "sourceVertexGroup": "HeavyDrone_01_Missile_Weapon_Launcher_R_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 920,
+      "faces": 798,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "ThrusterArmor_01",
+      "node": "ThrusterArmor_01",
+      "sourceVertexGroup": "ThrusterArmor_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_02",
+      "node": "ThrusterArmor_02",
+      "sourceVertexGroup": "ThrusterArmor_02",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_03",
+      "node": "ThrusterArmor_03",
+      "sourceVertexGroup": "ThrusterArmor_03",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_04",
+      "node": "ThrusterArmor_04",
+      "sourceVertexGroup": "ThrusterArmor_04",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_05",
+      "node": "ThrusterArmor_05",
+      "sourceVertexGroup": "ThrusterArmor_05",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_06",
+      "node": "ThrusterArmor_06",
+      "sourceVertexGroup": "ThrusterArmor_06",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_07",
+      "node": "ThrusterArmor_07",
+      "sourceVertexGroup": "ThrusterArmor_07",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_08",
+      "node": "ThrusterArmor_08",
+      "sourceVertexGroup": "ThrusterArmor_08",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_09",
+      "node": "ThrusterArmor_09",
+      "sourceVertexGroup": "ThrusterArmor_09",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_10",
+      "node": "ThrusterArmor_10",
+      "sourceVertexGroup": "ThrusterArmor_10",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_11",
+      "node": "ThrusterArmor_11",
+      "sourceVertexGroup": "ThrusterArmor_11",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_12",
+      "node": "ThrusterArmor_12",
+      "sourceVertexGroup": "ThrusterArmor_12",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_13",
+      "node": "ThrusterArmor_13",
+      "sourceVertexGroup": "ThrusterArmor_13",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_14",
+      "node": "ThrusterArmor_14",
+      "sourceVertexGroup": "ThrusterArmor_14",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_15",
+      "node": "ThrusterArmor_15",
+      "sourceVertexGroup": "ThrusterArmor_15",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterArmor_16",
+      "node": "ThrusterArmor_16",
+      "sourceVertexGroup": "ThrusterArmor_16",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 120,
+      "faces": 96,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_01",
+      "node": "Thruster_L_01",
+      "sourceVertexGroup": "Thruster_L_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 2743,
+      "faces": 2766,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_02",
+      "node": "Thruster_L_02",
+      "sourceVertexGroup": "Thruster_L_02",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 2743,
+      "faces": 2766,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_01",
+      "node": "Thruster_R_01",
+      "sourceVertexGroup": "Thruster_R_01",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 2743,
+      "faces": 2766,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_02",
+      "node": "Thruster_R_02",
+      "sourceVertexGroup": "Thruster_R_02",
+      "sourceObject": "Rocketeer | Default Mesh",
+      "sourceRig": "Rocketeer | Default",
+      "vertices": 2743,
+      "faces": 2766,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 29416,
+  "glbBytes": 3538412,
+  "glbSha256": "e9df8cd70f0b86d8e60657a8dd5f64b370933c8bdb8f82b072ad186f577650ab"
+}

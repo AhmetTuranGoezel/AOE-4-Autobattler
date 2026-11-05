@@ -1,0 +1,1104 @@
+{
+  "sourceObject": "Bastion | Default Mesh",
+  "sourceRig": "Bastion | Default",
+  "sourceComponents": [
+    {
+      "object": "Bastion | Default Mesh",
+      "rig": "Bastion | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Chonk\\Art\\SK_Chonk_01_A.psk",
+      "vertices": 57007,
+      "faces": 63540
+    }
+  ],
+  "vertices": 57007,
+  "sourceFaces": 63540,
+  "bones": [
+    {
+      "id": "Body_01",
+      "parent": null,
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeadPivot",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "HeadPivot",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_01_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_01_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_02_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_02_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_02",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_02",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Pivot_01",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_01_Armor_01_L_01",
+      "parent": "Weapon_Pivot_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_01_Armor_01_R_01",
+      "parent": "Weapon_Pivot_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_01_Barrel_01",
+      "parent": "Weapon_Pivot_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle",
+      "parent": "Weapon_01_Barrel_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Sensor",
+      "parent": "Head_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_02",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_03",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_02",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_03",
+      "parent": "Body_01",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Bastion | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Bastion | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bastion | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 01 Textured",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Body_01",
+      "node": "Body_01",
+      "sourceVertexGroup": "Body_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 12991,
+      "faces": 13010,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core",
+      "node": "Core",
+      "sourceVertexGroup": "Core",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 2282,
+      "faces": 2844,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "HeadPivot",
+      "node": "HeadPivot",
+      "sourceVertexGroup": "HeadPivot",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 5180,
+      "faces": 5942,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_01_L_01",
+      "node": "Head_01_Armor_01_L_01",
+      "sourceVertexGroup": "Head_01_Armor_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 646,
+      "faces": 968,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Head_01_Armor_01_R_01",
+      "node": "Head_01_Armor_01_R_01",
+      "sourceVertexGroup": "Head_01_Armor_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 646,
+      "faces": 968,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Head_01_Armor_02_L_01",
+      "node": "Head_01_Armor_02_L_01",
+      "sourceVertexGroup": "Head_01_Armor_02_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 562,
+      "faces": 820,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Head_01_Armor_02_R_01",
+      "node": "Head_01_Armor_02_R_01",
+      "sourceVertexGroup": "Head_01_Armor_02_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 562,
+      "faces": 820,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Insides_01_L_01",
+      "node": "Insides_01_L_01",
+      "sourceVertexGroup": "Insides_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 296,
+      "faces": 370,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Insides_01_R_01",
+      "node": "Insides_01_R_01",
+      "sourceVertexGroup": "Insides_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 296,
+      "faces": 370,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Insides_02",
+      "node": "Insides_02",
+      "sourceVertexGroup": "Insides_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 4414,
+      "faces": 4400,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_01",
+      "node": "LowerLeg_01_Armor_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 777,
+      "faces": 972,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_02",
+      "node": "LowerLeg_01_Armor_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 777,
+      "faces": 972,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_03",
+      "node": "LowerLeg_01_Armor_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 777,
+      "faces": 972,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_01",
+      "node": "LowerLeg_01_Armor_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 777,
+      "faces": 972,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_02",
+      "node": "LowerLeg_01_Armor_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 777,
+      "faces": 972,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_03",
+      "node": "LowerLeg_01_Armor_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 777,
+      "faces": 972,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_01",
+      "node": "LowerLeg_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 484,
+      "faces": 502,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_02",
+      "node": "LowerLeg_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_L_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 484,
+      "faces": 502,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_03",
+      "node": "LowerLeg_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_L_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 484,
+      "faces": 502,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_01",
+      "node": "LowerLeg_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 484,
+      "faces": 502,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_02",
+      "node": "LowerLeg_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_R_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 484,
+      "faces": 502,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_03",
+      "node": "LowerLeg_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_R_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 484,
+      "faces": 502,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_01",
+      "node": "UpperLeg_01_Armor_01_L_01",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 754,
+      "faces": 1108,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_02",
+      "node": "UpperLeg_01_Armor_01_L_02",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 754,
+      "faces": 1108,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_03",
+      "node": "UpperLeg_01_Armor_01_L_03",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 754,
+      "faces": 1108,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_01",
+      "node": "UpperLeg_01_Armor_01_R_01",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 754,
+      "faces": 1108,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_02",
+      "node": "UpperLeg_01_Armor_01_R_02",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 754,
+      "faces": 1108,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_03",
+      "node": "UpperLeg_01_Armor_01_R_03",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 754,
+      "faces": 1108,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_01",
+      "node": "UpperLeg_01_L_01",
+      "sourceVertexGroup": "UpperLeg_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1326,
+      "faces": 1384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_02",
+      "node": "UpperLeg_01_L_02",
+      "sourceVertexGroup": "UpperLeg_01_L_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1326,
+      "faces": 1384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_03",
+      "node": "UpperLeg_01_L_03",
+      "sourceVertexGroup": "UpperLeg_01_L_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1326,
+      "faces": 1384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_01",
+      "node": "UpperLeg_01_R_01",
+      "sourceVertexGroup": "UpperLeg_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1326,
+      "faces": 1384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_02",
+      "node": "UpperLeg_01_R_02",
+      "sourceVertexGroup": "UpperLeg_01_R_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1326,
+      "faces": 1384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_03",
+      "node": "UpperLeg_01_R_03",
+      "sourceVertexGroup": "UpperLeg_01_R_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1326,
+      "faces": 1384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_01",
+      "node": "Weakpoint_01_L_01",
+      "sourceVertexGroup": "Weakpoint_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 978,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_02",
+      "node": "Weakpoint_01_L_02",
+      "sourceVertexGroup": "Weakpoint_01_L_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 978,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_03",
+      "node": "Weakpoint_01_L_03",
+      "sourceVertexGroup": "Weakpoint_01_L_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 978,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_01",
+      "node": "Weakpoint_01_R_01",
+      "sourceVertexGroup": "Weakpoint_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 978,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_02",
+      "node": "Weakpoint_01_R_02",
+      "sourceVertexGroup": "Weakpoint_01_R_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 978,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_03",
+      "node": "Weakpoint_01_R_03",
+      "sourceVertexGroup": "Weakpoint_01_R_03",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 978,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_02",
+      "node": "Weakpoint_02",
+      "sourceVertexGroup": "Weakpoint_02",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 355,
+      "faces": 348,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Weapon_01_Armor_01_L_01",
+      "node": "Weapon_01_Armor_01_L_01",
+      "sourceVertexGroup": "Weapon_01_Armor_01_L_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 328,
+      "faces": 394,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon_01_Armor_01_R_01",
+      "node": "Weapon_01_Armor_01_R_01",
+      "sourceVertexGroup": "Weapon_01_Armor_01_R_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 328,
+      "faces": 394,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon_01_Barrel_01",
+      "node": "Weapon_01_Barrel_01",
+      "sourceVertexGroup": "Weapon_01_Barrel_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 701,
+      "faces": 602,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Weapon_Pivot_01",
+      "node": "Weapon_Pivot_01",
+      "sourceVertexGroup": "Weapon_Pivot_01",
+      "sourceObject": "Bastion | Default Mesh",
+      "sourceRig": "Bastion | Default",
+      "vertices": 1482,
+      "faces": 1698,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    }
+  ],
+  "exportFaces": 63540,
+  "glbBytes": 5891340,
+  "glbSha256": "37b2c7647974a4fdba2bbdf9d34a7362fa3cc767b01e8f62958cd02e264118b2"
+}

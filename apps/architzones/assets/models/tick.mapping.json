@@ -1,0 +1,646 @@
+{
+  "sourceObject": "Tick | Default Mesh",
+  "sourceRig": "Tick | Default",
+  "sourceComponents": [
+    {
+      "object": "Tick | Default Mesh",
+      "rig": "Tick | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Tick\\Shared\\Art\\SK_Tick_02_A.psk",
+      "vertices": 5496,
+      "faces": 4126
+    }
+  ],
+  "vertices": 5496,
+  "sourceFaces": 4126,
+  "bones": [
+    {
+      "id": "Root",
+      "parent": null,
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Body_01",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Clavicle_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_L_01",
+      "parent": "Clavicle_L_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "MiddleLeg_L_01",
+      "parent": "UpperLeg_L_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_L_01",
+      "parent": "MiddleLeg_L_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Clavicle_L_02",
+      "parent": "Body_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_L_02",
+      "parent": "Clavicle_L_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "MiddleLeg_L_02",
+      "parent": "UpperLeg_L_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_L_02",
+      "parent": "MiddleLeg_L_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Clavicle_L_03",
+      "parent": "Body_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_L_03",
+      "parent": "Clavicle_L_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "MiddleLeg_L_03",
+      "parent": "UpperLeg_L_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_L_03",
+      "parent": "MiddleLeg_L_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_03",
+      "parent": "LowerLeg_L_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Clavicle_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_R_01",
+      "parent": "Clavicle_R_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "MiddleLeg_R_01",
+      "parent": "UpperLeg_R_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_R_01",
+      "parent": "MiddleLeg_R_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Clavicle_R_02",
+      "parent": "Body_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_R_02",
+      "parent": "Clavicle_R_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "MiddleLeg_R_02",
+      "parent": "UpperLeg_R_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_R_02",
+      "parent": "MiddleLeg_R_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Clavicle_R_03",
+      "parent": "Body_01",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_R_03",
+      "parent": "Clavicle_R_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "MiddleLeg_R_03",
+      "parent": "UpperLeg_R_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_R_03",
+      "parent": "MiddleLeg_R_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_03",
+      "parent": "LowerLeg_R_03",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "GroundAlignment",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "IK_L_01",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "IK_L_02",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "IK_L_03",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "IK_R_01",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "IK_R_02",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "IK_R_03",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "PV_L_01",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "PV_L_02",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "PV_L_03",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "PV_R_01",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "PV_R_02",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    },
+    {
+      "id": "PV_R_03",
+      "parent": "Root",
+      "sourceRig": "Tick | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Body_01",
+      "node": "Body_01",
+      "sourceVertexGroup": "Body_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 1722,
+      "faces": 1336,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_L_01",
+      "node": "LowerLeg_L_01",
+      "sourceVertexGroup": "LowerLeg_L_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 204,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_L_02",
+      "node": "LowerLeg_L_02",
+      "sourceVertexGroup": "LowerLeg_L_02",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 204,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_L_03",
+      "node": "LowerLeg_L_03",
+      "sourceVertexGroup": "LowerLeg_L_03",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 204,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_R_01",
+      "node": "LowerLeg_R_01",
+      "sourceVertexGroup": "LowerLeg_R_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 204,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_R_02",
+      "node": "LowerLeg_R_02",
+      "sourceVertexGroup": "LowerLeg_R_02",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 204,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_R_03",
+      "node": "LowerLeg_R_03",
+      "sourceVertexGroup": "LowerLeg_R_03",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 204,
+      "faces": 152,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "MiddleLeg_L_01",
+      "node": "MiddleLeg_L_01",
+      "sourceVertexGroup": "MiddleLeg_L_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 295,
+      "faces": 215,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "MiddleLeg_L_02",
+      "node": "MiddleLeg_L_02",
+      "sourceVertexGroup": "MiddleLeg_L_02",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 295,
+      "faces": 215,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "MiddleLeg_L_03",
+      "node": "MiddleLeg_L_03",
+      "sourceVertexGroup": "MiddleLeg_L_03",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 295,
+      "faces": 215,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "MiddleLeg_R_01",
+      "node": "MiddleLeg_R_01",
+      "sourceVertexGroup": "MiddleLeg_R_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 295,
+      "faces": 215,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "MiddleLeg_R_02",
+      "node": "MiddleLeg_R_02",
+      "sourceVertexGroup": "MiddleLeg_R_02",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 295,
+      "faces": 215,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "MiddleLeg_R_03",
+      "node": "MiddleLeg_R_03",
+      "sourceVertexGroup": "MiddleLeg_R_03",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 295,
+      "faces": 215,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_L_01",
+      "node": "UpperLeg_L_01",
+      "sourceVertexGroup": "UpperLeg_L_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 130,
+      "faces": 98,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_L_02",
+      "node": "UpperLeg_L_02",
+      "sourceVertexGroup": "UpperLeg_L_02",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 130,
+      "faces": 98,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_L_03",
+      "node": "UpperLeg_L_03",
+      "sourceVertexGroup": "UpperLeg_L_03",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 130,
+      "faces": 98,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_R_01",
+      "node": "UpperLeg_R_01",
+      "sourceVertexGroup": "UpperLeg_R_01",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 130,
+      "faces": 98,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_R_02",
+      "node": "UpperLeg_R_02",
+      "sourceVertexGroup": "UpperLeg_R_02",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 130,
+      "faces": 98,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_R_03",
+      "node": "UpperLeg_R_03",
+      "sourceVertexGroup": "UpperLeg_R_03",
+      "sourceObject": "Tick | Default Mesh",
+      "sourceRig": "Tick | Default",
+      "vertices": 130,
+      "faces": 98,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 4126,
+  "glbBytes": 602276,
+  "glbSha256": "c78ac6c133c2925b069b4695f32f6e410c4e845e10a71f34b6d759f9a77d842e"
+}

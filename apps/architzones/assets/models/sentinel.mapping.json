@@ -1,0 +1,274 @@
+{
+  "sourceObject": "Sentinel | Default Mesh",
+  "sourceRig": "Sentinel | Default",
+  "sourceComponents": [
+    {
+      "object": "Sentinel | Default Mesh",
+      "rig": "Sentinel | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Sniper\\Art\\SK_Sniper_01_A.psk",
+      "vertices": 17067,
+      "faces": 15630
+    }
+  ],
+  "vertices": 17067,
+  "sourceFaces": 15630,
+  "bones": [
+    {
+      "id": "Body",
+      "parent": null,
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmPivot",
+      "parent": "Body",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm",
+      "parent": "ArmPivot",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeadOrienter",
+      "parent": "Arm",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head",
+      "parent": "HeadOrienter",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "Barrel",
+      "parent": "Head",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle",
+      "parent": "Barrel",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "Laser",
+      "parent": "Head",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint",
+      "parent": "Arm",
+      "sourceRig": "Sentinel | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Sentinel | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Arm",
+      "node": "Arm",
+      "sourceVertexGroup": "Arm",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 669,
+      "faces": 746,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ArmPivot",
+      "node": "ArmPivot",
+      "sourceVertexGroup": "ArmPivot",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 4244,
+      "faces": 3667,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Barrel",
+      "node": "Barrel",
+      "sourceVertexGroup": "Barrel",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 1344,
+      "faces": 1128,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Body",
+      "node": "Body",
+      "sourceVertexGroup": "Body",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 3633,
+      "faces": 3272,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head",
+      "node": "Head",
+      "sourceVertexGroup": "Head",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 3363,
+      "faces": 3055,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HeadOrienter",
+      "node": "HeadOrienter",
+      "sourceVertexGroup": "HeadOrienter",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 4,
+      "faces": 2,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint",
+      "node": "Weakpoint",
+      "sourceVertexGroup": "Weakpoint",
+      "sourceObject": "Sentinel | Default Mesh",
+      "sourceRig": "Sentinel | Default",
+      "vertices": 3810,
+      "faces": 3760,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 15630,
+  "glbBytes": 1814448,
+  "glbSha256": "3f744c6ac1deea257d6d1af9ecd284cd69fa81fe27bd361d43d729fd0c5ea3ba"
+}

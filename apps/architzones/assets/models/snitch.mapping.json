@@ -1,0 +1,367 @@
+{
+  "sourceObject": "Snitch | Default Mesh",
+  "sourceRig": "Snitch | Default",
+  "sourceComponents": [
+    {
+      "object": "Snitch | Default Mesh",
+      "rig": "Snitch | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\SnitchBot\\Shared\\Art\\SK_ScoutDrone_01_A.psk",
+      "vertices": 30976,
+      "faces": 28249
+    }
+  ],
+  "vertices": 30976,
+  "sourceFaces": 28249,
+  "bones": [
+    {
+      "id": "Frame_01",
+      "parent": null,
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "LargeFlap_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "LargeFlap_L_02",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "LargeFlap_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "LargeFlap_R_02",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_01",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_02",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_03",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "ScannerRoot",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_Thruster_L",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_Thruster_Re",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_Thruster_R",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_03",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_01",
+      "parent": "Frame_01",
+      "sourceRig": "Snitch | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Snitch | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 3913,
+      "faces": 3213,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 1718,
+      "faces": 1974,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LargeFlap_L_01",
+      "node": "LargeFlap_L_01",
+      "sourceVertexGroup": "LargeFlap_L_01",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 715,
+      "faces": 652,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LargeFlap_L_02",
+      "node": "LargeFlap_L_02",
+      "sourceVertexGroup": "LargeFlap_L_02",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 715,
+      "faces": 652,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LargeFlap_R_01",
+      "node": "LargeFlap_R_01",
+      "sourceVertexGroup": "LargeFlap_R_01",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 715,
+      "faces": 652,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LargeFlap_R_02",
+      "node": "LargeFlap_R_02",
+      "sourceVertexGroup": "LargeFlap_R_02",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 715,
+      "faces": 652,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SubFrame_01",
+      "node": "SubFrame_01",
+      "sourceVertexGroup": "SubFrame_01",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 7495,
+      "faces": 6818,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SubFrame_02",
+      "node": "SubFrame_02",
+      "sourceVertexGroup": "SubFrame_02",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 7495,
+      "faces": 6818,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SubFrame_03",
+      "node": "SubFrame_03",
+      "sourceVertexGroup": "SubFrame_03",
+      "sourceObject": "Snitch | Default Mesh",
+      "sourceRig": "Snitch | Default",
+      "vertices": 7495,
+      "faces": 6818,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 28249,
+  "glbBytes": 2621272,
+  "glbSha256": "d739068f2ead04e07f4d0fbc65ca947b05a076fb5aac3710024e288c2ff84c98"
+}

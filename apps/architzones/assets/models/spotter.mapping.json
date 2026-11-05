@@ -1,0 +1,259 @@
+{
+  "sourceObject": "Spotter | Default Mesh",
+  "sourceRig": "Spotter | Default",
+  "sourceComponents": [
+    {
+      "object": "Spotter | Default Mesh",
+      "rig": "Spotter | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Pinger\\Art\\SK_Pinger_01.psk",
+      "vertices": 11096,
+      "faces": 10650
+    }
+  ],
+  "vertices": 11096,
+  "sourceFaces": 10650,
+  "bones": [
+    {
+      "id": "Frame_01",
+      "parent": null,
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Laser",
+      "parent": "Head_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ring_C_01",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "ScannerRoot",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_Virtual_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_Virtual_L_02",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_Virtual_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_Virtual_R_02",
+      "parent": "Frame_01",
+      "sourceRig": "Spotter | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Spotter | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Spotter | Default Mesh",
+      "sourceRig": "Spotter | Default",
+      "vertices": 3615,
+      "faces": 3391,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Spotter | Default Mesh",
+      "sourceRig": "Spotter | Default",
+      "vertices": 2531,
+      "faces": 2725,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Ring_C_01",
+      "node": "Ring_C_01",
+      "sourceVertexGroup": "Ring_C_01",
+      "sourceObject": "Spotter | Default Mesh",
+      "sourceRig": "Spotter | Default",
+      "vertices": 4926,
+      "faces": 4522,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ScannerRoot",
+      "node": "ScannerRoot",
+      "sourceVertexGroup": "ScannerRoot",
+      "sourceObject": "Spotter | Default Mesh",
+      "sourceRig": "Spotter | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 10650,
+  "glbBytes": 1524616,
+  "glbSha256": "c883557ee20903030913a6f3061f483a1c4da55a328e4dda310b51e612bae241"
+}

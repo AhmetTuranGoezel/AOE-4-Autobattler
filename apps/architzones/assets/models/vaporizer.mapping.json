@@ -1,0 +1,1168 @@
+{
+  "sourceObject": "Vaporizer | Default Mesh",
+  "sourceRig": "Vaporizer | Default",
+  "sourceComponents": [
+    {
+      "object": "Vaporizer | Default Mesh",
+      "rig": "Vaporizer | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\HeavyDrone\\HeavyDroneLaser\\Art\\SK_HeavyDrone_Laser_01.psk",
+      "vertices": 52843,
+      "faces": 53089
+    }
+  ],
+  "vertices": 52843,
+  "sourceFaces": 53089,
+  "bones": [
+    {
+      "id": "Frame",
+      "parent": null,
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_01_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_01_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_02_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_02_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_03_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_03_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_04_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_04_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorHeavy_05",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorLight_01_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorLight_01_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorLight_02_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorLight_02_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ArmorLight_03",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Eye",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_02_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_02_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_03_L",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_03_R",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hatch",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterRoot_L_01",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_01",
+      "parent": "ThrusterRoot_L_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_L_01",
+      "parent": "ThrusterPart_L_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_01_Socket",
+      "parent": "ThrusterPart_L_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_02",
+      "parent": "ThrusterRoot_L_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_L_02",
+      "parent": "ThrusterPart_L_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_02_Socket",
+      "parent": "ThrusterPart_L_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01_Socket",
+      "parent": "ThrusterRoot_L_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterRoot_L_02",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_03",
+      "parent": "ThrusterRoot_L_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_L_03",
+      "parent": "ThrusterPart_L_03",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_03_Socket",
+      "parent": "ThrusterPart_L_03",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_04",
+      "parent": "ThrusterRoot_L_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_L_04",
+      "parent": "ThrusterPart_L_04",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_L_04_Socket",
+      "parent": "ThrusterPart_L_04",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02_Socket",
+      "parent": "ThrusterRoot_L_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterRoot_R_01",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_01",
+      "parent": "ThrusterRoot_R_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_R_01",
+      "parent": "ThrusterPart_R_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_01_Socket",
+      "parent": "ThrusterPart_R_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_02",
+      "parent": "ThrusterRoot_R_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_R_02",
+      "parent": "ThrusterPart_R_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_02_Socket",
+      "parent": "ThrusterPart_R_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01_Socket",
+      "parent": "ThrusterRoot_R_01",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterRoot_R_02",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_03",
+      "parent": "ThrusterRoot_R_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_R_03",
+      "parent": "ThrusterPart_R_03",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_03_Socket",
+      "parent": "ThrusterPart_R_03",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_04",
+      "parent": "ThrusterRoot_R_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterArmor_R_04",
+      "parent": "ThrusterPart_R_04",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_R_04_Socket",
+      "parent": "ThrusterPart_R_04",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02_Socket",
+      "parent": "ThrusterRoot_R_02",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "WeaponBarrel",
+      "parent": "Weapon",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle",
+      "parent": "WeaponBarrel",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    },
+    {
+      "id": "WeaponHatch",
+      "parent": "Frame",
+      "sourceRig": "Vaporizer | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Vaporizer | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "ArmorHeavy_01_L",
+      "node": "ArmorHeavy_01_L",
+      "sourceVertexGroup": "ArmorHeavy_01_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1578,
+      "faces": 1564,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_01_R",
+      "node": "ArmorHeavy_01_R",
+      "sourceVertexGroup": "ArmorHeavy_01_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1577,
+      "faces": 1564,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_02_L",
+      "node": "ArmorHeavy_02_L",
+      "sourceVertexGroup": "ArmorHeavy_02_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 863,
+      "faces": 807,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_02_R",
+      "node": "ArmorHeavy_02_R",
+      "sourceVertexGroup": "ArmorHeavy_02_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 865,
+      "faces": 807,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_03_L",
+      "node": "ArmorHeavy_03_L",
+      "sourceVertexGroup": "ArmorHeavy_03_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 407,
+      "faces": 390,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_03_R",
+      "node": "ArmorHeavy_03_R",
+      "sourceVertexGroup": "ArmorHeavy_03_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 407,
+      "faces": 390,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_04_L",
+      "node": "ArmorHeavy_04_L",
+      "sourceVertexGroup": "ArmorHeavy_04_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 559,
+      "faces": 520,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_04_R",
+      "node": "ArmorHeavy_04_R",
+      "sourceVertexGroup": "ArmorHeavy_04_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 559,
+      "faces": 520,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ArmorHeavy_05",
+      "node": "ArmorHeavy_05",
+      "sourceVertexGroup": "ArmorHeavy_05",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 812,
+      "faces": 1046,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorLight_01_L",
+      "node": "ArmorLight_01_L",
+      "sourceVertexGroup": "ArmorLight_01_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1733,
+      "faces": 1882,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorLight_01_R",
+      "node": "ArmorLight_01_R",
+      "sourceVertexGroup": "ArmorLight_01_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1728,
+      "faces": 1882,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorLight_02_L",
+      "node": "ArmorLight_02_L",
+      "sourceVertexGroup": "ArmorLight_02_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 719,
+      "faces": 708,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorLight_02_R",
+      "node": "ArmorLight_02_R",
+      "sourceVertexGroup": "ArmorLight_02_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 716,
+      "faces": 708,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ArmorLight_03",
+      "node": "ArmorLight_03",
+      "sourceVertexGroup": "ArmorLight_03",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 760,
+      "faces": 770,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "Core",
+      "node": "Core",
+      "sourceVertexGroup": "Core",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 2434,
+      "faces": 2844,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Eye",
+      "node": "Eye",
+      "sourceVertexGroup": "Eye",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 728,
+      "faces": 642,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "Flap_01_L",
+      "node": "Flap_01_L",
+      "sourceVertexGroup": "Flap_01_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1363,
+      "faces": 1142,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Flap_01_R",
+      "node": "Flap_01_R",
+      "sourceVertexGroup": "Flap_01_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1362,
+      "faces": 1142,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Flap_02_L",
+      "node": "Flap_02_L",
+      "sourceVertexGroup": "Flap_02_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 281,
+      "faces": 252,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Flap_02_R",
+      "node": "Flap_02_R",
+      "sourceVertexGroup": "Flap_02_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 277,
+      "faces": 252,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Flap_03_L",
+      "node": "Flap_03_L",
+      "sourceVertexGroup": "Flap_03_L",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 458,
+      "faces": 444,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Flap_03_R",
+      "node": "Flap_03_R",
+      "sourceVertexGroup": "Flap_03_R",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 458,
+      "faces": 444,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Frame",
+      "node": "Frame",
+      "sourceVertexGroup": "Frame",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 13797,
+      "faces": 13339,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Hatch",
+      "node": "Hatch",
+      "sourceVertexGroup": "Hatch",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 762,
+      "faces": 984,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_L_01",
+      "node": "ThrusterArmor_L_01",
+      "sourceVertexGroup": "ThrusterArmor_L_01",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 667,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_L_02",
+      "node": "ThrusterArmor_L_02",
+      "sourceVertexGroup": "ThrusterArmor_L_02",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 666,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_L_03",
+      "node": "ThrusterArmor_L_03",
+      "sourceVertexGroup": "ThrusterArmor_L_03",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 665,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_L_04",
+      "node": "ThrusterArmor_L_04",
+      "sourceVertexGroup": "ThrusterArmor_L_04",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 665,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_R_01",
+      "node": "ThrusterArmor_R_01",
+      "sourceVertexGroup": "ThrusterArmor_R_01",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 666,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_R_02",
+      "node": "ThrusterArmor_R_02",
+      "sourceVertexGroup": "ThrusterArmor_R_02",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 667,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_R_03",
+      "node": "ThrusterArmor_R_03",
+      "sourceVertexGroup": "ThrusterArmor_R_03",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 665,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterArmor_R_04",
+      "node": "ThrusterArmor_R_04",
+      "sourceVertexGroup": "ThrusterArmor_R_04",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 665,
+      "faces": 796,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "ThrusterPart_L_01",
+      "node": "ThrusterPart_L_01",
+      "sourceVertexGroup": "ThrusterPart_L_01",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1124,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_L_02",
+      "node": "ThrusterPart_L_02",
+      "sourceVertexGroup": "ThrusterPart_L_02",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1122,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_L_03",
+      "node": "ThrusterPart_L_03",
+      "sourceVertexGroup": "ThrusterPart_L_03",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1123,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_L_04",
+      "node": "ThrusterPart_L_04",
+      "sourceVertexGroup": "ThrusterPart_L_04",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1125,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_R_01",
+      "node": "ThrusterPart_R_01",
+      "sourceVertexGroup": "ThrusterPart_R_01",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1122,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_R_02",
+      "node": "ThrusterPart_R_02",
+      "sourceVertexGroup": "ThrusterPart_R_02",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1124,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_R_03",
+      "node": "ThrusterPart_R_03",
+      "sourceVertexGroup": "ThrusterPart_R_03",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1126,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_R_04",
+      "node": "ThrusterPart_R_04",
+      "sourceVertexGroup": "ThrusterPart_R_04",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 1126,
+      "faces": 1050,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterRoot_L_01",
+      "node": "ThrusterRoot_L_01",
+      "sourceVertexGroup": "ThrusterRoot_L_01",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 454,
+      "faces": 412,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterRoot_L_02",
+      "node": "ThrusterRoot_L_02",
+      "sourceVertexGroup": "ThrusterRoot_L_02",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 453,
+      "faces": 412,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterRoot_R_01",
+      "node": "ThrusterRoot_R_01",
+      "sourceVertexGroup": "ThrusterRoot_R_01",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 453,
+      "faces": 412,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterRoot_R_02",
+      "node": "ThrusterRoot_R_02",
+      "sourceVertexGroup": "ThrusterRoot_R_02",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 454,
+      "faces": 412,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon",
+      "node": "Weapon",
+      "sourceVertexGroup": "Weapon",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 540,
+      "faces": 582,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "WeaponBarrel",
+      "node": "WeaponBarrel",
+      "sourceVertexGroup": "WeaponBarrel",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 534,
+      "faces": 564,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "WeaponHatch",
+      "node": "WeaponHatch",
+      "sourceVertexGroup": "WeaponHatch",
+      "sourceObject": "Vaporizer | Default Mesh",
+      "sourceRig": "Vaporizer | Default",
+      "vertices": 434,
+      "faces": 484,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 53089,
+  "glbBytes": 5427004,
+  "glbSha256": "8889bf4a9f77cab83cd771b43aef41f19fbe9a199cd73a32a09537c1a6aca5c5"
+}

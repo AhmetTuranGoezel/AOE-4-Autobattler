@@ -1,0 +1,70 @@
+{
+  "browser": "Chromium (installed Chrome), software WebGL; network blocked except localhost",
+  "desktop": [
+    1536,
+    1100
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "arcs": [
+    {
+      "arc": "firefly",
+      "records": 30,
+      "nodes": 20,
+      "meshes": 22,
+      "images": 8,
+      "surfaceClicksVerified": 20,
+      "partsClicked": [
+        "Core",
+        "Frame",
+        "Hatch_L",
+        "Hatch_R",
+        "Head",
+        "ShieldCore_01",
+        "ShieldLower_01",
+        "ShieldThruster_L_01",
+        "ShieldThruster_L_02",
+        "ShieldThruster_R_01",
+        "ShieldThruster_R_02",
+        "ShieldUpper_01",
+        "ShieldWing_L",
+        "ShieldWing_R",
+        "Thruster_L_01",
+        "Thruster_L_02",
+        "Thruster_R_01",
+        "Thruster_R_02",
+        "Weapon",
+        "WeaponAttachment"
+      ],
+      "assembledPartsClicked": [
+        "Frame",
+        "Head",
+        "ShieldLower_01",
+        "ShieldThruster_L_01"
+      ],
+      "checks": [
+        "geometry-only default",
+        "hitzone-color default",
+        "model/list synchronization",
+        "hover shot details",
+        "hover preserves selection",
+        "tooltip viewport bounds",
+        "Escape dismissal",
+        "isolation",
+        "hidden-part retention",
+        "restore",
+        "cutaway",
+        "drag guard",
+        "search",
+        "keyboard selection",
+        "mobile overflow",
+        "mobile touch selection",
+        "damage controls"
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "httpErrors": []
+}

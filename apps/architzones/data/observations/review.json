@@ -1,0 +1,1472 @@
+[
+  {
+    "arc": "Wasp",
+    "hitzone": "Props",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Body",
+    "rowIndex": 1,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Body",
+    "rowIndex": 1,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Body",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Weapon",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Tail",
+    "rowIndex": 3,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Tail",
+    "rowIndex": 3,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "hitzone": "Tail",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Knee joints",
+    "rowIndex": 0,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Knee joints",
+    "rowIndex": 0,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Knee joints",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "White zone",
+    "rowIndex": 1,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "White zone",
+    "rowIndex": 1,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "White zone",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Back Canister",
+    "rowIndex": 2,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Back Canister",
+    "rowIndex": 2,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Back Canister",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Grey zone",
+    "rowIndex": 3,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "hitzone": "Grey zone",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Prop Plate",
+    "rowIndex": 0,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Prop Plate",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Props",
+    "rowIndex": 1,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Props",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Eye",
+    "rowIndex": 2,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Eye",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Body dark plate",
+    "rowIndex": 3,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Body dark plate",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Tail",
+    "rowIndex": 4,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Tail",
+    "rowIndex": 4,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Tail",
+    "rowIndex": 4,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Tazer",
+    "rowIndex": 5,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "hitzone": "Tazer",
+    "rowIndex": 5,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "hitzone": "Thruster plate",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "hitzone": "Back Small white spot",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "hitzone": "Rocket thrower",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "hitzone": "Eye",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "hitzone": "Thruster plate white",
+    "rowIndex": 4,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "hitzone": "Grey Body",
+    "rowIndex": 5,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Grey plate",
+    "rowIndex": 0,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Grey plate",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Opened white center",
+    "rowIndex": 1,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Opened white center",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Opened dark pole",
+    "rowIndex": 2,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Opened dark pole",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Light plate",
+    "rowIndex": 3,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "hitzone": "Light plate",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Cannister",
+    "rowIndex": 0,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Cannister",
+    "rowIndex": 0,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Cannister",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Top center armor",
+    "rowIndex": 1,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Top center armor",
+    "rowIndex": 1,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Top center armor",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Knee joints",
+    "rowIndex": 2,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Knee joints",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Bastion",
+    "hitzone": "Front and top side armor",
+    "rowIndex": 4,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Dark plates",
+    "rowIndex": 0,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Dark plates",
+    "rowIndex": 0,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Dark plates",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Eye",
+    "rowIndex": 1,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Eye",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Eye plating",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Leg middle inner Bone",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Leg middle inner lining",
+    "rowIndex": 4,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Back thruster",
+    "rowIndex": 5,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Back thruster",
+    "rowIndex": 5,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Back thruster",
+    "rowIndex": 5,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Leg middle outer part",
+    "rowIndex": 6,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Leg middle outer part",
+    "rowIndex": 6,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "hitzone": "Leg middle outer part",
+    "rowIndex": 6,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Thruster",
+    "rowIndex": 0,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Thruster",
+    "rowIndex": 0,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Thruster",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Bottom thruster",
+    "rowIndex": 1,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Bottom thruster",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Body",
+    "rowIndex": 2,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Body",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Body (alt)",
+    "rowIndex": 3,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Body (alt)",
+    "rowIndex": 3,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "hitzone": "Body (alt)",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Bottom thruster",
+    "rowIndex": 1,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": -10.67,
+      "multiplier": -1.07
+    },
+    "status": "unverified",
+    "reasons": [
+      "Negative observed damage: measurement method/sign convention unavailable; not evidence of healing or negative resistance."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Bottom thruster",
+    "rowIndex": 1,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Bottom thruster",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Body",
+    "rowIndex": 2,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": -16.67,
+      "multiplier": -1.67
+    },
+    "status": "unverified",
+    "reasons": [
+      "Negative observed damage: measurement method/sign convention unavailable; not evidence of healing or negative resistance."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Body",
+    "rowIndex": 2,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Body",
+    "rowIndex": 2,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Queen",
+    "hitzone": "Body",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 1",
+    "rowIndex": 0,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": -22.67,
+      "multiplier": -2.27
+    },
+    "status": "unverified",
+    "reasons": [
+      "Negative observed damage: measurement method/sign convention unavailable; not evidence of healing or negative resistance."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 1",
+    "rowIndex": 0,
+    "weaponIndex": 1,
+    "weapon": "Moderate (Rattler)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 1",
+    "rowIndex": 0,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 1",
+    "rowIndex": 0,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 2",
+    "rowIndex": 1,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": -28.67,
+      "multiplier": -2.87
+    },
+    "status": "unverified",
+    "reasons": [
+      "Negative observed damage: measurement method/sign convention unavailable; not evidence of healing or negative resistance."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 2",
+    "rowIndex": 1,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 3",
+    "rowIndex": 2,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": -34.67,
+      "multiplier": -3.47
+    },
+    "status": "unverified",
+    "reasons": [
+      "Negative observed damage: measurement method/sign convention unavailable; not evidence of healing or negative resistance."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 3",
+    "rowIndex": 2,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 3",
+    "rowIndex": 2,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 4",
+    "rowIndex": 3,
+    "weaponIndex": 0,
+    "weapon": "Very weak (Kettle)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 4",
+    "rowIndex": 3,
+    "weaponIndex": 2,
+    "weapon": "Strong (Ferro/Anvil)",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "hitzone": "Hitzone 4",
+    "rowIndex": 3,
+    "weaponIndex": 4,
+    "weapon": "Light impact grenade",
+    "original": {
+      "damage": null,
+      "multiplier": 0
+    },
+    "status": "unverified",
+    "reasons": [
+      "Missing damage with zero multiplier: ambiguous placeholder vs measured zero; immunity not established."
+    ]
+  }
+]

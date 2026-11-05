@@ -101,6 +101,11 @@ def run():
                 else:
                     route.continue_()
             page.route('**/champions-teams.json', transient_teams)
+            # Team recommendations now consume the same local raw-set snapshot.
+            # Start the deliberate first-fetch outage in a fresh page session,
+            # not a session where the saved-team checks already loaded it.
+            page.reload()
+            page.locator('#app').wait_for(state='visible')
             before_retry_team = stored('pc-team')
             page.locator('[data-tab="pokemon"]').click()
             page.locator('#view-table').click()

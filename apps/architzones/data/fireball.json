@@ -1,0 +1,2962 @@
+{
+  "schemaVersion": 1,
+  "id": "fireball",
+  "name": "Fireball",
+  "frameHp": 20.0,
+  "model": "assets/models/fireball.glb",
+  "mapping": "assets/models/fireball.mapping.json",
+  "version": {
+    "commit": "21d92d55cba888658b4751547029cc4947f60733",
+    "stats": "2.4.0 Steam / CL1438640 (archive label)",
+    "model": "Unpack_2.2.0",
+    "modelSha256": "76d74b257eaef93e881b1e78448ab2079783fa23d0735fbd80a9da56bba76a76",
+    "embeddedInspector": "Unpack_2.2.0",
+    "caveat": "Inspection model and current stats are different snapshots; identifiers and primary assignments are audited independently."
+  },
+  "parts": [
+    {
+      "id": "Arm_L_01",
+      "name": "Arm left 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Arm_L_01",
+        "node": "Arm_L_01",
+        "sourceVertexGroup": "Arm_L_01",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 2635,
+        "faces": 2168,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "FrameCenterAxis",
+      "proxyDefinition": null,
+      "partHp": 100.0,
+      "hpRules": [
+        {
+          "index": 1,
+          "hp": 100.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Weapon.Dispenser"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Dispenser )"
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[1].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Sturdy",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Weapon.Dispenser",
+        "Part.Decorator.ResistanceGroup.Sturdy"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Arm_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Arm_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-1"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-1",
+            "members": [
+              "Arm_L_01",
+              "Arm_R_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 3000.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Weapon"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 3000.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+              "property": "HealthGroupService.Properties.SubGroups[1]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Arm_R_01",
+      "name": "Arm right 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Arm_R_01",
+        "node": "Arm_R_01",
+        "sourceVertexGroup": "Arm_R_01",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 2640,
+        "faces": 2168,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "FrameCenterAxis",
+      "proxyDefinition": null,
+      "partHp": 100.0,
+      "hpRules": [
+        {
+          "index": 1,
+          "hp": 100.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Weapon.Dispenser"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Dispenser )"
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[1].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Sturdy",
+      "tags": [
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Weapon.Dispenser",
+        "Part.Decorator.ResistanceGroup.Sturdy"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Arm_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Arm_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-1"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-1",
+            "members": [
+              "Arm_L_01",
+              "Arm_R_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 3000.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Weapon"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 3000.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+              "property": "HealthGroupService.Properties.SubGroups[1]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Armor_01_A_01",
+      "name": "Armor 1 A 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Armor_01_A_01",
+        "node": "Armor_01_A_01",
+        "sourceVertexGroup": "Armor_01_A_01",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 546,
+        "faces": 744,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "DummyParent_Root",
+      "proxyDefinition": null,
+      "partHp": 10.0,
+      "hpRules": [
+        {
+          "index": 0,
+          "hp": 10.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Armor.Heavy"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[0].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Armor",
+      "tags": [
+        "Part.Decorator.Group.Relative.Outer",
+        "Part.Decorator.ID.Armor.Heavy",
+        "Part.Decorator.ResistanceGroup.Armor"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Armor_01_A_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Armor_01_A_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 1,
+        "basis": "Armor type, part HP below total enemy HP, no explicit fixed-part flag.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Armor_01_A_02",
+      "name": "Armor 1 A 2",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Armor_01_A_02",
+        "node": "Armor_01_A_02",
+        "sourceVertexGroup": "Armor_01_A_02",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 546,
+        "faces": 744,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "DummyParent_Root",
+      "proxyDefinition": null,
+      "partHp": 10.0,
+      "hpRules": [
+        {
+          "index": 0,
+          "hp": 10.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Armor.Heavy"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[0].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Armor",
+      "tags": [
+        "Part.Decorator.Group.Relative.Outer",
+        "Part.Decorator.ID.Armor.Heavy",
+        "Part.Decorator.ResistanceGroup.Armor"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Armor_01_A_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Armor_01_A_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 1,
+        "basis": "Armor type, part HP below total enemy HP, no explicit fixed-part flag.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "DummyParent_Root",
+      "name": "Dummy Parent Root",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "DummyParent_Root",
+        "node": "DummyParent_Root",
+        "sourceVertexGroup": "DummyParent_Root",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 24,
+        "faces": 12,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": null,
+      "proxyDefinition": null,
+      "partHp": 1000.0,
+      "hpRules": [
+        {
+          "index": 3,
+          "hp": 1000.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Rollbot.Root"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[3].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.ID.Rollbot.Root"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=DummyParent_Root]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=DummyParent_Root]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Ear_01_A",
+      "name": "Ear 1 A",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Ear_01_A",
+        "node": "Ear_01_A",
+        "sourceVertexGroup": "Ear_01_A",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 750,
+        "faces": 754,
+        "materialPrimitives": 2,
+        "sourceMaterialIndices": [
+          0,
+          1
+        ]
+      },
+      "parent": "Arm_L_01",
+      "proxyDefinition": null,
+      "partHp": 10.0,
+      "hpRules": [
+        {
+          "index": 0,
+          "hp": 10.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Armor.Heavy"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[0].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Armor",
+      "tags": [
+        "Part.Decorator.ID.Armor.Heavy",
+        "Part.Decorator.ResistanceGroup.Armor"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Ear_01_A]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Ear_01_A]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 1,
+        "basis": "Armor type, part HP below total enemy HP, no explicit fixed-part flag.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Ear_01_B",
+      "name": "Ear 1 B",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Ear_01_B",
+        "node": "Ear_01_B",
+        "sourceVertexGroup": "Ear_01_B",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 750,
+        "faces": 754,
+        "materialPrimitives": 2,
+        "sourceMaterialIndices": [
+          0,
+          1
+        ]
+      },
+      "parent": "Arm_R_01",
+      "proxyDefinition": null,
+      "partHp": 10.0,
+      "hpRules": [
+        {
+          "index": 0,
+          "hp": 10.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Armor.Heavy"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[0].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Armor",
+      "tags": [
+        "Part.Decorator.ID.Armor.Heavy",
+        "Part.Decorator.ResistanceGroup.Armor"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Ear_01_B]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Ear_01_B]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 1,
+        "basis": "Armor type, part HP below total enemy HP, no explicit fixed-part flag.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "FrameCenterAxis",
+      "name": "Frame Center Axis",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "FrameCenterAxis",
+        "node": "FrameCenterAxis",
+        "sourceVertexGroup": "FrameCenterAxis",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 24,
+        "faces": 12,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.ID.Head"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=FrameCenterAxis]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=FrameCenterAxis]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": false
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Frame_01",
+      "name": "Main frame",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Frame_01",
+        "node": "Frame_01",
+        "sourceVertexGroup": "Frame_01",
+        "sourceObject": "Fireball | Default Mesh",
+        "sourceRig": "Fireball | Default",
+        "vertices": 1494,
+        "faces": 1540,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "DummyParent_Root",
+      "proxyDefinition": null,
+      "partHp": 20.0,
+      "hpRules": [
+        {
+          "index": 2,
+          "hp": 20.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Frame"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+            "property": "Properties.AttributeData[2].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Critical",
+      "tags": [
+        "Part.Decorator.Group.Critical",
+        "Part.Decorator.Group.Scavenge",
+        "Part.Decorator.Group.Weakpoint",
+        "Part.Decorator.ID.Frame",
+        "Part.Decorator.ResistanceGroup.Critical"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Frame_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Frame_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "frame",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-0"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 0.0,
+          "stay_attached_even_if_directly_destroyed": true,
+          "staggered_indirect_destruction_probability": 0.5,
+          "staggered_indirect_time_range_s": {
+            "LowerBound": {
+              "Type": "ERangeBoundTypes::Exclusive",
+              "Value": 0.2
+            },
+            "UpperBound": {
+              "Type": "ERangeBoundTypes::Exclusive",
+              "Value": 3.3
+            }
+          },
+          "definition_status": "matching_override",
+          "matching_rules": [
+            "Frame"
+          ],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 0.0,
+            "bStayAttachedEvenIfDirectlyDestroyed": true,
+            "PartQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Frame"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "Frame",
+              "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+            },
+            "StaggeredIndirectDestructionProbability": 0.5,
+            "StaggeredIndirectDestructionTimeRange": {
+              "LowerBound": {
+                "Type": "ERangeBoundTypes::Exclusive",
+                "Value": 0.2
+              },
+              "UpperBound": {
+                "Type": "ERangeBoundTypes::Exclusive",
+                "Value": 3.3
+              }
+            }
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-0",
+            "members": [
+              "Frame_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Frame"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 1000.0,
+            "destructionMaxLevel": 0.5,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Frame"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 1000.0,
+              "DestructionMaxLevel": 0.5,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+              "property": "HealthGroupService.Properties.SubGroups[0]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "PerceptionPart",
+      "name": "Perception Part",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "FrameCenterAxis",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.ID.Eye"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=PerceptionPart]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=PerceptionPart]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Scanner",
+      "name": "Scanner",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Arm_R_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.ID.Laser"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Scanner]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+        "property": "CSSC_RollBot_Flamethrower.Properties.MergedBoneNameToPartTagsMap[Key=Scanner]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": 1.0,
+          "stay_attached_even_if_directly_destroyed": null,
+          "staggered_indirect_destruction_probability": null,
+          "staggered_indirect_time_range_s": null,
+          "definition_status": "asset_default",
+          "matching_rules": [],
+          "source_path": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Fireball_Dismemberment_AttachedFrame.json",
+          "resolved_settings": {
+            "ProbabilityOfBreakingOff": 1.0
+          }
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    }
+  ],
+  "coverage": {
+    "arc": "Fireball",
+    "gameParts": 11,
+    "records": 11,
+    "partsWithGeometry": 9,
+    "nonvisualRecords": [
+      "PerceptionPart",
+      "Scanner"
+    ],
+    "unmappedGameParts": [],
+    "unmappedSurfaces": [],
+    "sourceFaces": 8896,
+    "exportFaces": 8896,
+    "partHpKnown": 8,
+    "resistanceKnown": 11,
+    "conflicts": [],
+    "inspectorDiscrepancies": [],
+    "warnings": [
+      {
+        "source_path": "Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+      }
+    ],
+    "modelOnlyReferences": [],
+    "sharedFrameVisuals": [],
+    "inspectorRenderedWithoutGeometry": [],
+    "excludedObjects": [
+      {
+        "name": "Camera | 01 Original Materials",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 02 Part Type",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 03 Part Health",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 04 Break-off Probability",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 05 Scavenge Interaction",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 06 Damage Targets",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Break Off",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Break Off Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Break Off | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Break Off | NO_ARMOR Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Damage Targets",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Damage Targets Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Damage Targets | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Damage Targets | NO_ARMOR Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | HP",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | HP Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | HP | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | HP | NO_ARMOR Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Part Type",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Part Type Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Part Type | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Part Type | NO_ARMOR Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Salvage",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Salvage Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Salvage | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Fireball | Salvage | NO_ARMOR Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      }
+    ],
+    "glbBytes": 1440500,
+    "modelSnapshot": "Unpack_2.2.0",
+    "geometryCoverageComplete": true
+  },
+  "healthRules": [
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Armor.Heavy",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Armor.Heavy"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 10.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Weapon.Dispenser",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Weapon.Dispenser"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Dispenser )"
+      },
+      "Health": 100.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Frame",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Frame"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 20.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Rollbot.Root",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Rollbot.Root"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 1000.0
+    }
+  ],
+  "healthGroups": [
+    {
+      "id": "subgroup-0",
+      "members": [
+        "Frame_01"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Frame"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 1000.0,
+      "destructionMaxLevel": 0.5,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Frame"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 1000.0,
+        "DestructionMaxLevel": 0.5,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "HealthGroupService.Properties.SubGroups[0]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "id": "subgroup-1",
+      "members": [
+        "Arm_L_01",
+        "Arm_R_01"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Weapon"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 3000.0,
+      "destructionMaxLevel": 1.0,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Weapon"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 3000.0,
+        "DestructionMaxLevel": 1.0,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "HealthGroupService.Properties.SubGroups[1]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": "AITargetComponent",
+      "name": "AITarget_GEN_VARIABLE",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "AITarget_GEN_VARIABLE.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableAimAssistTargetComponent",
+      "name": "AimAssistTarget",
+      "properties": {
+        "SetupData": [
+          {
+            "ObjectName": "ConstructablePartAASetupDataAsset'DA_AimAssistPartSetup_Frame'",
+            "ObjectPath": "/Game/Pioneer/Enemies/Shared/AimAssist/DA_AimAssistPartSetup_Frame.0"
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "AimAssistTarget.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableCollisionService",
+      "name": "CollisionService",
+      "properties": {
+        "PartCollisionConfigs": [
+          {
+            "RequiredPartTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Armor.Heavy"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Armor.Heavy )"
+            },
+            "Config": {
+              "SlidingDotThreshold": 0.9800000190734863,
+              "SlidingRollingThresholdTimeSecs": 0.10000000149011612,
+              "MinTimeBetweenCollisionCues": 0.30000001192092896,
+              "ImpactBypassFactor": 2.5,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              }
+            }
+          }
+        ],
+        "CollisionTypeThresholds": [
+          {
+            "Key": "EConstructableCollisionType::VerySmall",
+            "Value": 0.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Small",
+            "Value": 200.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Medium",
+            "Value": 400.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Heavy",
+            "Value": 900.0
+          },
+          {
+            "Key": "EConstructableCollisionType::VeryHeavy",
+            "Value": 1800.0
+          }
+        ],
+        "CollisionEffects": [
+          {
+            "Key": "EConstructableCollisionType::VerySmall",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_HeavyDroneCollision_VerySmall_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_HeavyDroneCollision_VerySmall.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_HeavyDroneCollision_VerySmall_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_HeavyDroneCollision_VerySmall.0"
+              },
+              "bSelfDamage": false,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Small",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_HeavyDroneCollision_Small_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_HeavyDroneCollision_Small.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_HeavyDroneCollision_Small_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_HeavyDroneCollision_Small.0"
+              },
+              "bSelfDamage": false,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Medium",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_HeavyDroneCollision_Medium_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_HeavyDroneCollision_Medium.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_HeavyDroneCollision_Medium_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_HeavyDroneCollision_Medium.0"
+              },
+              "bSelfDamage": false,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Heavy",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_HeavyDroneCollision_Heavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_HeavyDroneCollision_Heavy.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_HeavyDroneCollision_Heavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_HeavyDroneCollision_Heavy.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": true,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 100000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 500.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::VeryHeavy",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_HeavyDroneCollision_VeryHeavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_HeavyDroneCollision_VeryHeavy.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_HeavyDroneCollision_VeryHeavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_HeavyDroneCollision_VeryHeavy.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": true,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 200000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "CollisionService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableTargetingServiceComponent",
+      "name": "TargetingService",
+      "properties": {
+        "PartTargetingConfigs": [
+          {
+            "RequiredPartTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Head"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ANY( Part.Decorator.ID.Head )"
+            },
+            "Config": {
+              "OrientationInterpolationFilter": {
+                "OrientationFilterType": "EOrientationFilterType::Lerp"
+              },
+              "OrientationInterpolationSpeed": 5.0,
+              "MaxRotationSpeedDegPerSec": 1440.0,
+              "HasReachedTargetAcceptanceThreshold": 0.0001,
+              "PredictionResponsivenessUNorm": 1.0,
+              "ProjectileSpeedCmPerSec": 1000000.0,
+              "bDirectlyUpdatePartOrientations": true,
+              "bPreferLobbingProjectiles": false,
+              "bUsePartLocalUpForAim": false,
+              "bScaleChaseSpeedWithDistanceFromGoal": false,
+              "ChaseMinScaleDistance": 200.0,
+              "ChaseMaxScaleDistance": 5000.0,
+              "ChaseMaxSpeedMultiplier": 10.0,
+              "bUsePartRotationSpeedDamping": false,
+              "RotationSpeedDampingPartQuery": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "PartDestroyedCountToRotationSpeedMultiplierCurve": {
+                "EditorCurveData": {
+                  "Keys": [
+                    {
+                      "InterpMode": "RCIM_Linear",
+                      "TangentMode": "RCTM_Auto",
+                      "TangentWeightMode": "RCTWM_WeightedNone",
+                      "Time": 0.0,
+                      "Value": 1.0,
+                      "ArriveTangent": 0.0,
+                      "ArriveTangentWeight": 0.0,
+                      "LeaveTangent": 0.0,
+                      "LeaveTangentWeight": 0.0
+                    }
+                  ],
+                  "DefaultValue": 3.4028235e+38,
+                  "PreInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant",
+                  "PostInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant"
+                },
+                "ExternalCurve": null
+              }
+            }
+          }
+        ],
+        "DefaultPartTargetingConfig": {
+          "OrientationInterpolationSpeed": 5.0,
+          "MaxRotationSpeedDegPerSec": 1440.0,
+          "ProjectileSpeedCmPerSec": 100000.0,
+          "PartDestroyedCountToRotationSpeedMultiplierCurve": {
+            "EditorCurveData": {}
+          }
+        }
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "TargetingService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "HealthGroupService",
+      "name": "HealthGroupService",
+      "properties": {
+        "BaseGroup": {
+          "RequiredTags": {
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Rollbot.Root"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "UserDescription": "Root Part",
+            "AutoDescription": " ANY( Part.Decorator.ID.Rollbot.Root )"
+          }
+        },
+        "SubGroups": [
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Frame"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 1000.0,
+            "DestructionMaxLevel": 0.5,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          },
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 3000.0,
+            "DestructionMaxLevel": 1.0,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "HealthGroupService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "HealthService",
+      "name": "HealthService",
+      "properties": {
+        "AbilityOnDamageEventDefinitions": [
+          {
+            "TriggerEvent": {
+              "Comment": "spread fire when core is destroyed",
+              "AffectedPartQuery": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Rollbot.Root"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ANY( Part.Decorator.ID.Rollbot.Root )"
+              },
+              "ActivationRequiredPartQuery": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "ActivationBlockedPartQuery": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "TriggerType": "EPartDamageEventTriggerType::TriggerOnFirstPartFulfilledRequirements",
+              "bHealthThresholdTrigger": true,
+              "HealthThreshold": 0.01,
+              "bCanRetriggerAfterHealing": false,
+              "HealthChangeReasonTriggers": [
+                "EConstructableHealthChangeReason::BrokeDueToInstantDestruction",
+                "EConstructableHealthChangeReason::BrokeDueToParentGettingDestroyed",
+                "EConstructableHealthChangeReason::BrokeFromAttack"
+              ],
+              "bConstructableDestroyedTrigger": false,
+              "bOverrideTargetToDamageInstigator": false,
+              "TargetOverrideOrder": null,
+              "OnDefinitionTriggered": {
+                "Object": null,
+                "FunctionName": "None"
+              }
+            },
+            "GameplayAbility": {
+              "ObjectName": "BlueprintGeneratedClass'GA_RollbotFlamethrower_Explosion_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/GA_RollbotFlamethrower_Explosion.0"
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "HealthService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableCapabilityService",
+      "name": "CapabilityService",
+      "properties": {
+        "CapabilityDefinitions": [
+          {
+            "Groups": [
+              "Part.Capability.Weapon.Primary"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon.Dispenser"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Dispenser )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_Rollbot_Flamethrower_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/GA_Rollbot_Flamethrower.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_RollBotFlamethrower_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/CSM_RollBotFlamethrower.7"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": true,
+            "OptionalName": "Primary",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.Weapon.Secondary"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon.Dispenser"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Dispenser )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_RollbotFlamethrower_Explosion_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/GA_RollbotFlamethrower_Explosion.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_RollBotFlamethrower_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/CSM_RollBotFlamethrower.7"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Secondary",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.Scan"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Laser"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Laser )"
+            },
+            "GrantedAbilityType": null,
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'SM_BasicScan_C'",
+              "ObjectPath": "/Game/Pioneer/Core/Abilities/RobotAbilities/StateMachines/SM_BasicScan.70"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Scan",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": false,
+              "bTargetEnemies": false,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.Weapon.SmartObject"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon.Dispenser"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Dispenser )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_Rollbot_Flamethrower_Small_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/GA_Rollbot_Flamethrower_Small.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_RollBotFlamethrower_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/FireBall/Capabilities/CSM_RollBotFlamethrower.7"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Destroy Smart Object",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": false,
+              "bTargetEnemies": false,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+        "property": "CapabilityService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    }
+  ],
+  "damageModel": {
+    "status": "maintainer recovered script interpretation; underlying cache not published in this repository",
+    "data": {
+      "scope": "One part's direct damage stage, before downstream health propagation or destruction chains. Distance, radial exposure, global damage modifiers, and skill modifiers are separate inputs.",
+      "reference_conditions": {
+        "distance_falloff_multiplier": 1,
+        "affected_degree_or_exposure": 1,
+        "global_damage_multiplier": 1,
+        "other_skill_or_session_modifiers": 1
+      },
+      "supported_resistance_channels": [
+        "physical",
+        "fire",
+        "electric",
+        "melee",
+        "explosive"
+      ],
+      "thermal_damage_uses": "fire",
+      "groups": {
+        "Normal": {
+          "physical": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "electric": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "melee": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -1,
+              "damage_taken_multiplier": 2
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.6,
+              "damage_taken_multiplier": 1.6
+            }
+          }
+        },
+        "Armor": {
+          "physical": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4,
+            "weapon_armor_multiplier_applies": true,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": 1
+          },
+          "fire": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "electric": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "melee": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": 0.2,
+              "damage_taken_multiplier": 0.8
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.216,
+              "damage_taken_multiplier": 1.216
+            }
+          }
+        },
+        "Sturdy": {
+          "physical": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "electric": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "melee": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": 0.2,
+              "damage_taken_multiplier": 0.8
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.216,
+              "damage_taken_multiplier": 1.216
+            }
+          }
+        },
+        "WeakPoint": {
+          "physical": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": true,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "electric": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "melee": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -2,
+              "damage_taken_multiplier": 3
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.92,
+              "damage_taken_multiplier": 1.92
+            }
+          }
+        },
+        "Critical": {
+          "physical": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": true,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "electric": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "melee": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -2,
+              "damage_taken_multiplier": 3
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.92,
+              "damage_taken_multiplier": 1.92
+            }
+          }
+        },
+        "Fragile": {
+          "physical": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "electric": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "melee": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -1.4,
+              "damage_taken_multiplier": 2.4
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.728,
+              "damage_taken_multiplier": 1.728
+            }
+          }
+        }
+      },
+      "formulas": {
+        "basic_damage_taken_multiplier": "1 - resistance",
+        "physical_normal_sturdy_fragile": "physical_damage_per_projectile * (1 - physical_resistance)",
+        "physical_armor": "physical_damage_per_projectile * clamp((1 - physical_resistance) * weapon_arc_armor_damage_multiplier, 0, 1)",
+        "physical_weakpoint_and_critical": "physical_damage_per_projectile * (1 - physical_resistance) * weapon_arc_weakpoint_damage_multiplier",
+        "non_physical_damage": "input_damage_of_that_type * (1 - resistance_of_that_type)",
+        "explosive_flag_disabled": "explosive_damage_multiplier = (1 - physical_resistance) * 2",
+        "explosive_flag_enabled": "explosive_damage_multiplier = (1 - 0.4 * physical_resistance) * 1.6",
+        "distance_and_area": "Multiply the direct stage by the weapon distance factor and the attack's affected-degree/exposure factor. A spherical target routine already includes radial falloff in its affected degree; do not apply that radial curve twice.",
+        "sphere_radial_curve_input": "clamp(distance_cm / configured_radius_cm, 0, 1)",
+        "sphere_radial_curve_output": "clamp(radial_curve(normalized_distance), 0, 1)",
+        "sphere_radial_without_curve": "1 - clamp(distance_cm / configured_radius_cm, 0, 1)"
+      },
+      "explosive_feature_flag": {
+        "name": "constructable_explosive_damage_squish",
+        "active_state": null,
+        "reason": "The cache calls the runtime feature-flag service. Its active server/session value is not present in this offline dataset. Both numeric branches are included on every assigned part."
+      },
+      "unmapped_resistance_type_fallback": {
+        "resistance": 0,
+        "damage_taken_multiplier": 1,
+        "meaning": "GetResistanceForType returns this for a resistance-type enum outside the five supported channels. This does not assign a group to an unclassified mesh record."
+      },
+      "notes": [
+        "Resistance 0.6 means a baseline 0.4x damage factor; resistance -0.5 means 1.5x damage. Negative resistance is vulnerability.",
+        "Armor and Sturdy share baseline resistance but only Armor receives the physical weapon ARC-armour multiplier.",
+        "The firearm critical/headshot multiplier is not automatically applied to the ARC Critical resistance group. ARC weak/critical parts use the separate ARC weakpoint multiplier in this calculation.",
+        "Weapon ARC-armour and weakpoint multipliers are applied by the recovered physical damage branch, not to explosive/thermal/electric effect magnitudes by this branch.",
+        "Armor propagation multipliers describe another stage; the direct numbers here are not automatically frame-health damage or total damage-to-kill.",
+        "A part without a serialized resistance-group assignment retains null numeric values. Several such records are sockets, muzzle bones, or visual/proxy components; their group is not guessed from their name or health tags."
+      ],
+      "source": {
+        "path": "Script/PrecompiledScript.Cache",
+        "sha256": "120a31ba704fa8f9c634f8458d83f82fc2954fbe8b0a91d923a708584ebb59b8",
+        "functions": [
+          "ConstructableResistances::GetResistancesForGroup",
+          "FConstructablePartResistances.GetResistanceForType",
+          "ConstructableResistances::Internal::CalcExplosiveResistance",
+          "UPioneerDamageCalculation.ConsumeDamageWithPerPartResistance",
+          "UPioneerDamageCalculation.ExecuteDamageConstructables",
+          "TargetingUtils::CalculateAffectedDegreeUNormByDistance",
+          "CalculateDamage"
+        ]
+      }
+    },
+    "source": "Stats/ARC/Models/Fireball.blend#ARC_STATS_DATA.json"
+  },
+  "sources": {
+    "health": "Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+    "style": [
+      "Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json"
+    ],
+    "class": "Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json"
+  },
+  "gaps": [
+    "Exact collision hitboxes have not been recovered or matched. Rendered surfaces show model geometry.",
+    "Frame transfer and independent/shared pools remain unknown. A frame tag alone does not establish 1:1 damage transfer.",
+    "Break bonus damage is unknown in primary exports; observations are retained separately.",
+    "Cover/exposure relationships are visual overlaps, not established gameplay obstruction rules.",
+    "Dismemberment defaults reference unpublished assets; reported probabilities remain secondary.",
+    "Live explosive squish setting is unknown. Both reported formula branches are available."
+  ]
+}

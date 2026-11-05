@@ -1,0 +1,709 @@
+{
+  "sourceObject": "Hydra | Default Mesh",
+  "sourceRig": "Hydra | Default",
+  "sourceComponents": [
+    {
+      "object": "Hydra | Default Mesh",
+      "rig": "Hydra | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Kebab\\Gatling\\Art\\SK_KebabGatling_01_B.psk",
+      "vertices": 10737,
+      "faces": 7787
+    },
+    {
+      "object": "Hydra | Default | Base Mesh",
+      "rig": "Hydra | Default | Base",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Kebab\\Gatling\\Art\\SK_Kebab_01_Base.psk",
+      "vertices": 949,
+      "faces": 788
+    }
+  ],
+  "vertices": 11686,
+  "sourceFaces": 8575,
+  "bones": [
+    {
+      "id": "DummyFrame",
+      "parent": null,
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_01",
+      "parent": "DummyFrame",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "CenterAxis_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Turret_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01",
+      "parent": "Turret_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunTop_L_01",
+      "parent": "Turret_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunTop_L_01_Muzzle",
+      "parent": "GunTop_L_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunTop_R_01",
+      "parent": "Turret_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunTop_R_01_Muzzle",
+      "parent": "GunTop_R_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01",
+      "parent": "Turret_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Turret_01_Laser",
+      "parent": "Turret_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Turret_02",
+      "parent": "Frame_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02",
+      "parent": "Turret_02",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunMid_L_01",
+      "parent": "Turret_02",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunMid_L_01_Muzzle",
+      "parent": "GunMid_L_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunMid_R_01",
+      "parent": "Turret_02",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunMid_R_01_Muzzle",
+      "parent": "GunMid_R_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_02",
+      "parent": "Turret_02",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Turret_02_Laser",
+      "parent": "Turret_02",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Turret_03",
+      "parent": "Frame_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03",
+      "parent": "Turret_03",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunBot_L_01",
+      "parent": "Turret_03",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunBot_L_01_Muzzle",
+      "parent": "GunBot_L_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunBot_R_01",
+      "parent": "Turret_03",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "GunBot_R_01_Muzzle",
+      "parent": "GunBot_R_01",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_03",
+      "parent": "Turret_03",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Turret_03_Laser",
+      "parent": "Turret_03",
+      "sourceRig": "Hydra | Default",
+      "properties": {}
+    },
+    {
+      "id": "Main",
+      "parent": null,
+      "sourceRig": "Hydra | Default | Base",
+      "properties": {}
+    },
+    {
+      "id": "BaseCover_01",
+      "parent": "Main",
+      "sourceRig": "Hydra | Default | Base",
+      "properties": {}
+    },
+    {
+      "id": "BaseCover_02",
+      "parent": "Main",
+      "sourceRig": "Hydra | Default | Base",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off | Base",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off | Base Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets | Base",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets | Base Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP | Base",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP | Base Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type | Base",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type | Base Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage | Base",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage | Base Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hydra | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Armor_01",
+      "node": "Armor_01",
+      "sourceVertexGroup": "Armor_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 178,
+      "faces": 130,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_02",
+      "node": "Armor_02",
+      "sourceVertexGroup": "Armor_02",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 250,
+      "faces": 166,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_03",
+      "node": "Armor_03",
+      "sourceVertexGroup": "Armor_03",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 243,
+      "faces": 162,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "CenterAxis_01",
+      "node": "CenterAxis_01",
+      "sourceVertexGroup": "CenterAxis_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 58,
+      "faces": 52,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "DummyFrame",
+      "node": "DummyFrame",
+      "sourceVertexGroup": "DummyFrame",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 1301,
+      "faces": 958,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "GunBot_L_01",
+      "node": "GunBot_L_01",
+      "sourceVertexGroup": "GunBot_L_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 403,
+      "faces": 308,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "GunBot_R_01",
+      "node": "GunBot_R_01",
+      "sourceVertexGroup": "GunBot_R_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 403,
+      "faces": 308,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "GunMid_L_01",
+      "node": "GunMid_L_01",
+      "sourceVertexGroup": "GunMid_L_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 510,
+      "faces": 384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "GunMid_R_01",
+      "node": "GunMid_R_01",
+      "sourceVertexGroup": "GunMid_R_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 511,
+      "faces": 384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "GunTop_L_01",
+      "node": "GunTop_L_01",
+      "sourceVertexGroup": "GunTop_L_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 369,
+      "faces": 283,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "GunTop_R_01",
+      "node": "GunTop_R_01",
+      "sourceVertexGroup": "GunTop_R_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 369,
+      "faces": 283,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 1748,
+      "faces": 1399,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Turret_01",
+      "node": "Turret_01",
+      "sourceVertexGroup": "Turret_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 928,
+      "faces": 612,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Turret_02",
+      "node": "Turret_02",
+      "sourceVertexGroup": "Turret_02",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 928,
+      "faces": 612,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Turret_03",
+      "node": "Turret_03",
+      "sourceVertexGroup": "Turret_03",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 928,
+      "faces": 612,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_01",
+      "node": "Weakpoint_01",
+      "sourceVertexGroup": "Weakpoint_01",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 528,
+      "faces": 374,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_02",
+      "node": "Weakpoint_02",
+      "sourceVertexGroup": "Weakpoint_02",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 529,
+      "faces": 374,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weakpoint_03",
+      "node": "Weakpoint_03",
+      "sourceVertexGroup": "Weakpoint_03",
+      "sourceObject": "Hydra | Default Mesh",
+      "sourceRig": "Hydra | Default",
+      "vertices": 529,
+      "faces": 374,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "BaseCover_01",
+      "node": "BaseCover_01",
+      "sourceVertexGroup": "BaseCover_01",
+      "sourceObject": "Hydra | Default | Base Mesh",
+      "sourceRig": "Hydra | Default | Base",
+      "vertices": 73,
+      "faces": 64,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "BaseCover_02",
+      "node": "BaseCover_02",
+      "sourceVertexGroup": "BaseCover_02",
+      "sourceObject": "Hydra | Default | Base Mesh",
+      "sourceRig": "Hydra | Default | Base",
+      "vertices": 73,
+      "faces": 64,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Main",
+      "node": "Main",
+      "sourceVertexGroup": "Main",
+      "sourceObject": "Hydra | Default | Base Mesh",
+      "sourceRig": "Hydra | Default | Base",
+      "vertices": 803,
+      "faces": 660,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 8575,
+  "glbBytes": 1747004,
+  "glbSha256": "71118e0c2a480dddf84541506526987c716d883c5ebf3d01a0dc7472504f6d0b"
+}

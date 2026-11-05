@@ -1,0 +1,1225 @@
+[
+  {
+    "arc": "Bastion",
+    "meshes": [
+      {
+        "name": "Bastion | Default Mesh",
+        "parent": "Bastion | Default",
+        "vertices": 57007,
+        "faces": 63540,
+        "groups": [
+          "Body_01",
+          "HeadPivot",
+          "Head_01",
+          "Core",
+          "Head_01_Armor_01_L_01",
+          "Head_01_Armor_01_R_01",
+          "Head_01_Armor_02_L_01",
+          "Head_01_Armor_02_R_01",
+          "Insides_01_L_01",
+          "Insides_01_R_01",
+          "Insides_02",
+          "Weakpoint_02",
+          "Weapon_Pivot_01",
+          "Weapon_01_Armor_01_L_01",
+          "Weapon_01_Armor_01_R_01",
+          "Weapon_01_Barrel_01",
+          "UpperLeg_01_L_01",
+          "LowerLeg_01_L_01",
+          "LowerLeg_01_Armor_01_L_01",
+          "UpperLeg_01_Armor_01_L_01",
+          "Weakpoint_01_L_01",
+          "UpperLeg_01_L_02",
+          "LowerLeg_01_L_02",
+          "LowerLeg_01_Armor_01_L_02",
+          "UpperLeg_01_Armor_01_L_02",
+          "Weakpoint_01_L_02",
+          "UpperLeg_01_L_03",
+          "LowerLeg_01_L_03",
+          "LowerLeg_01_Armor_01_L_03",
+          "UpperLeg_01_Armor_01_L_03",
+          "Weakpoint_01_L_03",
+          "UpperLeg_01_R_01",
+          "LowerLeg_01_R_01",
+          "LowerLeg_01_Armor_01_R_01",
+          "UpperLeg_01_Armor_01_R_01",
+          "Weakpoint_01_R_01",
+          "UpperLeg_01_R_02",
+          "LowerLeg_01_R_02",
+          "LowerLeg_01_Armor_01_R_02",
+          "UpperLeg_01_Armor_01_R_02",
+          "Weakpoint_01_R_02",
+          "UpperLeg_01_R_03",
+          "LowerLeg_01_R_03",
+          "LowerLeg_01_Armor_01_R_03",
+          "UpperLeg_01_Armor_01_R_03",
+          "Weakpoint_01_R_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Chonk\\Art\\SK_Chonk_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Wasp",
+    "meshes": [
+      {
+        "name": "Wasp | Default Mesh",
+        "parent": "Wasp | Default",
+        "vertices": 14897,
+        "faces": 13211,
+        "groups": [
+          "Frame_01",
+          "Armor_Side_L_01",
+          "Armor_Side_R_01",
+          "Core_01",
+          "Head_01",
+          "Thruster_L_01",
+          "Thruster_L_02",
+          "Thruster_R_01",
+          "Thruster_R_02",
+          "Weapon_LightRifle_L_01",
+          "Weapon_LightRifle_R_01"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\LightDrone\\Wasp\\Art\\SK_LightDrone_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Snitch",
+    "meshes": [
+      {
+        "name": "Snitch | Default Mesh",
+        "parent": "Snitch | Default",
+        "vertices": 30976,
+        "faces": 28249,
+        "groups": [
+          "Frame_01",
+          "Head_01",
+          "LargeFlap_L_01",
+          "LargeFlap_L_02",
+          "LargeFlap_R_01",
+          "LargeFlap_R_02",
+          "SubFrame_01",
+          "SubFrame_02",
+          "SubFrame_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\SnitchBot\\Shared\\Art\\SK_ScoutDrone_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Leaper",
+    "meshes": [
+      {
+        "name": "Leaper | Default Mesh",
+        "parent": "Leaper | Default",
+        "vertices": 52037,
+        "faces": 49118,
+        "groups": [
+          "Body",
+          "Core",
+          "Armor_01_C_01",
+          "Armor_01_C_02",
+          "Armor_01_C_03",
+          "Armor_02",
+          "Jaw_01_L_01",
+          "Jaw_01_L_02",
+          "Jaw_01_R_01",
+          "Jaw_01_R_02",
+          "Cylinder_01_L_01",
+          "Cylinder_01_L_02",
+          "Cylinder_01_L_03",
+          "Cylinder_01_L_04",
+          "Cylinder_01_R_01",
+          "Cylinder_01_R_02",
+          "Cylinder_01_R_03",
+          "Cylinder_01_R_04",
+          "Thruster_01_C_01",
+          "Thruster_01_C_02",
+          "UpperLeg_L_01",
+          "Armor_07_L_01",
+          "Insides_01_L_01",
+          "LowerLeg_L_01",
+          "Armor_03_L_01",
+          "Armor_06_L_01",
+          "Armor_04_L_01",
+          "Armor_05_L_01",
+          "Insides_02_L_01",
+          "Insides_03_L_01",
+          "UpperLeg_L_02",
+          "Armor_07_L_02",
+          "Insides_01_L_02",
+          "LowerLeg_L_02",
+          "Armor_03_L_02",
+          "Armor_06_L_02",
+          "Armor_04_L_02",
+          "Armor_05_L_02",
+          "Insides_02_L_02",
+          "Insides_03_L_02",
+          "UpperLeg_R_01",
+          "Armor_07_R_01",
+          "Insides_01_R_01",
+          "LowerLeg_R_01",
+          "Armor_03_R_01",
+          "Armor_06_R_01",
+          "Armor_04_R_01",
+          "Armor_05_R_01",
+          "Insides_02_R_01",
+          "Insides_03_R_01",
+          "UpperLeg_R_02",
+          "Armor_07_R_02",
+          "Insides_01_R_02",
+          "LowerLeg_R_02",
+          "Armor_03_R_02",
+          "Armor_06_R_02",
+          "Armor_04_R_02",
+          "Armor_05_R_02",
+          "Insides_02_R_02",
+          "Insides_03_R_02"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Bullcrab\\Art\\SK_BullCrab_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Bombardier",
+    "meshes": [
+      {
+        "name": "Bombardier | Default Mesh",
+        "parent": "Bombardier | Default",
+        "vertices": 74327,
+        "faces": 74326,
+        "groups": [
+          "Body_01",
+          "HeadPivot",
+          "Head_01",
+          "Armor_01_L_01",
+          "Armor_01_R_01",
+          "Armor_02_L_01",
+          "Armor_02_R_01",
+          "Armor_03_L_01",
+          "Armor_03_R_01",
+          "Armor_04_L_01",
+          "Armor_04_R_01",
+          "Core_01",
+          "Insides_01",
+          "Insides_02_C_01",
+          "Weakpoint_02",
+          "Weapon_Pivot_01",
+          "Weapon_01_Barrel_01",
+          "UpperLeg_01_L_01",
+          "LowerLeg_01_L_01",
+          "LowerLeg_01_Armor_01_L_01",
+          "UpperLeg_01_Armor_01_L_01",
+          "Weakpoint_01_L_01",
+          "UpperLeg_01_L_02",
+          "LowerLeg_01_L_02",
+          "LowerLeg_01_Armor_01_L_02",
+          "UpperLeg_01_Armor_01_L_02",
+          "Weakpoint_01_L_02",
+          "UpperLeg_01_L_03",
+          "LowerLeg_01_L_03",
+          "LowerLeg_01_Armor_01_L_03",
+          "UpperLeg_01_Armor_01_L_03",
+          "Weakpoint_01_L_03",
+          "UpperLeg_01_R_01",
+          "LowerLeg_01_R_01",
+          "LowerLeg_01_Armor_01_R_01",
+          "UpperLeg_01_Armor_01_R_01",
+          "Weakpoint_01_R_01",
+          "UpperLeg_01_R_02",
+          "LowerLeg_01_R_02",
+          "LowerLeg_01_Armor_01_R_02",
+          "UpperLeg_01_Armor_01_R_02",
+          "Weakpoint_01_R_02",
+          "UpperLeg_01_R_03",
+          "LowerLeg_01_R_03",
+          "LowerLeg_01_Armor_01_R_03",
+          "UpperLeg_01_Armor_01_R_03",
+          "Weakpoint_01_R_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\ChonkMortar\\Art\\SK_ChonkMortar_01.pskx",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Bully",
+    "meshes": [
+      {
+        "name": "Bully | Default Mesh",
+        "parent": "Bully | Default",
+        "vertices": 46215,
+        "faces": 38862,
+        "groups": [
+          "Body_01",
+          "Armor_01_L",
+          "Armor_01_R",
+          "Armor_02_L",
+          "Armor_02_R",
+          "Armor_03_L",
+          "Armor_03_R",
+          "Armor_04",
+          "Armor_05",
+          "Armor_06_L",
+          "Armor_06_R",
+          "Inside_01_L",
+          "Inside_01_R",
+          "Inside_02_L",
+          "Inside_02_R",
+          "Inside_03",
+          "Inside_04",
+          "Neck_01",
+          "NeckPivot_01",
+          "HeadPivot",
+          "Head_01",
+          "Eye_01",
+          "Flap_01_C_01",
+          "Flap_01_C_02",
+          "Flap_02_L",
+          "Flap_02_R",
+          "Gun",
+          "HeadArmor_01_L",
+          "HeadArmor_01_R",
+          "RocketLauncher",
+          "RocketLauncherLock",
+          "WeakpointHead",
+          "UpperLeg_01_L",
+          "LowerLeg_01_L",
+          "FootCol_01_L",
+          "LowerLeg_01_Armor_01_L",
+          "UpperLeg_01_Armor_01_L",
+          "Weakpoint_01_L_01",
+          "UpperLeg_01_R",
+          "LowerLeg_01_R",
+          "FootCol_01_R",
+          "LowerLeg_01_Armor_01_R",
+          "UpperLeg_01_Armor_01_R",
+          "Weakpoint_01_R_01",
+          "UpperLeg_02_L",
+          "LowerLeg_02_L",
+          "FootCol_02_L",
+          "LowerLeg_02_Armor_01_L",
+          "UpperLeg_02_Armor_01_L",
+          "Weakpoint_01_L_02",
+          "UpperLeg_02_R",
+          "LowerLeg_02_R",
+          "FootCol_02_R",
+          "LowerLeg_02_Armor_01_R",
+          "UpperLeg_02_Armor_01_R",
+          "Weakpoint_01_R_02"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Tarragon\\Art\\SK_Tarragon_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Comet",
+    "meshes": [
+      {
+        "name": "Comet | Default Mesh",
+        "parent": "Comet | Default",
+        "vertices": 20762,
+        "faces": 18715,
+        "groups": [
+          "DummyParent_Root",
+          "DummyFrame",
+          "Frame_L",
+          "Armor_01_L",
+          "Armor_02_L",
+          "Armor_03_L",
+          "SideCylinder_L_01",
+          "SideCylinder_L_02",
+          "SideCylinder_L_03",
+          "SideCylinder_L_04",
+          "SideCylinder_L_05",
+          "SideCylinder_L_06",
+          "SubFrame_01_C",
+          "SubFrame_02_L",
+          "Frame_R",
+          "Armor_01_R",
+          "Armor_02_R",
+          "Armor_03_R",
+          "SideCylinder_R_01",
+          "SideCylinder_R_02",
+          "SideCylinder_R_03",
+          "SideCylinder_R_04",
+          "SideCylinder_R_05",
+          "SideCylinder_R_06",
+          "SubFrame_02_R",
+          "FrameCenterAxis",
+          "Arm_L",
+          "Arm_R",
+          "Core",
+          "Hull_01"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\RollBot\\Boom\\Art\\SK_Boom_01_B.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Fireball",
+    "meshes": [
+      {
+        "name": "Fireball | Default Mesh",
+        "parent": "Fireball | Default",
+        "vertices": 9409,
+        "faces": 8896,
+        "groups": [
+          "DummyParent_Root",
+          "Armor_01_A_01",
+          "Armor_01_A_02",
+          "Frame_01",
+          "FrameCenterAxis",
+          "Arm_L_01",
+          "Ear_01_A",
+          "Arm_R_01",
+          "Ear_01_B"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\FireBall\\Art\\SK\\SK_FireBall_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Firefly",
+    "meshes": [
+      {
+        "name": "Firefly | Default Mesh",
+        "parent": "Firefly | Default",
+        "vertices": 20428,
+        "faces": 17807,
+        "groups": [
+          "Frame",
+          "Head",
+          "ShieldLower_01",
+          "Hatch_L",
+          "Hatch_R",
+          "ShieldUpper_01",
+          "ShieldWing_L",
+          "ShieldWing_R",
+          "Thruster_L_01",
+          "ShieldThruster_L_01",
+          "Thruster_L_02",
+          "ShieldThruster_L_02",
+          "Thruster_R_01",
+          "ShieldThruster_R_01",
+          "Thruster_R_02",
+          "ShieldThruster_R_02",
+          "WeaponAttachment",
+          "Core",
+          "ShieldCore_01",
+          "Weapon"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\EliteDrone\\Flamethrower\\Art\\SK_EliteDrone_Flamethrower_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Hornet",
+    "meshes": [
+      {
+        "name": "Hornet | Default Mesh",
+        "parent": "Hornet | Default",
+        "vertices": 15564,
+        "faces": 13885,
+        "groups": [
+          "Frame_01",
+          "Core_01",
+          "Head_01",
+          "HornetShield_01",
+          "HornetShield_Lower_01",
+          "HornetHatch_L_01",
+          "HornetHatch_R_01",
+          "HornetWeaponAttachment",
+          "weapon_Hornet_01",
+          "Thruster_L_01",
+          "HornetThrusterShield_L_01",
+          "Thruster_L_02",
+          "Thruster_R_01",
+          "HornetThrusterShield_R_01",
+          "Thruster_R_02"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\EliteDrone\\Hornet\\Art\\SK_LightDroneElite_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Hydra",
+    "meshes": [
+      {
+        "name": "Hydra | Default Mesh",
+        "parent": "Hydra | Default",
+        "vertices": 10737,
+        "faces": 7787,
+        "groups": [
+          "DummyFrame",
+          "Frame_01",
+          "CenterAxis_01",
+          "Head_01",
+          "Turret_01",
+          "Armor_01",
+          "GunTop_L_01",
+          "GunTop_R_01",
+          "Weakpoint_01",
+          "Turret_02",
+          "Armor_02",
+          "GunMid_L_01",
+          "GunMid_R_01",
+          "Weakpoint_02",
+          "Turret_03",
+          "Armor_03",
+          "GunBot_L_01",
+          "GunBot_R_01",
+          "Weakpoint_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Kebab\\Gatling\\Art\\SK_KebabGatling_01_B.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      },
+      {
+        "name": "Hydra | Default | Base Mesh",
+        "parent": "Hydra | Default | Base",
+        "vertices": 949,
+        "faces": 788,
+        "groups": [
+          "Main",
+          "BaseCover_01",
+          "BaseCover_02"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Kebab\\Gatling\\Art\\SK_Kebab_01_Base.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Matriarch",
+    "meshes": [
+      {
+        "name": "Matriarch | Default Mesh",
+        "parent": "Matriarch | Default",
+        "vertices": 179986,
+        "faces": 181757,
+        "groups": [
+          "Body_01",
+          "Head_01",
+          "Core_01",
+          "Eye_01",
+          "Head_01_Armor_01_L_01",
+          "Head_01_Armor_01_R_01",
+          "Head_01_Armor_02_L_01",
+          "Head_01_Armor_02_R_01",
+          "Head_01_Armor_03_L_01",
+          "Head_01_Armor_03_R_01",
+          "Head_01_Armor_04_L_01",
+          "Head_01_Armor_04_R_01",
+          "Head_01_Armor_06_C_01",
+          "Head_01_Armor_07_L_01",
+          "Head_01_Armor_07_R_01",
+          "Head_01_Armor_08_L_01",
+          "Head_01_Armor_08_R_01",
+          "Head_01_Armor_10_L_01",
+          "Head_01_Armor_10_R_01",
+          "Head_01_Armor_L_09",
+          "Head_01_HatchFrame_C_01",
+          "Head_01_Insides_01_L_01",
+          "Head_01_Insides_01_R_01",
+          "Head_01_Insides_02_L_01",
+          "Head_01_Insides_02_R_01",
+          "Head_01_Insides_03_L_01",
+          "Head_01_Insides_03_R_01",
+          "Head_01_Insides_04_L_01",
+          "Head_01_Insides_04_R_01",
+          "Weapon_Launcher_01",
+          "UpperLeg_01_L_01",
+          "Hydraulics_UpperLeg_01_L_01",
+          "LowerLeg_01_L_01",
+          "Ankle_01_L_01",
+          "Foot_01_L_01",
+          "Hydraulics_Foot_01_L_01",
+          "Hydraulics_UpperLeg_02_L_01",
+          "LowerLeg_01_Armor_01_L_01",
+          "LowerLeg_01_Insides_01_L_01",
+          "LowerLeg_01_Weakpoint_01_L_01",
+          "UpperLeg_01_Armor_01_L_01",
+          "UpperLeg_01_L_02",
+          "Hydraulics_UpperLeg_01_L_02",
+          "LowerLeg_01_L_02",
+          "Ankle_01_L_02",
+          "Foot_01_L_02",
+          "Hydraulics_Foot_01_L_02",
+          "Hydraulics_UpperLeg_02_L_02",
+          "LowerLeg_01_Armor_01_L_02",
+          "LowerLeg_01_Insides_01_L_02",
+          "LowerLeg_01_Weakpoint_01_L_02",
+          "UpperLeg_01_Armor_01_L_02",
+          "UpperLeg_01_L_03",
+          "Hydraulics_UpperLeg_01_L_03",
+          "LowerLeg_01_L_03",
+          "Ankle_01_L_03",
+          "Foot_01_L_03",
+          "Hydraulics_Foot_01_L_03",
+          "Hydraulics_UpperLeg_02_L_03",
+          "LowerLeg_01_Armor_01_L_03",
+          "LowerLeg_01_Insides_01_L_03",
+          "LowerLeg_01_Weakpoint_01_L_03",
+          "UpperLeg_01_Armor_01_L_03",
+          "UpperLeg_01_R_01",
+          "Hydraulics_UpperLeg_01_R_01",
+          "LowerLeg_01_R_01",
+          "Ankle_01_R_01",
+          "Foot_01_R_01",
+          "Hydraulics_Foot_01_R_01",
+          "Hydraulics_UpperLeg_02_R_01",
+          "LowerLeg_01_Armor_01_R_01",
+          "LowerLeg_01_Insides_01_R_01",
+          "LowerLeg_01_Weakpoint_01_R_01",
+          "UpperLeg_01_Armor_01_R_01",
+          "UpperLeg_01_R_02",
+          "Hydraulics_UpperLeg_01_R_02",
+          "LowerLeg_01_R_02",
+          "Ankle_01_R_02",
+          "Foot_01_R_02",
+          "Hydraulics_Foot_01_R_02",
+          "Hydraulics_UpperLeg_02_R_02",
+          "LowerLeg_01_Armor_01_R_02",
+          "LowerLeg_01_Insides_01_R_02",
+          "LowerLeg_01_Weakpoint_01_R_02",
+          "UpperLeg_01_Armor_01_R_02",
+          "UpperLeg_01_R_03",
+          "Hydraulics_UpperLeg_01_R_03",
+          "LowerLeg_01_R_03",
+          "Ankle_01_R_03",
+          "Foot_01_R_03",
+          "Hydraulics_Foot_01_R_03",
+          "Hydraulics_UpperLeg_02_R_03",
+          "LowerLeg_01_Armor_01_R_03",
+          "LowerLeg_01_Insides_01_R_03",
+          "LowerLeg_01_Weakpoint_01_R_03",
+          "UpperLeg_01_Armor_01_R_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\MintType\\Spearmint\\Art\\SK_Spearmint_01.pskx",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Pop",
+    "meshes": [
+      {
+        "name": "Pop | Default Mesh",
+        "parent": "Pop | Default",
+        "vertices": 4270,
+        "faces": 4428,
+        "groups": [
+          "DummyParent_Root",
+          "Frame_01",
+          "FrameCenterAxis",
+          "Hull_01"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Pop\\Pop\\Art\\SK_Pop_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Queen",
+    "meshes": [
+      {
+        "name": "Queen | Default Mesh",
+        "parent": "Queen | Default",
+        "vertices": 175024,
+        "faces": 166289,
+        "groups": [
+          "Body_01",
+          "Head_01",
+          "Core_01",
+          "Head_01_Armor_01_L_01",
+          "Head_01_Armor_01_R_01",
+          "Head_01_Armor_02_L_01",
+          "Head_01_Armor_02_R_01",
+          "Head_01_Armor_03_L_01",
+          "Head_01_Armor_03_R_01",
+          "Head_01_Armor_04_L_01",
+          "Head_01_Armor_04_R_01",
+          "Head_01_Armor_05_L_01",
+          "Head_01_Armor_05_R_01",
+          "Head_01_Insides_01_L_01",
+          "Head_01_Insides_01_R_01",
+          "Head_01_Insides_02_L_01",
+          "Head_01_Insides_02_R_01",
+          "Weapon_Laser_01",
+          "Weapon_Laser_Armor_01",
+          "Weapon_Laser_Barrel_01",
+          "Weapon_Launcher_01",
+          "UpperLeg_01_L_01",
+          "Hydraulics_UpperLeg_01_L_01",
+          "LowerLeg_01_L_01",
+          "Ankle_01_L_01",
+          "Foot_01_L_01",
+          "Hydraulics_Foot_01_L_01",
+          "Hydraulics_UpperLeg_02_L_01",
+          "LowerLeg_01_Armor_01_L_01",
+          "LowerLeg_01_Insides_01_L_01",
+          "LowerLeg_01_Weakpoint_01_L_01",
+          "UpperLeg_01_Armor_01_L_01",
+          "UpperLeg_01_L_02",
+          "Hydraulics_UpperLeg_01_L_02",
+          "LowerLeg_01_L_02",
+          "Ankle_01_L_02",
+          "Foot_01_L_02",
+          "Hydraulics_Foot_01_L_02",
+          "Hydraulics_UpperLeg_02_L_02",
+          "LowerLeg_01_Armor_01_L_02",
+          "LowerLeg_01_Insides_01_L_02",
+          "LowerLeg_01_Weakpoint_01_L_02",
+          "UpperLeg_01_Armor_01_L_02",
+          "UpperLeg_01_L_03",
+          "Hydraulics_UpperLeg_01_L_03",
+          "LowerLeg_01_L_03",
+          "Ankle_01_L_03",
+          "Foot_01_L_03",
+          "Hydraulics_Foot_01_L_03",
+          "Hydraulics_UpperLeg_02_L_03",
+          "LowerLeg_01_Armor_01_L_03",
+          "LowerLeg_01_Insides_01_L_03",
+          "LowerLeg_01_Weakpoint_01_L_03",
+          "UpperLeg_01_Armor_01_L_03",
+          "UpperLeg_01_R_01",
+          "Hydraulics_UpperLeg_01_R_01",
+          "LowerLeg_01_R_01",
+          "Ankle_01_R_01",
+          "Foot_01_R_01",
+          "Hydraulics_Foot_01_R_01",
+          "Hydraulics_UpperLeg_02_R_01",
+          "LowerLeg_01_Armor_01_R_01",
+          "LowerLeg_01_Insides_01_R_01",
+          "LowerLeg_01_Weakpoint_01_R_01",
+          "UpperLeg_01_Armor_01_R_01",
+          "UpperLeg_01_R_02",
+          "Hydraulics_UpperLeg_01_R_02",
+          "LowerLeg_01_R_02",
+          "Ankle_01_R_02",
+          "Foot_01_R_02",
+          "Hydraulics_Foot_01_R_02",
+          "Hydraulics_UpperLeg_02_R_02",
+          "LowerLeg_01_Armor_01_R_02",
+          "LowerLeg_01_Insides_01_R_02",
+          "LowerLeg_01_Weakpoint_01_R_02",
+          "UpperLeg_01_Armor_01_R_02",
+          "UpperLeg_01_R_03",
+          "Hydraulics_UpperLeg_01_R_03",
+          "LowerLeg_01_R_03",
+          "Ankle_01_R_03",
+          "Foot_01_R_03",
+          "Hydraulics_Foot_01_R_03",
+          "Hydraulics_UpperLeg_02_R_03",
+          "LowerLeg_01_Armor_01_R_03",
+          "LowerLeg_01_Insides_01_R_03",
+          "LowerLeg_01_Weakpoint_01_R_03",
+          "UpperLeg_01_Armor_01_R_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\MintType\\Peppermint\\Art\\SK_Peppermint_01.pskx",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Reclaimer",
+    "meshes": [
+      {
+        "name": "Reclaimer | Default Mesh",
+        "parent": "Reclaimer | Default",
+        "vertices": 12780,
+        "faces": 12670,
+        "groups": [
+          "Main",
+          "Hatch_01",
+          "Thruster_C_01",
+          "Thruster_L_02",
+          "Thruster_R_02"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Courier\\Art\\SK_Courier_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Rocketeer",
+    "meshes": [
+      {
+        "name": "Rocketeer | Default Mesh",
+        "parent": "Rocketeer | Default",
+        "vertices": 31104,
+        "faces": 29416,
+        "groups": [
+          "Frame",
+          "Core_01",
+          "Eye_01",
+          "HeavyDrone_01_Missile_Armor_C_01",
+          "HeavyDrone_01_Missile_Hatch_L_01_A",
+          "HeavyDrone_01_Missile_Hatch_R_01_A",
+          "HeavyDrone_01_Missile_Armor_L_03",
+          "HeavyDrone_01_Missile_Flap_L_01",
+          "HeavyDrone_01_Missile_Armor_R_03",
+          "HeavyDrone_01_Missile_Flap_R_01",
+          "HeavyDrone_01_Missile_Flap_C_01",
+          "HeavyDrone_01_Missile_Weapon_Arm_C_01",
+          "HeavyDrone_01_Missile_Weapon_Body_01",
+          "HeavyDrone_01_Missile_Weapon_Arm_L_01_A",
+          "HeavyDrone_01_Missile_Weapon_Launcher_L_01",
+          "HeavyDrone_01_Missile_Weapon_Arm_R_01_A",
+          "HeavyDrone_01_Missile_Weapon_Launcher_R_01",
+          "Thruster_L_01",
+          "ThrusterArmor_01",
+          "ThrusterArmor_02",
+          "ThrusterArmor_03",
+          "ThrusterArmor_04",
+          "Thruster_L_02",
+          "ThrusterArmor_05",
+          "ThrusterArmor_06",
+          "ThrusterArmor_07",
+          "ThrusterArmor_08",
+          "Thruster_R_01",
+          "ThrusterArmor_09",
+          "ThrusterArmor_10",
+          "ThrusterArmor_11",
+          "ThrusterArmor_12",
+          "Thruster_R_02",
+          "ThrusterArmor_13",
+          "ThrusterArmor_14",
+          "ThrusterArmor_15",
+          "ThrusterArmor_16"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\HeavyDrone\\HeavyDroneMissile\\Art\\SK_HeavyDrone_Missile_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Sentinel",
+    "meshes": [
+      {
+        "name": "Sentinel | Default Mesh",
+        "parent": "Sentinel | Default",
+        "vertices": 17067,
+        "faces": 15630,
+        "groups": [
+          "Body",
+          "ArmPivot",
+          "Arm",
+          "HeadOrienter",
+          "Head",
+          "Barrel",
+          "Weakpoint"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Sniper\\Art\\SK_Sniper_01_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Shredder",
+    "meshes": [
+      {
+        "name": "Shredder | Default Mesh",
+        "parent": "Shredder | Default",
+        "vertices": 14571,
+        "faces": 13846,
+        "groups": [
+          "DummyParent_Root",
+          "Body_01",
+          "Armor_01_C",
+          "Armor_02_L",
+          "Armor_02_R",
+          "Hatch_01_C_01",
+          "HatchHydraulics_01_C_01",
+          "Hatch_01_L_01",
+          "HatchHydraulics_01_L_01",
+          "Hatch_01_R_01",
+          "HatchHydraulics_01_R_01",
+          "HatchHydraulics_02_C_01",
+          "HatchHydraulics_02_L_01",
+          "HatchHydraulics_02_R_01",
+          "Thruster_01_C_01",
+          "Thruster_02_C_01",
+          "Thruster_02_L_01",
+          "Thruster_02_R_01",
+          "Head_01",
+          "Antenna",
+          "Eye_01",
+          "Weapon_01"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Runner\\Shredder\\Art\\SK_Runner_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Skulker",
+    "meshes": [
+      {
+        "name": "Skulker | Default Mesh",
+        "parent": "Skulker | Default",
+        "vertices": 10035,
+        "faces": 7350,
+        "groups": [
+          "Frame",
+          "Arm_01",
+          "Arm_02",
+          "Arm_03",
+          "Barrel_01",
+          "Hatch_R_01",
+          "BodyArmor_L_01",
+          "BodyArmor_R_01",
+          "Head_01",
+          "LegUpper_L_01",
+          "LegLower_L_01",
+          "LegArmor_L_01",
+          "LegArmor_L_02",
+          "Thruster_L_01",
+          "Thruster_L_02",
+          "LegUpper_R_01",
+          "LegLower_R_01",
+          "LegArmor_R_01",
+          "LegArmor_R_02",
+          "Thruster_R_01",
+          "Thruster_R_02"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Meerkat\\Meerkat\\Art\\SK_Meerkat_02_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Spotter",
+    "meshes": [
+      {
+        "name": "Spotter | Default Mesh",
+        "parent": "Spotter | Default",
+        "vertices": 11096,
+        "faces": 10650,
+        "groups": [
+          "Frame_01",
+          "Head_01",
+          "Ring_C_01",
+          "ScannerRoot"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Pinger\\Art\\SK_Pinger_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Surveyor",
+    "meshes": [
+      {
+        "name": "Surveyor | Default Mesh",
+        "parent": "Surveyor | Default",
+        "vertices": 17625,
+        "faces": 16828,
+        "groups": [
+          "DummyParent_Root",
+          "Armor_01_L_01",
+          "Armor_01_L_02",
+          "Armor_01_L_03",
+          "Armor_01_R_01",
+          "Armor_01_R_02",
+          "Armor_01_R_03",
+          "Armor_02_L_01",
+          "Armor_02_L_02",
+          "Armor_02_L_03",
+          "Armor_02_R_01",
+          "Armor_02_R_02",
+          "Armor_02_R_03",
+          "Frame",
+          "CenterAxis",
+          "RifleHinge_L_01",
+          "RifleBody_L",
+          "RifleHinge_R_01",
+          "RifleBody_R",
+          "Core",
+          "Antenna_A",
+          "Antenna_B",
+          "Lid_01",
+          "Arm_A_01",
+          "Arm_B_01",
+          "Lid_02",
+          "Arm_A_02",
+          "Arm_B_02",
+          "Lid_03",
+          "Arm_A_03",
+          "Arm_B_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\RollBot\\Rollbot_Normal_Version\\Art\\SK_RollBot_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Tick",
+    "meshes": [
+      {
+        "name": "Tick | Default Mesh",
+        "parent": "Tick | Default",
+        "vertices": 5496,
+        "faces": 4126,
+        "groups": [
+          "Body_01",
+          "UpperLeg_L_01",
+          "MiddleLeg_L_01",
+          "LowerLeg_L_01",
+          "UpperLeg_L_02",
+          "MiddleLeg_L_02",
+          "LowerLeg_L_02",
+          "UpperLeg_L_03",
+          "MiddleLeg_L_03",
+          "LowerLeg_L_03",
+          "UpperLeg_R_01",
+          "MiddleLeg_R_01",
+          "LowerLeg_R_01",
+          "UpperLeg_R_02",
+          "MiddleLeg_R_02",
+          "LowerLeg_R_02",
+          "UpperLeg_R_03",
+          "MiddleLeg_R_03",
+          "LowerLeg_R_03"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Tick\\Shared\\Art\\SK_Tick_02_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Turbine",
+    "meshes": [
+      {
+        "name": "Turbine | Default Mesh",
+        "parent": "Turbine | Default",
+        "vertices": 80797,
+        "faces": 75810,
+        "groups": [
+          "Frame",
+          "CenterSpinner",
+          "Core_A",
+          "CoreArmor_A",
+          "Core_B",
+          "CoreArmor_B",
+          "Core_C",
+          "CoreArmor_C",
+          "Core_D",
+          "CoreArmor_D",
+          "Fan",
+          "Head",
+          "Hydraulic_LowerLeg_01_A",
+          "Hydraulic_LowerLeg_01_B",
+          "Hydraulic_LowerLeg_01_C",
+          "Hydraulic_LowerLeg_01_D",
+          "Piston",
+          "SubFrame_01_A",
+          "Armor_01_A",
+          "Armor_02_A",
+          "Armor_03_A",
+          "Duct_01_A",
+          "Flap_01_A",
+          "UpperLeg_01_A",
+          "Armor_04_A",
+          "Armor_05_A",
+          "Hydraulic_LowerLeg_02_A",
+          "LowerLeg_01_A",
+          "Armor_06_A",
+          "Foot_A",
+          "HydraulicsFoot_A",
+          "SubFrame_01_B",
+          "Armor_01_B",
+          "Armor_02_B",
+          "Armor_03_B",
+          "Duct_01_B",
+          "Flap_01_B",
+          "UpperLeg_01_B",
+          "Armor_04_B",
+          "Armor_05_B",
+          "Hydraulic_LowerLeg_02_B",
+          "LowerLeg_01_B",
+          "Armor_06_B",
+          "Foot_B",
+          "HydraulicsFoot_B",
+          "SubFrame_01_C",
+          "Armor_01_C",
+          "Armor_02_C",
+          "Armor_03_C",
+          "Duct_01_C",
+          "Flap_01_C",
+          "UpperLeg_01_C",
+          "Armor_04_C",
+          "Armor_05_C",
+          "Hydraulic_LowerLeg_02_C",
+          "LowerLeg_01_C",
+          "Armor_06_C",
+          "Foot_C",
+          "HydraulicsFoot_C",
+          "SubFrame_01_D",
+          "Armor_01_D",
+          "Armor_02_D",
+          "Armor_03_D",
+          "Duct_01_D",
+          "Flap_01_D",
+          "UpperLeg_01_D",
+          "Armor_04_D",
+          "Armor_05_D",
+          "Hydraulic_LowerLeg_02_D",
+          "LowerLeg_01_D",
+          "Armor_06_D",
+          "Foot_D",
+          "HydraulicsFoot_D",
+          "ThrusterBase",
+          "ThrusterPart_A",
+          "ThrusterPart_B",
+          "ThrusterPart_C",
+          "ThrusterShield"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Monolith\\Monolith\\Art\\SK_Monolith_01_A.pskx",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Turret",
+    "meshes": [
+      {
+        "name": "Turret | Default Mesh",
+        "parent": "Turret | Default",
+        "vertices": 6550,
+        "faces": 5660,
+        "groups": [
+          "Body_01",
+          "Head_01",
+          "Arm_01"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Turret\\TurretEnemy\\Art\\SK\\SK_Turret_01_Body_A.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  },
+  {
+    "arc": "Vaporizer",
+    "meshes": [
+      {
+        "name": "Vaporizer | Default Mesh",
+        "parent": "Vaporizer | Default",
+        "vertices": 52843,
+        "faces": 53089,
+        "groups": [
+          "Frame",
+          "ArmorHeavy_01_L",
+          "ArmorHeavy_01_R",
+          "ArmorHeavy_02_L",
+          "ArmorHeavy_02_R",
+          "ArmorHeavy_03_L",
+          "ArmorHeavy_03_R",
+          "ArmorHeavy_04_L",
+          "ArmorHeavy_04_R",
+          "ArmorHeavy_05",
+          "ArmorLight_01_L",
+          "ArmorLight_01_R",
+          "ArmorLight_02_L",
+          "ArmorLight_02_R",
+          "ArmorLight_03",
+          "Core",
+          "Eye",
+          "Flap_01_L",
+          "Flap_01_R",
+          "Flap_02_L",
+          "Flap_02_R",
+          "Flap_03_L",
+          "Flap_03_R",
+          "Hatch",
+          "ThrusterRoot_L_01",
+          "ThrusterPart_L_01",
+          "ThrusterArmor_L_01",
+          "ThrusterPart_L_02",
+          "ThrusterArmor_L_02",
+          "ThrusterRoot_L_02",
+          "ThrusterPart_L_03",
+          "ThrusterArmor_L_03",
+          "ThrusterPart_L_04",
+          "ThrusterArmor_L_04",
+          "ThrusterRoot_R_01",
+          "ThrusterPart_R_01",
+          "ThrusterArmor_R_01",
+          "ThrusterPart_R_02",
+          "ThrusterArmor_R_02",
+          "ThrusterRoot_R_02",
+          "ThrusterPart_R_03",
+          "ThrusterArmor_R_03",
+          "ThrusterPart_R_04",
+          "ThrusterArmor_R_04",
+          "Weapon",
+          "WeaponBarrel",
+          "WeaponHatch"
+        ],
+        "properties": {
+          "arc_source_mesh": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\HeavyDrone\\HeavyDroneLaser\\Art\\SK_HeavyDrone_Laser_01.psk",
+          "arc_psk_importer": "bundled Darklight 9.1.2"
+        }
+      }
+    ]
+  }
+]

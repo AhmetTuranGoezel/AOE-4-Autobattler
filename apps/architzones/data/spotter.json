@@ -1,0 +1,2191 @@
+{
+  "schemaVersion": 1,
+  "id": "spotter",
+  "name": "Spotter",
+  "frameHp": 80.0,
+  "model": "assets/models/spotter.glb",
+  "mapping": "assets/models/spotter.mapping.json",
+  "version": {
+    "commit": "21d92d55cba888658b4751547029cc4947f60733",
+    "stats": "2.4.0 Steam / CL1438640 (archive label)",
+    "model": "Unpack_2.2.0",
+    "modelSha256": "c883557ee20903030913a6f3061f483a1c4da55a328e4dda310b51e612bae241",
+    "embeddedInspector": "Unpack_2.2.0",
+    "caveat": "Inspection model and current stats are different snapshots; identifiers and primary assignments are audited independently."
+  },
+  "parts": [
+    {
+      "id": "Frame_01",
+      "name": "Main frame",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Frame_01",
+        "node": "Frame_01",
+        "sourceVertexGroup": "Frame_01",
+        "sourceObject": "Spotter | Default Mesh",
+        "sourceRig": "Spotter | Default",
+        "vertices": 3615,
+        "faces": 3391,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": null,
+      "proxyDefinition": null,
+      "partHp": 80.0,
+      "hpRules": [
+        {
+          "index": 0,
+          "hp": 80.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Frame"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_Balancing_C_Pinger.json",
+            "property": "Properties.AttributeData[0].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.Group.Scavenge",
+        "Part.Decorator.Group.Simulated",
+        "Part.Decorator.Group.Vital",
+        "Part.Decorator.ID.Frame",
+        "Part.Decorator.ID.Spawner",
+        "Part.Decorator.ID.Weapon"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Frame_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Frame_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "frame",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Head_01",
+      "name": "Head structure",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Head_01",
+        "node": "Head_01",
+        "sourceVertexGroup": "Head_01",
+        "sourceObject": "Spotter | Default Mesh",
+        "sourceRig": "Spotter | Default",
+        "vertices": 2531,
+        "faces": 2725,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 120.0,
+      "hpRules": [
+        {
+          "index": 2,
+          "hp": 120.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Head"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_Balancing_C_Pinger.json",
+            "property": "Properties.AttributeData[2].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Critical",
+      "tags": [
+        "Part.Decorator.Group.Critical",
+        "Part.Decorator.Group.Weakpoint",
+        "Part.Decorator.ID.Head",
+        "Part.Decorator.ResistanceGroup.Critical"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Head_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Head_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Laser",
+      "name": "Laser",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Head_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Laser]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Ring_C_01",
+      "name": "Ring center 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Ring_C_01",
+        "node": "Ring_C_01",
+        "sourceVertexGroup": "Ring_C_01",
+        "sourceObject": "Spotter | Default Mesh",
+        "sourceRig": "Spotter | Default",
+        "vertices": 4926,
+        "faces": 4522,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 120.0,
+      "hpRules": [
+        {
+          "index": 3,
+          "hp": 120.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.HealthGroup.Base"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": " ANY( Part.Decorator.HealthGroup.Base )"
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_Balancing_C_Pinger.json",
+            "property": "Properties.AttributeData[3].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.HealthGroup.Base"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Ring_C_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Ring_C_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [
+        "Part.Decorator.HealthGroup.Base"
+      ],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "ScannerRoot",
+      "name": "Scanner root",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "ScannerRoot",
+        "node": "ScannerRoot",
+        "sourceVertexGroup": "ScannerRoot",
+        "sourceObject": "Spotter | Default Mesh",
+        "sourceRig": "Spotter | Default",
+        "vertices": 24,
+        "faces": 12,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 180.0,
+      "hpRules": [
+        {
+          "index": 1,
+          "hp": 180.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Radar"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_Balancing_C_Pinger.json",
+            "property": "Properties.AttributeData[1].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.Group.Indestructible",
+        "Part.Decorator.ID.Radar"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=ScannerRoot]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=ScannerRoot]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_L_01",
+      "name": "Thruster left 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_L_02",
+      "name": "Thruster left 2",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_L_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_L_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_R_01",
+      "name": "Thruster right 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_R_02",
+      "name": "Thruster right 2",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_R_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_R_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_Virtual_L_01",
+      "name": "Thruster Virtual left 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_Virtual_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_Virtual_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_Virtual_L_02",
+      "name": "Thruster Virtual left 2",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_Virtual_L_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_Virtual_L_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_Virtual_R_01",
+      "name": "Thruster Virtual right 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_Virtual_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_Virtual_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_Virtual_R_02",
+      "name": "Thruster Virtual right 2",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_Virtual_R_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+        "property": "CSSC_Pinger.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_Virtual_R_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable."
+      ],
+      "evidence": "extracted"
+    }
+  ],
+  "coverage": {
+    "arc": "Spotter",
+    "gameParts": 13,
+    "records": 13,
+    "partsWithGeometry": 4,
+    "nonvisualRecords": [
+      "Laser",
+      "Thruster_L_01",
+      "Thruster_L_02",
+      "Thruster_R_01",
+      "Thruster_R_02",
+      "Thruster_Virtual_L_01",
+      "Thruster_Virtual_L_02",
+      "Thruster_Virtual_R_01",
+      "Thruster_Virtual_R_02"
+    ],
+    "unmappedGameParts": [],
+    "unmappedSurfaces": [],
+    "sourceFaces": 10650,
+    "exportFaces": 10650,
+    "partHpKnown": 4,
+    "resistanceKnown": 12,
+    "conflicts": [],
+    "inspectorDiscrepancies": [],
+    "warnings": [
+      {
+        "source_path": "Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+      }
+    ],
+    "modelOnlyReferences": [],
+    "sharedFrameVisuals": [],
+    "inspectorRenderedWithoutGeometry": [],
+    "excludedObjects": [
+      {
+        "name": "Camera | 01 Original Materials",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 02 Part Type",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 03 Part Health",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 04 Break-off Probability",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 05 Scavenge Interaction",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 06 Damage Targets",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Break Off",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Break Off Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Break Off | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Damage Targets",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Damage Targets Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Damage Targets | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | HP",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | HP Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | HP | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Part Type",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Part Type Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Part Type | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Salvage",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Salvage Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Spotter | Salvage | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      }
+    ],
+    "glbBytes": 1524616,
+    "modelSnapshot": "Unpack_2.2.0",
+    "geometryCoverageComplete": true
+  },
+  "healthRules": [
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Frame",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Frame"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 80.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Radar",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Radar"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 180.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Head",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Head"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 120.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.HealthGroup.Base",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.HealthGroup.Base"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ANY( Part.Decorator.HealthGroup.Base )"
+      },
+      "Health": 120.0
+    }
+  ],
+  "healthGroups": [],
+  "components": [
+    {
+      "type": "AITargetComponent",
+      "name": "AITarget_GEN_VARIABLE",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "AITarget_GEN_VARIABLE.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ArticulatedTargetingService",
+      "name": "ArticulatedTargetingService_GEN_VARIABLE",
+      "properties": {
+        "ArticulatedTargetingDefinitions": [
+          {
+            "ShouldBeActiveInStates": [
+              "EAIAlertness::Idle",
+              "EAIAlertness::Alert",
+              "EAIAlertness::InCombat"
+            ],
+            "PartToGetTargetFrom": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Frame"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ANY( Part.Decorator.ID.Frame )"
+            },
+            "PartsToMove": [
+              {
+                "EvaluationMode": 255,
+                "ObjectQuery": {
+                  "TokenStreamVersion": 0,
+                  "TagDictionary": [
+                    {
+                      "TagName": "Part.Decorator.ID.Radar"
+                    }
+                  ],
+                  "QueryTokenStream": [
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  "UserDescription": "",
+                  "AutoDescription": " ANY( Part.Decorator.ID.Radar )"
+                },
+                "Weight": 1.0,
+                "AimWeightCurveName": "None",
+                "bLayerOnAnimatedPose": false,
+                "MaxDegreesPerSecond": -1.0,
+                "AimingSupressionTag": {
+                  "TagName": "None"
+                },
+                "AimingSupressionTags": [],
+                "TransformEvaluationMode": "EArticulatedTransformEvaluationMode::Default",
+                "AxisDrivenTransformAxis": "EArticulatedAxisDrivenTransformAxis::pitch",
+                "AxisDrivenTransformCurve": null,
+                "bUseRawTargetOrientation": false
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "ArticulatedTargetingService_GEN_VARIABLE.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableAimAssistTargetComponent",
+      "name": "AimAssistTarget",
+      "properties": {
+        "SetupData": [
+          {
+            "ObjectName": "ConstructablePartAASetupDataAsset'DA_AimAssistPartSetup_Frame'",
+            "ObjectPath": "/Game/Pioneer/Enemies/Shared/AimAssist/DA_AimAssistPartSetup_Frame.0"
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "AimAssistTarget.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableCollisionService",
+      "name": "CollisionService",
+      "properties": {
+        "CollisionTypeThresholds": [
+          {
+            "Key": "EConstructableCollisionType::VerySmall",
+            "Value": 50.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Small",
+            "Value": 200.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Medium",
+            "Value": 500.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Heavy",
+            "Value": 1000.0
+          },
+          {
+            "Key": "EConstructableCollisionType::VeryHeavy",
+            "Value": 2000.0
+          }
+        ],
+        "CollisionEffects": [
+          {
+            "Key": "EConstructableCollisionType::Small",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_Small_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_Small.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_Small_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_Small.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Medium",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_Medium_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_Medium.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_Medium_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_Medium.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::VerySmall",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_VerySmall_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_VerySmall.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_VerySmall_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_VerySmall.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Heavy",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_Heavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_Heavy.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_Heavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_Heavy.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::VeryHeavy",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_VeryHeavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_VeryHeavy.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_VeryHeavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_VeryHeavy.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "CollisionService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableTargetingServiceComponent",
+      "name": "TargetingService",
+      "properties": {
+        "DefaultPartTargetingConfig": {
+          "ProjectileSpeedCmPerSec": 1000000.0,
+          "PartDestroyedCountToRotationSpeedMultiplierCurve": {
+            "EditorCurveData": {}
+          }
+        }
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "TargetingService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "HealthGroupService",
+      "name": "HealthGroupService",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "HealthGroupService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "HealthService",
+      "name": "HealthService",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "HealthService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableCapabilityService",
+      "name": "CapabilityService",
+      "properties": {
+        "CapabilityDefinitions": [
+          {
+            "Groups": [
+              "Part.Capability.Turret.Tracking"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Radar"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ANY( Part.Decorator.ID.Radar )"
+            },
+            "GrantedAbilityType": null,
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_SnitchPingerShared_Scanner_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Shared/Capabilities/SnitchScanner/CSM_SnitchPingerShared_Scanner.93"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Tracking",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::AlwaysSwitchToMostRelevantIdentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.CallReinforcement.AlertNearby"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Head"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ANY( Part.Decorator.ID.Head )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_PingerAlert_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Pinger/Capabilities/GA_PingerAlert.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_Ping_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Pinger/Capabilities/CSM_Ping.7"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": true,
+            "OptionalName": "Alert Nearby",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::AlwaysSwitchToMostRelevantIdentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.Explode"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Frame"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ANY( Part.Decorator.ID.Frame )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_Shared_SelfDestruct_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Shared/Capabilities/SelfDestruct/GA_Shared_SelfDestruct.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'SM_BasicCapability_C'",
+              "ObjectPath": "/Game/Pioneer/Core/Abilities/RobotAbilities/StateMachines/SM_BasicCapability.277"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Explode",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          }
+        ],
+        "CapabilityGroupDefinitions": [
+          {
+            "Group": {
+              "TagName": "Part.Capability.Turret.Tracking"
+            },
+            "bIsAutonomous": true,
+            "bAlwaysActive": true,
+            "ScoreToStart": 1.0,
+            "ScoreToCancel": -1.0,
+            "ActiveDuringState": 4
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+        "property": "CapabilityService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    }
+  ],
+  "damageModel": {
+    "status": "maintainer recovered script interpretation; underlying cache not published in this repository",
+    "data": {
+      "scope": "One part's direct damage stage, before downstream health propagation or destruction chains. Distance, radial exposure, global damage modifiers, and skill modifiers are separate inputs.",
+      "reference_conditions": {
+        "distance_falloff_multiplier": 1,
+        "affected_degree_or_exposure": 1,
+        "global_damage_multiplier": 1,
+        "other_skill_or_session_modifiers": 1
+      },
+      "supported_resistance_channels": [
+        "physical",
+        "fire",
+        "electric",
+        "melee",
+        "explosive"
+      ],
+      "thermal_damage_uses": "fire",
+      "groups": {
+        "Normal": {
+          "physical": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "electric": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "melee": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -1,
+              "damage_taken_multiplier": 2
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.6,
+              "damage_taken_multiplier": 1.6
+            }
+          }
+        },
+        "Armor": {
+          "physical": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4,
+            "weapon_armor_multiplier_applies": true,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": 1
+          },
+          "fire": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "electric": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "melee": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": 0.2,
+              "damage_taken_multiplier": 0.8
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.216,
+              "damage_taken_multiplier": 1.216
+            }
+          }
+        },
+        "Sturdy": {
+          "physical": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "electric": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "melee": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": 0.2,
+              "damage_taken_multiplier": 0.8
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.216,
+              "damage_taken_multiplier": 1.216
+            }
+          }
+        },
+        "WeakPoint": {
+          "physical": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": true,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "electric": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "melee": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -2,
+              "damage_taken_multiplier": 3
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.92,
+              "damage_taken_multiplier": 1.92
+            }
+          }
+        },
+        "Critical": {
+          "physical": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": true,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "electric": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "melee": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -2,
+              "damage_taken_multiplier": 3
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.92,
+              "damage_taken_multiplier": 1.92
+            }
+          }
+        },
+        "Fragile": {
+          "physical": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "electric": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "melee": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -1.4,
+              "damage_taken_multiplier": 2.4
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.728,
+              "damage_taken_multiplier": 1.728
+            }
+          }
+        }
+      },
+      "formulas": {
+        "basic_damage_taken_multiplier": "1 - resistance",
+        "physical_normal_sturdy_fragile": "physical_damage_per_projectile * (1 - physical_resistance)",
+        "physical_armor": "physical_damage_per_projectile * clamp((1 - physical_resistance) * weapon_arc_armor_damage_multiplier, 0, 1)",
+        "physical_weakpoint_and_critical": "physical_damage_per_projectile * (1 - physical_resistance) * weapon_arc_weakpoint_damage_multiplier",
+        "non_physical_damage": "input_damage_of_that_type * (1 - resistance_of_that_type)",
+        "explosive_flag_disabled": "explosive_damage_multiplier = (1 - physical_resistance) * 2",
+        "explosive_flag_enabled": "explosive_damage_multiplier = (1 - 0.4 * physical_resistance) * 1.6",
+        "distance_and_area": "Multiply the direct stage by the weapon distance factor and the attack's affected-degree/exposure factor. A spherical target routine already includes radial falloff in its affected degree; do not apply that radial curve twice.",
+        "sphere_radial_curve_input": "clamp(distance_cm / configured_radius_cm, 0, 1)",
+        "sphere_radial_curve_output": "clamp(radial_curve(normalized_distance), 0, 1)",
+        "sphere_radial_without_curve": "1 - clamp(distance_cm / configured_radius_cm, 0, 1)"
+      },
+      "explosive_feature_flag": {
+        "name": "constructable_explosive_damage_squish",
+        "active_state": null,
+        "reason": "The cache calls the runtime feature-flag service. Its active server/session value is not present in this offline dataset. Both numeric branches are included on every assigned part."
+      },
+      "unmapped_resistance_type_fallback": {
+        "resistance": 0,
+        "damage_taken_multiplier": 1,
+        "meaning": "GetResistanceForType returns this for a resistance-type enum outside the five supported channels. This does not assign a group to an unclassified mesh record."
+      },
+      "notes": [
+        "Resistance 0.6 means a baseline 0.4x damage factor; resistance -0.5 means 1.5x damage. Negative resistance is vulnerability.",
+        "Armor and Sturdy share baseline resistance but only Armor receives the physical weapon ARC-armour multiplier.",
+        "The firearm critical/headshot multiplier is not automatically applied to the ARC Critical resistance group. ARC weak/critical parts use the separate ARC weakpoint multiplier in this calculation.",
+        "Weapon ARC-armour and weakpoint multipliers are applied by the recovered physical damage branch, not to explosive/thermal/electric effect magnitudes by this branch.",
+        "Armor propagation multipliers describe another stage; the direct numbers here are not automatically frame-health damage or total damage-to-kill.",
+        "A part without a serialized resistance-group assignment retains null numeric values. Several such records are sockets, muzzle bones, or visual/proxy components; their group is not guessed from their name or health tags."
+      ],
+      "source": {
+        "path": "Script/PrecompiledScript.Cache",
+        "sha256": "120a31ba704fa8f9c634f8458d83f82fc2954fbe8b0a91d923a708584ebb59b8",
+        "functions": [
+          "ConstructableResistances::GetResistancesForGroup",
+          "FConstructablePartResistances.GetResistanceForType",
+          "ConstructableResistances::Internal::CalcExplosiveResistance",
+          "UPioneerDamageCalculation.ConsumeDamageWithPerPartResistance",
+          "UPioneerDamageCalculation.ExecuteDamageConstructables",
+          "TargetingUtils::CalculateAffectedDegreeUNormByDistance",
+          "CalculateDamage"
+        ]
+      }
+    },
+    "source": "Stats/ARC/Models/Spotter.blend#ARC_STATS_DATA.json"
+  },
+  "sources": {
+    "health": "Content/Pioneer/Enemies/Pinger/DataAssets/DA_Balancing_C_Pinger.json",
+    "style": [
+      "Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json"
+    ],
+    "class": "Content/Pioneer/Enemies/Pinger/C_Pinger.json"
+  },
+  "gaps": [
+    "Exact collision hitboxes have not been recovered or matched. Rendered surfaces show model geometry.",
+    "Frame transfer and independent/shared pools remain unknown. A frame tag alone does not establish 1:1 damage transfer.",
+    "Break bonus damage is unknown in primary exports; observations are retained separately.",
+    "Cover/exposure relationships are visual overlaps, not established gameplay obstruction rules.",
+    "Dismemberment defaults reference unpublished assets; reported probabilities remain secondary.",
+    "Live explosive squish setting is unknown. Both reported formula branches are available."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "arc": "Tick",
+  "gameParts": 2,
+  "records": 47,
+  "partsWithGeometry": 19,
+  "nonvisualRecords": [
+    "Clavicle_L_01",
+    "Clavicle_L_02",
+    "Clavicle_L_03",
+    "Clavicle_R_01",
+    "Clavicle_R_02",
+    "Clavicle_R_03",
+    "Foot_L_01",
+    "Foot_L_02",
+    "Foot_L_03",
+    "Foot_R_01",
+    "Foot_R_02",
+    "Foot_R_03",
+    "Frame",
+    "GroundAlignment",
+    "IK_L_01",
+    "IK_L_02",
+    "IK_L_03",
+    "IK_R_01",
+    "IK_R_02",
+    "IK_R_03",
+    "PV_L_01",
+    "PV_L_02",
+    "PV_L_03",
+    "PV_R_01",
+    "PV_R_02",
+    "PV_R_03",
+    "PerceptionEye",
+    "Root"
+  ],
+  "unmappedGameParts": [],
+  "unmappedSurfaces": [],
+  "sourceFaces": 4126,
+  "exportFaces": 4126,
+  "partHpKnown": 1,
+  "resistanceKnown": 0,
+  "conflicts": [],
+  "inspectorDiscrepancies": [],
+  "warnings": [
+    {
+      "source_path": "Content/Pioneer/Enemies/Tick/C_TickBot.json",
+      "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+    }
+  ],
+  "modelOnlyReferences": [],
+  "sharedFrameVisuals": [
+    "Body_01",
+    "LowerLeg_L_01",
+    "LowerLeg_L_02",
+    "LowerLeg_L_03",
+    "LowerLeg_R_01",
+    "LowerLeg_R_02",
+    "LowerLeg_R_03",
+    "MiddleLeg_L_01",
+    "MiddleLeg_L_02",
+    "MiddleLeg_L_03",
+    "MiddleLeg_R_01",
+    "MiddleLeg_R_02",
+    "MiddleLeg_R_03",
+    "UpperLeg_L_01",
+    "UpperLeg_L_02",
+    "UpperLeg_L_03",
+    "UpperLeg_R_01",
+    "UpperLeg_R_02",
+    "UpperLeg_R_03"
+  ],
+  "inspectorRenderedWithoutGeometry": [],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Tick | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "glbBytes": 602276,
+  "modelSnapshot": "Unpack_2.2.0",
+  "geometryCoverageComplete": true
+}

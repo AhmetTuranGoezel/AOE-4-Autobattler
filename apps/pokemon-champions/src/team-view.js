@@ -9,8 +9,9 @@ import { itemSelect, itemSpeed, itemLabel } from "./item-model.js";
 import { SET_STATS, NATURES, natureMultiplier } from "./set-model.js";
 import { statValues } from "./stat-lab.js";
 import {
-  buildDefensiveProfile, buildOffensiveProfile, rankTypingRecommendations,
+  buildDefensiveProfile, buildOffensiveProfile,
 } from "./team-analysis.js";
+import { renderBuildRecommendations } from "./recommendation-view.js";
 
 export const TEAM_MAX = 6;
 const ROLE_LABELS = { physical: "Physical", special: "Special", mixed: "Mixed", defensive: "Defensive" };
@@ -32,47 +33,8 @@ const STAT_LABELS = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", 
 // in the analysis panels, not folded into an unexplained permanent stat number.
 export const teamBuildStats = (mon, spread = null, nature = null) => statValues(mon, spread, nature);
 
-function renderRecommendationList(items) {
-  if (!items.length) return `<p class="muted fit-empty">No available typings remain outside this roster.</p>`;
-  return `<ol class="fit-list">${items.map((item, index) => {
-    const { mon, bench } = item.representative;
-    const alternatives = item.matches.filter((match) => match.mon.slug !== mon.slug);
-    const scoreText = item.score > 0
-      ? `+${Number(item.score.toFixed(1))} pts`
-      : item.score === 0 ? "neutral" : `${Number(item.score.toFixed(1))} pts`;
-    return `<li class="fit-item">
-      <div class="fit-heading">
-        <span class="fit-rank">${index + 1}</span>
-        <span class="types fit-types">${item.types.map(typePill).join("")}</span>
-        <span class="fit-score ${item.score > 0 ? "positive" : item.score < 0 ? "negative" : ""}"
-          title="Relative team-fit improvement, not a Pokemon viability score">${scoreText}</span>
-      </div>
-      <div class="fit-rep">
-        <button class="fit-rep-main" data-open="${mon.slug}" title="Open ${nameOf(mon)} details">
-          <img src="${mon.sprite || mon.artwork || ""}" alt="">
-          <span><strong>${nameOf(mon)}</strong><small>${item.roleLabel} · ${item.moveSource}</small></span>
-        </button>
-        <span class="fit-ability" title="Ability assumed by this recommendation">${item.abilityName}</span>
-        ${bench ? '<span class="fit-bench">already on your bench</span>' : ""}
-      </div>
-      ${item.toolkit.length ? `<div class="fit-toolkit">${item.toolkit.slice(0, 4).map((tool) =>
-        `<span class="fit-tool" title="From ${tool.source}">${tool.label}</span>`).join("")}</div>` : ""}
-      <ul class="fit-reasons">${item.reasons.map((reason) => `<li>${reason}</li>`).join("")}</ul>
-      ${item.warnings.length ? `<ul class="fit-warnings">${item.warnings.map((warning) => `<li>${warning}</li>`).join("")}</ul>` : ""}
-      ${alternatives.length ? `<details class="fit-matches">
-        <summary>${alternatives.length} other Pokemon with this typing</summary>
-        <div class="fit-mon-list">${alternatives.map(({ mon: alternative, bench: alternativeBench }) =>
-          `<button data-open="${alternative.slug}" title="Open ${nameOf(alternative)} details">
-            <img src="${alternative.sprite || alternative.artwork || ""}" alt="">${nameOf(alternative)}
-            ${alternativeBench ? '<span class="fit-bench">on your bench</span>' : ""}
-          </button>`).join("")}</div>
-      </details>` : ""}
-    </li>`;
-  }).join("")}</ol>`;
-}
-
 export function renderTeamView(container, {
-  data, team, savedTeams = [], notice = "", share = null, analysisScope = "full", teamContext = {},
+  data, team, savedTeams = [], notice = "", share = null, analysisScope = "full", teamContext = {}, recommendationResult = null, recommendationUI = {},
 }) {
   const chart = data.typeChart;
   const bySlug = new Map(data.pokemon.map((m) => [m.slug, m]));
@@ -332,30 +294,7 @@ export function renderTeamView(container, {
   const roleChips = Object.entries(ROLE_LABELS).map(([k, l]) =>
     `<span class="role-tally"><b>${count(k)}</b> ${l}</span>`).join("");
 
-  const recommendations = rankTypingRecommendations({
-    data,
-    activeTeam: analysisTeam,
-    fullTeam: confirmedTeam,
-    limit: 5,
-  });
-  const recommendationPanel = `<section class="team-card team-recommendations">
-    <div class="fit-head">
-      <div><h3>Best complete additions</h3>
-        <p>Actual Pokemon are tested with legal abilities, likely moves, useful team roles, bulk, and the new shared weaknesses they create. Typings stay grouped for easier comparison.</p></div>
-      <span class="fit-pool">${recommendations.candidatePokemonCount} Pokemon · ${recommendations.candidateCount} typings</span>
-    </div>
-    <div class="fit-grid">
-      <div class="fit-column">
-        <h4>Defensive Fit <small>ability-aware switch safety, with useful pressure or support still required</small></h4>
-        ${renderRecommendationList(recommendations.defensive)}
-      </div>
-      <div class="fit-column">
-        <h4>Role &amp; Pressure Fit <small>damage, support, status, and setup without opening an easy shared weakness</small></h4>
-        ${recommendations.hasDamagingMoves ? "" : '<p class="fit-note">No damaging moves are selected yet. Candidate pressure uses likely moves, while utility and defensive safety still count.</p>'}
-        ${renderRecommendationList(recommendations.offensive)}
-      </div>
-    </div>
-  </section>`;
+  const recommendationPanel = renderBuildRecommendations(recommendationResult, data, recommendationUI);
 
   container.innerHTML = `<div class="team">
     ${head}${manager}${addRow}

@@ -1,0 +1,501 @@
+{
+  "sourceObject": "Hornet | Default Mesh",
+  "sourceRig": "Hornet | Default",
+  "sourceComponents": [
+    {
+      "object": "Hornet | Default Mesh",
+      "rig": "Hornet | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\EliteDrone\\Hornet\\Art\\SK_LightDroneElite_01_A.psk",
+      "vertices": 15564,
+      "faces": 13885
+    }
+  ],
+  "vertices": 15564,
+  "sourceFaces": 13885,
+  "bones": [
+    {
+      "id": "Frame_01",
+      "parent": null,
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Eye_Socket",
+      "parent": "Head_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetShield_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetShield_Lower_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetHatch_L_01",
+      "parent": "HornetShield_Lower_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetHatch_R_01",
+      "parent": "HornetShield_Lower_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetWeaponAttachment",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "weapon_Hornet_01",
+      "parent": "HornetWeaponAttachment",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Barrel_Socket",
+      "parent": "weapon_Hornet_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetThrusterShield_L_01",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01_Socket",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02_Socket",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "HornetThrusterShield_R_01",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01_Socket",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02",
+      "parent": "Frame_01",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02_Socket",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Hornet | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Hornet | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Core_01",
+      "node": "Core_01",
+      "sourceVertexGroup": "Core_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 399,
+      "faces": 346,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 2868,
+      "faces": 2606,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 1286,
+      "faces": 1389,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "HornetHatch_L_01",
+      "node": "HornetHatch_L_01",
+      "sourceVertexGroup": "HornetHatch_L_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 58,
+      "faces": 40,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HornetHatch_R_01",
+      "node": "HornetHatch_R_01",
+      "sourceVertexGroup": "HornetHatch_R_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 58,
+      "faces": 40,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HornetShield_01",
+      "node": "HornetShield_01",
+      "sourceVertexGroup": "HornetShield_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 683,
+      "faces": 481,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HornetShield_Lower_01",
+      "node": "HornetShield_Lower_01",
+      "sourceVertexGroup": "HornetShield_Lower_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 281,
+      "faces": 220,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HornetThrusterShield_L_01",
+      "node": "HornetThrusterShield_L_01",
+      "sourceVertexGroup": "HornetThrusterShield_L_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 380,
+      "faces": 304,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HornetThrusterShield_R_01",
+      "node": "HornetThrusterShield_R_01",
+      "sourceVertexGroup": "HornetThrusterShield_R_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 380,
+      "faces": 304,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HornetWeaponAttachment",
+      "node": "HornetWeaponAttachment",
+      "sourceVertexGroup": "HornetWeaponAttachment",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 313,
+      "faces": 257,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_01",
+      "node": "Thruster_L_01",
+      "sourceVertexGroup": "Thruster_L_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_02",
+      "node": "Thruster_L_02",
+      "sourceVertexGroup": "Thruster_L_02",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_01",
+      "node": "Thruster_R_01",
+      "sourceVertexGroup": "Thruster_R_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_02",
+      "node": "Thruster_R_02",
+      "sourceVertexGroup": "Thruster_R_02",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "weapon_Hornet_01",
+      "node": "weapon_Hornet_01",
+      "sourceVertexGroup": "weapon_Hornet_01",
+      "sourceObject": "Hornet | Default Mesh",
+      "sourceRig": "Hornet | Default",
+      "vertices": 1874,
+      "faces": 1706,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    }
+  ],
+  "exportFaces": 13885,
+  "glbBytes": 2646656,
+  "glbSha256": "ae6b41f64358d2bf24f032352a7339c82f3c6d998811144140a623aca2153cc0"
+}

@@ -1,0 +1,249 @@
+{
+  "sourceObject": "Reclaimer | Default Mesh",
+  "sourceRig": "Reclaimer | Default",
+  "sourceComponents": [
+    {
+      "object": "Reclaimer | Default Mesh",
+      "rig": "Reclaimer | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Courier\\Art\\SK_Courier_01_A.psk",
+      "vertices": 12780,
+      "faces": 12670
+    }
+  ],
+  "vertices": 12780,
+  "sourceFaces": 12670,
+  "bones": [
+    {
+      "id": "Main",
+      "parent": null,
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hatch_01",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_C_01",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "ScannerSocket",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "SmallThruster_01",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "SmallThruster_02",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    },
+    {
+      "id": "SmallThruster_03",
+      "parent": "Main",
+      "sourceRig": "Reclaimer | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Reclaimer | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Hatch_01",
+      "node": "Hatch_01",
+      "sourceVertexGroup": "Hatch_01",
+      "sourceObject": "Reclaimer | Default Mesh",
+      "sourceRig": "Reclaimer | Default",
+      "vertices": 389,
+      "faces": 340,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Main",
+      "node": "Main",
+      "sourceVertexGroup": "Main",
+      "sourceObject": "Reclaimer | Default Mesh",
+      "sourceRig": "Reclaimer | Default",
+      "vertices": 9252,
+      "faces": 9660,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Thruster_C_01",
+      "node": "Thruster_C_01",
+      "sourceVertexGroup": "Thruster_C_01",
+      "sourceObject": "Reclaimer | Default Mesh",
+      "sourceRig": "Reclaimer | Default",
+      "vertices": 1046,
+      "faces": 890,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_02",
+      "node": "Thruster_L_02",
+      "sourceVertexGroup": "Thruster_L_02",
+      "sourceObject": "Reclaimer | Default Mesh",
+      "sourceRig": "Reclaimer | Default",
+      "vertices": 1047,
+      "faces": 890,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_02",
+      "node": "Thruster_R_02",
+      "sourceVertexGroup": "Thruster_R_02",
+      "sourceObject": "Reclaimer | Default Mesh",
+      "sourceRig": "Reclaimer | Default",
+      "vertices": 1046,
+      "faces": 890,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 12670,
+  "glbBytes": 1532080,
+  "glbSha256": "5b4b45a966768d0d6c6249c7939410fba01b43a9fca01c17fa62774d5cf5ca1c"
+}

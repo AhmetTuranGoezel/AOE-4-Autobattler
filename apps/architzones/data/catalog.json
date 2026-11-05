@@ -1,0 +1,4564 @@
+{
+  "schemaVersion": 1,
+  "arcs": [
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "data": "data/bastion.json",
+      "frameHp": 2050.0,
+      "coverage": {
+        "arc": "Bastion",
+        "gameParts": 54,
+        "records": 54,
+        "partsWithGeometry": 46,
+        "nonvisualRecords": [
+          "Foot_L_01",
+          "Foot_L_02",
+          "Foot_L_03",
+          "Foot_R_01",
+          "Foot_R_02",
+          "Foot_R_03",
+          "Muzzle",
+          "Sensor"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 63540,
+        "exportFaces": 63540,
+        "partHpKnown": 46,
+        "resistanceKnown": 52,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Chonk/C_Chonk.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Bastion | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bastion | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 01 Textured",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 5891340,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "wasp",
+      "name": "Wasp",
+      "data": "data/wasp.json",
+      "frameHp": 110.0,
+      "coverage": {
+        "arc": "Wasp",
+        "gameParts": 21,
+        "records": 21,
+        "partsWithGeometry": 11,
+        "nonvisualRecords": [
+          "EyeProxy",
+          "LaserOrigin",
+          "Thruster_L_01_Socket",
+          "Thruster_L_02_Socket",
+          "Thruster_R_01_Socket",
+          "Thruster_R_02_Socket",
+          "Weapon_L_01_Muzzle_Socket",
+          "Weapon_L_01_ShellEject_Socket",
+          "Weapon_R_01_Muzzle_Socket",
+          "Weapon_R_01_ShellEject_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 13211,
+        "exportFaces": 13211,
+        "partHpKnown": 11,
+        "resistanceKnown": 11,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "SK_LightDroneInfected_01_A",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "SK_LightDroneInfected_01_A.001",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Wasp | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1688364,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "snitch",
+      "name": "Snitch",
+      "data": "data/snitch.json",
+      "frameHp": 158.0,
+      "coverage": {
+        "arc": "Snitch",
+        "gameParts": 16,
+        "records": 16,
+        "partsWithGeometry": 9,
+        "nonvisualRecords": [
+          "Frame_Thruster_L",
+          "Frame_Thruster_R",
+          "Frame_Thruster_Re",
+          "ScannerRoot",
+          "Thruster_01",
+          "Thruster_02",
+          "Thruster_03"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 28249,
+        "exportFaces": 28249,
+        "partHpKnown": 10,
+        "resistanceKnown": 16,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/SnitchBot/Snitch_02/C_SnitchBot_01.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Snitch | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 2621272,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "leaper",
+      "name": "Leaper",
+      "data": "data/leaper.json",
+      "frameHp": 1100.0,
+      "coverage": {
+        "arc": "Leaper",
+        "gameParts": 65,
+        "records": 65,
+        "partsWithGeometry": 60,
+        "nonvisualRecords": [
+          "CoreSocket",
+          "SOCKET_Foot_L_01",
+          "SOCKET_Foot_L_02",
+          "SOCKET_Foot_R_01",
+          "SOCKET_Foot_R_02"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 49118,
+        "exportFaces": 49118,
+        "partHpKnown": 60,
+        "resistanceKnown": 64,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Bullcrab/C_BullCrab_01.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Textured",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Leaper | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 7032920,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "bombardier",
+      "name": "Bombardier",
+      "data": "data/bombardier.json",
+      "frameHp": 2670.0,
+      "coverage": {
+        "arc": "Bombardier",
+        "gameParts": 55,
+        "records": 55,
+        "partsWithGeometry": 47,
+        "nonvisualRecords": [
+          "Foot_L_01",
+          "Foot_L_02",
+          "Foot_L_03",
+          "Foot_R_01",
+          "Foot_R_02",
+          "Foot_R_03",
+          "Muzzle",
+          "Sensor"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 74326,
+        "exportFaces": 74326,
+        "partHpKnown": 47,
+        "resistanceKnown": 53,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/C_ChonkPlatform_Mortar.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Bombardier | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bombardier | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 01 Textured",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 7019752,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "bully",
+      "name": "Bully",
+      "data": "data/bully.json",
+      "frameHp": 3000.0,
+      "coverage": {
+        "arc": "Bully",
+        "gameParts": 64,
+        "records": 64,
+        "partsWithGeometry": 56,
+        "nonvisualRecords": [
+          "FirePatchMuzzle",
+          "Foot_L_01",
+          "Foot_L_02",
+          "Foot_R_01",
+          "Foot_R_02",
+          "LauncherMuzzle",
+          "Muzzle",
+          "VisionCone"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 38862,
+        "exportFaces": 38862,
+        "partHpKnown": 60,
+        "resistanceKnown": 60,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Tarragon/C_Tarragon_01.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Bully | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Bully | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 4713416,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "comet",
+      "name": "Comet",
+      "data": "data/comet.json",
+      "frameHp": 150.0,
+      "coverage": {
+        "arc": "Comet",
+        "gameParts": 31,
+        "records": 31,
+        "partsWithGeometry": 30,
+        "nonvisualRecords": [
+          "VisionConeDummy"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 18715,
+        "exportFaces": 18715,
+        "partHpKnown": 18,
+        "resistanceKnown": 30,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Comet | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 2934460,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "data": "data/fireball.json",
+      "frameHp": 20.0,
+      "coverage": {
+        "arc": "Fireball",
+        "gameParts": 11,
+        "records": 11,
+        "partsWithGeometry": 9,
+        "nonvisualRecords": [
+          "PerceptionPart",
+          "Scanner"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 8896,
+        "exportFaces": 8896,
+        "partHpKnown": 8,
+        "resistanceKnown": 11,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Fireball | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1440500,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "firefly",
+      "name": "Firefly",
+      "data": "data/firefly.json",
+      "frameHp": 200.0,
+      "coverage": {
+        "arc": "Firefly",
+        "gameParts": 30,
+        "records": 30,
+        "partsWithGeometry": 20,
+        "nonvisualRecords": [
+          "Barrel_Socket",
+          "EyeDummyPart",
+          "Eye_Socket",
+          "Light_Proxy",
+          "Rifle Left Muzzle",
+          "Rifle Left Shell Eject",
+          "Thruster_L_01_Socket",
+          "Thruster_L_02_Socket",
+          "Thruster_R_01_Socket",
+          "Thruster_R_02_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 17807,
+        "exportFaces": 17807,
+        "partHpKnown": 20,
+        "resistanceKnown": 20,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/EliteDrone/Flamethrower/C_EliteDrone_Flamethrower.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Textured",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Firefly | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 3247640,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "hornet",
+      "name": "Hornet",
+      "data": "data/hornet.json",
+      "frameHp": 200.0,
+      "coverage": {
+        "arc": "Hornet",
+        "gameParts": 25,
+        "records": 25,
+        "partsWithGeometry": 15,
+        "nonvisualRecords": [
+          "Barrel_Socket",
+          "EyeDummyPart",
+          "Eye_Socket",
+          "Light_Proxy",
+          "Rifle Left Muzzle",
+          "Rifle Left Shell Eject",
+          "Thruster_L_01_Socket",
+          "Thruster_L_02_Socket",
+          "Thruster_R_01_Socket",
+          "Thruster_R_02_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 13885,
+        "exportFaces": 13885,
+        "partHpKnown": 15,
+        "resistanceKnown": 15,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/EliteDrone/Hornet/C_LightDrone_Elite.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hornet | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 2646656,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "data": "data/hydra.json",
+      "frameHp": 1050.0,
+      "coverage": {
+        "arc": "Hydra",
+        "gameParts": 29,
+        "records": 32,
+        "partsWithGeometry": 22,
+        "nonvisualRecords": [
+          "EyeProxy",
+          "GunBot_L_01_Muzzle",
+          "GunBot_R_01_Muzzle",
+          "GunMid_L_01_Muzzle",
+          "GunMid_R_01_Muzzle",
+          "GunTop_L_01_Muzzle",
+          "GunTop_R_01_Muzzle",
+          "Turret_01_Laser",
+          "Turret_02_Laser",
+          "Turret_03_Laser"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 8575,
+        "exportFaces": 8575,
+        "partHpKnown": 25,
+        "resistanceKnown": 19,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Kebab/Gatling/C_Kebab_Gatling.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [
+          "Objects/Arc/Hydra - Kebab.blend"
+        ],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off | Base",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off | Base Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets | Base",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets | Base Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP | Base",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP | Base Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type | Base",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type | Base Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage | Base",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage | Base Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Hydra | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1747004,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "matriarch",
+      "name": "Matriarch",
+      "data": "data/matriarch.json",
+      "frameHp": 23100.0,
+      "coverage": {
+        "arc": "Matriarch",
+        "gameParts": 123,
+        "records": 123,
+        "partsWithGeometry": 96,
+        "nonvisualRecords": [
+          "EyeStaticMeshDummy",
+          "FootGroundContact_01_L_01",
+          "FootGroundContact_01_L_02",
+          "FootGroundContact_01_L_03",
+          "FootGroundContact_01_R_01",
+          "FootGroundContact_01_R_02",
+          "FootGroundContact_01_R_03",
+          "ForProto",
+          "Grenade",
+          "Head_Dispenser_1",
+          "Head_Dispenser_2",
+          "Head_Dispenser_3",
+          "Head_Dispenser_4",
+          "LowerLegGroundContact_01_L_01",
+          "LowerLegGroundContact_01_L_02",
+          "LowerLegGroundContact_01_L_03",
+          "LowerLegGroundContact_01_R_01",
+          "LowerLegGroundContact_01_R_02",
+          "LowerLegGroundContact_01_R_03",
+          "UpperLegGroundContact_01_L_01",
+          "UpperLegGroundContact_01_L_02",
+          "UpperLegGroundContact_01_L_03",
+          "UpperLegGroundContact_01_R_01",
+          "UpperLegGroundContact_01_R_02",
+          "UpperLegGroundContact_01_R_03",
+          "VisionConeDummy",
+          "Weapon_Launcher_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 181757,
+        "exportFaces": 181757,
+        "partHpKnown": 105,
+        "resistanceKnown": 96,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Matriarch | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 15095800,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "pop",
+      "name": "Pop",
+      "data": "data/pop.json",
+      "frameHp": 20.0,
+      "coverage": {
+        "arc": "Pop",
+        "gameParts": 5,
+        "records": 5,
+        "partsWithGeometry": 4,
+        "nonvisualRecords": [
+          "PerceptionPart"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 4428,
+        "exportFaces": 4428,
+        "partHpKnown": 3,
+        "resistanceKnown": 5,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Pop/Pop/C_RollBot_Pop.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Pop | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 503896,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "queen",
+      "name": "Queen",
+      "data": "data/queen.json",
+      "frameHp": 23100.0,
+      "coverage": {
+        "arc": "Queen",
+        "gameParts": 111,
+        "records": 111,
+        "partsWithGeometry": 87,
+        "nonvisualRecords": [
+          "EyeStaticMeshDummy",
+          "FootGroundContact_01_L_01",
+          "FootGroundContact_01_L_02",
+          "FootGroundContact_01_L_03",
+          "FootGroundContact_01_R_01",
+          "FootGroundContact_01_R_02",
+          "FootGroundContact_01_R_03",
+          "Head_Laser_Socket",
+          "ID_Weapon_Blast",
+          "ID_Weapon_Laser",
+          "ID_Weapon_Shockwave",
+          "LowerLegGroundContact_01_L_01",
+          "LowerLegGroundContact_01_L_02",
+          "LowerLegGroundContact_01_L_03",
+          "LowerLegGroundContact_01_R_01",
+          "LowerLegGroundContact_01_R_02",
+          "LowerLegGroundContact_01_R_03",
+          "UpperLegGroundContact_01_L_01",
+          "UpperLegGroundContact_01_L_02",
+          "UpperLegGroundContact_01_L_03",
+          "UpperLegGroundContact_01_R_01",
+          "UpperLegGroundContact_01_R_02",
+          "UpperLegGroundContact_01_R_03",
+          "Weapon_Launcher_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 166289,
+        "exportFaces": 166289,
+        "partHpKnown": 98,
+        "resistanceKnown": 87,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Textured",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Queen | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 14547884,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "reclaimer",
+      "name": "Reclaimer",
+      "data": "data/reclaimer.json",
+      "frameHp": 830.0,
+      "coverage": {
+        "arc": "Reclaimer",
+        "gameParts": 10,
+        "records": 10,
+        "partsWithGeometry": 5,
+        "nonvisualRecords": [
+          "ScannerSocket",
+          "ScannerStyle",
+          "SmallThruster_01",
+          "SmallThruster_02",
+          "SmallThruster_03"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 12670,
+        "exportFaces": 12670,
+        "partHpKnown": 5,
+        "resistanceKnown": 5,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Reclaimer | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1532080,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "rocketeer",
+      "name": "Rocketeer",
+      "data": "data/rocketeer.json",
+      "frameHp": 1100.0,
+      "coverage": {
+        "arc": "Rocketeer",
+        "gameParts": 44,
+        "records": 44,
+        "partsWithGeometry": 37,
+        "nonvisualRecords": [
+          "EyeProxy",
+          "LaserOriginPart",
+          "Muzzle",
+          "Thruster_L_01_Socket",
+          "Thruster_L_02_Socket",
+          "Thruster_R_01_Socket",
+          "Thruster_R_02_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 29416,
+        "exportFaces": 29416,
+        "partHpKnown": 37,
+        "resistanceKnown": 37,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Textured",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Rocketeer | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 3538412,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "data": "data/sentinel.json",
+      "frameHp": 300.0,
+      "coverage": {
+        "arc": "Sentinel",
+        "gameParts": 9,
+        "records": 9,
+        "partsWithGeometry": 7,
+        "nonvisualRecords": [
+          "Laser",
+          "Muzzle"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 15630,
+        "exportFaces": 15630,
+        "partHpKnown": 7,
+        "resistanceKnown": 7,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Sentinel | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1814448,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "shredder",
+      "name": "Shredder",
+      "data": "data/shredder.json",
+      "frameHp": 385.0,
+      "coverage": {
+        "arc": "Shredder",
+        "gameParts": 30,
+        "records": 30,
+        "partsWithGeometry": 22,
+        "nonvisualRecords": [
+          "Thruster_02_C_01_Socket",
+          "Thruster_02_L_01_Socket",
+          "Thruster_02_R_01_Socket",
+          "VisionConeDummy",
+          "WheelProxy_Back_C_0",
+          "WheelProxy_Center",
+          "WheelProxy_FrontLeft",
+          "WheelProxy_FrontRight"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 13846,
+        "exportFaces": 13846,
+        "partHpKnown": 21,
+        "resistanceKnown": 22,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Shredder | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 2294488,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "skulker",
+      "name": "Skulker",
+      "data": "data/skulker.json",
+      "frameHp": 230.0,
+      "coverage": {
+        "arc": "Skulker",
+        "gameParts": 22,
+        "records": 22,
+        "partsWithGeometry": 21,
+        "nonvisualRecords": [
+          "Eye"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 7350,
+        "exportFaces": 7350,
+        "partHpKnown": 21,
+        "resistanceKnown": 21,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Skulker | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1931904,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "spotter",
+      "name": "Spotter",
+      "data": "data/spotter.json",
+      "frameHp": 80.0,
+      "coverage": {
+        "arc": "Spotter",
+        "gameParts": 13,
+        "records": 13,
+        "partsWithGeometry": 4,
+        "nonvisualRecords": [
+          "Laser",
+          "Thruster_L_01",
+          "Thruster_L_02",
+          "Thruster_R_01",
+          "Thruster_R_02",
+          "Thruster_Virtual_L_01",
+          "Thruster_Virtual_L_02",
+          "Thruster_Virtual_R_01",
+          "Thruster_Virtual_R_02"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 10650,
+        "exportFaces": 10650,
+        "partHpKnown": 4,
+        "resistanceKnown": 12,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Spotter | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1524616,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "surveyor",
+      "name": "Surveyor",
+      "data": "data/surveyor.json",
+      "frameHp": 257.0,
+      "coverage": {
+        "arc": "Surveyor",
+        "gameParts": 38,
+        "records": 38,
+        "partsWithGeometry": 31,
+        "nonvisualRecords": [
+          "LaserSource_L",
+          "LaserSource_R",
+          "Muzzle_Lower_L",
+          "Muzzle_Lower_R",
+          "Muzzle_Upper_L",
+          "Muzzle_Upper_R",
+          "PerceptionPart"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 16828,
+        "exportFaces": 16828,
+        "partHpKnown": 21,
+        "resistanceKnown": 38,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Surveyor | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 3288244,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "tick",
+      "name": "Tick",
+      "data": "data/tick.json",
+      "frameHp": 10.0,
+      "coverage": {
+        "arc": "Tick",
+        "gameParts": 2,
+        "records": 47,
+        "partsWithGeometry": 19,
+        "nonvisualRecords": [
+          "Clavicle_L_01",
+          "Clavicle_L_02",
+          "Clavicle_L_03",
+          "Clavicle_R_01",
+          "Clavicle_R_02",
+          "Clavicle_R_03",
+          "Foot_L_01",
+          "Foot_L_02",
+          "Foot_L_03",
+          "Foot_R_01",
+          "Foot_R_02",
+          "Foot_R_03",
+          "Frame",
+          "GroundAlignment",
+          "IK_L_01",
+          "IK_L_02",
+          "IK_L_03",
+          "IK_R_01",
+          "IK_R_02",
+          "IK_R_03",
+          "PV_L_01",
+          "PV_L_02",
+          "PV_L_03",
+          "PV_R_01",
+          "PV_R_02",
+          "PV_R_03",
+          "PerceptionEye",
+          "Root"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 4126,
+        "exportFaces": 4126,
+        "partHpKnown": 1,
+        "resistanceKnown": 0,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [
+          {
+            "source_path": "Content/Pioneer/Enemies/Tick/C_TickBot.json",
+            "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+          }
+        ],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [
+          "Body_01",
+          "LowerLeg_L_01",
+          "LowerLeg_L_02",
+          "LowerLeg_L_03",
+          "LowerLeg_R_01",
+          "LowerLeg_R_02",
+          "LowerLeg_R_03",
+          "MiddleLeg_L_01",
+          "MiddleLeg_L_02",
+          "MiddleLeg_L_03",
+          "MiddleLeg_R_01",
+          "MiddleLeg_R_02",
+          "MiddleLeg_R_03",
+          "UpperLeg_L_01",
+          "UpperLeg_L_02",
+          "UpperLeg_L_03",
+          "UpperLeg_R_01",
+          "UpperLeg_R_02",
+          "UpperLeg_R_03"
+        ],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Tick | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 602276,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "turbine",
+      "name": "Turbine",
+      "data": "data/turbine.json",
+      "frameHp": 4000.0,
+      "coverage": {
+        "arc": "Turbine",
+        "gameParts": 85,
+        "records": 85,
+        "partsWithGeometry": 78,
+        "nonvisualRecords": [
+          "ActiveThrustSocket",
+          "EyeProxy",
+          "MineWeaponProxy",
+          "StrikeWeaponSocket_1",
+          "StrikeWeaponSocket_2",
+          "StrikeWeaponSocket_3",
+          "StrikeWeaponSocket_4"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 75810,
+        "exportFaces": 75810,
+        "partHpKnown": 78,
+        "resistanceKnown": 78,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turbine | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 6713384,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "turret",
+      "name": "Turret",
+      "data": "data/turret.json",
+      "frameHp": 80.0,
+      "coverage": {
+        "arc": "Turret",
+        "gameParts": 6,
+        "records": 6,
+        "partsWithGeometry": 3,
+        "nonvisualRecords": [
+          "Laser",
+          "MuzzleProxy",
+          "StaticMeshStyle_SM_Turret_01_GroundPlanes_A"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 5660,
+        "exportFaces": 5660,
+        "partHpKnown": 4,
+        "resistanceKnown": 5,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "SM_Turret_01_GroundPlanes_A",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Turret | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 1523336,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    },
+    {
+      "id": "vaporizer",
+      "name": "Vaporizer",
+      "data": "data/vaporizer.json",
+      "frameHp": 1500.0,
+      "coverage": {
+        "arc": "Vaporizer",
+        "gameParts": 62,
+        "records": 62,
+        "partsWithGeometry": 47,
+        "nonvisualRecords": [
+          "EyeProxy",
+          "LaserOriginPart",
+          "Muzzle",
+          "ThrusterPart_L_01_Socket",
+          "ThrusterPart_L_02_Socket",
+          "ThrusterPart_L_03_Socket",
+          "ThrusterPart_L_04_Socket",
+          "ThrusterPart_R_01_Socket",
+          "ThrusterPart_R_02_Socket",
+          "ThrusterPart_R_03_Socket",
+          "ThrusterPart_R_04_Socket",
+          "Thruster_L_01_Socket",
+          "Thruster_L_02_Socket",
+          "Thruster_R_01_Socket",
+          "Thruster_R_02_Socket"
+        ],
+        "unmappedGameParts": [],
+        "unmappedSurfaces": [],
+        "sourceFaces": 53089,
+        "exportFaces": 53089,
+        "partHpKnown": 47,
+        "resistanceKnown": 47,
+        "conflicts": [],
+        "inspectorDiscrepancies": [],
+        "warnings": [],
+        "modelOnlyReferences": [],
+        "sharedFrameVisuals": [],
+        "inspectorRenderedWithoutGeometry": [],
+        "excludedObjects": [
+          {
+            "name": "Camera | 01 Original Materials",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 02 Part Type",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 03 Part Health",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 04 Break-off Probability",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 05 Scavenge Interaction",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Camera | 06 Damage Targets",
+            "type": "CAMERA",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Break Off",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Break Off Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Break Off | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Break Off | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Break Off | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Damage Targets",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Damage Targets Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Damage Targets | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Damage Targets | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Damage Targets | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | HP",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | HP Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | HP | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | HP | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | HP | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Part Type",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Part Type Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Part Type | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Part Type | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Part Type | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Salvage",
+            "type": "ARMATURE",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Salvage Mesh",
+            "type": "MESH",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Salvage | CORE Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Salvage | FULL Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          },
+          {
+            "name": "Vaporizer | Salvage | NO_ARMOR Legend",
+            "type": "FONT",
+            "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+          }
+        ],
+        "glbBytes": 5427004,
+        "modelSnapshot": "Unpack_2.2.0",
+        "geometryCoverageComplete": true
+      }
+    }
+  ],
+  "withoutModels": [
+    {
+      "name": "Frigate Cannon",
+      "reason": "The pinned archive publishes stats but no inspection model.",
+      "documentation": "Stats/ARC/Frigate Cannon.md"
+    }
+  ],
+  "commit": "21d92d55cba888658b4751547029cc4947f60733",
+  "observationIssues": 98
+}

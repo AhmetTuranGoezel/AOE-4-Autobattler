@@ -1,0 +1,2009 @@
+{
+  "sourceObject": "Queen | Default Mesh",
+  "sourceRig": "Queen | Default",
+  "sourceComponents": [
+    {
+      "object": "Queen | Default Mesh",
+      "rig": "Queen | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\MintType\\Peppermint\\Art\\SK_Peppermint_01.pskx",
+      "vertices": 175024,
+      "faces": 166289
+    }
+  ],
+  "vertices": 175024,
+  "sourceFaces": 166289,
+  "bones": [
+    {
+      "id": "Body_01",
+      "parent": null,
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_01_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_01_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_02_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_02_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_03_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_03_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_04_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_04_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_05_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Armor_05_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Insides_01_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Insides_01_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Insides_02_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01_Insides_02_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Laser_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Laser_Armor_01",
+      "parent": "Weapon_Laser_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Laser_Barrel_01",
+      "parent": "Weapon_Laser_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_Laser_Socket",
+      "parent": "Weapon_Laser_Barrel_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Launcher_01",
+      "parent": "Head_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Launcher_Socket",
+      "parent": "Weapon_Launcher_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ankle_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_01_L_01",
+      "parent": "Ankle_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootGroundContact_01_L_01",
+      "parent": "Foot_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_Foot_01_L_01",
+      "parent": "Ankle_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLegGroundContact_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLegGroundContact_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_02",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ankle_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_01_L_02",
+      "parent": "Ankle_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootGroundContact_01_L_02",
+      "parent": "Foot_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_Foot_01_L_02",
+      "parent": "Ankle_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLegGroundContact_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLegGroundContact_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_03",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ankle_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_01_L_03",
+      "parent": "Ankle_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootGroundContact_01_L_03",
+      "parent": "Foot_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_Foot_01_L_03",
+      "parent": "Ankle_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLegGroundContact_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLegGroundContact_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ankle_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_01_R_01",
+      "parent": "Ankle_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootGroundContact_01_R_01",
+      "parent": "Foot_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_Foot_01_R_01",
+      "parent": "Ankle_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLegGroundContact_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLegGroundContact_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_02",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ankle_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_01_R_02",
+      "parent": "Ankle_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootGroundContact_01_R_02",
+      "parent": "Foot_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_Foot_01_R_02",
+      "parent": "Ankle_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLegGroundContact_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLegGroundContact_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_03",
+      "parent": "Body_01",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ankle_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_01_R_03",
+      "parent": "Ankle_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootGroundContact_01_R_03",
+      "parent": "Foot_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_Foot_01_R_03",
+      "parent": "Ankle_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLegGroundContact_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLegGroundContact_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Queen | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Textured",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Queen | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Ankle_01_L_01",
+      "node": "Ankle_01_L_01",
+      "sourceVertexGroup": "Ankle_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2106,
+      "faces": 1876,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Ankle_01_L_02",
+      "node": "Ankle_01_L_02",
+      "sourceVertexGroup": "Ankle_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2087,
+      "faces": 1876,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Ankle_01_L_03",
+      "node": "Ankle_01_L_03",
+      "sourceVertexGroup": "Ankle_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2101,
+      "faces": 1876,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Ankle_01_R_01",
+      "node": "Ankle_01_R_01",
+      "sourceVertexGroup": "Ankle_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2100,
+      "faces": 1876,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Ankle_01_R_02",
+      "node": "Ankle_01_R_02",
+      "sourceVertexGroup": "Ankle_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2087,
+      "faces": 1876,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Ankle_01_R_03",
+      "node": "Ankle_01_R_03",
+      "sourceVertexGroup": "Ankle_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2100,
+      "faces": 1876,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Body_01",
+      "node": "Body_01",
+      "sourceVertexGroup": "Body_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 27748,
+      "faces": 24935,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Core_01",
+      "node": "Core_01",
+      "sourceVertexGroup": "Core_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 3259,
+      "faces": 4036,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Foot_01_L_01",
+      "node": "Foot_01_L_01",
+      "sourceVertexGroup": "Foot_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1055,
+      "faces": 1034,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Foot_01_L_02",
+      "node": "Foot_01_L_02",
+      "sourceVertexGroup": "Foot_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1055,
+      "faces": 1034,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Foot_01_L_03",
+      "node": "Foot_01_L_03",
+      "sourceVertexGroup": "Foot_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1055,
+      "faces": 1034,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Foot_01_R_01",
+      "node": "Foot_01_R_01",
+      "sourceVertexGroup": "Foot_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1055,
+      "faces": 1034,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Foot_01_R_02",
+      "node": "Foot_01_R_02",
+      "sourceVertexGroup": "Foot_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1055,
+      "faces": 1034,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Foot_01_R_03",
+      "node": "Foot_01_R_03",
+      "sourceVertexGroup": "Foot_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1055,
+      "faces": 1034,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 11557,
+      "faces": 9276,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "Head_01_Armor_01_L_01",
+      "node": "Head_01_Armor_01_L_01",
+      "sourceVertexGroup": "Head_01_Armor_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2060,
+      "faces": 1965,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_01_R_01",
+      "node": "Head_01_Armor_01_R_01",
+      "sourceVertexGroup": "Head_01_Armor_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2060,
+      "faces": 1965,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_02_L_01",
+      "node": "Head_01_Armor_02_L_01",
+      "sourceVertexGroup": "Head_01_Armor_02_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1418,
+      "faces": 1331,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_02_R_01",
+      "node": "Head_01_Armor_02_R_01",
+      "sourceVertexGroup": "Head_01_Armor_02_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1411,
+      "faces": 1331,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_03_L_01",
+      "node": "Head_01_Armor_03_L_01",
+      "sourceVertexGroup": "Head_01_Armor_03_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 255,
+      "faces": 190,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_03_R_01",
+      "node": "Head_01_Armor_03_R_01",
+      "sourceVertexGroup": "Head_01_Armor_03_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 255,
+      "faces": 190,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_04_L_01",
+      "node": "Head_01_Armor_04_L_01",
+      "sourceVertexGroup": "Head_01_Armor_04_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1787,
+      "faces": 1500,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "Head_01_Armor_04_R_01",
+      "node": "Head_01_Armor_04_R_01",
+      "sourceVertexGroup": "Head_01_Armor_04_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1788,
+      "faces": 1500,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "Head_01_Armor_05_L_01",
+      "node": "Head_01_Armor_05_L_01",
+      "sourceVertexGroup": "Head_01_Armor_05_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 494,
+      "faces": 654,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Armor_05_R_01",
+      "node": "Head_01_Armor_05_R_01",
+      "sourceVertexGroup": "Head_01_Armor_05_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 494,
+      "faces": 654,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Head_01_Insides_01_L_01",
+      "node": "Head_01_Insides_01_L_01",
+      "sourceVertexGroup": "Head_01_Insides_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 5834,
+      "faces": 6340,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Head_01_Insides_01_R_01",
+      "node": "Head_01_Insides_01_R_01",
+      "sourceVertexGroup": "Head_01_Insides_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 5849,
+      "faces": 6340,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Head_01_Insides_02_L_01",
+      "node": "Head_01_Insides_02_L_01",
+      "sourceVertexGroup": "Head_01_Insides_02_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4771,
+      "faces": 5758,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Head_01_Insides_02_R_01",
+      "node": "Head_01_Insides_02_R_01",
+      "sourceVertexGroup": "Head_01_Insides_02_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4775,
+      "faces": 5758,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        4
+      ]
+    },
+    {
+      "id": "Hydraulics_Foot_01_L_01",
+      "node": "Hydraulics_Foot_01_L_01",
+      "sourceVertexGroup": "Hydraulics_Foot_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 126,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_Foot_01_L_02",
+      "node": "Hydraulics_Foot_01_L_02",
+      "sourceVertexGroup": "Hydraulics_Foot_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 127,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_Foot_01_L_03",
+      "node": "Hydraulics_Foot_01_L_03",
+      "sourceVertexGroup": "Hydraulics_Foot_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 127,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_Foot_01_R_01",
+      "node": "Hydraulics_Foot_01_R_01",
+      "sourceVertexGroup": "Hydraulics_Foot_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 126,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_Foot_01_R_02",
+      "node": "Hydraulics_Foot_01_R_02",
+      "sourceVertexGroup": "Hydraulics_Foot_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 127,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_Foot_01_R_03",
+      "node": "Hydraulics_Foot_01_R_03",
+      "sourceVertexGroup": "Hydraulics_Foot_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 127,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_L_01",
+      "node": "Hydraulics_UpperLeg_01_L_01",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 70,
+      "faces": 56,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_L_02",
+      "node": "Hydraulics_UpperLeg_01_L_02",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 71,
+      "faces": 56,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_L_03",
+      "node": "Hydraulics_UpperLeg_01_L_03",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 70,
+      "faces": 56,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_R_01",
+      "node": "Hydraulics_UpperLeg_01_R_01",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 71,
+      "faces": 56,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_R_02",
+      "node": "Hydraulics_UpperLeg_01_R_02",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 71,
+      "faces": 56,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_01_R_03",
+      "node": "Hydraulics_UpperLeg_01_R_03",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 69,
+      "faces": 56,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_L_01",
+      "node": "Hydraulics_UpperLeg_02_L_01",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_02_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 62,
+      "faces": 50,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_L_02",
+      "node": "Hydraulics_UpperLeg_02_L_02",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_02_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 62,
+      "faces": 50,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_L_03",
+      "node": "Hydraulics_UpperLeg_02_L_03",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_02_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 61,
+      "faces": 50,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_R_01",
+      "node": "Hydraulics_UpperLeg_02_R_01",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_02_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 61,
+      "faces": 50,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_R_02",
+      "node": "Hydraulics_UpperLeg_02_R_02",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_02_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 62,
+      "faces": 50,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "Hydraulics_UpperLeg_02_R_03",
+      "node": "Hydraulics_UpperLeg_02_R_03",
+      "sourceVertexGroup": "Hydraulics_UpperLeg_02_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 61,
+      "faces": 50,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_01",
+      "node": "LowerLeg_01_Armor_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1562,
+      "faces": 1364,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_02",
+      "node": "LowerLeg_01_Armor_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1562,
+      "faces": 1364,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_03",
+      "node": "LowerLeg_01_Armor_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1563,
+      "faces": 1364,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_01",
+      "node": "LowerLeg_01_Armor_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1562,
+      "faces": 1364,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_02",
+      "node": "LowerLeg_01_Armor_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1562,
+      "faces": 1364,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_03",
+      "node": "LowerLeg_01_Armor_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1563,
+      "faces": 1364,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_L_01",
+      "node": "LowerLeg_01_Insides_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_Insides_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 484,
+      "faces": 644,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        8
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_L_02",
+      "node": "LowerLeg_01_Insides_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_Insides_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 484,
+      "faces": 644,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        8
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_L_03",
+      "node": "LowerLeg_01_Insides_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_Insides_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 484,
+      "faces": 644,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        8
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_R_01",
+      "node": "LowerLeg_01_Insides_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_Insides_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 484,
+      "faces": 644,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        8
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_R_02",
+      "node": "LowerLeg_01_Insides_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_Insides_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 484,
+      "faces": 644,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        8
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Insides_01_R_03",
+      "node": "LowerLeg_01_Insides_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_Insides_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 484,
+      "faces": 644,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        8
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_01",
+      "node": "LowerLeg_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4315,
+      "faces": 3900,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_02",
+      "node": "LowerLeg_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4312,
+      "faces": 3900,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_03",
+      "node": "LowerLeg_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4310,
+      "faces": 3900,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_01",
+      "node": "LowerLeg_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4309,
+      "faces": 3900,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_02",
+      "node": "LowerLeg_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4314,
+      "faces": 3900,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_03",
+      "node": "LowerLeg_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 4311,
+      "faces": 3900,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_L_01",
+      "node": "LowerLeg_01_Weakpoint_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_Weakpoint_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 908,
+      "faces": 1028,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_L_02",
+      "node": "LowerLeg_01_Weakpoint_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_Weakpoint_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 907,
+      "faces": 1028,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_L_03",
+      "node": "LowerLeg_01_Weakpoint_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_Weakpoint_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 910,
+      "faces": 1028,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_R_01",
+      "node": "LowerLeg_01_Weakpoint_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_Weakpoint_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 911,
+      "faces": 1028,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_R_02",
+      "node": "LowerLeg_01_Weakpoint_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_Weakpoint_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 910,
+      "faces": 1028,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Weakpoint_01_R_03",
+      "node": "LowerLeg_01_Weakpoint_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_Weakpoint_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 910,
+      "faces": 1028,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_01",
+      "node": "UpperLeg_01_Armor_01_L_01",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2029,
+      "faces": 2008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_02",
+      "node": "UpperLeg_01_Armor_01_L_02",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2031,
+      "faces": 2008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_03",
+      "node": "UpperLeg_01_Armor_01_L_03",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2029,
+      "faces": 2008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_01",
+      "node": "UpperLeg_01_Armor_01_R_01",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2028,
+      "faces": 2008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_02",
+      "node": "UpperLeg_01_Armor_01_R_02",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2031,
+      "faces": 2008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_03",
+      "node": "UpperLeg_01_Armor_01_R_03",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 2028,
+      "faces": 2008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_01",
+      "node": "UpperLeg_01_L_01",
+      "sourceVertexGroup": "UpperLeg_01_L_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1593,
+      "faces": 1376,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_02",
+      "node": "UpperLeg_01_L_02",
+      "sourceVertexGroup": "UpperLeg_01_L_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1593,
+      "faces": 1376,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_03",
+      "node": "UpperLeg_01_L_03",
+      "sourceVertexGroup": "UpperLeg_01_L_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1593,
+      "faces": 1376,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_01",
+      "node": "UpperLeg_01_R_01",
+      "sourceVertexGroup": "UpperLeg_01_R_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1592,
+      "faces": 1376,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_02",
+      "node": "UpperLeg_01_R_02",
+      "sourceVertexGroup": "UpperLeg_01_R_02",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1591,
+      "faces": 1376,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_03",
+      "node": "UpperLeg_01_R_03",
+      "sourceVertexGroup": "UpperLeg_01_R_03",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1592,
+      "faces": 1376,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon_Laser_01",
+      "node": "Weapon_Laser_01",
+      "sourceVertexGroup": "Weapon_Laser_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 10826,
+      "faces": 9916,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "Weapon_Laser_Armor_01",
+      "node": "Weapon_Laser_Armor_01",
+      "sourceVertexGroup": "Weapon_Laser_Armor_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 412,
+      "faces": 312,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "Weapon_Laser_Barrel_01",
+      "node": "Weapon_Laser_Barrel_01",
+      "sourceVertexGroup": "Weapon_Laser_Barrel_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 299,
+      "faces": 280,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        6
+      ]
+    },
+    {
+      "id": "Weapon_Launcher_01",
+      "node": "Weapon_Launcher_01",
+      "sourceVertexGroup": "Weapon_Launcher_01",
+      "sourceObject": "Queen | Default Mesh",
+      "sourceRig": "Queen | Default",
+      "vertices": 1875,
+      "faces": 1406,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        6
+      ]
+    }
+  ],
+  "exportFaces": 166289,
+  "glbBytes": 14547884,
+  "glbSha256": "d80e065291f1dc6de402161eaef65d3f1576cd28df0a1d891ed9e0f94ade0b79"
+}

@@ -1,0 +1,339 @@
+{
+  "sourceObject": "Fireball | Default Mesh",
+  "sourceRig": "Fireball | Default",
+  "sourceComponents": [
+    {
+      "object": "Fireball | Default Mesh",
+      "rig": "Fireball | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\FireBall\\Art\\SK\\SK_FireBall_01.psk",
+      "vertices": 9409,
+      "faces": 8896
+    }
+  ],
+  "vertices": 9409,
+  "sourceFaces": 8896,
+  "bones": [
+    {
+      "id": "DummyParent_Root",
+      "parent": null,
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_A_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_A_02",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "FrameCenterAxis",
+      "parent": "Frame_01",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_L_01",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ear_01_A",
+      "parent": "Arm_L_01",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_R_01",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Ear_01_B",
+      "parent": "Arm_R_01",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "Scanner",
+      "parent": "Arm_R_01",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    },
+    {
+      "id": "PerceptionPart",
+      "parent": "FrameCenterAxis",
+      "sourceRig": "Fireball | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Fireball | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Arm_L_01",
+      "node": "Arm_L_01",
+      "sourceVertexGroup": "Arm_L_01",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 2635,
+      "faces": 2168,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_R_01",
+      "node": "Arm_R_01",
+      "sourceVertexGroup": "Arm_R_01",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 2640,
+      "faces": 2168,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_01_A_01",
+      "node": "Armor_01_A_01",
+      "sourceVertexGroup": "Armor_01_A_01",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 546,
+      "faces": 744,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_01_A_02",
+      "node": "Armor_01_A_02",
+      "sourceVertexGroup": "Armor_01_A_02",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 546,
+      "faces": 744,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "DummyParent_Root",
+      "node": "DummyParent_Root",
+      "sourceVertexGroup": "DummyParent_Root",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Ear_01_A",
+      "node": "Ear_01_A",
+      "sourceVertexGroup": "Ear_01_A",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 750,
+      "faces": 754,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Ear_01_B",
+      "node": "Ear_01_B",
+      "sourceVertexGroup": "Ear_01_B",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 750,
+      "faces": 754,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "FrameCenterAxis",
+      "node": "FrameCenterAxis",
+      "sourceVertexGroup": "FrameCenterAxis",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Fireball | Default Mesh",
+      "sourceRig": "Fireball | Default",
+      "vertices": 1494,
+      "faces": 1540,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 8896,
+  "glbBytes": 1440500,
+  "glbSha256": "76d74b257eaef93e881b1e78448ab2079783fa23d0735fbd80a9da56bba76a76"
+}

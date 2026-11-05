@@ -553,6 +553,8 @@ function rankedGroups(candidates, context, lens) {
     || a.label.localeCompare(b.label));
 }
 
+// Legacy diagnostic kept solely for reproducible before/after benchmarks and
+// compatibility tests. Team Builder ranks builds via recommendation-engine.js.
 export function rankTypingRecommendations({ data, activeTeam, fullTeam = activeTeam, limit = 5 }) {
   const candidates = candidatePool(data, activeTeam, fullTeam);
   const currentDefense = buildDefensiveProfile(activeTeam, data.typeChart);

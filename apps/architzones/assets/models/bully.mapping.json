@@ -1,0 +1,1308 @@
+{
+  "sourceObject": "Bully | Default Mesh",
+  "sourceRig": "Bully | Default",
+  "sourceComponents": [
+    {
+      "object": "Bully | Default Mesh",
+      "rig": "Bully | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Tarragon\\Art\\SK_Tarragon_01.psk",
+      "vertices": 46215,
+      "faces": 38862
+    }
+  ],
+  "vertices": 46215,
+  "sourceFaces": 38862,
+  "bones": [
+    {
+      "id": "Body_01",
+      "parent": null,
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Inside_01_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Inside_01_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Inside_02_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Inside_02_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Inside_03",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Inside_04",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Neck_01",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "NeckPivot_01",
+      "parent": "Neck_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeadPivot",
+      "parent": "NeckPivot_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "HeadPivot",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Eye_01",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "VisionCone",
+      "parent": "Eye_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_C_01",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_C_02",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_02_L",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_02_R",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Gun",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle",
+      "parent": "Gun",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeadArmor_01_L",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeadArmor_01_R",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "RocketLauncher",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LauncherMuzzle",
+      "parent": "RocketLauncher",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "RocketLauncherLock",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "WeakpointHead",
+      "parent": "Head_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L",
+      "parent": "UpperLeg_01_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_01",
+      "parent": "LowerLeg_01_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootCol_01_L",
+      "parent": "LowerLeg_01_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L",
+      "parent": "LowerLeg_01_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L",
+      "parent": "UpperLeg_01_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_01",
+      "parent": "UpperLeg_01_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R",
+      "parent": "UpperLeg_01_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_01",
+      "parent": "LowerLeg_01_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootCol_01_R",
+      "parent": "LowerLeg_01_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R",
+      "parent": "LowerLeg_01_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R",
+      "parent": "UpperLeg_01_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_01",
+      "parent": "UpperLeg_01_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_02_L",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_02_L",
+      "parent": "UpperLeg_02_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_02",
+      "parent": "LowerLeg_02_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootCol_02_L",
+      "parent": "LowerLeg_02_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_02_Armor_01_L",
+      "parent": "LowerLeg_02_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_02_Armor_01_L",
+      "parent": "UpperLeg_02_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_02",
+      "parent": "UpperLeg_02_L",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_02_R",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_02_R",
+      "parent": "UpperLeg_02_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_02",
+      "parent": "LowerLeg_02_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "FootCol_02_R",
+      "parent": "LowerLeg_02_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_02_Armor_01_R",
+      "parent": "LowerLeg_02_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_02_Armor_01_R",
+      "parent": "UpperLeg_02_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_02",
+      "parent": "UpperLeg_02_R",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    },
+    {
+      "id": "FirePatchMuzzle",
+      "parent": "Body_01",
+      "sourceRig": "Bully | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Bully | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bully | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Armor_01_L",
+      "node": "Armor_01_L",
+      "sourceVertexGroup": "Armor_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1367,
+      "faces": 1174,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_01_R",
+      "node": "Armor_01_R",
+      "sourceVertexGroup": "Armor_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1367,
+      "faces": 1174,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_02_L",
+      "node": "Armor_02_L",
+      "sourceVertexGroup": "Armor_02_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1623,
+      "faces": 1550,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_02_R",
+      "node": "Armor_02_R",
+      "sourceVertexGroup": "Armor_02_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1628,
+      "faces": 1550,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_L",
+      "node": "Armor_03_L",
+      "sourceVertexGroup": "Armor_03_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 432,
+      "faces": 350,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_R",
+      "node": "Armor_03_R",
+      "sourceVertexGroup": "Armor_03_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 432,
+      "faces": 350,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_04",
+      "node": "Armor_04",
+      "sourceVertexGroup": "Armor_04",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1207,
+      "faces": 1052,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_05",
+      "node": "Armor_05",
+      "sourceVertexGroup": "Armor_05",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1181,
+      "faces": 948,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_L",
+      "node": "Armor_06_L",
+      "sourceVertexGroup": "Armor_06_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 604,
+      "faces": 514,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_R",
+      "node": "Armor_06_R",
+      "sourceVertexGroup": "Armor_06_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 607,
+      "faces": 514,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Body_01",
+      "node": "Body_01",
+      "sourceVertexGroup": "Body_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 6660,
+      "faces": 5084,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Eye_01",
+      "node": "Eye_01",
+      "sourceVertexGroup": "Eye_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 257,
+      "faces": 226,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Flap_01_C_01",
+      "node": "Flap_01_C_01",
+      "sourceVertexGroup": "Flap_01_C_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 207,
+      "faces": 142,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Flap_01_C_02",
+      "node": "Flap_01_C_02",
+      "sourceVertexGroup": "Flap_01_C_02",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 207,
+      "faces": 142,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Flap_02_L",
+      "node": "Flap_02_L",
+      "sourceVertexGroup": "Flap_02_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 259,
+      "faces": 182,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Flap_02_R",
+      "node": "Flap_02_R",
+      "sourceVertexGroup": "Flap_02_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 259,
+      "faces": 182,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "FootCol_01_L",
+      "node": "FootCol_01_L",
+      "sourceVertexGroup": "FootCol_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 266,
+      "faces": 306,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "FootCol_01_R",
+      "node": "FootCol_01_R",
+      "sourceVertexGroup": "FootCol_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 266,
+      "faces": 306,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "FootCol_02_L",
+      "node": "FootCol_02_L",
+      "sourceVertexGroup": "FootCol_02_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 266,
+      "faces": 306,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "FootCol_02_R",
+      "node": "FootCol_02_R",
+      "sourceVertexGroup": "FootCol_02_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 266,
+      "faces": 306,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Gun",
+      "node": "Gun",
+      "sourceVertexGroup": "Gun",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 151,
+      "faces": 114,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "HeadArmor_01_L",
+      "node": "HeadArmor_01_L",
+      "sourceVertexGroup": "HeadArmor_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 780,
+      "faces": 588,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeadArmor_01_R",
+      "node": "HeadArmor_01_R",
+      "sourceVertexGroup": "HeadArmor_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 789,
+      "faces": 588,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "HeadPivot",
+      "node": "HeadPivot",
+      "sourceVertexGroup": "HeadPivot",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1400,
+      "faces": 950,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Inside_01_L",
+      "node": "Inside_01_L",
+      "sourceVertexGroup": "Inside_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 2452,
+      "faces": 2102,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Inside_01_R",
+      "node": "Inside_01_R",
+      "sourceVertexGroup": "Inside_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 2455,
+      "faces": 2102,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Inside_02_L",
+      "node": "Inside_02_L",
+      "sourceVertexGroup": "Inside_02_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 395,
+      "faces": 316,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Inside_02_R",
+      "node": "Inside_02_R",
+      "sourceVertexGroup": "Inside_02_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 395,
+      "faces": 316,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Inside_03",
+      "node": "Inside_03",
+      "sourceVertexGroup": "Inside_03",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 2511,
+      "faces": 2448,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Inside_04",
+      "node": "Inside_04",
+      "sourceVertexGroup": "Inside_04",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1909,
+      "faces": 1518,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L",
+      "node": "LowerLeg_01_Armor_01_L",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 473,
+      "faces": 418,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R",
+      "node": "LowerLeg_01_Armor_01_R",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 473,
+      "faces": 418,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L",
+      "node": "LowerLeg_01_L",
+      "sourceVertexGroup": "LowerLeg_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 415,
+      "faces": 324,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R",
+      "node": "LowerLeg_01_R",
+      "sourceVertexGroup": "LowerLeg_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 417,
+      "faces": 324,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_02_Armor_01_L",
+      "node": "LowerLeg_02_Armor_01_L",
+      "sourceVertexGroup": "LowerLeg_02_Armor_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 442,
+      "faces": 480,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_02_Armor_01_R",
+      "node": "LowerLeg_02_Armor_01_R",
+      "sourceVertexGroup": "LowerLeg_02_Armor_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 442,
+      "faces": 480,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "LowerLeg_02_L",
+      "node": "LowerLeg_02_L",
+      "sourceVertexGroup": "LowerLeg_02_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 217,
+      "faces": 160,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_02_R",
+      "node": "LowerLeg_02_R",
+      "sourceVertexGroup": "LowerLeg_02_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 217,
+      "faces": 160,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "NeckPivot_01",
+      "node": "NeckPivot_01",
+      "sourceVertexGroup": "NeckPivot_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 295,
+      "faces": 232,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Neck_01",
+      "node": "Neck_01",
+      "sourceVertexGroup": "Neck_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 658,
+      "faces": 540,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "RocketLauncher",
+      "node": "RocketLauncher",
+      "sourceVertexGroup": "RocketLauncher",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 987,
+      "faces": 616,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "RocketLauncherLock",
+      "node": "RocketLauncherLock",
+      "sourceVertexGroup": "RocketLauncherLock",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 217,
+      "faces": 148,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L",
+      "node": "UpperLeg_01_Armor_01_L",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1023,
+      "faces": 924,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R",
+      "node": "UpperLeg_01_Armor_01_R",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1021,
+      "faces": 924,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L",
+      "node": "UpperLeg_01_L",
+      "sourceVertexGroup": "UpperLeg_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1062,
+      "faces": 883,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R",
+      "node": "UpperLeg_01_R",
+      "sourceVertexGroup": "UpperLeg_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 1066,
+      "faces": 883,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_02_Armor_01_L",
+      "node": "UpperLeg_02_Armor_01_L",
+      "sourceVertexGroup": "UpperLeg_02_Armor_01_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 498,
+      "faces": 482,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_02_Armor_01_R",
+      "node": "UpperLeg_02_Armor_01_R",
+      "sourceVertexGroup": "UpperLeg_02_Armor_01_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 504,
+      "faces": 482,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "UpperLeg_02_L",
+      "node": "UpperLeg_02_L",
+      "sourceVertexGroup": "UpperLeg_02_L",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 789,
+      "faces": 496,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_02_R",
+      "node": "UpperLeg_02_R",
+      "sourceVertexGroup": "UpperLeg_02_R",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 791,
+      "faces": 496,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "WeakpointHead",
+      "node": "WeakpointHead",
+      "sourceVertexGroup": "WeakpointHead",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 274,
+      "faces": 172,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_01",
+      "node": "Weakpoint_01_L_01",
+      "sourceVertexGroup": "Weakpoint_01_L_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 328,
+      "faces": 352,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_02",
+      "node": "Weakpoint_01_L_02",
+      "sourceVertexGroup": "Weakpoint_01_L_02",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 328,
+      "faces": 352,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_01",
+      "node": "Weakpoint_01_R_01",
+      "sourceVertexGroup": "Weakpoint_01_R_01",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 328,
+      "faces": 352,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_02",
+      "node": "Weakpoint_01_R_02",
+      "sourceVertexGroup": "Weakpoint_01_R_02",
+      "sourceObject": "Bully | Default Mesh",
+      "sourceRig": "Bully | Default",
+      "vertices": 328,
+      "faces": 352,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    }
+  ],
+  "exportFaces": 38862,
+  "glbBytes": 4713416,
+  "glbSha256": "66efa3d0db6242d08c187a40d4bd0287d35e025e3ea51e77241a0ccc628d7786"
+}

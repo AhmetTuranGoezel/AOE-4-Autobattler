@@ -1,0 +1,238 @@
+import * as THREE from 'three';
+import { OrbitControls } from '../vendor/three/OrbitControls.js';
+import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
+import { GROUP_COLORS, shouldSelectPointer, visiblePart } from './combat.mjs';
+
+export class ArcViewer {
+  constructor(container, onSelect, onHover = () => {}) {
+    this.container = container;
+    this.onSelect = onSelect;
+    this.onHover = onHover;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1000);
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.35;
+    this.renderer.localClippingEnabled = true;
+    const canvas = this.renderer.domElement;
+    canvas.id = 'model-canvas';
+    canvas.tabIndex = 0;
+    canvas.setAttribute('aria-label', 'Interactive ARC model. Drag to orbit, scroll or pinch to zoom, right drag or two fingers to pan. Use the part list for keyboard selection.');
+    container.prepend(canvas);
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enableDamping = false;
+    this.controls.listenToKeyEvents(canvas);
+    this.controls.addEventListener('change', () => { this.clearHover(); this.render(); });
+    this.scene.add(new THREE.HemisphereLight(0xdfefff, 0x474249, 2.6));
+    const key = new THREE.DirectionalLight(0xffe0ad, 3.5);
+    key.position.set(4, 7, 5);
+    this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0x94c8ff, 2.5);
+    rim.position.set(-5, 3, -4);
+    this.scene.add(rim);
+    this.raycaster = new THREE.Raycaster();
+    this.nodes = new Map();
+    this.meshes = [];
+    this.clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+    this.selectionEdges = new THREE.Group();
+    this.scene.add(this.selectionEdges);
+    this.pointers = new Set();
+    canvas.addEventListener('pointerdown', e => {
+      this.clearHover();
+      this.pointers.add(e.pointerId);
+      if (this.pointers.size > 1 && this.pointer) this.pointer.multi = true;
+      if (this.pointers.size === 1) this.pointer = { x: e.clientX, y: e.clientY, pointerId: e.pointerId, button: e.button, multi: false, distance: 0 };
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (this.pointer) this.pointer.distance = Math.max(this.pointer.distance, Math.hypot(this.pointer.x - e.clientX, this.pointer.y - e.clientY));
+      if (!this.pointers.size && !e.buttons && e.pointerType !== 'touch') {
+        this.hoverPoint = { x: e.clientX, y: e.clientY };
+        if (!this.hoverFrame) this.hoverFrame = requestAnimationFrame(() => {
+          this.hoverFrame = null;
+          const point = this.hoverPoint;
+          if (!point || this.pointers.size) return;
+          const id = this.pick(point.x, point.y);
+          canvas.style.cursor = id ? 'pointer' : '';
+          this.onHover(id, point);
+        });
+      }
+    });
+    canvas.addEventListener('pointerup', e => {
+      if (this.pointer?.distance <= 5 && shouldSelectPointer(this.pointer, { x: e.clientX, y: e.clientY, pointerId: e.pointerId })) {
+        const hit = this.pick(e.clientX, e.clientY);
+        if (hit) onSelect(hit);
+      }
+      this.pointers.delete(e.pointerId);
+      if (!this.pointers.size) this.pointer = null;
+    });
+    canvas.addEventListener('pointercancel', e => { this.pointers.delete(e.pointerId); this.pointer = null; this.clearHover(); });
+    canvas.addEventListener('pointerleave', () => this.clearHover());
+    canvas.addEventListener('wheel', () => this.clearHover(), { passive: true });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); container.dispatchEvent(new CustomEvent('viewererror', { detail: 'Graphics context lost. Reload to restore the model; the part list remains available.' })); });
+    this.resize = new ResizeObserver(() => {
+      const { width, height } = container.getBoundingClientRect();
+      if (!width || !height) return;
+      this.camera.aspect = width / height;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(width, height);
+      this.render();
+    });
+    this.resize.observe(container);
+  }
+
+  disposeModel() {
+    this.clearHover();
+    this.loadToken = Symbol();
+    if (!this.root) return;
+    this.scene.remove(this.root);
+    const textures = new Set(), geometries = new Set(), materials = new Set();
+    this.root.traverse(obj => {
+      if (!obj.isMesh) return;
+      geometries.add(obj.geometry);
+      for (const mat of [obj.userData.original, obj.userData.colorMaterial].flat().filter(Boolean)) {
+        materials.add(mat);
+        for (const value of Object.values(mat)) if (value?.isTexture) textures.add(value);
+      }
+    });
+    geometries.forEach(x => x.dispose()); materials.forEach(x => x.dispose());
+    textures.forEach(x => { x.source?.data?.close?.(); x.dispose(); });
+    this.root = null; this.nodes.clear(); this.meshes = [];
+    this.clearEdges();
+  }
+
+  async load(data, onProgress = () => {}) {
+    this.disposeModel();
+    const token = this.loadToken = Symbol();
+    const gltf = await new GLTFLoader().loadAsync(data.model, e => onProgress(e.total ? Math.round(e.loaded / e.total * 100) : null));
+    if (this.loadToken !== token) {
+      gltf.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) { for (const v of Object.values(m)) if (v?.isTexture) { v.source?.data?.close?.(); v.dispose(); } m.dispose(); } } });
+      return false;
+    }
+    this.root = gltf.scene;
+    this.data = data;
+    const byId = new Map(data.parts.map(p => [p.id, p]));
+    this.root.traverse(node => {
+      if (node.userData.partId) {
+        if (!byId.has(node.userData.partId)) throw new Error(`Unmapped model node ${node.name}`);
+        this.nodes.set(node.userData.partId, node);
+      }
+    });
+    this.root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(this.root), center = box.getCenter(new THREE.Vector3());
+    this.radius = box.getSize(new THREE.Vector3()).length() / 2;
+    this.root.position.sub(center);
+    this.root.updateMatrixWorld(true);
+    this.nodes.forEach((node, id) => {
+      node.userData.basePosition = node.position.clone();
+      const localCenter = new THREE.Box3().setFromObject(node).getCenter(new THREE.Vector3());
+      node.userData.explodeDirection = localCenter.length() > 0.001 ? localCenter.normalize() : new THREE.Vector3(0, 1, 0);
+      node.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        mesh.userData.partId = id;
+        const originals = [mesh.material].flat().map(material => {
+          const copy = material.clone();
+          // Complex Unreal emission groups do not survive glTF channel conversion.
+          // Keep the reconstructed surface maps, without displaying packed normals as glow.
+          if (copy.emissive) { copy.emissive.setHex(0); copy.emissiveIntensity = 0; copy.userData.baseEmissive = new THREE.Color(0); copy.userData.baseIntensity = 0; }
+          return copy;
+        });
+        mesh.userData.original = Array.isArray(mesh.material) ? originals : originals[0];
+        mesh.material = mesh.userData.original;
+        mesh.userData.colorMaterial = new THREE.MeshStandardMaterial({ color: GROUP_COLORS[byId.get(id).resistanceGroup] || GROUP_COLORS.Unknown, roughness: 0.72, metalness: 0.12, side: THREE.DoubleSide });
+        for (const material of originals) { material.side = THREE.DoubleSide; material.clippingPlanes = []; }
+        this.meshes.push(mesh);
+      });
+    });
+    const expected = data.parts.filter(p => p.geometry);
+    if (expected.some(p => !this.nodes.has(p.id))) throw new Error('The loaded model is missing expected mapped parts.');
+    this.scene.add(this.root);
+    this.controls.minDistance = this.radius * 0.12;
+    this.controls.maxDistance = this.radius * 12;
+    this.resetCamera();
+    return true;
+  }
+
+  clearEdges() {
+    for (const child of [...this.selectionEdges.children]) { child.geometry.dispose(); child.material.dispose(); this.selectionEdges.remove(child); }
+  }
+
+  clearHover() {
+    if (this.hoverFrame) cancelAnimationFrame(this.hoverFrame);
+    this.hoverFrame = null;
+    this.hoverPoint = null;
+    this.renderer.domElement.style.cursor = '';
+    this.onHover(null);
+  }
+
+  update(state) {
+    if (!this.root) return;
+    this.state = state;
+    const parts = new Map(this.data.parts.map(p => [p.id, p]));
+    this.clip.constant = state.cutaway ? this.radius * state.cutPosition : this.radius * 2;
+    this.nodes.forEach((node, id) => {
+      node.visible = visiblePart(parts.get(id), state);
+      node.position.copy(node.userData.basePosition).addScaledVector(node.userData.explodeDirection, state.explode * this.radius * 0.8);
+    });
+    this.meshes.forEach(mesh => {
+      mesh.material = state.mode === 'hitzones' ? mesh.userData.colorMaterial : mesh.userData.original;
+      for (const mat of [mesh.material].flat()) {
+        mat.clippingPlanes = state.cutaway ? [this.clip] : [];
+        if (mat.emissive) {
+          mat.emissive.copy(mat.userData.baseEmissive || new THREE.Color(0));
+          mat.emissiveIntensity = mat.userData.baseIntensity ?? 0.28;
+          if (mesh.userData.partId === state.selected) { mat.emissive.add(new THREE.Color(0x135c64)); mat.emissiveIntensity = Math.max(0.28, mat.emissiveIntensity); }
+        }
+      }
+    });
+    this.clearEdges();
+    this.root.updateMatrixWorld(true);
+    const selected = this.nodes.get(state.selected);
+    if (selected?.visible) selected.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      const lines = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 32), new THREE.LineBasicMaterial({ color: 0x9afff7, transparent: true, opacity: 0.9, depthTest: false, clippingPlanes: state.cutaway ? [this.clip] : [] }));
+      lines.applyMatrix4(mesh.matrixWorld);
+      lines.renderOrder = 10;
+      this.selectionEdges.add(lines);
+    });
+    this.render();
+  }
+
+  pick(x, y) {
+    if (!this.root) return null;
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    this.raycaster.setFromCamera(new THREE.Vector2((x - rect.left) / rect.width * 2 - 1, -(y - rect.top) / rect.height * 2 + 1), this.camera);
+    const hits = this.raycaster.intersectObjects(this.meshes).filter(hit => {
+      let node = hit.object;
+      while (node) { if (!node.visible) return false; node = node.parent; }
+      return !this.state?.cutaway || this.clip.distanceToPoint(hit.point) >= 0;
+    });
+    return hits[0]?.object.userData.partId || null;
+  }
+
+  resetCamera() {
+    const r = this.radius || 2;
+    this.controls.target.set(0, 0, 0);
+    this.camera.position.set(r * 1.55, r * 1.0, r * 1.9);
+    this.camera.near = r / 1000;
+    this.camera.far = r * 100;
+    this.camera.updateProjectionMatrix();
+    this.controls.update(); this.render();
+  }
+
+  focusPart(id) {
+    const node = this.nodes.get(id);
+    if (!node) return;
+    const box = new THREE.Box3().setFromObject(node), size = box.getSize(new THREE.Vector3()).length();
+    const center = box.getCenter(new THREE.Vector3());
+    const direction = this.camera.position.clone().sub(this.controls.target).normalize();
+    this.controls.target.copy(center);
+    this.camera.position.copy(center).addScaledVector(direction, Math.max(size * 2, this.radius * 0.4));
+    this.controls.update(); this.render();
+  }
+
+  zoom(factor) { this.camera.position.sub(this.controls.target).multiplyScalar(factor).add(this.controls.target); this.controls.update(); this.render(); }
+  render() { this.renderer.render(this.scene, this.camera); }
+}

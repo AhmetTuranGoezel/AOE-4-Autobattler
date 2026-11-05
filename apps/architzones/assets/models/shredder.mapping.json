@@ -1,0 +1,595 @@
+{
+  "sourceObject": "Shredder | Default Mesh",
+  "sourceRig": "Shredder | Default",
+  "sourceComponents": [
+    {
+      "object": "Shredder | Default Mesh",
+      "rig": "Shredder | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Runner\\Shredder\\Art\\SK_Runner_01.psk",
+      "vertices": 14571,
+      "faces": 13846
+    }
+  ],
+  "vertices": 14571,
+  "sourceFaces": 13846,
+  "bones": [
+    {
+      "id": "DummyParent_Root",
+      "parent": null,
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Body_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_C",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hatch_01_C_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "HatchHydraulics_01_C_01",
+      "parent": "Hatch_01_C_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hatch_01_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "HatchHydraulics_01_L_01",
+      "parent": "Hatch_01_L_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hatch_01_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "HatchHydraulics_01_R_01",
+      "parent": "Hatch_01_R_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "HatchHydraulics_02_C_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "HatchHydraulics_02_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "HatchHydraulics_02_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_01_C_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02_C_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02_C_01_Socket",
+      "parent": "Thruster_02_C_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02_L_01_Socket",
+      "parent": "Thruster_02_L_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_02_R_01_Socket",
+      "parent": "Thruster_02_R_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Antenna",
+      "parent": "Head_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Eye_01",
+      "parent": "Head_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_01",
+      "parent": "Head_01",
+      "sourceRig": "Shredder | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Shredder | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Antenna",
+      "node": "Antenna",
+      "sourceVertexGroup": "Antenna",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 367,
+      "faces": 314,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_01_C",
+      "node": "Armor_01_C",
+      "sourceVertexGroup": "Armor_01_C",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 1340,
+      "faces": 1281,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_02_L",
+      "node": "Armor_02_L",
+      "sourceVertexGroup": "Armor_02_L",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 284,
+      "faces": 236,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_02_R",
+      "node": "Armor_02_R",
+      "sourceVertexGroup": "Armor_02_R",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 284,
+      "faces": 236,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Body_01",
+      "node": "Body_01",
+      "sourceVertexGroup": "Body_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 3013,
+      "faces": 2834,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "DummyParent_Root",
+      "node": "DummyParent_Root",
+      "sourceVertexGroup": "DummyParent_Root",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Eye_01",
+      "node": "Eye_01",
+      "sourceVertexGroup": "Eye_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 2534,
+      "faces": 2267,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "HatchHydraulics_01_C_01",
+      "node": "HatchHydraulics_01_C_01",
+      "sourceVertexGroup": "HatchHydraulics_01_C_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 123,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HatchHydraulics_01_L_01",
+      "node": "HatchHydraulics_01_L_01",
+      "sourceVertexGroup": "HatchHydraulics_01_L_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 123,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HatchHydraulics_01_R_01",
+      "node": "HatchHydraulics_01_R_01",
+      "sourceVertexGroup": "HatchHydraulics_01_R_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 123,
+      "faces": 106,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HatchHydraulics_02_C_01",
+      "node": "HatchHydraulics_02_C_01",
+      "sourceVertexGroup": "HatchHydraulics_02_C_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 133,
+      "faces": 120,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HatchHydraulics_02_L_01",
+      "node": "HatchHydraulics_02_L_01",
+      "sourceVertexGroup": "HatchHydraulics_02_L_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 133,
+      "faces": 120,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HatchHydraulics_02_R_01",
+      "node": "HatchHydraulics_02_R_01",
+      "sourceVertexGroup": "HatchHydraulics_02_R_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 133,
+      "faces": 120,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hatch_01_C_01",
+      "node": "Hatch_01_C_01",
+      "sourceVertexGroup": "Hatch_01_C_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 499,
+      "faces": 404,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Hatch_01_L_01",
+      "node": "Hatch_01_L_01",
+      "sourceVertexGroup": "Hatch_01_L_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 498,
+      "faces": 404,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Hatch_01_R_01",
+      "node": "Hatch_01_R_01",
+      "sourceVertexGroup": "Hatch_01_R_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 497,
+      "faces": 404,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 1278,
+      "faces": 1134,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Thruster_01_C_01",
+      "node": "Thruster_01_C_01",
+      "sourceVertexGroup": "Thruster_01_C_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 2217,
+      "faces": 2854,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_02_C_01",
+      "node": "Thruster_02_C_01",
+      "sourceVertexGroup": "Thruster_02_C_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 203,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_02_L_01",
+      "node": "Thruster_02_L_01",
+      "sourceVertexGroup": "Thruster_02_L_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 203,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_02_R_01",
+      "node": "Thruster_02_R_01",
+      "sourceVertexGroup": "Thruster_02_R_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 203,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon_01",
+      "node": "Weapon_01",
+      "sourceVertexGroup": "Weapon_01",
+      "sourceObject": "Shredder | Default Mesh",
+      "sourceRig": "Shredder | Default",
+      "vertices": 359,
+      "faces": 320,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 13846,
+  "glbBytes": 2294488,
+  "glbSha256": "4170a0dc87901b75224d3b411cf4c2e6d60a06d50e95a1ef79be504574c53c4d"
+}

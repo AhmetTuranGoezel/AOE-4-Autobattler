@@ -1,0 +1,4435 @@
+{
+  "schemaVersion": 1,
+  "id": "wasp",
+  "name": "Wasp",
+  "frameHp": 110.0,
+  "model": "assets/models/wasp.glb",
+  "mapping": "assets/models/wasp.mapping.json",
+  "version": {
+    "commit": "21d92d55cba888658b4751547029cc4947f60733",
+    "stats": "2.4.0 Steam / CL1438640 (archive label)",
+    "model": "Unpack_2.2.0",
+    "modelSha256": "4b426dd3ff61d8be3d11e48d1fbd129261af0313fc0963616afa8d44675b55b1",
+    "embeddedInspector": "Unpack_2.2.0",
+    "caveat": "Inspection model and current stats are different snapshots; identifiers and primary assignments are audited independently."
+  },
+  "parts": [
+    {
+      "id": "Armor_Side_L_01",
+      "name": "Armor Side left 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Armor_Side_L_01",
+        "node": "Armor_Side_L_01",
+        "sourceVertexGroup": "Armor_Side_L_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 100,
+        "faces": 78,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 100.0,
+      "hpRules": [
+        {
+          "index": 8,
+          "hp": 100.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Armor"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": " ALL( Part.Decorator.ID.Armor )"
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[8].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Armor"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Armor_Side_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Armor_Side_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Armor_Side_R_01",
+      "name": "Armor Side right 1",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Armor_Side_R_01",
+        "node": "Armor_Side_R_01",
+        "sourceVertexGroup": "Armor_Side_R_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 100,
+        "faces": 78,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 100.0,
+      "hpRules": [
+        {
+          "index": 8,
+          "hp": 100.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Armor"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": " ALL( Part.Decorator.ID.Armor )"
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[8].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Armor"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Armor_Side_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Armor_Side_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Core_01",
+      "name": "Core",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Core_01",
+        "node": "Core_01",
+        "sourceVertexGroup": "Core_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 399,
+        "faces": 346,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 1300.0,
+      "hpRules": [
+        {
+          "index": 5,
+          "hp": 1300.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.Group.Weakpoint"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[5].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Critical",
+      "tags": [
+        "Part.Decorator.Group.Weakpoint",
+        "Part.Decorator.ID.Core",
+        "Part.Decorator.ResistanceGroup.Critical"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Core_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Core_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "EyeProxy",
+      "name": "Eye Proxy",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "static game part",
+      "visualBinding": null,
+      "staticDefinition": {
+        "definition": {
+          "PartTags": [
+            "Part.Decorator.ID.Sensor"
+          ],
+          "PartIDRange": {
+            "BasePartID": 11,
+            "NrIDs": 1
+          },
+          "RelativeLocation": {
+            "X": 11.830245,
+            "Y": 1.046426,
+            "Z": -14.140825
+          },
+          "RelativeRotation": {
+            "Pitch": -22.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "source": {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CS_LightDrone_02_SK.json",
+          "property": "EyeProxy_GEN_VARIABLE.Properties",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      },
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": null,
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [
+        "Part.Decorator.ID.Sensor"
+      ],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CS_LightDrone_02_SK.json",
+        "property": "EyeProxy_GEN_VARIABLE.Properties.PartTags",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Frame_01",
+      "name": "Main frame",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Frame_01",
+        "node": "Frame_01",
+        "sourceVertexGroup": "Frame_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 2868,
+        "faces": 2606,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": null,
+      "proxyDefinition": null,
+      "partHp": 110.0,
+      "hpRules": [
+        {
+          "index": 3,
+          "hp": 110.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Frame"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[3].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Normal",
+      "tags": [
+        "Part.Decorator.Event.Base",
+        "Part.Decorator.ID.Frame"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Frame_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Frame_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "frame",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Head_01",
+      "name": "Head structure",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Head_01",
+        "node": "Head_01",
+        "sourceVertexGroup": "Head_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1286,
+        "faces": 1389,
+        "materialPrimitives": 2,
+        "sourceMaterialIndices": [
+          0,
+          1
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 1000.0,
+      "hpRules": [
+        {
+          "index": 7,
+          "hp": 1000.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Head"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": " ALL( Part.Decorator.ID.Head )"
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[7].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.ID.Head",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Head_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Head_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "LaserOrigin",
+      "name": "Laser origin (proxy)",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "proxy/socket",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": null,
+      "proxyDefinition": {
+        "RelativeToParentTransform": {
+          "Rotation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0,
+            "W": 1.0,
+            "IsNormalized": true,
+            "Size": 1.0,
+            "SizeSquared": 1.0
+          },
+          "Translation": {
+            "X": 11.861535,
+            "Y": -1.1175566e-08,
+            "Z": -13.793739
+          },
+          "Scale3D": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 1.0
+          }
+        },
+        "PartTags": [],
+        "InitialRelativeRotation": {
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "Roll": 0.0
+        },
+        "PartIDRange": {
+          "BasePartID": 12,
+          "NrIDs": 1
+        },
+        "ParentPart": {
+          "ParentStyleComponent": null,
+          "ParentPartID": 0,
+          "AttachSocketName": "Head_01"
+        },
+        "PartName": "LaserOrigin",
+        "bIsDestroyed": false
+      },
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CS_LightDrone_02_SK.json",
+        "property": "ProxyCollection.Properties.ProxyPartList[PartName=LaserOrigin]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": null
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_L_01",
+      "name": "Front left thruster",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Thruster_L_01",
+        "node": "Thruster_L_01",
+        "sourceVertexGroup": "Thruster_L_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1746,
+        "faces": 1548,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 30.0,
+      "hpRules": [
+        {
+          "index": 4,
+          "hp": 30.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Thruster"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[4].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Front",
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-0"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-0",
+            "members": [
+              "Thruster_L_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Front"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Left"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Left )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 0.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Thruster"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Front"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Left"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Left )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 0.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+              "property": "HealthGroupService.Properties.SubGroups[0]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_L_01_Socket",
+      "name": "Thruster left 1 Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Thruster_L_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_L_01_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_L_02",
+      "name": "Rear left thruster",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Thruster_L_02",
+        "node": "Thruster_L_02",
+        "sourceVertexGroup": "Thruster_L_02",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1746,
+        "faces": 1548,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 30.0,
+      "hpRules": [
+        {
+          "index": 4,
+          "hp": 30.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Thruster"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[4].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.Group.Relative.Rear",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_L_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_L_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-2"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-2",
+            "members": [
+              "Thruster_L_02"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Rear"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Left"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Left )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 0.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Thruster"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Rear"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Left"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Left )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 0.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+              "property": "HealthGroupService.Properties.SubGroups[2]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_L_02_Socket",
+      "name": "Thruster left 2 Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Thruster_L_02",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_L_02_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_R_01",
+      "name": "Front right thruster",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Thruster_R_01",
+        "node": "Thruster_R_01",
+        "sourceVertexGroup": "Thruster_R_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1746,
+        "faces": 1548,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 30.0,
+      "hpRules": [
+        {
+          "index": 4,
+          "hp": 30.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Thruster"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[4].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Front",
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-1"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-1",
+            "members": [
+              "Thruster_R_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Front"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Right"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Right )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 0.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Thruster"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Front"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Right"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Right )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 0.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+              "property": "HealthGroupService.Properties.SubGroups[1]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_R_01_Socket",
+      "name": "Thruster right 1 Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Thruster_R_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_R_01_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_R_02",
+      "name": "Rear right thruster",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Thruster_R_02",
+        "node": "Thruster_R_02",
+        "sourceVertexGroup": "Thruster_R_02",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1746,
+        "faces": 1548,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 30.0,
+      "hpRules": [
+        {
+          "index": 4,
+          "hp": 30.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Thruster"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[4].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Fragile",
+      "tags": [
+        "Part.Decorator.Group.Relative.Rear",
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Thruster",
+        "Part.Decorator.ResistanceGroup.Fragile"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Thruster_R_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_R_02]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-3"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-3",
+            "members": [
+              "Thruster_R_02"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Rear"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Right"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Right )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 0.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Thruster"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Rear"
+                  },
+                  {
+                    "TagName": "Part.Decorator.Group.Relative.Right"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Right )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 0.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+              "property": "HealthGroupService.Properties.SubGroups[3]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 2,
+        "basis": "Outside the core and structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Thruster_R_02_Socket",
+      "name": "Thruster right 2 Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Thruster_R_02",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Thruster_R_02_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": false,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Weapon_L_01_Muzzle_Socket",
+      "name": "Weapon left 1 Muzzle Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Weapon_LightRifle_L_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [
+        "Part.Decorator.Group.Indestructible"
+      ],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Weapon_L_01_Muzzle_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Weapon_L_01_ShellEject_Socket",
+      "name": "Weapon left 1 Shell Eject Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Weapon_LightRifle_L_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [
+        "Part.Decorator.Group.Indestructible"
+      ],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Weapon_L_01_ShellEject_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Weapon_LightRifle_L_01",
+      "name": "Left rifle",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Weapon_LightRifle_L_01",
+        "node": "Weapon_LightRifle_L_01",
+        "sourceVertexGroup": "Weapon_LightRifle_L_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1580,
+        "faces": 1261,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 1000.0,
+      "hpRules": [
+        {
+          "index": 1,
+          "hp": 1000.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Weapon"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[1].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Sturdy",
+      "tags": [
+        "Part.Decorator.Group.Indestructible",
+        "Part.Decorator.Group.Relative.Left",
+        "Part.Decorator.ID.Weapon.Rifle",
+        "Part.Decorator.ResistanceGroup.Sturdy"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Weapon_LightRifle_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Weapon_LightRifle_L_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-4"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-4",
+            "members": [
+              "Weapon_LightRifle_L_01",
+              "Weapon_LightRifle_R_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 0.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Weapon"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 0.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+              "property": "HealthGroupService.Properties.SubGroups[4]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Weapon_LightRifle_R_01",
+      "name": "Right rifle",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": {
+        "id": "Weapon_LightRifle_R_01",
+        "node": "Weapon_LightRifle_R_01",
+        "sourceVertexGroup": "Weapon_LightRifle_R_01",
+        "sourceObject": "Wasp | Default Mesh",
+        "sourceRig": "Wasp | Default",
+        "vertices": 1580,
+        "faces": 1261,
+        "materialPrimitives": 1,
+        "sourceMaterialIndices": [
+          0
+        ]
+      },
+      "parent": "Frame_01",
+      "proxyDefinition": null,
+      "partHp": 1000.0,
+      "hpRules": [
+        {
+          "index": 1,
+          "hp": 1000.0,
+          "query": {
+            "TokenStreamVersion": 0,
+            "TagDictionary": [
+              {
+                "TagName": "Part.Decorator.ID.Weapon"
+              }
+            ],
+            "QueryTokenStream": [
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "UserDescription": "",
+            "AutoDescription": ""
+          },
+          "source": {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+            "property": "Properties.AttributeData[1].Health",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        }
+      ],
+      "resistanceGroup": "Sturdy",
+      "tags": [
+        "Part.Decorator.Group.Indestructible",
+        "Part.Decorator.Group.Relative.Right",
+        "Part.Decorator.ID.Weapon.Rifle",
+        "Part.Decorator.ResistanceGroup.Sturdy"
+      ],
+      "resistanceSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "Properties.BoneNameToPartResistanceGroup[Key=Weapon_LightRifle_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Weapon_LightRifle_R_01]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [
+          "subgroup-4"
+        ],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": [
+          {
+            "id": "subgroup-4",
+            "members": [
+              "Weapon_LightRifle_L_01",
+              "Weapon_LightRifle_R_01"
+            ],
+            "requiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+            },
+            "parentGroupQuery": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "parentMembers": null,
+            "destructionDamage": 0.0,
+            "destructionMaxLevel": 1.0,
+            "radialForce": 0.0,
+            "radialForceRadius": 0.0,
+            "additionalEffects": [],
+            "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+            "sharedPool": null,
+            "raw": {
+              "RequiredTags": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [
+                  {
+                    "TagName": "Part.Decorator.ID.Weapon"
+                  }
+                ],
+                "QueryTokenStream": [
+                  0,
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "UserDescription": "",
+                "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+              },
+              "ParentGroupTag": {
+                "TokenStreamVersion": 0,
+                "TagDictionary": [],
+                "QueryTokenStream": [],
+                "UserDescription": "",
+                "AutoDescription": ""
+              },
+              "DestructionDamage": 0.0,
+              "DestructionMaxLevel": 1.0,
+              "RadialForce": 0.0,
+              "RadialForceRadius": 0.0,
+              "AdditionalGameplayEffects": []
+            },
+            "source": {
+              "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+              "property": "HealthGroupService.Properties.SubGroups[4]",
+              "commit": "21d92d55cba888658b4751547029cc4947f60733",
+              "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+              "status": "extracted"
+            }
+          }
+        ]
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": {
+        "remove_at": 0,
+        "basis": "Core, indestructible/stay-attached part, or structural limb first layer.",
+        "combat_health_known": true
+      },
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Weapon_R_01_Muzzle_Socket",
+      "name": "Weapon right 1 Muzzle Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Weapon_LightRifle_R_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [
+        "Part.Decorator.Group.Indestructible"
+      ],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Weapon_R_01_Muzzle_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    },
+    {
+      "id": "Weapon_R_01_ShellEject_Socket",
+      "name": "Weapon right 1 Shell Eject Socket",
+      "nameStatus": "readable label; internal identifier retained",
+      "kind": "game part",
+      "visualBinding": null,
+      "staticDefinition": null,
+      "combatDefinitionStatus": "exported assignment where available",
+      "geometry": null,
+      "parent": "Weapon_LightRifle_R_01",
+      "proxyDefinition": null,
+      "partHp": null,
+      "hpRules": [],
+      "resistanceGroup": null,
+      "tags": [
+        "Part.Decorator.Group.Indestructible"
+      ],
+      "resistanceSource": null,
+      "tagSource": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+        "property": "CSSC_LightDrone_02_SK.Properties.MergedBoneNameToPartTagsMap[Key=Weapon_R_01_ShellEject_Socket]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "healthGroupTags": [],
+      "healthPool": {
+        "kind": "unknown",
+        "configuredHp": null,
+        "combatPart": null,
+        "visualMembers": [],
+        "groups": [],
+        "reason": "Independent vs shared pool identity is not fully resolved from exported HealthGroupService defaults; group tags alone do not establish sharing."
+      },
+      "damageable": null,
+      "breakable": null,
+      "targetable": null,
+      "indestructibleTag": true,
+      "breakDamage": null,
+      "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
+      "frameTransfer": {
+        "factor": null,
+        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+      },
+      "chainDestruction": [],
+      "destroyedBy": [],
+      "stunPropagation": [],
+      "dismemberment": {
+        "status": "maintainer interpretation; referenced dismemberment asset absent from published exports",
+        "data": {
+          "break_off_probability": null,
+          "stay_attached_even_if_directly_destroyed": null,
+          "definition_status": "not_recovered"
+        }
+      },
+      "otherConsequences": {
+        "status": "extracted conditional health-group destruction configuration",
+        "events": []
+      },
+      "obstructedBy": null,
+      "exposes": null,
+      "obstructionStatus": "Exact obstruction/collision relationships not exported; use cutaway or hide geometry to inspect visual overlap.",
+      "layoutLayer": null,
+      "layoutStatus": "maintainer visualization heuristic, not a collision or destruction rule",
+      "unknowns": [
+        "No visible geometry: socket, proxy, or bone without weighted faces.",
+        "No matching serialized health rule; inherited/default part HP unavailable.",
+        "No serialized resistance assignment; cannot compute damage."
+      ],
+      "evidence": "extracted"
+    }
+  ],
+  "coverage": {
+    "arc": "Wasp",
+    "gameParts": 21,
+    "records": 21,
+    "partsWithGeometry": 11,
+    "nonvisualRecords": [
+      "EyeProxy",
+      "LaserOrigin",
+      "Thruster_L_01_Socket",
+      "Thruster_L_02_Socket",
+      "Thruster_R_01_Socket",
+      "Thruster_R_02_Socket",
+      "Weapon_L_01_Muzzle_Socket",
+      "Weapon_L_01_ShellEject_Socket",
+      "Weapon_R_01_Muzzle_Socket",
+      "Weapon_R_01_ShellEject_Socket"
+    ],
+    "unmappedGameParts": [],
+    "unmappedSurfaces": [],
+    "sourceFaces": 13211,
+    "exportFaces": 13211,
+    "partHpKnown": 11,
+    "resistanceKnown": 11,
+    "conflicts": [],
+    "inspectorDiscrepancies": [],
+    "warnings": [
+      {
+        "source_path": "Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "warning": "Partial property decoding: this package failed strict parsing with the available mappings."
+      }
+    ],
+    "modelOnlyReferences": [],
+    "sharedFrameVisuals": [],
+    "inspectorRenderedWithoutGeometry": [],
+    "excludedObjects": [
+      {
+        "name": "Camera | 01 Original Materials",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 02 Part Type",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 03 Part Health",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 04 Break-off Probability",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 05 Scavenge Interaction",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Camera | 06 Damage Targets",
+        "type": "CAMERA",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "SK_LightDroneInfected_01_A",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "SK_LightDroneInfected_01_A.001",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Break Off",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Break Off Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Break Off | CORE Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Break Off | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Damage Targets",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Damage Targets Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Damage Targets | CORE Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Damage Targets | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | HP",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | HP Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | HP | CORE Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | HP | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Part Type",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Part Type Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Part Type | CORE Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Part Type | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Salvage",
+        "type": "ARMATURE",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Salvage Mesh",
+        "type": "MESH",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Salvage | CORE Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      },
+      {
+        "name": "Wasp | Salvage | FULL Legend",
+        "type": "FONT",
+        "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+      }
+    ],
+    "glbBytes": 1688364,
+    "modelSnapshot": "Unpack_2.2.0",
+    "geometryCoverageComplete": true
+  },
+  "healthRules": [
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Armor.Light",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Armor.Light"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 10.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Weapon",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Weapon"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 1000.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.Group.Explosive",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.Group.Explosive"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 0.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Frame",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Frame"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 110.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Thruster",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Thruster"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 30.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.Group.Weakpoint",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.Group.Weakpoint"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "Health": 1300.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.Group.Critical",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.Group.Critical"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.Group.Critical )"
+      },
+      "Health": 1300.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Head",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Head"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Head )"
+      },
+      "Health": 1000.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.ID.Armor",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Armor"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Armor )"
+      },
+      "Health": 100.0
+    },
+    {
+      "IdentifierQueryName": "Part.Decorator.HealthGroup.Base",
+      "IdentifierQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.HealthGroup.Base"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.HealthGroup.Base )"
+      },
+      "Health": 1000.0
+    }
+  ],
+  "healthGroups": [
+    {
+      "id": "subgroup-0",
+      "members": [
+        "Thruster_L_01"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Thruster"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Front"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Left"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Left )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 0.0,
+      "destructionMaxLevel": 1.0,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Thruster"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Front"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Left"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Left )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 0.0,
+        "DestructionMaxLevel": 1.0,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthGroupService.Properties.SubGroups[0]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "id": "subgroup-1",
+      "members": [
+        "Thruster_R_01"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Thruster"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Front"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Right"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Right )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 0.0,
+      "destructionMaxLevel": 1.0,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Thruster"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Front"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Right"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Right )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 0.0,
+        "DestructionMaxLevel": 1.0,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthGroupService.Properties.SubGroups[1]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "id": "subgroup-2",
+      "members": [
+        "Thruster_L_02"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Thruster"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Rear"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Left"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Left )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 0.0,
+      "destructionMaxLevel": 1.0,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Thruster"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Rear"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Left"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Left )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 0.0,
+        "DestructionMaxLevel": 1.0,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthGroupService.Properties.SubGroups[2]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "id": "subgroup-3",
+      "members": [
+        "Thruster_R_02"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Thruster"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Rear"
+          },
+          {
+            "TagName": "Part.Decorator.Group.Relative.Right"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Right )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 0.0,
+      "destructionMaxLevel": 1.0,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Thruster"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Rear"
+            },
+            {
+              "TagName": "Part.Decorator.Group.Relative.Right"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Right )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 0.0,
+        "DestructionMaxLevel": 1.0,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthGroupService.Properties.SubGroups[3]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "id": "subgroup-4",
+      "members": [
+        "Weapon_LightRifle_L_01",
+        "Weapon_LightRifle_R_01"
+      ],
+      "requiredTags": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [
+          {
+            "TagName": "Part.Decorator.ID.Weapon"
+          }
+        ],
+        "QueryTokenStream": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "UserDescription": "",
+        "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+      },
+      "parentGroupQuery": {
+        "TokenStreamVersion": 0,
+        "TagDictionary": [],
+        "QueryTokenStream": [],
+        "UserDescription": "",
+        "AutoDescription": ""
+      },
+      "parentMembers": null,
+      "destructionDamage": 0.0,
+      "destructionMaxLevel": 1.0,
+      "radialForce": 0.0,
+      "radialForceRadius": 0.0,
+      "additionalEffects": [],
+      "condition": "Configured health GROUP destruction, not each hit or necessarily each member's destruction. Parent resolution and runtime propagation remain unresolved.",
+      "sharedPool": null,
+      "raw": {
+        "RequiredTags": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [
+            {
+              "TagName": "Part.Decorator.ID.Weapon"
+            }
+          ],
+          "QueryTokenStream": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "UserDescription": "",
+          "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+        },
+        "ParentGroupTag": {
+          "TokenStreamVersion": 0,
+          "TagDictionary": [],
+          "QueryTokenStream": [],
+          "UserDescription": "",
+          "AutoDescription": ""
+        },
+        "DestructionDamage": 0.0,
+        "DestructionMaxLevel": 1.0,
+        "RadialForce": 0.0,
+        "RadialForceRadius": 0.0,
+        "AdditionalGameplayEffects": []
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthGroupService.Properties.SubGroups[4]",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": "AITargetComponent",
+      "name": "AITargetComponent_GEN_VARIABLE",
+      "properties": {
+        "OverrideTeamId": "EEmbarkTeamId::Team2"
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "AITargetComponent_GEN_VARIABLE.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableAimAssistTargetComponent",
+      "name": "AimAssistTarget",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "AimAssistTarget.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableCollisionService",
+      "name": "CollisionService",
+      "properties": {
+        "CollisionTypeThresholds": [
+          {
+            "Key": "EConstructableCollisionType::VerySmall",
+            "Value": 20.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Small",
+            "Value": 100.0
+          },
+          {
+            "Key": "EConstructableCollisionType::Medium",
+            "Value": 300.0
+          },
+          {
+            "Key": "EConstructableCollisionType::VeryHeavy",
+            "Value": 800.0
+          }
+        ],
+        "CollisionEffects": [
+          {
+            "Key": "EConstructableCollisionType::Small",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_Small_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_Small.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_Small_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_Small.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Medium",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_Medium_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_Medium.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_Medium_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_Medium.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::VerySmall",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_VerySmall_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_VerySmall.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_VerySmall_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_VerySmall.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::Heavy",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_Heavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_Heavy.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_Heavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_Heavy.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          },
+          {
+            "Key": "EConstructableCollisionType::VeryHeavy",
+            "Value": {
+              "Effect": {
+                "ObjectName": "BlueprintGeneratedClass'GE_LightDroneCollision_VeryHeavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GE_LightDroneCollision_VeryHeavy.0"
+              },
+              "TargetType": {
+                "ObjectName": "BlueprintGeneratedClass'GETT_LightDroneCollision_VeryHeavy_C'",
+                "ObjectPath": "/Game/Pioneer/Enemies/Shared/CollisionEffects/GETT_LightDroneCollision_VeryHeavy.0"
+              },
+              "bSelfDamage": true,
+              "bCreateShockwave": false,
+              "Shockwave": {
+                "ObjectTypeHelper": "EForceApplicationObjectTypeHelper::PhysicsAndPlayer",
+                "Force": 10000000.0,
+                "ForceMagnitude": "EForceMagnitude::Medium",
+                "Radius": 1000.0,
+                "ForceMagnitudeRadius": "EForceMagnitude::Medium",
+                "FalloffType": "ERadialImpulseFalloff::RIF_Linear"
+              },
+              "bDebug": true
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "CollisionService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "ConstructableTargetingServiceComponent",
+      "name": "TargetingService",
+      "properties": {
+        "RotationOriginConfigs": [
+          {
+            "RequiredPartTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon.Rifle"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Rifle )"
+            },
+            "SocketName": "Muzzle",
+            "PivotType": "EConstructablePartPivotType::FirstOfSocketGroup"
+          }
+        ],
+        "DefaultPartTargetingConfig": {
+          "OrientationInterpolationSpeed": 0.2,
+          "PredictionResponsivenessUNorm": 0.2,
+          "ProjectileSpeedCmPerSec": 10000000.0,
+          "PartDestroyedCountToRotationSpeedMultiplierCurve": {
+            "EditorCurveData": {}
+          }
+        }
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "TargetingService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "HealthGroupService",
+      "name": "HealthGroupService",
+      "properties": {
+        "BaseGroup": {
+          "RequiredTags": {
+            "AutoDescription": " ALL( Part.Decorator.ID.Frame )"
+          }
+        },
+        "SubGroups": [
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Front"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Left"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Left )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 0.0,
+            "DestructionMaxLevel": 1.0,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          },
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Front"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Right"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Front,\n Part.Decorator.Group.Relative.Right )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 0.0,
+            "DestructionMaxLevel": 1.0,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          },
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Rear"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Left"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Left )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 0.0,
+            "DestructionMaxLevel": 1.0,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          },
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Thruster"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Rear"
+                },
+                {
+                  "TagName": "Part.Decorator.Group.Relative.Right"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                3,
+                0,
+                1,
+                2
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Thruster,\n Part.Decorator.Group.Relative.Rear,\n Part.Decorator.Group.Relative.Right )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 0.0,
+            "DestructionMaxLevel": 1.0,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          },
+          {
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon )"
+            },
+            "ParentGroupTag": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [],
+              "QueryTokenStream": [],
+              "UserDescription": "",
+              "AutoDescription": ""
+            },
+            "DestructionDamage": 0.0,
+            "DestructionMaxLevel": 1.0,
+            "RadialForce": 0.0,
+            "RadialForceRadius": 0.0,
+            "AdditionalGameplayEffects": []
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthGroupService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "HealthService",
+      "name": "HealthService",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "HealthService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableCapabilityService",
+      "name": "CapabilityService",
+      "properties": {
+        "CapabilityDefinitions": [
+          {
+            "Groups": [
+              "Part.Capability.Weapon.Primary"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Weapon.Rifle"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Weapon.Rifle )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_Shared_LightRifle_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Shared/Projectiles/GA_Shared_LightRifle.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_LightDrone_02_Rifle_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/LightDrone/Wasp/CSM_LightDrone_02_Rifle.7"
+            },
+            "RequiredIntactnessUNorm": 0.5,
+            "bRequireTargetToStart": true,
+            "OptionalName": "Rifle",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.Explode"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.Group.Explosive"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.Group.Explosive )"
+            },
+            "GrantedAbilityType": {
+              "ObjectName": "BlueprintGeneratedClass'GA_Shared_SelfDestruct_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Shared/Capabilities/SelfDestruct/GA_Shared_SelfDestruct.0"
+            },
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'SM_BasicCapability_C'",
+              "ObjectPath": "/Game/Pioneer/Core/Abilities/RobotAbilities/StateMachines/SM_BasicCapability.277"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Self Destruct",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": true,
+              "bTargetEnemies": true,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          },
+          {
+            "Groups": [
+              "Part.Capability.Scan"
+            ],
+            "RequiredTags": {
+              "TokenStreamVersion": 0,
+              "TagDictionary": [
+                {
+                  "TagName": "Part.Decorator.ID.Sensor"
+                }
+              ],
+              "QueryTokenStream": [
+                0,
+                1,
+                2,
+                1,
+                0
+              ],
+              "UserDescription": "",
+              "AutoDescription": " ALL( Part.Decorator.ID.Sensor )"
+            },
+            "GrantedAbilityType": null,
+            "StateMachine": {
+              "ObjectName": "SMBlueprintGeneratedClass'CSM_FlyingDrone_Scan_C'",
+              "ObjectPath": "/Game/Pioneer/Enemies/Shared/Behavior/CSM_FlyingDrone_Scan.6"
+            },
+            "RequiredIntactnessUNorm": 1.0,
+            "bRequireTargetToStart": false,
+            "OptionalName": "Scan",
+            "UtilityField": "None",
+            "TargetFilterAsset": null,
+            "TargetFilter": {
+              "bUseMostRelevantAITarget": false,
+              "bTargetEnemies": false,
+              "TargetingType": "EAITargetFilterTargetType::SingleTarget",
+              "ClusterSelection": "EAITargetFilterClusterSelection::ClusteredWithMostMembers",
+              "ClusteringMaxDistance": 1000.0,
+              "ClusterMinimumMembers": 1,
+              "Validations": [],
+              "Rejection": [],
+              "CustomSort": []
+            },
+            "bCreatePerMatchingPart": false,
+            "TargetSwitchMode": "ECapabilityTargetSwitchMode::KeepSameTargetCancelWhenUnidentified",
+            "NoSightTargetLocationMode": "EPerceivedTargetLocationMode::LastKnownLocation",
+            "PreparingGameplayTags": [],
+            "CoolingDownGameplayTags": [],
+            "BlockingTags": [],
+            "bDoNotRemoveCoolingDownTag": false,
+            "bStunnable": true
+          }
+        ]
+      },
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "CapabilityService.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableDispersionRuleGameplayTagTarget",
+      "name": "PioneerConstructableDispersionRuleGameplayTagTarget_0",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "PioneerConstructableDispersionRuleGameplayTagTarget_0.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableDispersionRuleTargetCharacterStance",
+      "name": "PioneerConstructableDispersionRuleTargetCharacterStance_0",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "PioneerConstructableDispersionRuleTargetCharacterStance_0.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableDispersionRuleTargetDistance",
+      "name": "PioneerConstructableDispersionRuleTargetDistance_0",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "PioneerConstructableDispersionRuleTargetDistance_0.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableDispersionRuleTargetSpeed",
+      "name": "PioneerConstructableDispersionRuleTargetSpeed_0",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "PioneerConstructableDispersionRuleTargetSpeed_0.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    },
+    {
+      "type": "PioneerConstructableDispersionTargetAttribute",
+      "name": "PioneerConstructableDispersionTargetAttribute_0",
+      "properties": {},
+      "source": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+        "property": "PioneerConstructableDispersionTargetAttribute_0.Properties",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      }
+    }
+  ],
+  "damageModel": {
+    "status": "maintainer recovered script interpretation; underlying cache not published in this repository",
+    "data": {
+      "scope": "One part's direct damage stage, before downstream health propagation or destruction chains. Distance, radial exposure, global damage modifiers, and skill modifiers are separate inputs.",
+      "reference_conditions": {
+        "distance_falloff_multiplier": 1,
+        "affected_degree_or_exposure": 1,
+        "global_damage_multiplier": 1,
+        "other_skill_or_session_modifiers": 1
+      },
+      "supported_resistance_channels": [
+        "physical",
+        "fire",
+        "electric",
+        "melee",
+        "explosive"
+      ],
+      "thermal_damage_uses": "fire",
+      "groups": {
+        "Normal": {
+          "physical": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "electric": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "melee": {
+            "resistance": 0,
+            "damage_taken_multiplier": 1
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -1,
+              "damage_taken_multiplier": 2
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.6,
+              "damage_taken_multiplier": 1.6
+            }
+          }
+        },
+        "Armor": {
+          "physical": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4,
+            "weapon_armor_multiplier_applies": true,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": 1
+          },
+          "fire": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "electric": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "melee": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": 0.2,
+              "damage_taken_multiplier": 0.8
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.216,
+              "damage_taken_multiplier": 1.216
+            }
+          }
+        },
+        "Sturdy": {
+          "physical": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "electric": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "melee": {
+            "resistance": 0.6,
+            "damage_taken_multiplier": 0.4
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": 0.2,
+              "damage_taken_multiplier": 0.8
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.216,
+              "damage_taken_multiplier": 1.216
+            }
+          }
+        },
+        "WeakPoint": {
+          "physical": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": true,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "electric": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "melee": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -2,
+              "damage_taken_multiplier": 3
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.92,
+              "damage_taken_multiplier": 1.92
+            }
+          }
+        },
+        "Critical": {
+          "physical": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": true,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "electric": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "melee": {
+            "resistance": -0.5,
+            "damage_taken_multiplier": 1.5
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -2,
+              "damage_taken_multiplier": 3
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.92,
+              "damage_taken_multiplier": 1.92
+            }
+          }
+        },
+        "Fragile": {
+          "physical": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2,
+            "weapon_armor_multiplier_applies": false,
+            "weapon_weakpoint_multiplier_applies": false,
+            "weapon_armor_adjusted_multiplier_maximum": null
+          },
+          "fire": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "electric": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "melee": {
+            "resistance": -0.2,
+            "damage_taken_multiplier": 1.2
+          },
+          "explosive": {
+            "active_feature_flag_state": null,
+            "damage_squish_disabled": {
+              "resistance": -1.4,
+              "damage_taken_multiplier": 2.4
+            },
+            "damage_squish_enabled": {
+              "resistance": -0.728,
+              "damage_taken_multiplier": 1.728
+            }
+          }
+        }
+      },
+      "formulas": {
+        "basic_damage_taken_multiplier": "1 - resistance",
+        "physical_normal_sturdy_fragile": "physical_damage_per_projectile * (1 - physical_resistance)",
+        "physical_armor": "physical_damage_per_projectile * clamp((1 - physical_resistance) * weapon_arc_armor_damage_multiplier, 0, 1)",
+        "physical_weakpoint_and_critical": "physical_damage_per_projectile * (1 - physical_resistance) * weapon_arc_weakpoint_damage_multiplier",
+        "non_physical_damage": "input_damage_of_that_type * (1 - resistance_of_that_type)",
+        "explosive_flag_disabled": "explosive_damage_multiplier = (1 - physical_resistance) * 2",
+        "explosive_flag_enabled": "explosive_damage_multiplier = (1 - 0.4 * physical_resistance) * 1.6",
+        "distance_and_area": "Multiply the direct stage by the weapon distance factor and the attack's affected-degree/exposure factor. A spherical target routine already includes radial falloff in its affected degree; do not apply that radial curve twice.",
+        "sphere_radial_curve_input": "clamp(distance_cm / configured_radius_cm, 0, 1)",
+        "sphere_radial_curve_output": "clamp(radial_curve(normalized_distance), 0, 1)",
+        "sphere_radial_without_curve": "1 - clamp(distance_cm / configured_radius_cm, 0, 1)"
+      },
+      "explosive_feature_flag": {
+        "name": "constructable_explosive_damage_squish",
+        "active_state": null,
+        "reason": "The cache calls the runtime feature-flag service. Its active server/session value is not present in this offline dataset. Both numeric branches are included on every assigned part."
+      },
+      "unmapped_resistance_type_fallback": {
+        "resistance": 0,
+        "damage_taken_multiplier": 1,
+        "meaning": "GetResistanceForType returns this for a resistance-type enum outside the five supported channels. This does not assign a group to an unclassified mesh record."
+      },
+      "notes": [
+        "Resistance 0.6 means a baseline 0.4x damage factor; resistance -0.5 means 1.5x damage. Negative resistance is vulnerability.",
+        "Armor and Sturdy share baseline resistance but only Armor receives the physical weapon ARC-armour multiplier.",
+        "The firearm critical/headshot multiplier is not automatically applied to the ARC Critical resistance group. ARC weak/critical parts use the separate ARC weakpoint multiplier in this calculation.",
+        "Weapon ARC-armour and weakpoint multipliers are applied by the recovered physical damage branch, not to explosive/thermal/electric effect magnitudes by this branch.",
+        "Armor propagation multipliers describe another stage; the direct numbers here are not automatically frame-health damage or total damage-to-kill.",
+        "A part without a serialized resistance-group assignment retains null numeric values. Several such records are sockets, muzzle bones, or visual/proxy components; their group is not guessed from their name or health tags."
+      ],
+      "source": {
+        "path": "Script/PrecompiledScript.Cache",
+        "sha256": "120a31ba704fa8f9c634f8458d83f82fc2954fbe8b0a91d923a708584ebb59b8",
+        "functions": [
+          "ConstructableResistances::GetResistancesForGroup",
+          "FConstructablePartResistances.GetResistanceForType",
+          "ConstructableResistances::Internal::CalcExplosiveResistance",
+          "UPioneerDamageCalculation.ConsumeDamageWithPerPartResistance",
+          "UPioneerDamageCalculation.ExecuteDamageConstructables",
+          "TargetingUtils::CalculateAffectedDegreeUNormByDistance",
+          "CalculateDamage"
+        ]
+      }
+    },
+    "source": "Stats/ARC/Models/Wasp.blend#ARC_STATS_DATA.json"
+  },
+  "sources": {
+    "health": "Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+    "style": [
+      "Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+      "Content/Pioneer/Enemies/LightDrone/Wasp/CS_LightDrone_02_SK.json"
+    ],
+    "class": "Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json"
+  },
+  "gaps": [
+    "Exact collision hitboxes have not been recovered or matched. Rendered surfaces show model geometry.",
+    "Frame transfer and independent/shared pools remain unknown. A frame tag alone does not establish 1:1 damage transfer.",
+    "Break bonus damage is unknown in primary exports; observations are retained separately.",
+    "Cover/exposure relationships are visual overlaps, not established gameplay obstruction rules.",
+    "Dismemberment defaults reference unpublished assets; reported probabilities remain secondary.",
+    "Live explosive squish setting is unknown. Both reported formula branches are available."
+  ]
+}

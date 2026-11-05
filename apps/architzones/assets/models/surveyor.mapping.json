@@ -1,0 +1,786 @@
+{
+  "sourceObject": "Surveyor | Default Mesh",
+  "sourceRig": "Surveyor | Default",
+  "sourceComponents": [
+    {
+      "object": "Surveyor | Default Mesh",
+      "rig": "Surveyor | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\RollBot\\Rollbot_Normal_Version\\Art\\SK_RollBot_01.psk",
+      "vertices": 17625,
+      "faces": 16828
+    }
+  ],
+  "vertices": 17625,
+  "sourceFaces": 16828,
+  "bones": [
+    {
+      "id": "DummyParent_Root",
+      "parent": null,
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_L_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_L_02",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_L_03",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_R_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_R_02",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_R_03",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L_02",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L_03",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R_01",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R_02",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R_03",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Frame",
+      "parent": "DummyParent_Root",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "CenterAxis",
+      "parent": "Frame",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "RifleHinge_L_01",
+      "parent": "CenterAxis",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "RifleBody_L",
+      "parent": "RifleHinge_L_01",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "LaserSource_L",
+      "parent": "RifleBody_L",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle_Lower_L",
+      "parent": "RifleBody_L",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle_Upper_L",
+      "parent": "RifleBody_L",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "RifleHinge_R_01",
+      "parent": "CenterAxis",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "RifleBody_R",
+      "parent": "RifleHinge_R_01",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "LaserSource_R",
+      "parent": "RifleBody_R",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle_Lower_R",
+      "parent": "RifleBody_R",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle_Upper_R",
+      "parent": "RifleBody_R",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "PerceptionPart",
+      "parent": "CenterAxis",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core",
+      "parent": "Frame",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Antenna_A",
+      "parent": "Core",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Antenna_B",
+      "parent": "Antenna_A",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Lid_01",
+      "parent": "Core",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_A_01",
+      "parent": "Lid_01",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_B_01",
+      "parent": "Arm_A_01",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Lid_02",
+      "parent": "Core",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_A_02",
+      "parent": "Lid_02",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_B_02",
+      "parent": "Arm_A_02",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Lid_03",
+      "parent": "Core",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_A_03",
+      "parent": "Lid_03",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_B_03",
+      "parent": "Lid_03",
+      "sourceRig": "Surveyor | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Surveyor | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Antenna_A",
+      "node": "Antenna_A",
+      "sourceVertexGroup": "Antenna_A",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 1014,
+      "faces": 850,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Antenna_B",
+      "node": "Antenna_B",
+      "sourceVertexGroup": "Antenna_B",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 526,
+      "faces": 470,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_A_01",
+      "node": "Arm_A_01",
+      "sourceVertexGroup": "Arm_A_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 223,
+      "faces": 146,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_A_02",
+      "node": "Arm_A_02",
+      "sourceVertexGroup": "Arm_A_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 223,
+      "faces": 146,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_A_03",
+      "node": "Arm_A_03",
+      "sourceVertexGroup": "Arm_A_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 223,
+      "faces": 146,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_B_01",
+      "node": "Arm_B_01",
+      "sourceVertexGroup": "Arm_B_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 115,
+      "faces": 76,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_B_02",
+      "node": "Arm_B_02",
+      "sourceVertexGroup": "Arm_B_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 115,
+      "faces": 76,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_B_03",
+      "node": "Arm_B_03",
+      "sourceVertexGroup": "Arm_B_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 115,
+      "faces": 76,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_01_L_01",
+      "node": "Armor_01_L_01",
+      "sourceVertexGroup": "Armor_01_L_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 274,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_01_L_02",
+      "node": "Armor_01_L_02",
+      "sourceVertexGroup": "Armor_01_L_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 274,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_01_L_03",
+      "node": "Armor_01_L_03",
+      "sourceVertexGroup": "Armor_01_L_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 274,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_01_R_01",
+      "node": "Armor_01_R_01",
+      "sourceVertexGroup": "Armor_01_R_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 274,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_01_R_02",
+      "node": "Armor_01_R_02",
+      "sourceVertexGroup": "Armor_01_R_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 274,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_01_R_03",
+      "node": "Armor_01_R_03",
+      "sourceVertexGroup": "Armor_01_R_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 274,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_02_L_01",
+      "node": "Armor_02_L_01",
+      "sourceVertexGroup": "Armor_02_L_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 270,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_02_L_02",
+      "node": "Armor_02_L_02",
+      "sourceVertexGroup": "Armor_02_L_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 270,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_02_L_03",
+      "node": "Armor_02_L_03",
+      "sourceVertexGroup": "Armor_02_L_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 270,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_02_R_01",
+      "node": "Armor_02_R_01",
+      "sourceVertexGroup": "Armor_02_R_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 270,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_02_R_02",
+      "node": "Armor_02_R_02",
+      "sourceVertexGroup": "Armor_02_R_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 270,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Armor_02_R_03",
+      "node": "Armor_02_R_03",
+      "sourceVertexGroup": "Armor_02_R_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 270,
+      "faces": 360,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "CenterAxis",
+      "node": "CenterAxis",
+      "sourceVertexGroup": "CenterAxis",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core",
+      "node": "Core",
+      "sourceVertexGroup": "Core",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 1095,
+      "faces": 1348,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "DummyParent_Root",
+      "node": "DummyParent_Root",
+      "sourceVertexGroup": "DummyParent_Root",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame",
+      "node": "Frame",
+      "sourceVertexGroup": "Frame",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 3336,
+      "faces": 3008,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Lid_01",
+      "node": "Lid_01",
+      "sourceVertexGroup": "Lid_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 566,
+      "faces": 490,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Lid_02",
+      "node": "Lid_02",
+      "sourceVertexGroup": "Lid_02",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 566,
+      "faces": 490,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Lid_03",
+      "node": "Lid_03",
+      "sourceVertexGroup": "Lid_03",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 567,
+      "faces": 490,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "RifleBody_L",
+      "node": "RifleBody_L",
+      "sourceVertexGroup": "RifleBody_L",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 2612,
+      "faces": 2196,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "RifleBody_R",
+      "node": "RifleBody_R",
+      "sourceVertexGroup": "RifleBody_R",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 2629,
+      "faces": 2196,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "RifleHinge_L_01",
+      "node": "RifleHinge_L_01",
+      "sourceVertexGroup": "RifleHinge_L_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 194,
+      "faces": 140,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "RifleHinge_R_01",
+      "node": "RifleHinge_R_01",
+      "sourceVertexGroup": "RifleHinge_R_01",
+      "sourceObject": "Surveyor | Default Mesh",
+      "sourceRig": "Surveyor | Default",
+      "vertices": 194,
+      "faces": 140,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 16828,
+  "glbBytes": 3288244,
+  "glbSha256": "5fb46eac12615201e93afc571514d521c96c5fc10536d7e763d2fa7d17c988b1"
+}

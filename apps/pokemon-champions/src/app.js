@@ -27,6 +27,11 @@ import { retainRenderFocus } from "./render-focus.js";
 import { migrateSavedTeams, saveTeamRecord, emptyTeamContext } from "./team-store.js";
 import { selectMetaDataset, mapTournamentTeam } from "./meta-model.js";
 import { NATURES, SET_STATS, validSpread } from "./set-model.js";
+import { recommendationMember } from "./recommendation-engine.js";
+import { createRecommendationClient } from "./recommendation-client.js";
+import { renderBuildRecommendations } from "./recommendation-view.js";
+import { renderEvaluatedOpponents } from "./recommendation-threats-view.js";
+import { normalizeCurrentBuild, validateTeamBuilds, validateRecommendationBuild } from "./recommendation-builds.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -923,15 +928,91 @@ function shareTeam(name, members) {
   if (teamInited) renderTeam();
 }
 
-function renderTeam() {
+let recommendationKey = "", recommendationResult = null, recommendationTimer = null;
+const recommendationUI = { open: false, view: "all", showAll: false };
+const recommendationClient = createRecommendationClient();
+function updateEvaluatedOpponents({ close = false } = {}) {
+  const panel = $("#fit-evaluated-opponents");
+  const trigger = $("[data-toggle-evaluated-threats]");
+  if (!panel || !trigger || !recommendationResult || recommendationKey !== teamRecommendationKey()) return;
+  if (close) recommendationUI.open = false;
+  trigger.setAttribute("aria-expanded", String(recommendationUI.open));
+  panel.hidden = !recommendationUI.open;
+  if (recommendationUI.open) panel.innerHTML = renderEvaluatedOpponents(recommendationResult, state.data, recommendationUI);
+  if (close) trigger.focus({ preventScroll: true });
+}
+function teamRecommendationKey() {
+  return JSON.stringify([state.team, state.teamScope, state.data.metaRegulation, !!state.data.tournamentTeams]);
+}
+function requestRecommendationEvidence() {
+  if (!state.data.tournamentMeta || state.data.tournamentTeams || state.data.tournamentTeamsPromise) return;
+  // Local generated snapshot only; no live source scrape. A failed attempt does
+  // not stick: opening Team again (or Retry) requests the snapshot safely.
+  loadTournamentTeams(state.data).then(() => { if (state.tab === "team") renderTeam(true); });
+}
+function applyRecommendation(id) {
+  if (!recommendationResult || recommendationKey !== teamRecommendationKey()) return;
+  const row = recommendationResult.ranked.find(row => row.build.id === id);
+  if (!row || !validateRecommendationBuild(row.build, state.data, { allowPartial: true }).valid) return;
+  let members = state.team.map(member => ({ ...member }));
+  if (row.action.type !== "selection") {
+    const member = normMember(recommendationMember(row));
+    if (!member) return;
+    if (row.action.type === "replace") {
+      const index = members.findIndex(member => member.slug === row.action.replaceSlug);
+      if (index < 0) return;
+      member.picked = members[index].picked;
+      members[index] = member;
+    } else {
+      if (members.length >= TEAM_MAX) return;
+      member.picked = members.filter(member => member.picked).length < 4;
+      members.push(member);
+    }
+  }
+  if (state.teamScope === "battle") members = members.map(member => ({ ...member, picked: row.action.selectedSlugs.includes(member.slug) }));
+  const builds = members.map(member => normalizeCurrentBuild(member, state.data));
+  const legal = validateTeamBuilds(builds, { maxMega: 6 });
+  const battleLegal = state.teamScope !== "battle" || validateTeamBuilds(builds.filter((_, i) => members[i].picked), { maxSize: 4, maxMega: 1 }).valid;
+  if (!legal.valid || !battleLegal) { state.teamNotice = `Recommendation cannot be applied: ${legal.errors.join("; ") || "invalid battle selection"}`; renderTeam(); return; }
+  state.team = members;
+  state.teamNotice = `Applied ${row.action.type === "selection" ? "battle selection" : `${displayName(row.build.mon)} build`} · ${row.build.source.label}. ${row.build.source.quality === "partial" ? "Undisclosed Nature/points remain unknown." : row.build.source.quality === "estimated" ? "Nature, points and move combination are estimates." : ""}`;
+  teamAfterChange();
+  const applied = $(`[data-team-remove="${row.build.slug}"]`)?.closest(".team-member");
+  applied?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  applied?.querySelector("[data-team-nature]")?.focus({ preventScroll: true });
+}
+function renderTeam(recommendationsOnly = false) {
   const restoreFocus = retainRenderFocus($("#team-results"));
   const team = state.team
     .map((t) => ({
       mon: state.bySlug.get(t.slug), moveIds: t.moves, ability: t.ability, picked: t.picked, item: t.item, nature: t.nature, spread: t.spread,
     }))
     .filter((x) => x.mon);
+  const key = teamRecommendationKey();
+  if (key !== recommendationKey) {
+    recommendationKey = key; recommendationResult = null;
+    Object.assign(recommendationUI, { open: false, view: "all", showAll: false });
+    clearTimeout(recommendationTimer);
+    // Paint build edits first; cache expensive analysis separately from render.
+    recommendationTimer = setTimeout(async () => {
+      recommendationTimer = null;
+      if (key !== teamRecommendationKey()) return;
+      const activeTeam = state.teamScope === "battle" ? team.filter(member => member.picked).slice(0, 4) : team;
+      let result;
+      try { result = await recommendationClient.rank({ data: state.data, activeTeam, fullTeam: team, scope: state.teamScope, limit: 2 }); }
+      catch (error) { result = { error: error.message }; }
+      if (key !== teamRecommendationKey()) return;
+      recommendationResult = result;
+      if (state.tab === "team") renderTeam(true);
+    }, 90);
+  }
+  if (recommendationsOnly) {
+    const panel = $("#team-results .team-recommendations");
+    if (panel) panel.outerHTML = renderBuildRecommendations(recommendationResult, state.data, recommendationUI);
+    return;
+  }
   renderTeamView($("#team-results"), { data: state.data, team, savedTeams: state.savedTeams,
-    notice: state.teamNotice, share: state.sharePanel, analysisScope: state.teamScope, teamContext: state.teamContext });
+    notice: state.teamNotice, share: state.sharePanel, analysisScope: state.teamScope, teamContext: state.teamContext, recommendationResult, recommendationUI });
   attachTeamAutocompletes();
   restoreFocus();
 }
@@ -979,7 +1060,7 @@ function attachTeamAutocompletes() {
 function bindGlobal() {
   $("#detail").addEventListener("change", (e) => {
     if (e.target.matches("[data-meta-regulation]")) {
-      selectMetaDataset(state.data, e.target.value); state.metaLimits = {}; state.metaTeamId = null; state.metaTeamKind = null; openDetail(state.selected); render();
+      selectMetaDataset(state.data, e.target.value); state.metaLimits = {}; state.metaTeamId = null; state.metaTeamKind = null; openDetail(state.selected); render(); if (teamInited) renderTeam();
     }
     if (e.target.matches("[data-lab-nature]")) { state.spreadNature = e.target.value || null; tickLab(); }
   });
@@ -1289,7 +1370,31 @@ function switchTab(tab) {
         member.item = item; teamAfterChange();
       }
     });
+    tc.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && e.target.closest("#fit-evaluated-opponents") && recommendationUI.open) {
+        e.preventDefault(); e.stopPropagation(); updateEvaluatedOpponents({ close: true });
+      }
+    });
     tc.addEventListener("click", (e) => {
+      if (e.target.closest("[data-toggle-evaluated-threats]")) {
+        recommendationUI.open = !recommendationUI.open;
+        updateEvaluatedOpponents(); return;
+      }
+      if (e.target.closest("[data-close-evaluated-threats]")) { updateEvaluatedOpponents({ close: true }); return; }
+      const threatView = e.target.closest("[data-threat-view]");
+      if (threatView) {
+        recommendationUI.view = threatView.dataset.threatView === "dangerous" ? "dangerous" : "all";
+        recommendationUI.showAll = false;
+        updateEvaluatedOpponents();
+        $(`#fit-evaluated-opponents [data-threat-view="${recommendationUI.view}"]`)?.focus({ preventScroll: true }); return;
+      }
+      if (e.target.closest("[data-threat-show-all]")) {
+        recommendationUI.showAll = !recommendationUI.showAll; updateEvaluatedOpponents();
+        $("#fit-evaluated-opponents [data-threat-show-all]")?.focus({ preventScroll: true }); return;
+      }
+      const recommendation = e.target.closest("[data-apply-recommendation]");
+      if (recommendation) { applyRecommendation(recommendation.dataset.applyRecommendation); return; }
+      if (e.target.closest("[data-retry-recommendations]")) { recommendationKey = ""; renderTeam(); requestRecommendationEvidence(); return; }
       const scope = e.target.closest("[data-team-scope]");
       if (scope) { setTeamScope(scope.dataset.teamScope); return; }
       const pick = e.target.closest("[data-battle-pick]");
@@ -1347,6 +1452,7 @@ function switchTab(tab) {
     });
     renderTeam();
   }
+  if (tab === "team") requestRecommendationEvidence();
   if (tab === "moves" && !movesInited) {
     movesInited = true;
     movesView = initMovesView({ toolbarEl: $(".tb-moves"), contentEl: $("#moves-results"), data: state.data,

@@ -9,372 +9,1323 @@
   "arcs": {
     "Wasp": {
       "hitzones": [
-        { "name": "Props", "breakHp": 6, "weapons": [
-          { "damage": 12, "multiplier": 1.2 },
-          { "damage": null, "multiplier": null },
-          { "damage": 162.3, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Body", "breakHp": null, "weapons": [
-          { "damage": 10, "multiplier": 1.0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Weapon", "breakHp": null, "weapons": [
-          { "damage": 4, "multiplier": 0.4 },
-          { "damage": null, "multiplier": null },
-          { "damage": 16, "multiplier": 0.4 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Tail", "breakHp": null, "weapons": [
-          { "damage": 15, "multiplier": 1.5 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Props",
+          "weapons": [
+            {
+              "damage": 12,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 162.3,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 6,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Body",
+          "weapons": [
+            {
+              "damage": 10,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Weapon",
+          "weapons": [
+            {
+              "damage": 4,
+              "multiplier": 0.4
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 16,
+              "multiplier": 0.4
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Tail",
+          "weapons": [
+            {
+              "damage": 15,
+              "multiplier": 1.5
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Bombardier": {
       "hitzones": [
-        { "name": "Knee joints", "breakHp": null, "weapons": [
-          { "damage": 10, "multiplier": 1.0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "White zone", "breakHp": null, "weapons": [
-          { "damage": 10, "multiplier": 1.0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Back Canister", "breakHp": 90, "weapons": [
-          { "damage": 15, "multiplier": 1.5 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Grey zone", "breakHp": null, "weapons": [
-          { "damage": 4, "multiplier": 0.4 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Knee joints",
+          "weapons": [
+            {
+              "damage": 10,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "White zone",
+          "weapons": [
+            {
+              "damage": 10,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Back Canister",
+          "weapons": [
+            {
+              "damage": 15,
+              "multiplier": 1.5
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 90,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Grey zone",
+          "weapons": [
+            {
+              "damage": 4,
+              "multiplier": 0.4
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Hornet": {
       "hitzones": [
-        { "name": "Prop Plate", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 4.3, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Props", "breakHp": null, "weapons": [
-          { "damage": 12, "multiplier": 1.2 },
-          { "damage": 10.8, "multiplier": 1.2 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Eye", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": null },
-          { "damage": 10.8, "multiplier": 1.2 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Body dark plate", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": null },
-          { "damage": 1, "multiplier": 0.11 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Tail", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": 40, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Tazer", "breakHp": null, "weapons": [
-          { "damage": 4, "multiplier": 0.4 },
-          { "damage": 3.6, "multiplier": 0.4 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Prop Plate",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 4.3,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Props",
+          "weapons": [
+            {
+              "damage": 12,
+              "multiplier": 1.2
+            },
+            {
+              "damage": 10.8,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Eye",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 10.8,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Body dark plate",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 1,
+              "multiplier": 0.11
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Tail",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 40,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Tazer",
+          "weapons": [
+            {
+              "damage": 4,
+              "multiplier": 0.4
+            },
+            {
+              "damage": 3.6,
+              "multiplier": 0.4
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Rocketeer": {
       "hitzones": [
-        { "name": "Thruster plate", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 4.5, "multiplier": 0.11 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Back Small white spot", "breakHp": null, "weapons": [
-          { "damage": 15, "multiplier": 1.5 },
-          { "damage": 13.5, "multiplier": 1.5 },
-          { "damage": 60, "multiplier": 1.5 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Rocket thrower", "breakHp": null, "weapons": [
-          { "damage": 4, "multiplier": 0.4 },
-          { "damage": 3.6, "multiplier": 0.4 },
-          { "damage": 16, "multiplier": 0.4 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Eye", "breakHp": null, "weapons": [
-          { "damage": 10, "multiplier": 1.0 },
-          { "damage": 9, "multiplier": 1.0 },
-          { "damage": 40, "multiplier": 1.0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Thruster plate white", "breakHp": null, "weapons": [
-          { "damage": 12, "multiplier": 1.2 },
-          { "damage": 10.8, "multiplier": 1.2 },
-          { "damage": 48, "multiplier": 1.2 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Grey Body", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Thruster plate",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 4.5,
+              "multiplier": 0.11
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Back Small white spot",
+          "weapons": [
+            {
+              "damage": 15,
+              "multiplier": 1.5
+            },
+            {
+              "damage": 13.5,
+              "multiplier": 1.5
+            },
+            {
+              "damage": 60,
+              "multiplier": 1.5
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Rocket thrower",
+          "weapons": [
+            {
+              "damage": 4,
+              "multiplier": 0.4
+            },
+            {
+              "damage": 3.6,
+              "multiplier": 0.4
+            },
+            {
+              "damage": 16,
+              "multiplier": 0.4
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Eye",
+          "weapons": [
+            {
+              "damage": 10,
+              "multiplier": 1.0
+            },
+            {
+              "damage": 9,
+              "multiplier": 1.0
+            },
+            {
+              "damage": 40,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Thruster plate white",
+          "weapons": [
+            {
+              "damage": 12,
+              "multiplier": 1.2
+            },
+            {
+              "damage": 10.8,
+              "multiplier": 1.2
+            },
+            {
+              "damage": 48,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Grey Body",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Surveyor": {
       "hitzones": [
-        { "name": "Grey plate", "breakHp": 3, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": 24, "multiplier": 0.6 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Opened white center", "breakHp": null, "weapons": [
-          { "damage": 15, "multiplier": 1.5 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": 60, "multiplier": 1.5 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Opened dark pole", "breakHp": null, "weapons": [
-          { "damage": 10, "multiplier": 1.0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": 40, "multiplier": 1.0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Light plate", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": 24, "multiplier": 0.6 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Grey plate",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 24,
+              "multiplier": 0.6
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 3,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Opened white center",
+          "weapons": [
+            {
+              "damage": 15,
+              "multiplier": 1.5
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 60,
+              "multiplier": 1.5
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Opened dark pole",
+          "weapons": [
+            {
+              "damage": 10,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 40,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Light plate",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 24,
+              "multiplier": 0.6
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Bastion": {
       "hitzones": [
-        { "name": "Cannister", "breakHp": 90, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": 13.5, "multiplier": 1.5 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Top center armor", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": 9, "multiplier": 1.0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Knee joints", "breakHp": 80, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": 9, "multiplier": 1.0 },
-          { "damage": 1, "multiplier": 0.03 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Back armor", "breakHp": null, "weapons": [
-          { "damage": 12, "multiplier": 1.2 },
-          { "damage": null, "multiplier": null },
-          { "damage": 48, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null }
-        ]},
-        { "name": "Front and top side armor", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Cannister",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 13.5,
+              "multiplier": 1.5
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 90,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Top center armor",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 9,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Knee joints",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 9,
+              "multiplier": 1.0
+            },
+            {
+              "damage": 1,
+              "multiplier": 0.03
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 80,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Back armor",
+          "weapons": [
+            {
+              "damage": 12,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 48,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Front and top side armor",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Leaper": {
       "hitzones": [
-        { "name": "Dark plates", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Eye", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": 40, "multiplier": 1.0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Eye plating", "breakHp": 3, "weapons": [
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Leg middle inner Bone", "breakHp": null, "notes": "Total 80 damage", "weapons": [
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Leg middle inner lining", "breakHp": 20, "weapons": [
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": 48, "multiplier": 1.2 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Back thruster", "breakHp": null, "weapons": [
-          { "damage": 4, "multiplier": 0.4 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Leg middle outer part", "breakHp": 9.5, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Dark plates",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Eye",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 40,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Eye plating",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 3,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Leg middle inner Bone",
+          "notes": "Total 80 damage",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Leg middle inner lining",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 48,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 20,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Back thruster",
+          "weapons": [
+            {
+              "damage": 4,
+              "multiplier": 0.4
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Leg middle outer part",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": 9.5,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Shredder": {
       "hitzones": [
-        { "name": "Thruster", "breakHp": null, "weapons": [
-          { "damage": 12, "multiplier": 1.2 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Bottom thruster", "breakHp": null, "weapons": [
-          { "damage": 10, "multiplier": 1.0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Body", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Body (alt)", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Thruster",
+          "weapons": [
+            {
+              "damage": 12,
+              "multiplier": 1.2
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Bottom thruster",
+          "weapons": [
+            {
+              "damage": 10,
+              "multiplier": 1.0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Body",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Body (alt)",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Queen": {
       "hitzones": [
-        { "name": "Leg Outer Plating", "breakHp": null, "weapons": [
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": 0, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": 20.5, "multiplier": 0.68 }
-        ]},
-        { "name": "Bottom thruster", "breakHp": null, "weapons": [
-          { "damage": -10.67, "multiplier": -1.07 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Body", "breakHp": null, "weapons": [
-          { "damage": -16.67, "multiplier": -1.67 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Leg Outer Plating",
+          "weapons": [
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": 0,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": 20.5,
+              "multiplier": 0.68
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Bottom thruster",
+          "weapons": [
+            {
+              "damage": -10.67,
+              "multiplier": -1.07
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Body",
+          "weapons": [
+            {
+              "damage": -16.67,
+              "multiplier": -1.67
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     },
     "Matriarch": {
       "hitzones": [
-        { "name": "Hitzone 1", "breakHp": null, "weapons": [
-          { "damage": -22.67, "multiplier": -2.27 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Hitzone 2", "breakHp": null, "weapons": [
-          { "damage": -28.67, "multiplier": -2.87 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Hitzone 3", "breakHp": null, "weapons": [
-          { "damage": -34.67, "multiplier": -3.47 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]},
-        { "name": "Hitzone 4", "breakHp": null, "weapons": [
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 },
-          { "damage": null, "multiplier": null },
-          { "damage": null, "multiplier": 0 }
-        ]}
+        {
+          "name": "Hitzone 1",
+          "weapons": [
+            {
+              "damage": -22.67,
+              "multiplier": -2.27
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Hitzone 2",
+          "weapons": [
+            {
+              "damage": -28.67,
+              "multiplier": -2.87
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Hitzone 3",
+          "weapons": [
+            {
+              "damage": -34.67,
+              "multiplier": -3.47
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        },
+        {
+          "name": "Hitzone 4",
+          "weapons": [
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            },
+            {
+              "damage": null,
+              "multiplier": null
+            },
+            {
+              "damage": null,
+              "multiplier": 0
+            }
+          ],
+          "breakDamage": null,
+          "status": "observed-unverified"
+        }
       ]
     }
+  },
+  "schemaVersion": 2,
+  "evidence": {
+    "status": "observed-unverified",
+    "gameVersion": null,
+    "date": null,
+    "originalFile": "data/observations/original-arc_hitzones.json",
+    "sha256": "61068977dcbf81f16cd8167154df2996c4882e1061b768340b0036dff9b86b4c",
+    "migration": "breakHp renamed to breakDamage without changing values. It denotes additional break-triggered damage, not part HP.",
+    "comparisonCaveat": "Observed tier buckets, game version, distance, damage channel and exact struck part are not established. No observation overrides extracted configuration."
   }
 }

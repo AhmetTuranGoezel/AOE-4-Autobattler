@@ -1,0 +1,1765 @@
+{
+  "sourceObject": "Turbine | Default Mesh",
+  "sourceRig": "Turbine | Default",
+  "sourceComponents": [
+    {
+      "object": "Turbine | Default Mesh",
+      "rig": "Turbine | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Monolith\\Monolith\\Art\\SK_Monolith_01_A.pskx",
+      "vertices": 80797,
+      "faces": 75810
+    }
+  ],
+  "vertices": 80797,
+  "sourceFaces": 75810,
+  "bones": [
+    {
+      "id": "Frame",
+      "parent": null,
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "CenterSpinner",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_A",
+      "parent": "CenterSpinner",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "CoreArmor_A",
+      "parent": "Core_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_B",
+      "parent": "CenterSpinner",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "CoreArmor_B",
+      "parent": "Core_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_C",
+      "parent": "CenterSpinner",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "CoreArmor_C",
+      "parent": "Core_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_D",
+      "parent": "CenterSpinner",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "CoreArmor_D",
+      "parent": "Core_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Fan",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "StrikeWeaponSocket_1",
+      "parent": "Head",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "StrikeWeaponSocket_2",
+      "parent": "Head",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "StrikeWeaponSocket_3",
+      "parent": "Head",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "StrikeWeaponSocket_4",
+      "parent": "Head",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_A",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_B",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_C",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_D",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Piston",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_01_A",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_A",
+      "parent": "SubFrame_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_A",
+      "parent": "SubFrame_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_A",
+      "parent": "SubFrame_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Duct_01_A",
+      "parent": "SubFrame_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_A",
+      "parent": "SubFrame_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_A",
+      "parent": "SubFrame_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_A",
+      "parent": "UpperLeg_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_A",
+      "parent": "UpperLeg_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_A",
+      "parent": "UpperLeg_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_A",
+      "parent": "UpperLeg_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_A",
+      "parent": "LowerLeg_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_A",
+      "parent": "LowerLeg_01_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "HydraulicsFoot_A",
+      "parent": "Foot_A",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_01_B",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_B",
+      "parent": "SubFrame_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_B",
+      "parent": "SubFrame_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_B",
+      "parent": "SubFrame_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Duct_01_B",
+      "parent": "SubFrame_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_B",
+      "parent": "SubFrame_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_B",
+      "parent": "SubFrame_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_B",
+      "parent": "UpperLeg_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_B",
+      "parent": "UpperLeg_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_B",
+      "parent": "UpperLeg_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_B",
+      "parent": "UpperLeg_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_B",
+      "parent": "LowerLeg_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_B",
+      "parent": "LowerLeg_01_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "HydraulicsFoot_B",
+      "parent": "Foot_B",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_01_C",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_C",
+      "parent": "SubFrame_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_C",
+      "parent": "SubFrame_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_C",
+      "parent": "SubFrame_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Duct_01_C",
+      "parent": "SubFrame_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_C",
+      "parent": "SubFrame_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_C",
+      "parent": "SubFrame_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_C",
+      "parent": "UpperLeg_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_C",
+      "parent": "UpperLeg_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_C",
+      "parent": "UpperLeg_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_C",
+      "parent": "UpperLeg_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_C",
+      "parent": "LowerLeg_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_C",
+      "parent": "LowerLeg_01_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "HydraulicsFoot_C",
+      "parent": "Foot_C",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "SubFrame_01_D",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_D",
+      "parent": "SubFrame_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_D",
+      "parent": "SubFrame_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_D",
+      "parent": "SubFrame_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Duct_01_D",
+      "parent": "SubFrame_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Flap_01_D",
+      "parent": "SubFrame_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_D",
+      "parent": "SubFrame_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_D",
+      "parent": "UpperLeg_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_D",
+      "parent": "UpperLeg_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_D",
+      "parent": "UpperLeg_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_D",
+      "parent": "UpperLeg_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_D",
+      "parent": "LowerLeg_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_D",
+      "parent": "LowerLeg_01_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "HydraulicsFoot_D",
+      "parent": "Foot_D",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterBase",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_A",
+      "parent": "ThrusterBase",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_B",
+      "parent": "ThrusterBase",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterPart_C",
+      "parent": "ThrusterBase",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "ActiveThrustSocket",
+      "parent": "ThrusterBase",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    },
+    {
+      "id": "ThrusterShield",
+      "parent": "Frame",
+      "sourceRig": "Turbine | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Turbine | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Armor_01_A",
+      "node": "Armor_01_A",
+      "sourceVertexGroup": "Armor_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1005,
+      "faces": 1014,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_01_B",
+      "node": "Armor_01_B",
+      "sourceVertexGroup": "Armor_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1005,
+      "faces": 1014,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_01_C",
+      "node": "Armor_01_C",
+      "sourceVertexGroup": "Armor_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1005,
+      "faces": 1014,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_01_D",
+      "node": "Armor_01_D",
+      "sourceVertexGroup": "Armor_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1003,
+      "faces": 1014,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_02_A",
+      "node": "Armor_02_A",
+      "sourceVertexGroup": "Armor_02_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 356,
+      "faces": 307,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_02_B",
+      "node": "Armor_02_B",
+      "sourceVertexGroup": "Armor_02_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 356,
+      "faces": 307,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_02_C",
+      "node": "Armor_02_C",
+      "sourceVertexGroup": "Armor_02_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 356,
+      "faces": 307,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_02_D",
+      "node": "Armor_02_D",
+      "sourceVertexGroup": "Armor_02_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 356,
+      "faces": 307,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_A",
+      "node": "Armor_03_A",
+      "sourceVertexGroup": "Armor_03_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 456,
+      "faces": 398,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_B",
+      "node": "Armor_03_B",
+      "sourceVertexGroup": "Armor_03_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 455,
+      "faces": 398,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_C",
+      "node": "Armor_03_C",
+      "sourceVertexGroup": "Armor_03_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 456,
+      "faces": 398,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_D",
+      "node": "Armor_03_D",
+      "sourceVertexGroup": "Armor_03_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 455,
+      "faces": 398,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_A",
+      "node": "Armor_04_A",
+      "sourceVertexGroup": "Armor_04_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1248,
+      "faces": 970,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_B",
+      "node": "Armor_04_B",
+      "sourceVertexGroup": "Armor_04_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1250,
+      "faces": 970,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_C",
+      "node": "Armor_04_C",
+      "sourceVertexGroup": "Armor_04_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1252,
+      "faces": 970,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_D",
+      "node": "Armor_04_D",
+      "sourceVertexGroup": "Armor_04_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1253,
+      "faces": 970,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_A",
+      "node": "Armor_05_A",
+      "sourceVertexGroup": "Armor_05_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 303,
+      "faces": 224,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_B",
+      "node": "Armor_05_B",
+      "sourceVertexGroup": "Armor_05_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 303,
+      "faces": 224,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_C",
+      "node": "Armor_05_C",
+      "sourceVertexGroup": "Armor_05_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 303,
+      "faces": 224,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_D",
+      "node": "Armor_05_D",
+      "sourceVertexGroup": "Armor_05_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 303,
+      "faces": 224,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_A",
+      "node": "Armor_06_A",
+      "sourceVertexGroup": "Armor_06_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 342,
+      "faces": 282,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_B",
+      "node": "Armor_06_B",
+      "sourceVertexGroup": "Armor_06_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 342,
+      "faces": 282,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_C",
+      "node": "Armor_06_C",
+      "sourceVertexGroup": "Armor_06_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 342,
+      "faces": 282,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_D",
+      "node": "Armor_06_D",
+      "sourceVertexGroup": "Armor_06_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 342,
+      "faces": 282,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "CenterSpinner",
+      "node": "CenterSpinner",
+      "sourceVertexGroup": "CenterSpinner",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 622,
+      "faces": 520,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "CoreArmor_A",
+      "node": "CoreArmor_A",
+      "sourceVertexGroup": "CoreArmor_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 64,
+      "faces": 52,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "CoreArmor_B",
+      "node": "CoreArmor_B",
+      "sourceVertexGroup": "CoreArmor_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 64,
+      "faces": 52,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "CoreArmor_C",
+      "node": "CoreArmor_C",
+      "sourceVertexGroup": "CoreArmor_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 64,
+      "faces": 52,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "CoreArmor_D",
+      "node": "CoreArmor_D",
+      "sourceVertexGroup": "CoreArmor_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 64,
+      "faces": 52,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Core_A",
+      "node": "Core_A",
+      "sourceVertexGroup": "Core_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 239,
+      "faces": 244,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core_B",
+      "node": "Core_B",
+      "sourceVertexGroup": "Core_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 239,
+      "faces": 244,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core_C",
+      "node": "Core_C",
+      "sourceVertexGroup": "Core_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 239,
+      "faces": 244,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core_D",
+      "node": "Core_D",
+      "sourceVertexGroup": "Core_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 239,
+      "faces": 244,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Duct_01_A",
+      "node": "Duct_01_A",
+      "sourceVertexGroup": "Duct_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1405,
+      "faces": 1688,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Duct_01_B",
+      "node": "Duct_01_B",
+      "sourceVertexGroup": "Duct_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1405,
+      "faces": 1688,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Duct_01_C",
+      "node": "Duct_01_C",
+      "sourceVertexGroup": "Duct_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1405,
+      "faces": 1688,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Duct_01_D",
+      "node": "Duct_01_D",
+      "sourceVertexGroup": "Duct_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1405,
+      "faces": 1688,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Fan",
+      "node": "Fan",
+      "sourceVertexGroup": "Fan",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 5066,
+      "faces": 3584,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Flap_01_A",
+      "node": "Flap_01_A",
+      "sourceVertexGroup": "Flap_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 952,
+      "faces": 602,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "Flap_01_B",
+      "node": "Flap_01_B",
+      "sourceVertexGroup": "Flap_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 952,
+      "faces": 602,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "Flap_01_C",
+      "node": "Flap_01_C",
+      "sourceVertexGroup": "Flap_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 953,
+      "faces": 602,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "Flap_01_D",
+      "node": "Flap_01_D",
+      "sourceVertexGroup": "Flap_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 952,
+      "faces": 602,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "Foot_A",
+      "node": "Foot_A",
+      "sourceVertexGroup": "Foot_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 347,
+      "faces": 292,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "Foot_B",
+      "node": "Foot_B",
+      "sourceVertexGroup": "Foot_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 346,
+      "faces": 292,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "Foot_C",
+      "node": "Foot_C",
+      "sourceVertexGroup": "Foot_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 346,
+      "faces": 292,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "Foot_D",
+      "node": "Foot_D",
+      "sourceVertexGroup": "Foot_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 346,
+      "faces": 292,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "Frame",
+      "node": "Frame",
+      "sourceVertexGroup": "Frame",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 5416,
+      "faces": 5818,
+      "materialPrimitives": 5,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "Head",
+      "node": "Head",
+      "sourceVertexGroup": "Head",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 2221,
+      "faces": 2128,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_A",
+      "node": "Hydraulic_LowerLeg_01_A",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 276,
+      "faces": 236,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_B",
+      "node": "Hydraulic_LowerLeg_01_B",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 276,
+      "faces": 236,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_C",
+      "node": "Hydraulic_LowerLeg_01_C",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 276,
+      "faces": 236,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_01_D",
+      "node": "Hydraulic_LowerLeg_01_D",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 276,
+      "faces": 236,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_A",
+      "node": "Hydraulic_LowerLeg_02_A",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_02_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 79,
+      "faces": 62,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_B",
+      "node": "Hydraulic_LowerLeg_02_B",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_02_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 79,
+      "faces": 62,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_C",
+      "node": "Hydraulic_LowerLeg_02_C",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_02_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 79,
+      "faces": 62,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hydraulic_LowerLeg_02_D",
+      "node": "Hydraulic_LowerLeg_02_D",
+      "sourceVertexGroup": "Hydraulic_LowerLeg_02_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 79,
+      "faces": 62,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HydraulicsFoot_A",
+      "node": "HydraulicsFoot_A",
+      "sourceVertexGroup": "HydraulicsFoot_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 74,
+      "faces": 60,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HydraulicsFoot_B",
+      "node": "HydraulicsFoot_B",
+      "sourceVertexGroup": "HydraulicsFoot_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 74,
+      "faces": 60,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HydraulicsFoot_C",
+      "node": "HydraulicsFoot_C",
+      "sourceVertexGroup": "HydraulicsFoot_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 74,
+      "faces": 60,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "HydraulicsFoot_D",
+      "node": "HydraulicsFoot_D",
+      "sourceVertexGroup": "HydraulicsFoot_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 74,
+      "faces": 60,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_01_A",
+      "node": "LowerLeg_01_A",
+      "sourceVertexGroup": "LowerLeg_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1459,
+      "faces": 1160,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_B",
+      "node": "LowerLeg_01_B",
+      "sourceVertexGroup": "LowerLeg_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1465,
+      "faces": 1160,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_C",
+      "node": "LowerLeg_01_C",
+      "sourceVertexGroup": "LowerLeg_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1456,
+      "faces": 1160,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "LowerLeg_01_D",
+      "node": "LowerLeg_01_D",
+      "sourceVertexGroup": "LowerLeg_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 1462,
+      "faces": 1160,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "Piston",
+      "node": "Piston",
+      "sourceVertexGroup": "Piston",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 221,
+      "faces": 252,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "SubFrame_01_A",
+      "node": "SubFrame_01_A",
+      "sourceVertexGroup": "SubFrame_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 5139,
+      "faces": 5402,
+      "materialPrimitives": 5,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "SubFrame_01_B",
+      "node": "SubFrame_01_B",
+      "sourceVertexGroup": "SubFrame_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 5139,
+      "faces": 5402,
+      "materialPrimitives": 5,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "SubFrame_01_C",
+      "node": "SubFrame_01_C",
+      "sourceVertexGroup": "SubFrame_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 5138,
+      "faces": 5402,
+      "materialPrimitives": 5,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "SubFrame_01_D",
+      "node": "SubFrame_01_D",
+      "sourceVertexGroup": "SubFrame_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 5139,
+      "faces": 5402,
+      "materialPrimitives": 5,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "ThrusterBase",
+      "node": "ThrusterBase",
+      "sourceVertexGroup": "ThrusterBase",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_A",
+      "node": "ThrusterPart_A",
+      "sourceVertexGroup": "ThrusterPart_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 240,
+      "faces": 268,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_B",
+      "node": "ThrusterPart_B",
+      "sourceVertexGroup": "ThrusterPart_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 240,
+      "faces": 268,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterPart_C",
+      "node": "ThrusterPart_C",
+      "sourceVertexGroup": "ThrusterPart_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 240,
+      "faces": 268,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "ThrusterShield",
+      "node": "ThrusterShield",
+      "sourceVertexGroup": "ThrusterShield",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 445,
+      "faces": 384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_01_A",
+      "node": "UpperLeg_01_A",
+      "sourceVertexGroup": "UpperLeg_01_A",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 2770,
+      "faces": 2584,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_01_B",
+      "node": "UpperLeg_01_B",
+      "sourceVertexGroup": "UpperLeg_01_B",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 2768,
+      "faces": 2584,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_01_C",
+      "node": "UpperLeg_01_C",
+      "sourceVertexGroup": "UpperLeg_01_C",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 2769,
+      "faces": 2584,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_01_D",
+      "node": "UpperLeg_01_D",
+      "sourceVertexGroup": "UpperLeg_01_D",
+      "sourceObject": "Turbine | Default Mesh",
+      "sourceRig": "Turbine | Default",
+      "vertices": 2769,
+      "faces": 2584,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    }
+  ],
+  "exportFaces": 75810,
+  "glbBytes": 6713384,
+  "glbSha256": "2fd9b283cccd8583a5132a79d70abd59d3d66647b14ee6362300e2ccfdf40845"
+}

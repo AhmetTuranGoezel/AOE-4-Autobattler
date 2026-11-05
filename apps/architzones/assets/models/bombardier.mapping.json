@@ -1,0 +1,1155 @@
+{
+  "sourceObject": "Bombardier | Default Mesh",
+  "sourceRig": "Bombardier | Default",
+  "sourceComponents": [
+    {
+      "object": "Bombardier | Default Mesh",
+      "rig": "Bombardier | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\ChonkMortar\\Art\\SK_ChonkMortar_01.pskx",
+      "vertices": 74327,
+      "faces": 74326
+    }
+  ],
+  "vertices": 74327,
+  "sourceFaces": 74326,
+  "bones": [
+    {
+      "id": "Body_01",
+      "parent": null,
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "HeadPivot",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "HeadPivot",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_L_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_R_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_02_C_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_02",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_Pivot_01",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_01_Barrel_01",
+      "parent": "Weapon_Pivot_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Muzzle",
+      "parent": "Weapon_01_Barrel_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Sensor",
+      "parent": "Head_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_01",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_01",
+      "parent": "LowerLeg_01_L_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_01",
+      "parent": "UpperLeg_01_L_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_02",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_02",
+      "parent": "LowerLeg_01_L_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_02",
+      "parent": "UpperLeg_01_L_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_L_03",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_L_03",
+      "parent": "LowerLeg_01_L_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_L_03",
+      "parent": "UpperLeg_01_L_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_01",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_01",
+      "parent": "LowerLeg_01_R_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_01",
+      "parent": "UpperLeg_01_R_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_02",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_02",
+      "parent": "LowerLeg_01_R_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_02",
+      "parent": "UpperLeg_01_R_02",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_R_03",
+      "parent": "Body_01",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Foot_R_03",
+      "parent": "LowerLeg_01_R_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weakpoint_01_R_03",
+      "parent": "UpperLeg_01_R_03",
+      "sourceRig": "Bombardier | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Bombardier | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Bombardier | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 01 Textured",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Armor_01_L_01",
+      "node": "Armor_01_L_01",
+      "sourceVertexGroup": "Armor_01_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 809,
+      "faces": 954,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_01_R_01",
+      "node": "Armor_01_R_01",
+      "sourceVertexGroup": "Armor_01_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 808,
+      "faces": 954,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_02_L_01",
+      "node": "Armor_02_L_01",
+      "sourceVertexGroup": "Armor_02_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1313,
+      "faces": 1725,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_02_R_01",
+      "node": "Armor_02_R_01",
+      "sourceVertexGroup": "Armor_02_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1312,
+      "faces": 1725,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_03_L_01",
+      "node": "Armor_03_L_01",
+      "sourceVertexGroup": "Armor_03_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 843,
+      "faces": 1136,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_03_R_01",
+      "node": "Armor_03_R_01",
+      "sourceVertexGroup": "Armor_03_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 842,
+      "faces": 1136,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_04_L_01",
+      "node": "Armor_04_L_01",
+      "sourceVertexGroup": "Armor_04_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1968,
+      "faces": 1764,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Armor_04_R_01",
+      "node": "Armor_04_R_01",
+      "sourceVertexGroup": "Armor_04_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1967,
+      "faces": 1764,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Body_01",
+      "node": "Body_01",
+      "sourceVertexGroup": "Body_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 13980,
+      "faces": 12749,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "Core_01",
+      "node": "Core_01",
+      "sourceVertexGroup": "Core_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 2389,
+      "faces": 2788,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "HeadPivot",
+      "node": "HeadPivot",
+      "sourceVertexGroup": "HeadPivot",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 24,
+      "faces": 12,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 8669,
+      "faces": 8143,
+      "materialPrimitives": 4,
+      "sourceMaterialIndices": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Insides_01",
+      "node": "Insides_01",
+      "sourceVertexGroup": "Insides_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 4333,
+      "faces": 4030,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Insides_02_C_01",
+      "node": "Insides_02_C_01",
+      "sourceVertexGroup": "Insides_02_C_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 346,
+      "faces": 420,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_01",
+      "node": "LowerLeg_01_Armor_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 890,
+      "faces": 993,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_02",
+      "node": "LowerLeg_01_Armor_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 890,
+      "faces": 993,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_L_03",
+      "node": "LowerLeg_01_Armor_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_L_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 890,
+      "faces": 993,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_01",
+      "node": "LowerLeg_01_Armor_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 890,
+      "faces": 993,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_02",
+      "node": "LowerLeg_01_Armor_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 890,
+      "faces": 993,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_Armor_01_R_03",
+      "node": "LowerLeg_01_Armor_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_Armor_01_R_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 890,
+      "faces": 993,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_01",
+      "node": "LowerLeg_01_L_01",
+      "sourceVertexGroup": "LowerLeg_01_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 554,
+      "faces": 516,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_02",
+      "node": "LowerLeg_01_L_02",
+      "sourceVertexGroup": "LowerLeg_01_L_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 554,
+      "faces": 516,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_L_03",
+      "node": "LowerLeg_01_L_03",
+      "sourceVertexGroup": "LowerLeg_01_L_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 554,
+      "faces": 516,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_01",
+      "node": "LowerLeg_01_R_01",
+      "sourceVertexGroup": "LowerLeg_01_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 555,
+      "faces": 516,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_02",
+      "node": "LowerLeg_01_R_02",
+      "sourceVertexGroup": "LowerLeg_01_R_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 555,
+      "faces": 516,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "LowerLeg_01_R_03",
+      "node": "LowerLeg_01_R_03",
+      "sourceVertexGroup": "LowerLeg_01_R_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 554,
+      "faces": 516,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_01",
+      "node": "UpperLeg_01_Armor_01_L_01",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 952,
+      "faces": 1248,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_02",
+      "node": "UpperLeg_01_Armor_01_L_02",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 952,
+      "faces": 1248,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_L_03",
+      "node": "UpperLeg_01_Armor_01_L_03",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_L_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 952,
+      "faces": 1248,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_01",
+      "node": "UpperLeg_01_Armor_01_R_01",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 952,
+      "faces": 1248,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_02",
+      "node": "UpperLeg_01_Armor_01_R_02",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 952,
+      "faces": 1248,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_Armor_01_R_03",
+      "node": "UpperLeg_01_Armor_01_R_03",
+      "sourceVertexGroup": "UpperLeg_01_Armor_01_R_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 952,
+      "faces": 1248,
+      "materialPrimitives": 3,
+      "sourceMaterialIndices": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_01",
+      "node": "UpperLeg_01_L_01",
+      "sourceVertexGroup": "UpperLeg_01_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1556,
+      "faces": 1440,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_02",
+      "node": "UpperLeg_01_L_02",
+      "sourceVertexGroup": "UpperLeg_01_L_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1559,
+      "faces": 1440,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_L_03",
+      "node": "UpperLeg_01_L_03",
+      "sourceVertexGroup": "UpperLeg_01_L_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1558,
+      "faces": 1440,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_01",
+      "node": "UpperLeg_01_R_01",
+      "sourceVertexGroup": "UpperLeg_01_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1552,
+      "faces": 1440,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_02",
+      "node": "UpperLeg_01_R_02",
+      "sourceVertexGroup": "UpperLeg_01_R_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1553,
+      "faces": 1440,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "UpperLeg_01_R_03",
+      "node": "UpperLeg_01_R_03",
+      "sourceVertexGroup": "UpperLeg_01_R_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1556,
+      "faces": 1440,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_01",
+      "node": "Weakpoint_01_L_01",
+      "sourceVertexGroup": "Weakpoint_01_L_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1121,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_02",
+      "node": "Weakpoint_01_L_02",
+      "sourceVertexGroup": "Weakpoint_01_L_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1121,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Weakpoint_01_L_03",
+      "node": "Weakpoint_01_L_03",
+      "sourceVertexGroup": "Weakpoint_01_L_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1121,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_01",
+      "node": "Weakpoint_01_R_01",
+      "sourceVertexGroup": "Weakpoint_01_R_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1121,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_02",
+      "node": "Weakpoint_01_R_02",
+      "sourceVertexGroup": "Weakpoint_01_R_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1121,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Weakpoint_01_R_03",
+      "node": "Weakpoint_01_R_03",
+      "sourceVertexGroup": "Weakpoint_01_R_03",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 1121,
+      "faces": 964,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        3
+      ]
+    },
+    {
+      "id": "Weakpoint_02",
+      "node": "Weakpoint_02",
+      "sourceVertexGroup": "Weakpoint_02",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 377,
+      "faces": 348,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Weapon_01_Barrel_01",
+      "node": "Weapon_01_Barrel_01",
+      "sourceVertexGroup": "Weapon_01_Barrel_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 3112,
+      "faces": 3018,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "Weapon_Pivot_01",
+      "node": "Weapon_Pivot_01",
+      "sourceVertexGroup": "Weapon_Pivot_01",
+      "sourceObject": "Bombardier | Default Mesh",
+      "sourceRig": "Bombardier | Default",
+      "vertices": 797,
+      "faces": 694,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        2
+      ]
+    }
+  ],
+  "exportFaces": 74326,
+  "glbBytes": 7019752,
+  "glbSha256": "de2cbe1d6f55bba84bb229050aeab61447c90f5337865b781ddf49e570fdb548"
+}

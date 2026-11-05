@@ -1,0 +1,4124 @@
+{
+  "repository": "Teralix42/ArcRaidersAssets",
+  "commit": "21d92d55cba888658b4751547029cc4947f60733",
+  "gameVersion": "2.4.0 Steam",
+  "changelist": "1438640",
+  "versionCaveat": "Upstream states some collections/models can come from different versions; individual binary versions are not stamped.",
+  "files": [
+    {
+      "path": "README.md",
+      "gitBlob": "c5139b685065ff8a8b39a7f7aba19a05dd32a486",
+      "bytes": 9434
+    },
+    {
+      "path": "Stats/ARC/Bastion.md",
+      "gitBlob": "4b91ae0b977be0c4180a32b9035a0638078e919f",
+      "bytes": 9014
+    },
+    {
+      "path": "Stats/ARC/Bombardier.md",
+      "gitBlob": "dc299578d7b83fd0c86318eb42b4b0a7dc7e2457",
+      "bytes": 9266
+    },
+    {
+      "path": "Stats/ARC/Bully.md",
+      "gitBlob": "00983653d1c430107be89f16cb3a42ff90b27394",
+      "bytes": 10492
+    },
+    {
+      "path": "Stats/ARC/Comet.md",
+      "gitBlob": "320442dad7255371ad3b805f067bb6fb0b6ba02b",
+      "bytes": 5609
+    },
+    {
+      "path": "Stats/ARC/Damage_Model.md",
+      "gitBlob": "ee95b307e46b72bda8c3b1c7b685dedc291b638e",
+      "bytes": 1609
+    },
+    {
+      "path": "Stats/ARC/Fireball.md",
+      "gitBlob": "6357dd9a53d80cdd8322bc1cdf0080ce118fb155",
+      "bytes": 5569
+    },
+    {
+      "path": "Stats/ARC/Firefly.md",
+      "gitBlob": "88b7f07e332b000e25d468dbb3b8ec1731d13100",
+      "bytes": 8019
+    },
+    {
+      "path": "Stats/ARC/Frigate Cannon.md",
+      "gitBlob": "8d14ed6d3a813f0f092236d240d753341a7e8e62",
+      "bytes": 2322
+    },
+    {
+      "path": "Stats/ARC/Hornet.md",
+      "gitBlob": "757cff98dd9410e8f2ea354ebbd81cab5b7dcd8c",
+      "bytes": 6756
+    },
+    {
+      "path": "Stats/ARC/Hydra.md",
+      "gitBlob": "269a30e98cad7affd63d4984b4dc85483ce4c820",
+      "bytes": 7235
+    },
+    {
+      "path": "Stats/ARC/Leaper.md",
+      "gitBlob": "c6099b808fa6c2577e63324da38fd9704a97f83f",
+      "bytes": 9330
+    },
+    {
+      "path": "Stats/ARC/Matriarch.md",
+      "gitBlob": "f5f5bbbb6a02c4d66d98aa043357d07743664889",
+      "bytes": 15302
+    },
+    {
+      "path": "Stats/ARC/Models/Bastion.blend",
+      "gitBlob": "d55c699b404002bbd8be3d610f28ecdb585ffff4",
+      "bytes": 29456407
+    },
+    {
+      "path": "Stats/ARC/Models/Bombardier.blend",
+      "gitBlob": "87081c74fc4bec20a56e349e31da2945a7a48346",
+      "bytes": 32538420
+    },
+    {
+      "path": "Stats/ARC/Models/Bully.blend",
+      "gitBlob": "34695689fecc5afb326fa477779e1eaf20eadff3",
+      "bytes": 16042055
+    },
+    {
+      "path": "Stats/ARC/Models/Comet.blend",
+      "gitBlob": "b30ae07d7b90c3dc31b28628c700d43ff15336e2",
+      "bytes": 9752452
+    },
+    {
+      "path": "Stats/ARC/Models/Fireball.blend",
+      "gitBlob": "73c4cb65a739fe1c45b59fd90fbc4d07146980fd",
+      "bytes": 4645758
+    },
+    {
+      "path": "Stats/ARC/Models/Firefly.blend",
+      "gitBlob": "691017a0c284c81cde50d62beaacb98961908200",
+      "bytes": 9966102
+    },
+    {
+      "path": "Stats/ARC/Models/Hornet.blend",
+      "gitBlob": "27456958fefc406e168b21136be3c54d82bd7e9e",
+      "bytes": 9274239
+    },
+    {
+      "path": "Stats/ARC/Models/Hydra.blend",
+      "gitBlob": "f6b7cdc7f9d142ef6357e21a72e0194b5a3fd65e",
+      "bytes": 15795875
+    },
+    {
+      "path": "Stats/ARC/Models/Leaper.blend",
+      "gitBlob": "ac07a1416d60919db6f0acb3c931349420ac7657",
+      "bytes": 33223798
+    },
+    {
+      "path": "Stats/ARC/Models/Matriarch.blend",
+      "gitBlob": "0495f976fd045d1b6098e5646a42a06555876417",
+      "bytes": 60243528
+    },
+    {
+      "path": "Stats/ARC/Models/Pop.blend",
+      "gitBlob": "8d4b8f3ce5b5a89795478c2774e75510a7789d2a",
+      "bytes": 1944742
+    },
+    {
+      "path": "Stats/ARC/Models/Queen.blend",
+      "gitBlob": "a198cf9e6b7e10ca4bd78ccfd0ff2d7e05a8ecac",
+      "bytes": 54615405
+    },
+    {
+      "path": "Stats/ARC/Models/Reclaimer.blend",
+      "gitBlob": "a72cb653855e917cefc0ebef9d3b79f0ecf58bfe",
+      "bytes": 11551117
+    },
+    {
+      "path": "Stats/ARC/Models/Rocketeer.blend",
+      "gitBlob": "9e12880bbf8492b7d085b6c170f8c07e64e2ca63",
+      "bytes": 11094361
+    },
+    {
+      "path": "Stats/ARC/Models/Sentinel.blend",
+      "gitBlob": "76d2dd5b4f24c3eb0896db41ede8755b43fb2db9",
+      "bytes": 5867505
+    },
+    {
+      "path": "Stats/ARC/Models/Shredder.blend",
+      "gitBlob": "179c3f08890049136e9fc4ceed9d88630b0cc702",
+      "bytes": 6381255
+    },
+    {
+      "path": "Stats/ARC/Models/Skulker.blend",
+      "gitBlob": "b1e43216d160728c12ad76fa6a003752e75a76fb",
+      "bytes": 9435002
+    },
+    {
+      "path": "Stats/ARC/Models/Snitch.blend",
+      "gitBlob": "433c7ea94a7af2594a5d2c5d8db714503356cd95",
+      "bytes": 7595606
+    },
+    {
+      "path": "Stats/ARC/Models/Spotter.blend",
+      "gitBlob": "2fa0dbe5804b286fc699604e6645749537211462",
+      "bytes": 4543733
+    },
+    {
+      "path": "Stats/ARC/Models/Surveyor.blend",
+      "gitBlob": "365561ed9d73101d77094c75d06407469d02409f",
+      "bytes": 9405182
+    },
+    {
+      "path": "Stats/ARC/Models/Tick.blend",
+      "gitBlob": "8a2cf5fc875c3d5b8aa8ab77ebe122c30e66f5c0",
+      "bytes": 2617624
+    },
+    {
+      "path": "Stats/ARC/Models/Turbine.blend",
+      "gitBlob": "cc22db516fc7a514d30cc7c71e38bfa6bfeeefad",
+      "bytes": 24824047
+    },
+    {
+      "path": "Stats/ARC/Models/Turret.blend",
+      "gitBlob": "75bb1387570b807049d069906bf461fe4e024e35",
+      "bytes": 6590673
+    },
+    {
+      "path": "Stats/ARC/Models/Vaporizer.blend",
+      "gitBlob": "304d84e7c2800dcbfd00cf15067380f521bbdb1c",
+      "bytes": 16627652
+    },
+    {
+      "path": "Stats/ARC/Models/Wasp.blend",
+      "gitBlob": "195683c3130825519e384afd087145a1f2087803",
+      "bytes": 10412418
+    },
+    {
+      "path": "Stats/ARC/Pop.md",
+      "gitBlob": "9133fef7c8cdde525737fa3028d4f5c05ae0493d",
+      "bytes": 4219
+    },
+    {
+      "path": "Stats/ARC/Queen.md",
+      "gitBlob": "6d1df6d232f119a39d43b04dbd48566a5e535e87",
+      "bytes": 14489
+    },
+    {
+      "path": "Stats/ARC/README.md",
+      "gitBlob": "3fdc629182949f2889b4a7545d3fd102caaead7b",
+      "bytes": 2247
+    },
+    {
+      "path": "Stats/ARC/Reclaimer.md",
+      "gitBlob": "b9ee55e3e4983a9606c0a35b4b5333f54a4e656b",
+      "bytes": 4146
+    },
+    {
+      "path": "Stats/ARC/Renders/Bastion/01_Original_Materials_A.png",
+      "gitBlob": "e0a4fe02a9d1a278b3856033aa5042e1bc396417",
+      "bytes": 1408670
+    },
+    {
+      "path": "Stats/ARC/Renders/Bombardier/01_Original_Materials_A.png",
+      "gitBlob": "fb0f024b0877eda3d14791aa2a6df4e44d44db94",
+      "bytes": 1325916
+    },
+    {
+      "path": "Stats/ARC/Renders/Bully/01_Original_Materials_A.png",
+      "gitBlob": "fd1e9f3a3e6e4312929f5bd2d840000890644b46",
+      "bytes": 1332730
+    },
+    {
+      "path": "Stats/ARC/Renders/Comet/01_Original_Materials_A.png",
+      "gitBlob": "c9f426c34d0c7071a1fbc767adf64f53af36ea44",
+      "bytes": 1297253
+    },
+    {
+      "path": "Stats/ARC/Renders/Fireball/01_Original_Materials_A.png",
+      "gitBlob": "696b44fdc2c7ea4ad4c45fc79497836455d75948",
+      "bytes": 1412661
+    },
+    {
+      "path": "Stats/ARC/Renders/Firefly/01_Original_Materials_A.png",
+      "gitBlob": "0418404411f6f34203e081f080be2c08e458273b",
+      "bytes": 971748
+    },
+    {
+      "path": "Stats/ARC/Renders/Hornet/01_Original_Materials_A.png",
+      "gitBlob": "3d43ffdda130ccf54f070723a2e5a61bfe80245c",
+      "bytes": 1029165
+    },
+    {
+      "path": "Stats/ARC/Renders/Hydra/01_Original_Materials_A.png",
+      "gitBlob": "da896fdbc5254350109e64abf31010943204bc57",
+      "bytes": 1311099
+    },
+    {
+      "path": "Stats/ARC/Renders/Leaper/01_Original_Materials_A.png",
+      "gitBlob": "849f21ecfc2db8273b2efda0fb87bcd199b4d9fd",
+      "bytes": 1287929
+    },
+    {
+      "path": "Stats/ARC/Renders/Matriarch/01_Original_Materials_A.png",
+      "gitBlob": "84cbc230179c91b164f23c2024f75b5b3362929a",
+      "bytes": 1354162
+    },
+    {
+      "path": "Stats/ARC/Renders/Pop/01_Original_Materials_A.png",
+      "gitBlob": "56d1a00587ad6573a62c7bb18e815214332a4562",
+      "bytes": 1679364
+    },
+    {
+      "path": "Stats/ARC/Renders/Queen/01_Original_Materials_A.png",
+      "gitBlob": "d65818a67ee04591796eaf082f3084ea33dc1d76",
+      "bytes": 1346877
+    },
+    {
+      "path": "Stats/ARC/Renders/Reclaimer/01_Original_Materials_A.png",
+      "gitBlob": "2c55bcd0645813c14876b1a71c0b4f506005c3cd",
+      "bytes": 1742576
+    },
+    {
+      "path": "Stats/ARC/Renders/Rocketeer/01_Original_Materials_A.png",
+      "gitBlob": "5d1be5f80fd65d88d8063bee07633efcb34eb81c",
+      "bytes": 1010992
+    },
+    {
+      "path": "Stats/ARC/Renders/Sentinel/01_Original_Materials_A.png",
+      "gitBlob": "f1deb58daccfca116dce3a03106f9077f902b567",
+      "bytes": 1160058
+    },
+    {
+      "path": "Stats/ARC/Renders/Shredder/01_Original_Materials_A.png",
+      "gitBlob": "f3e0602bd3ba3a8399068a8a17104bc42bb14cb8",
+      "bytes": 1277674
+    },
+    {
+      "path": "Stats/ARC/Renders/Skulker/01_Original_Materials_A.png",
+      "gitBlob": "c63ac9cfe860f87f4dc19a4430555adb5162f05b",
+      "bytes": 1160589
+    },
+    {
+      "path": "Stats/ARC/Renders/Snitch/01_Original_Materials_A.png",
+      "gitBlob": "7990b49c14aacf43e2f763942e0d4bd433a9360c",
+      "bytes": 1160910
+    },
+    {
+      "path": "Stats/ARC/Renders/Spotter/01_Original_Materials_A.png",
+      "gitBlob": "358cb9cd5eef7e6ed70af3fd2f01cf2d6c54b616",
+      "bytes": 1252438
+    },
+    {
+      "path": "Stats/ARC/Renders/Surveyor/01_Original_Materials_A.png",
+      "gitBlob": "15a2f095c15787323f36c14d6344dfbe66a2192e",
+      "bytes": 1497440
+    },
+    {
+      "path": "Stats/ARC/Renders/Tick/01_Original_Materials_A.png",
+      "gitBlob": "bb81610eac95695d1af6d55f1f1fa29839830cc4",
+      "bytes": 1489607
+    },
+    {
+      "path": "Stats/ARC/Renders/Turbine/01_Original_Materials_A.png",
+      "gitBlob": "3a93bf47f510d47546babf50d4d6ff2054075c9f",
+      "bytes": 1300599
+    },
+    {
+      "path": "Stats/ARC/Renders/Turret/01_Original_Materials_A.png",
+      "gitBlob": "adea492f3279a047db082efac4b530271549230f",
+      "bytes": 1384586
+    },
+    {
+      "path": "Stats/ARC/Renders/Vaporizer/01_Original_Materials_A.png",
+      "gitBlob": "755f2e181f3ef8a67f9868b49326a62c788e1b30",
+      "bytes": 1305645
+    },
+    {
+      "path": "Stats/ARC/Renders/Wasp/01_Original_Materials_A.png",
+      "gitBlob": "12445587a17953bef57bf53cd08b65cd7e97656e",
+      "bytes": 1100164
+    },
+    {
+      "path": "Stats/ARC/Rocketeer.md",
+      "gitBlob": "f9829d00eea09f214458202efccd5520960ef019",
+      "bytes": 8647
+    },
+    {
+      "path": "Stats/ARC/Sentinel.md",
+      "gitBlob": "c20b450d2a88606f2628c36be043dfd910d0acdf",
+      "bytes": 3776
+    },
+    {
+      "path": "Stats/ARC/Shredder.md",
+      "gitBlob": "ad10e7459b69b19c38bfa780d740fb2fb3a56e7e",
+      "bytes": 6583
+    },
+    {
+      "path": "Stats/ARC/Skulker.md",
+      "gitBlob": "0d7fc43b566c5b05d550a4e56cb09b2a3ac72aef",
+      "bytes": 6362
+    },
+    {
+      "path": "Stats/ARC/Snitch.md",
+      "gitBlob": "d20d7fb63cf34111cb809b146f2d906f404313db",
+      "bytes": 4409
+    },
+    {
+      "path": "Stats/ARC/Spotter.md",
+      "gitBlob": "4f6a22c4e1715c5d7517e5046ec517a56c3bef90",
+      "bytes": 3716
+    },
+    {
+      "path": "Stats/ARC/Surveyor.md",
+      "gitBlob": "8af8200532ed6015ab52cc41273a9068eaf04fca",
+      "bytes": 6692
+    },
+    {
+      "path": "Stats/ARC/Tick.md",
+      "gitBlob": "0c07ccd4cc3dda8326bebabb6d313ccdb9dcbf91",
+      "bytes": 3661
+    },
+    {
+      "path": "Stats/ARC/Turbine.md",
+      "gitBlob": "6949b02d037402b1282f806679a316e74cdf8e6f",
+      "bytes": 10182
+    },
+    {
+      "path": "Stats/ARC/Turret.md",
+      "gitBlob": "8f9e254856429e120487acea5ac805099171d4e0",
+      "bytes": 3821
+    },
+    {
+      "path": "Stats/ARC/Vaporizer.md",
+      "gitBlob": "e6562ddfc5ae33cbe0c37f54795d851a06978380",
+      "bytes": 10183
+    },
+    {
+      "path": "Stats/ARC/Wasp.md",
+      "gitBlob": "51be5568131399bb72b873e8b84b36ff1b157d74",
+      "bytes": 5601
+    },
+    {
+      "path": "Stats/README.md",
+      "gitBlob": "fa2e13e0e9e02a9da72ee55e171953c44d182cf1",
+      "bytes": 1613
+    },
+    {
+      "path": "Stats/Shields/README.md",
+      "gitBlob": "ba072ceaedf3816f6c411d798389c7e0586a1018",
+      "bytes": 1291
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Core/Gameplay/Damage/BP_WItem_PhysicsFireSpread_Base.json",
+      "gitBlob": "3c19a606a47083a73693e8ba4c7c6f97264ef63f",
+      "bytes": 6324
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Core/Gameplay/StatusEffects/GE_Burning.json",
+      "gitBlob": "9cd0e39adf4ef6915e1cab7c0c39b44848185829",
+      "bytes": 4600
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Core/Gameplay/StatusEffects/GE_Burning_Small.json",
+      "gitBlob": "36e2fed520a13892a6c24882e327fe2cdc56cd27",
+      "bytes": 4574
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/CSSC_BullCrab_01.json",
+      "gitBlob": "f95df9a21f0e2db18a87ecffa7d1949b7fd87d79",
+      "bytes": 45508
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/CS_BullCrab_01.json",
+      "gitBlob": "ab3c00bea3f0cc192d910bf2fe1d1fd9d6eae0d7",
+      "bytes": 96548
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/C_BullCrab_01.json",
+      "gitBlob": "459276b6f7e6497bf47324f02739b340796af3e2",
+      "bytes": 93974
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/DA_Balancing_C_BullCrab_01.json",
+      "gitBlob": "e83a0a3653bd9132811b4a07bf7fe95b18fe6d8c",
+      "bytes": 15214
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/DA_EnemyMetaData_BullCrab.json",
+      "gitBlob": "38cabbcf1d669ff3dad030e74ef6f09890a207ba",
+      "bytes": 1705
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/DA_EnemyType_BullCrab.json",
+      "gitBlob": "941923cd4aa590af63f22e5fa27d9025c4077848",
+      "bytes": 1203
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Bullcrab/Training/DA_Balancing_C_BullCrab_01_Training.json",
+      "gitBlob": "b8324f72bbd8af5128355d9848495610c2a4117d",
+      "bytes": 414
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/CS_Chonk.json",
+      "gitBlob": "fe1f0e9af13b482962f681aa6f84e45a1df4785f",
+      "bytes": 93914
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/C_Chonk.json",
+      "gitBlob": "e420f603cb172ac4d7a384799f9e9b9f77efb238",
+      "bytes": 115193
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/Chonk_01/CSSM_Chonk_01.json",
+      "gitBlob": "2aa16e8c09f6db6d92b8999dfda0c26a74592fa6",
+      "bytes": 42807
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/Chonk_01/DA_Balancing_C_Chonk_01_Training.json",
+      "gitBlob": "196dbe4425e0a908ed6e2ff21dacc2ddf9342594",
+      "bytes": 402
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/DataAssets/DA_Balancing_C_Chonk.json",
+      "gitBlob": "26651b6b47e03dd8f3b7eeb61454fcc82700b6f5",
+      "bytes": 16528
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/DataAssets/DA_Balancing_C_Chonk_Training.json",
+      "gitBlob": "30e9b9f810e2642d7ca362f26ac53beb3aeca8d6",
+      "bytes": 395
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/DataAssets/DA_EnemyMetaData_Chonk.json",
+      "gitBlob": "c42fca3551642b8c7c613e18c3fe8474c2c0bd01",
+      "bytes": 1686
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Chonk/DataAssets/DA_EnemyType_Chonk.json",
+      "gitBlob": "0315d4be3d49fd5ae3138c509e57f677c5411e9f",
+      "bytes": 1182
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/CS_ChonkPlatform_Mortar.json",
+      "gitBlob": "cfa8e30b11aa45d54be421a3ea6f132a230ddd26",
+      "bytes": 105229
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/C_ChonkPlatform_Mortar.json",
+      "gitBlob": "8804294956dc4621ab5f5e658642bfe5676579d2",
+      "bytes": 112194
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/DataAssets/CSSM_ChonkMortar_01.json",
+      "gitBlob": "dbdfd355fabd9b16cc4ea80ab95099b5a12efdbc",
+      "bytes": 39169
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/DataAssets/DA_Balancing_C_ChonkPlatform_Mortar.json",
+      "gitBlob": "93109e30d201369e9e8de98244c9a57bc1377ca4",
+      "bytes": 16369
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/DataAssets/DA_EnemyMetaData_ChonkMortar.json",
+      "gitBlob": "6bf3faae61bde22794f3b3b1c183bc0ad449d79f",
+      "bytes": 1869
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/DataAssets/DA_EnemyType_ChonkPlatform_Mortar.json",
+      "gitBlob": "a0085c616c679611941c584681b1add81f68b681",
+      "bytes": 1339
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ChonkMortar/ChonkPlatform/Training/DA_Balancing_C_ChonkPlatform_Mortar_Training.json",
+      "gitBlob": "138385d9db32801297bb2a112157df9a207ca56c",
+      "bytes": 16559
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/Art/CSSC_Courier.json",
+      "gitBlob": "5cd9ef20ab797a2ad88d7e26aba79cf3c542b96f",
+      "bytes": 4043
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/CS_Courier.json",
+      "gitBlob": "84f1a7fc450da3833037e236ab426bf7ecf3a3a8",
+      "bytes": 50834
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/C_Courier.json",
+      "gitBlob": "1bf8ba7bc3387fb0c565cd1da39ec3138954466b",
+      "bytes": 64020
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/Capabilities/GA_ShoveOffFrigate.json",
+      "gitBlob": "e2f6cd64d49c385d5e26323e7ba37feb7702f745",
+      "bytes": 1284
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/DataAssets/DA_Balancing_C_Courier.json",
+      "gitBlob": "b8cf2ec4f3cfbefebea8960aab82476bcd75eb8b",
+      "bytes": 5418
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/DataAssets/DA_EnemyMetaData_Courier.json",
+      "gitBlob": "0ba0bcfbdf7e70be000f2eb9de2c486b3ffa46dc",
+      "bytes": 1766
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Courier/DataAssets/DA_EnemyType_Courier.json",
+      "gitBlob": "9fc9d8ce193b189087f52c6fefc493b67b805cd9",
+      "bytes": 1218
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/CS_EliteDrone_Flamethrower.json",
+      "gitBlob": "fd3afb2d2db522e4e953a056af73b33db2597152",
+      "bytes": 93023
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/C_EliteDrone_Flamethrower.json",
+      "gitBlob": "12e3dcfacfcdd9667121de805265be362bf73d28",
+      "bytes": 74619
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/Capabilities/GA_EliteDrone_Flamethrower_Explosion.json",
+      "gitBlob": "c68c1f0ecd50cd2b35b82d6ed2611a005a520ac3",
+      "bytes": 2298
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/DataAssets/CSSC_EliteDrone_FlameThrower.json",
+      "gitBlob": "08178d87c0a2fb660472900a73c89d4efe0866a6",
+      "bytes": 14089
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/DataAssets/DA_Balancing_C_EliteDrone_Flamethrower.json",
+      "gitBlob": "44b4c3c0d01bf5ba7743fb989dd987a1ba5ae3c1",
+      "bytes": 11509
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/DataAssets/DA_EnemyMetaData_EliteDrone_Flamethrower.json",
+      "gitBlob": "4d846b4900bef25adcc36021cb445cdebf6034fe",
+      "bytes": 1933
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Flamethrower/DataAssets/DA_EnemyType_EliteDrone_Flamethrower.json",
+      "gitBlob": "1552fb4980144c760a92ef0127ded9f8e2948d4b",
+      "bytes": 1299
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Hornet/CS_LightDrone_Elite_SK.json",
+      "gitBlob": "140b7736229d777df48f2c0c2d690a8211977558",
+      "bytes": 108300
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Hornet/C_LightDrone_Elite.json",
+      "gitBlob": "4a79875d9b2578d3b6eaeb176aeff2e897729512",
+      "bytes": 52719
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Hornet/DataAssets/CSSC_LightDroneElite.json",
+      "gitBlob": "20e91b1f2d111df3d9b05ab61addf79dab8a43ef",
+      "bytes": 11272
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Hornet/DataAssets/DA_Balancing_C_LightDrone_Elite.json",
+      "gitBlob": "ccd0b7b7a86fb3b335fbf512fff5b157f4bcca6e",
+      "bytes": 10344
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Hornet/DataAssets/DA_EnemyMetaData_LightDroneElite.json",
+      "gitBlob": "f3e0271f22108cf6d2126689c3f47cd983bdc3e4",
+      "bytes": 1833
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/EliteDrone/Hornet/DataAssets/DA_EnemyType_LightDroneElite.json",
+      "gitBlob": "658d2be041ef3de1a068eaa7d183697a84302ea4",
+      "bytes": 1238
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Emplacements/Turret/DA_Balancing_C_Emplacement_Turret.json",
+      "gitBlob": "abbf14a22ba97415f3ab63e896a5639f345cf9f5",
+      "bytes": 2665
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/DetonatorDrone/DA_Balancing_C_DetonatorDrone.json",
+      "gitBlob": "bae66d28b369b590e2e4c68a9a0f9b6bc0172389",
+      "bytes": 7528
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/DetonatorDrone/Detonator_Iteration/DA_Balancing_C_DetonatorDrone_02.json",
+      "gitBlob": "dfd8fd8056d782f865d900e1f8b5fa36fe55190f",
+      "bytes": 7557
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/DetonatorDrone/Detonator_Iteration/DA_Balancing_C_DetonatorDrone_03.json",
+      "gitBlob": "472a0e63e1916ff6630fef54bdc234345d4e0f92",
+      "bytes": 7557
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/FlashDrone/DA_Balancing_C_DetonatorFlashDrone.json",
+      "gitBlob": "d73f8b534fc5ad5b91badf7f7d6efbc8fbd9ba74",
+      "bytes": 8081
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Grenadier/DA_Balancing_C_Grenadier.json",
+      "gitBlob": "06df4caf2df806b6b8aaf92badfa4c23cfeb323b",
+      "bytes": 7821
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Hunter/Hunter/DataAssets/DA_Balancing_C_Hunter.json",
+      "gitBlob": "4a657e10ec00ff262ef8acdd0c0fabff89d59d9f",
+      "bytes": 1495
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Hyena/DataAssets/DA_Balancing_C_Hyena.json",
+      "gitBlob": "e743543188d19f21f36d872f86559ed52056da8b",
+      "bytes": 6564
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/OldHeavyDrones/HeavyDroneBomber/DA_Balancing_C_HeavyDrone_Bomber.json",
+      "gitBlob": "5a91907aa9112a381bde2fd22573499bd0b1cb55",
+      "bytes": 11488
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/OldHeavyDrones/HeavyDroneCannon/DA_Balancing_C_HeavyDrone_Cannon.json",
+      "gitBlob": "98101e428a88ad181397ae23b81f4a91c52fa661",
+      "bytes": 11382
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/OldHeavyDrones/HeavyDroneMinigun/DA_Balancing_C_HeavyDrone_Minigun.json",
+      "gitBlob": "4b811372ba423abd529af8d48979fc84ba6919ea",
+      "bytes": 9824
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/OldHeavyDrones/HeavyDroneMinigun/DA_Balancing_C_HeavyDrone_Minigun_Elite.json",
+      "gitBlob": "f7744cf3ebb445e4ccbad0d229ea8a5871502a97",
+      "bytes": 9842
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/OmniCrab/DA_Balancing_C_Omnicrab_01.json",
+      "gitBlob": "9d64d631b61e5f37d6ce907256670ca101127b95",
+      "bytes": 8651
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Tractor/DA_Balancing_C_TractorDrill.json",
+      "gitBlob": "b20e778902f7846d00a3aafbb78ce4fa3a202999",
+      "bytes": 3579
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Triscraper/DataAssets/DA_Balancing_C_Triscraper.json",
+      "gitBlob": "45efcb610554b54ffed6fcc443f8e9aa7a47c00f",
+      "bytes": 1507
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Turrets/DA_Balancing_C_DeployableTurret.json",
+      "gitBlob": "2fdb1adc99db05bdba07410e6aa7f7853ddb81b9",
+      "bytes": 3120
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Enemies_Archive/Turrets/DA_EnemyMetaData_Turret.json",
+      "gitBlob": "d63cc7746f13db114a3bc884c4268be255a54bf1",
+      "bytes": 1758
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/CS_RollBot_Flamethrower_SK.json",
+      "gitBlob": "406100511baa3d842435916580bf722b6076af08",
+      "bytes": 108395
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/C_RollBot_Flamethrower.json",
+      "gitBlob": "be7d8c908c35ed276cbb7f3233837befeeee5018",
+      "bytes": 79620
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/Capabilities/GA_RollbotFlamethrower_Explosion.json",
+      "gitBlob": "d3322348c7baa15a4c86b92fd185b2098d9027f1",
+      "bytes": 2141
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/CSSC_RollBot_Flamethrower.json",
+      "gitBlob": "d54a36e75e9835e0b85e660191d4ca71ce3ba84c",
+      "bytes": 6597
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_Balancing_C_RollBot_Flamethrower.json",
+      "gitBlob": "c0074f2c8e594b48ba45364f0fcd489becb0e274",
+      "bytes": 5938
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_EnemyMetaData_RollBot_Flamethrower.json",
+      "gitBlob": "77bf908905f4f344658fda0bbb2cac20a2924d75",
+      "bytes": 1863
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/FireBall/DataAssets/DA_EnemyType_RollBot_Flamethrower.json",
+      "gitBlob": "8329989495c2be5f2f20dd5b591fb1f5d67ffd65",
+      "bytes": 1273
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Gatlinger/DA_Balancing_C_Gatlinger.json",
+      "gitBlob": "f9f57a1ebee1cc82df1cadced57dcbc696383a7c",
+      "bytes": 7536
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Grappler/DataAssets/DA_Balancing_C_Grappler.json",
+      "gitBlob": "dcb1cbe0c0c66d09abd99c87c5e9ac494ecd5a5a",
+      "bytes": 3525
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Grappler/Training/DataAssets/DA_Balancing_C_Grappler_Training.json",
+      "gitBlob": "553a262d048613aa4a7e4f9c06517e84dfdb6bcf",
+      "bytes": 971
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneLaser/CS_HeavyDrone_Laser.json",
+      "gitBlob": "fb71a3c7585f31d56306fedb430362bcff1bca1b",
+      "bytes": 126929
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneLaser/C_HeavyDrone_Laser.json",
+      "gitBlob": "315e820348dd5029e89d2272c208954850bbb84e",
+      "bytes": 91972
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneLaser/DataAssets/CSSC_HeavyDroneLaser.json",
+      "gitBlob": "fd69819356e6751ef47ab3390a39952e47345b4f",
+      "bytes": 31193
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneLaser/DataAssets/DA_Balancing_C_HeavyDrone_Laser.json",
+      "gitBlob": "1118cdae0780e7d518ec0272edc0408917033b6c",
+      "bytes": 12170
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneLaser/DataAssets/DA_EnemyMetaData_HeavyDroneLaser.json",
+      "gitBlob": "c6c440fe20e0c2b5662b847f2a1aba971a8c5231",
+      "bytes": 1917
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneLaser/DataAssets/DA_EnemyType_HeavyDrone_Laser.json",
+      "gitBlob": "9d373d8ec42383cd38aa8f387083ec92b6d9a2b7",
+      "bytes": 1300
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/Art/SK/CSSC_HeavyDroneMissile.json",
+      "gitBlob": "f4429b1f324e031a3f909c9b07dd09aa5dbfdafa",
+      "bytes": 26040
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/CS_HeavyDrone_Missile_SK.json",
+      "gitBlob": "d1f334bd81a653e2f2543cdd73570febab208b11",
+      "bytes": 166476
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/C_HeavyDrone_Missile.json",
+      "gitBlob": "cf5c18e1105bc0f1cf4f5a3e77bd8aca42d92c19",
+      "bytes": 58302
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/DataAssets/DA_Balancing_C_HeavyDrone_Missile.json",
+      "gitBlob": "51092a8c78fa391fec1815cbe194ea7039323086",
+      "bytes": 9703
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/DataAssets/DA_Balancing_C_HeavyDrone_MissileTut.json",
+      "gitBlob": "7647ea292324523b46e4781425d1645d497f81f3",
+      "bytes": 10308
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/DataAssets/DA_EnemyMetaData_HeavyDroneMissile.json",
+      "gitBlob": "b3ae2bd51cbebfffb7afcd0488d6fe1eb374a154",
+      "bytes": 1932
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/HeavyDrone/HeavyDroneMissile/DataAssets/DA_EnemyType_HeavyDroneMissile.json",
+      "gitBlob": "016490c4ba8e8bdd7d630de323b19599f78fe767",
+      "bytes": 1313
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Gatling/Art/CSSC_Kebab_Gatling.json",
+      "gitBlob": "67548aa80de78b4966463a2f7e96f5635713cc18",
+      "bytes": 17313
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Gatling/CS_Kebab_Gatling.json",
+      "gitBlob": "25902dd76867ee55188fababc5a44959b1df88d9",
+      "bytes": 163575
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Gatling/C_Kebab_Gatling.json",
+      "gitBlob": "53a80994c951cfeb1222c5cc9dbb372d3b96f1dc",
+      "bytes": 109652
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Gatling/DataAssets/DA_Balancing_C_Kebab_Gatling.json",
+      "gitBlob": "d2b314736edb9569721498d6b03f07237af04ac3",
+      "bytes": 4729
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Gatling/DataAssets/DA_EnemyMetaData_Kebab_Gatling.json",
+      "gitBlob": "da173aa6663d0437129aeab6156e371864bfbb77",
+      "bytes": 1790
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Gatling/DataAssets/DA_EnemyType_Kebab_Gatling.json",
+      "gitBlob": "eac052467f1c296aee81acaaa31ce76e64884384",
+      "bytes": 1029
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Kebab/Missile/DataAssets/DA_Balancing_C_Kebab_Missile.json",
+      "gitBlob": "5811f8de68434fd7492dba712c7a30101b2819c6",
+      "bytes": 3869
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Training/DA_Balancing_C_LightDrone_02_MLTraining.json",
+      "gitBlob": "2fe6e5d60b320ac7dc7abefb0e8756f83aafe4c5",
+      "bytes": 10386
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CSSC_LightDrone_02_SK.json",
+      "gitBlob": "f691588483913ede4c8b300a904c0cbbef8a9b71",
+      "bytes": 9685
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/CS_LightDrone_02_SK.json",
+      "gitBlob": "6ecf82490e82ab5e77a908f9cba33e4e6b5a1817",
+      "bytes": 104487
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/C_LightDrone_02.json",
+      "gitBlob": "69a308457cc124a302f8a94c52e466f0ef39fea1",
+      "bytes": 64675
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_Balancing_C_LightDrone_02.json",
+      "gitBlob": "025947cb9fff8542e04c0043f7f173f4b87bfc24",
+      "bytes": 10349
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_EnemyMetaData_LightDrone_02.json",
+      "gitBlob": "f644bd4116cf716389db166439a5696978e8df21",
+      "bytes": 1779
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/LightDrone/Wasp/DA_EnemyType_LightDrone_02.json",
+      "gitBlob": "424139ea4bb15dd661e7193b136e1c46269d23bd",
+      "bytes": 1228
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ML/Blockouts/Lemon/Lemon_01_A/Training/DataAssets/DA_Balancing_C_Lemon_01_A_Training.json",
+      "gitBlob": "7ded477240d799abb8417881ba5f5f48cee3b74e",
+      "bytes": 443
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ML/Blockouts/Tarragon/Tarragon_02/DataAssets/DA_Balancing_C_Tarragon_02.json",
+      "gitBlob": "6aec2a2588aa0694e9529cc3fa5518e05346c1c9",
+      "bytes": 9841
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ML/Blockouts/Tarragon/Tarragon_02/Training/DataAssets/DA_Balancing_C_Tarragon_02_Training.json",
+      "gitBlob": "1511ca029d8798bc0ccf80283eaf13e48418976a",
+      "bytes": 450
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/ML/Blockouts/Tarragon/Tarragon_05/Training/DataAssets/DA_Balancing_C_Tarragon_05_Training.json",
+      "gitBlob": "21bcdc58fc87d90d9becc397b5b37a57b921f7d2",
+      "bytes": 450
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Meerkat/Meerkat/CS_Meerkat_SK.json",
+      "gitBlob": "99a95f522ce79d6b145baab8ab89bea09fe14e8b",
+      "bytes": 82225
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Meerkat/Meerkat/C_Meerkat.json",
+      "gitBlob": "a963ee6267a348ded02a73f28215c610af32a686",
+      "bytes": 91701
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Meerkat/Meerkat/DataAssets/CSSC_Meerkat.json",
+      "gitBlob": "ba9df88745420b358eb842bf33836a63d8d23230",
+      "bytes": 11606
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Meerkat/Meerkat/DataAssets/DA_Balancing_C_Meerkat.json",
+      "gitBlob": "425d5a8e0dd16a5c1cbfbe0cc797a34fd616ec3d",
+      "bytes": 10091
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Meerkat/Meerkat/DataAssets/DA_EnemyMetaData_Meerkat.json",
+      "gitBlob": "99b947aed03ddfdc302ca178976adecc903c59bc",
+      "bytes": 1759
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Meerkat/Meerkat/DataAssets/DA_EnemyType_Meerkat.json",
+      "gitBlob": "c08f90426b118d75ba8f738320cff4a48dde81f8",
+      "bytes": 965
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Minicrab/DataAssets/DA_Balancing_C_MiniCrab_01.json",
+      "gitBlob": "2f9b4963db4aba0728a6091b5a75d1816b341df4",
+      "bytes": 389
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Minicrab/Training/DA_Balancing_C_MiniCrab_01_Training.json",
+      "gitBlob": "b8ff82b1a13bc675e179b8e8a55c26911e410065",
+      "bytes": 414
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Minicrab/Training/DA_Balancing_C_MiniCrab_02_Training_01.json",
+      "gitBlob": "af9b8e12372bde69bd0f98429e13f6453d0c99a9",
+      "bytes": 420
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Mustardmint/DataAssets/DA_Balancing_C_Mustardmint.json",
+      "gitBlob": "aa7e3157b67f964cdda0d0cfcde951934f529ab5",
+      "bytes": 12477
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Peppermint/CS_Peppermint.json",
+      "gitBlob": "0f934bd84e9ca0fa3ee1be0875ff9d4280328d42",
+      "bytes": 147490
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Peppermint/C_Peppermint.json",
+      "gitBlob": "dc05afe7971b5859f486dbfa71a406059b030b8b",
+      "bytes": 73914
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Peppermint/DataAssets/CSSC_Peppermint.json",
+      "gitBlob": "c822456c788d60cdb85aa5c13d7cafd598b10a9c",
+      "bytes": 83023
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Peppermint/DataAssets/DA_Balancing_C_Peppermint.json",
+      "gitBlob": "9ddf83e6d27f96781a17a68e6e172b289473d770",
+      "bytes": 17945
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Peppermint/DataAssets/DA_EnemyMetaData_Peppermint.json",
+      "gitBlob": "5ca0f15f3ac31aa489721496af05e51bae13898b",
+      "bytes": 1823
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Peppermint/DataAssets/DA_EnemyType_Peppermint.json",
+      "gitBlob": "1fa75ddf7886567c76f158fb8e4e7ee3b836423b",
+      "bytes": 1034
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Spearmint/CS_Spearmint.json",
+      "gitBlob": "f1a05f3b565d24194d932d4826eb1dec6d472296",
+      "bytes": 147905
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Spearmint/C_Spearmint.json",
+      "gitBlob": "78ec5a0de05debfddd02c09c4ac93e698d6e1f7f",
+      "bytes": 96308
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Spearmint/DataAssets/CSSC_Spearmint.json",
+      "gitBlob": "e07bebb91bcac14beaff9ce18fd9108aacc5785e",
+      "bytes": 89873
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Spearmint/DataAssets/DA_Balancing_C_Spearmint.json",
+      "gitBlob": "1e5c5ef4adde844c2b9b9923ecc9cd921d60b311",
+      "bytes": 16916
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Spearmint/DataAssets/DA_EnemyMetaData_Spearmint.json",
+      "gitBlob": "a151bdc53c0e5cb2c038f83bedbf6bb31c02b7ab",
+      "bytes": 1845
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/MintType/Spearmint/DataAssets/DA_EnemyType_Spearmint.json",
+      "gitBlob": "50f0f9309ecc8364e72d2d535d11a5cf90a98270",
+      "bytes": 1026
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Monolith/Monolith/Art/CSSC_Monolith.json",
+      "gitBlob": "940816b80ebb5b79319374e0f3701f1130d81c44",
+      "bytes": 46589
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Monolith/Monolith/CS_Monolith.json",
+      "gitBlob": "3edba28c4a09c42c404e6253310cf0121fd41342",
+      "bytes": 135833
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Monolith/Monolith/C_Monolith.json",
+      "gitBlob": "327c2e20e1367d78faa359f1e37cd6abaaa5a933",
+      "bytes": 87351
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Monolith/Monolith/DataAssets/DA_Balancing_C_Monolith.json",
+      "gitBlob": "6c0b35366c1feb648262054754405ad072aee980",
+      "bytes": 11917
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Monolith/Monolith/DataAssets/DA_EnemyMetaData_Monolith.json",
+      "gitBlob": "c2a4f0d703e416a6237e137c5329bf053bd86f53",
+      "bytes": 1795
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Monolith/Monolith/DataAssets/DA_EnemyType_Monolith.json",
+      "gitBlob": "7a967ff6e4de07e699b09f04c7180b299ead7a0e",
+      "bytes": 1016
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Mustard/DA_Balancing_C_Mustard.json",
+      "gitBlob": "aafd1e90f7c35813af3eefa540b6622f1ec347d8",
+      "bytes": 15146
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/CS_Pinger.json",
+      "gitBlob": "13b0410841541c783479c6b68cc64eb6a34dbe15",
+      "bytes": 63197
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/C_Pinger.json",
+      "gitBlob": "33ad1e12ab2ad0cc20d4eb71a979d99116c4db83",
+      "bytes": 59378
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/CSSC_Pinger.json",
+      "gitBlob": "ccf55ef56c55d9bcfa3840ee45391820a3de34c6",
+      "bytes": 8481
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_Balancing_C_Pinger.json",
+      "gitBlob": "d7b4362b952a0616aa04aa7eb4c5691585dd0dbc",
+      "bytes": 5852
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_EnemyMetaData_Pinger.json",
+      "gitBlob": "ed554c29087abe44f4c344b9dc1eb9ad673ffcc8",
+      "bytes": 1735
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pinger/DataAssets/DA_EnemyType_Pinger.json",
+      "gitBlob": "d0ca5848edf0a6c3e18a184f6cf25208be9f6c82",
+      "bytes": 1180
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Pop/CS_Pop_SK.json",
+      "gitBlob": "d1bbef14e1943a677148e3a4d24adf7cf8a16843",
+      "bytes": 48032
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Pop/C_RollBot_Pop.json",
+      "gitBlob": "bcb7fdebfcf9bdabf836d374f5bcd8ba10fecd79",
+      "bytes": 52993
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Pop/DataAssets/CSSC_RollBot_Pop.json",
+      "gitBlob": "24fea067e55aa47766885718a4270927e9406bb3",
+      "bytes": 2814
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Pop/DataAssets/DA_Balancing_C_RollBot_Pop.json",
+      "gitBlob": "5c840cdd1d3215656e21a4120a5ae7404602b24f",
+      "bytes": 6437
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Pop/DataAssets/DA_EnemyMetaData_RollBot_Pop.json",
+      "gitBlob": "c429df7443b5daf5adf5f04ac30dd95abda0be72",
+      "bytes": 1740
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Pop/DataAssets/DA_EnemyType_RollBot_Pop.json",
+      "gitBlob": "b16c894be66c24c493ea3a6e3272455741fb666a",
+      "bytes": 1222
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Shared/Capabilities/Curve_SharedPop_Damage.json",
+      "gitBlob": "57300878d288518638d43e6e3d9a419fedd9a044",
+      "bytes": 1483
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Shared/Capabilities/GETT_SharedPopSelfDestruct.json",
+      "gitBlob": "adea700f4a8d3d119f5a21e3cfbcc7cf2f1e7e6f",
+      "bytes": 1668
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Pop/Shared/Capabilities/GE_SharedPopSelfDestruct_Damage.json",
+      "gitBlob": "3d65ea5f27c9b5340cd934ad75931b491836cf85",
+      "bytes": 7787
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Boom/Art/CSSC_Boom_01_B.json",
+      "gitBlob": "6ee914ac1ceef0551f7de66768baccaf27b12fef",
+      "bytes": 16519
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Boom/CS_Boom.json",
+      "gitBlob": "d23b1f54d60dd159924e622b8a95cab477e6b96b",
+      "bytes": 83028
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Boom/C_Rollbot_Boom.json",
+      "gitBlob": "406bfa130d73828736c4d5007042db2e211a5520",
+      "bytes": 47055
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Boom/DataAssets/DA_Balancing_C_Rollbot_Boom.json",
+      "gitBlob": "55c6dcdf82f8f5a539d99c0c355bb789f056599c",
+      "bytes": 10963
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Boom/DataAssets/DA_EnemyMetaData_Rollbot_Boom.json",
+      "gitBlob": "e75c0587e87854951ca87ee66fa4543c0412674f",
+      "bytes": 1775
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Boom/DataAssets/DA_EnemyType_Rollbot_Boom.json",
+      "gitBlob": "ccd0bcc7d72d11711877e3b871f852e784b6439e",
+      "bytes": 1289
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Rollbot_Normal_Version/CS_Rollbot_SK.json",
+      "gitBlob": "e44b3978fade14d176b82d4fbd4da2e0fa1d42fa",
+      "bytes": 231747
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Rollbot_Normal_Version/C_RollBot_01_Blockout_Normal.json",
+      "gitBlob": "4a4b6cc731bdf771136b9d49d3c71b91e057ad01",
+      "bytes": 57499
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Rollbot_Normal_Version/DataAssets/CSSC_Rollbot.json",
+      "gitBlob": "1af2a6ff92aedbe4d6948fd909e8cb5c8015b283",
+      "bytes": 18754
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Rollbot_Normal_Version/DataAssets/DA_Balancing_C_RollBot_01_Blockout_Normal.json",
+      "gitBlob": "23becea33ac9ed6f498128ad760ad7ee2fa97e47",
+      "bytes": 8252
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Rollbot_Normal_Version/DataAssets/DA_EnemyMetaData_RollBot_Normal.json",
+      "gitBlob": "e413dee6819296770d44cb728dee94fff69575dd",
+      "bytes": 1877
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/RollBot/Rollbot_Normal_Version/DataAssets/DA_EnemyType_RollBot.json",
+      "gitBlob": "a0008317ee7ee5627615ea0fe7597fe2c6fbf37a",
+      "bytes": 1070
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Runner/CS_Runner_Skinned.json",
+      "gitBlob": "5186cf55f4d030fd99514e05cf8a7c8bb2ce8cf0",
+      "bytes": 91159
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Runner/C_Runner.json",
+      "gitBlob": "0f5804f1ee6a59eed9c73ed4c552cac8add1ca61",
+      "bytes": 45536
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Runner/Shredder/Art/CSSC_Runner.json",
+      "gitBlob": "485d73516b5ecfcae60e5935f5ed067f08112ae0",
+      "bytes": 11539
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Runner/Shredder/DataAssets/DA_Balancing_C_Runner.json",
+      "gitBlob": "f125ac7f1326e78374943203cb5ab40b1f73c3c3",
+      "bytes": 9616
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Runner/Shredder/DataAssets/DA_EnemyMetaData_Runner.json",
+      "gitBlob": "5e2defbad2ee70304d1f828b165140371c067d95",
+      "bytes": 1754
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Runner/Shredder/DataAssets/DA_EnemyType_Runner.json",
+      "gitBlob": "f983cede8685aadafcb39c10e4b11e9509709cb3",
+      "bytes": 951
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Salt/DA_Balancing_C_Salt.json",
+      "gitBlob": "308294deaa0048e6c60c51004015628e8bd9f3fc",
+      "bytes": 12872
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Shared/BasicBot/DA_Balancing_C_BasicBot.json",
+      "gitBlob": "995a78da2d38804a8c0b10a2a4c5e290619e2570",
+      "bytes": 2722
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/CSSC_Sniper.json",
+      "gitBlob": "adea4af5ca5e454c394ee22f4d7e40af1076614f",
+      "bytes": 3974
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/CS_Sniper_Skinned.json",
+      "gitBlob": "9048a6e240fb966d8b9a7516792d2d2d282820b0",
+      "bytes": 48364
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+      "gitBlob": "345d69dc1b0ce1afa0e4ae9e9b87702369d78bc0",
+      "bytes": 48041
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/DataAssets/DA_Balancing_C_Sniper.json",
+      "gitBlob": "2769feeae903432f4bed4cef118877436d1327f6",
+      "bytes": 6572
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/DataAssets/DA_EnemyMetaData_Sniper.json",
+      "gitBlob": "319270b7face4b87cfaee3c00548a66d007cc3b1",
+      "bytes": 1707
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/DataAssets/DA_EnemyType_Sniper.json",
+      "gitBlob": "b9a3332fbe020cca7dff2d9ae02cb116cc0988b5",
+      "bytes": 922
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/C_SnitchBot_01.json",
+      "gitBlob": "708b77c75a6570a801c32f4a2e4e91ada13cba16",
+      "bytes": 68846
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/DataAssets/DA_Balancing_C_SnitchBot_01.json",
+      "gitBlob": "befd2810e37199964362de9553479e9eaef69de3",
+      "bytes": 6475
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/DataAssets/DA_EnemyMetaData_SnitchBot.json",
+      "gitBlob": "08738648845ded9ff1e5aa2822ad17ecbc5051b2",
+      "bytes": 1820
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/DataAssets/DA_EnemyType_SnitchDrone.json",
+      "gitBlob": "3fdb73e814e4923f8719d69bb3ab7c5a2966d3d6",
+      "bytes": 1218
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/Onboarding_Variants/SnitchBot_Onboarding/DA_Balancing_C_SnitchBot_Onboarding.json",
+      "gitBlob": "d45c28fe5999770cedf59bd6b2c405fbb48b8ade",
+      "bytes": 6517
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/Onboarding_Variants/SnitchBot_Onboarding/DA_EnemyMetaData_SnitchBot_Onboarding.json",
+      "gitBlob": "e4e2e4088744f8812f7fbb930a40e7e15c64267d",
+      "bytes": 2063
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/Onboarding_Variants/SnitchBot_Onboarding/DA_EnemyType_SnitchDrone_Onboarding.json",
+      "gitBlob": "a1d8ac8f9402ec70bf45c1eb88b1726c631e3ba4",
+      "bytes": 1150
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/SnitchBot_Skeleton/CSSC_SnitchBot.json",
+      "gitBlob": "f7b774f6869e3b870331817b11f33566cab88d9d",
+      "bytes": 11149
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_02/SnitchBot_Skeleton/CS_SnitchBot_01_SK.json",
+      "gitBlob": "981516d9d93c038853b95cd7aebc0dba8284e12a",
+      "bytes": 69640
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_DataPayload/DataAssets/DA_Balancing_C_Snitch_DataPayload.json",
+      "gitBlob": "7d56e9695b7ee17e6b2ec299c142d60e495c6b5d",
+      "bytes": 6501
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/SnitchBot/Snitch_Infected/DA_Balancing_C_Snitch_Infected.json",
+      "gitBlob": "537258808bcc69162ee41cffbc7ad11c0d3e320b",
+      "bytes": 6479
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/CSSM_Tarragon_01.json",
+      "gitBlob": "097733aa90bd7e00bf18d64d6c7b8fb070b79ef3",
+      "bytes": 46619
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/CS_Tarragon_01.json",
+      "gitBlob": "0ca292bcc2b96472724c5b9b6f5a359d2a637dfc",
+      "bytes": 107221
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/C_Tarragon_01.json",
+      "gitBlob": "3dded3d4c77a114297cbbff6e1794b8a6664afdf",
+      "bytes": 150237
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/DataAssets/DA_Balancing_C_Tarragon_01.json",
+      "gitBlob": "e1490963df34662a5a55ec420b8298671a1591e6",
+      "bytes": 17111
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/DataAssets/DA_EnemyMetaData_Tarragon.json",
+      "gitBlob": "b00682498fe3f2fd579419824add62225bb5b8a0",
+      "bytes": 1746
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/DataAssets/DA_EnemyType_Tarragon_01.json",
+      "gitBlob": "2682ee841ef7b342f222cde254a01e8366c9a294",
+      "bytes": 1237
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tarragon/Training/DataAssets/DA_Balancing_C_Tarragon_01_Training.json",
+      "gitBlob": "89c933673ff6bc2a156fb31b65e51279ab398239",
+      "bytes": 425
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tick/C_TickBot.json",
+      "gitBlob": "32693461be036bae07136c614c27c28ab5babc13",
+      "bytes": 55280
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tick/DA_Balancing_C_TickBot.json",
+      "gitBlob": "1a3365a1d44ab0b0999306f1926313dddd2d5402",
+      "bytes": 8031
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tick/DA_EnemyMetaData_TickBot.json",
+      "gitBlob": "8f9e0c3a8be9b6d99302d83f90bed42fdf157bf2",
+      "bytes": 1676
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tick/DA_EnemyType_Tick.json",
+      "gitBlob": "0b619e4834526219f99ddaee067fa8daba44ca40",
+      "bytes": 1174
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Tick/TickBot/CS_TickBot_01.json",
+      "gitBlob": "26bd2c644ce378219300b8fe5559bef4bbf7ab52",
+      "bytes": 49830
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/Rose/Art/CSSC_Rose.json",
+      "gitBlob": "cad6747e71db1bfb34c058210ca79b03ae9f1642",
+      "bytes": 4932
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/Rose/CS_Rose.json",
+      "gitBlob": "c8026a3761b2f19c235b955b026c6446ec1edb11",
+      "bytes": 41616
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/Rose/C_Rose.json",
+      "gitBlob": "c52af9c6c8dd53d5bea3c9e48124388aceff27ab",
+      "bytes": 45233
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/Rose/DataAssets/DA_Balancing_C_Rose.json",
+      "gitBlob": "a0e7226d25b9b5476f0d1837d5d8985dce8c8d98",
+      "bytes": 7781
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/Rose/DataAssets/DA_EnemyMetaData_Rose.json",
+      "gitBlob": "b656bc31b5d25cac0461b11a3f62b9f74f70e211",
+      "bytes": 1583
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/Rose/DataAssets/DA_EnemyType_Rose.json",
+      "gitBlob": "fea850e95ba9c1617176aa77de9d3d8ff0e01cae",
+      "bytes": 968
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/TurretEnemy/CSSC_TurretEnemy.json",
+      "gitBlob": "3ce6937743c1b97ddb4bbdf33ff2680d32692591",
+      "bytes": 2449
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/TurretEnemy/CS_TurretEnemy_SK.json",
+      "gitBlob": "8ce34968bdd53f1b876ba31e407626448d871209",
+      "bytes": 56616
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/TurretEnemy/C_TurretEnemy.json",
+      "gitBlob": "0b66a385193b66823d2816d742fc8399053abdd0",
+      "bytes": 51863
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/TurretEnemy/DA_Balancing_C_TurretEnemy.json",
+      "gitBlob": "9063c42bba2119f2ef078bb366d071d718971573",
+      "bytes": 6456
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Turret/TurretEnemy/DA_EnemyType_TurretEnemy.json",
+      "gitBlob": "7ebdfea13e7f82087074b2ed28f9a44412ee3572",
+      "bytes": 1006
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Wasabi/DA_Balancing_C_Wasabi_01.json",
+      "gitBlob": "75ad360e6045b410a9e551442db89799ca750ffc",
+      "bytes": 19676
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Wasabi/DA_Balancing_C_Wasabi_01_Trailer.json",
+      "gitBlob": "a64146c2cb837eef4a913ed5e8c45cdd31819911",
+      "bytes": 15112
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/HeavyBody/BP_ArmorQualitySet_HeavyBody.json",
+      "gitBlob": "c8810a74d595f1516e8c95b0250b280dbf6d011d",
+      "bytes": 4244
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/HeavyBody/BP_Item_Armor_HeavyBody.json",
+      "gitBlob": "5c3c48f773ebca6ce43559e81e5ac27d52cdb373",
+      "bytes": 2578
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/HeavyBody/DA_Item_Armor_HeavyBody.json",
+      "gitBlob": "724d4760d0b475508f6c9a8b97e15c9364bccd7c",
+      "bytes": 1823
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/HeavyBody/DA_UIMetaData_Armor_HeavyBody.json",
+      "gitBlob": "bf88d6f1c9a0ebb90b1aedb06a8b54a59a7d8de0",
+      "bytes": 6090
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/LightBody/BP_ArmorQualitySet_LightBody.json",
+      "gitBlob": "a32daee105a9a5f3a0410956e306b9d26ce8f2dd",
+      "bytes": 4225
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/LightBody/BP_Item_Armor_LightBody.json",
+      "gitBlob": "5cd7ed205f721f887b3b3be14a30fcc588fd5633",
+      "bytes": 2531
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/LightBody/DA_Item_Armor_LightBody.json",
+      "gitBlob": "ccad7ad41c4915d6118e0b541d1ea8efa050e09d",
+      "bytes": 1822
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/LightBody/DA_UIMetaData_Armor_LightBody.json",
+      "gitBlob": "fc846ccf05a7636d11c7b4b8874002347afa2c8d",
+      "bytes": 5447
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/MediumBody/BP_ArmorQualitySet_MediumBody.json",
+      "gitBlob": "1f8a77e844ea6c0d6a298785bb9588de5b5c43e9",
+      "bytes": 4206
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/MediumBody/BP_Item_Armor_MediumBody.json",
+      "gitBlob": "3c0ffe2742251d3caf4a89264e141452abeadc55",
+      "bytes": 2566
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/MediumBody/DA_Item_Armor_MediumBody.json",
+      "gitBlob": "e2ae53283e416c1a75c6881d822689d987ff501b",
+      "bytes": 1915
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Armor/MediumBody/DA_UIMetaData_Armor_MediumBody.json",
+      "gitBlob": "ba1a60b89a682cbc56538fc7821e944408b74869",
+      "bytes": 6098
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_Item_AssaultRifle_Bullpup_01.json",
+      "gitBlob": "2fd4c3b8764e64051c05a4680e64a5a037b1a59b",
+      "bytes": 6615
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_Projectile_AssaultRifle_Bullpup_01.json",
+      "gitBlob": "e2b985d6e2b99e886fe6790dc22837721c88f443",
+      "bytes": 9774
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_WeaponQualitySet_AssaultRifle_Bullpup_01.json",
+      "gitBlob": "c337958089ba09a3d31ef1c58523badc76002d82",
+      "bytes": 11585
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/Curve_DamageFalloff_AssaultRifle_Bullpup_01.json",
+      "gitBlob": "cdf50e91f8a09103ac44c6ad519413c22785c439",
+      "bytes": 2232
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/DA_Item_AssaultRifle_Bullpup_01.json",
+      "gitBlob": "18c90b25dd62b0b44101b4a7257c564f917e5ae3",
+      "bytes": 3794
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/DA_UIMetaData_AssaultRifle_Bullpup_01.json",
+      "gitBlob": "5c20000105999c4ff73f750674d93fdce4bfa3d7",
+      "bytes": 29289
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/DA_UIMetaData_AssaultRifle_Bullpup_01_Stats.json",
+      "gitBlob": "77c0816904eed986de94bf1f9dd142570fd5b6e6",
+      "bytes": 10618
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_Item_AssaultRifle_Burst_01.json",
+      "gitBlob": "5ac9334a495320099ba729cf83d1272a8de24083",
+      "bytes": 6432
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_Projectile_AssaultRifle_Burst_01.json",
+      "gitBlob": "c1e88a9f0bbbd8898b049ef0f81da64e61679a37",
+      "bytes": 7657
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_WeaponQualitySet_AssaultRifle_Burst_01.json",
+      "gitBlob": "fe52bfd029706f02ab01261ec13724c0bf3739e9",
+      "bytes": 11508
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/Curve_DamageFalloff_AssaultRifle_Burst_01.json",
+      "gitBlob": "464619198da8c20c60070581a5f481175a5f019e",
+      "bytes": 1869
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/DA_Item_AssaultRifle_Burst_01.json",
+      "gitBlob": "5d4b19566d514c79fd5902818ecd3bd6b7a27d20",
+      "bytes": 3739
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/DA_UIMetaData_AssaultRifle_Burst_01.json",
+      "gitBlob": "88c80b5c40837ec820e02082392385613d2d7fd5",
+      "bytes": 28495
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/DA_UIMetaData_AssaultRifle_Burst_01_Stats.json",
+      "gitBlob": "46f023d79dd8717c0b08b87801d1b8254eeb84a7",
+      "bytes": 1319
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/BP_Item_AssaultRifle_Heavy_01_Ascended.json",
+      "gitBlob": "0df0dc4a76385cda2e2c614f65b05a7d0d7f8709",
+      "bytes": 2509
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/BP_Projectile_AssaultRifle_Heavy_01_XRounds.json",
+      "gitBlob": "11ac0ae7c0e4445ca19c5e573b6e220f6592e415",
+      "bytes": 8671
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/DA_Item_AssaultRifle_Heavy_01_Ascended.json",
+      "gitBlob": "2d05f3222e4425fc8123c1701459dc62dd01f1f1",
+      "bytes": 3728
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/BP_Item_AssaultRifle_Heavy_01_BiggerMag.json",
+      "gitBlob": "d1381e8bf5c7aa1c6614792558cd238d8458d35a",
+      "bytes": 2864
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/BP_Item_AssaultRifle_Heavy_01_SemiAuto.json",
+      "gitBlob": "4e3d069bbb0a5e782ee2fb95e1e8e55e8a4ef113",
+      "bytes": 2989
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/BP_Item_AssaultRifle_Heavy_01_SemiAuto_XRounds.json",
+      "gitBlob": "8e8dba96f4bc35f64b3edd749a43fdf86bf4690a",
+      "bytes": 3663
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/DA_Item_AssaultRifle_Heavy_01_BiggerMag.json",
+      "gitBlob": "0f5ba598b4fb3f9bc106ac19b40b32e1020a495c",
+      "bytes": 3773
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/DA_Item_AssaultRifle_Heavy_01_SemiAuto.json",
+      "gitBlob": "aa080589e74b1487f449800a0d27f022809ce4c1",
+      "bytes": 3773
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/DA_Item_AssaultRifle_Heavy_01_SemiAuto_XRounds.json",
+      "gitBlob": "b04d376e5e0593ce1fd480de369235fc68a9213d",
+      "bytes": 3821
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Heavy_01_BiggerMag.json",
+      "gitBlob": "c249e360c91b82c987e4ce97c8105843e8cd4cf9",
+      "bytes": 4492
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Heavy_01_SingleFire.json",
+      "gitBlob": "d06fa5dce9d93499609b07973bc9256087935ef7",
+      "bytes": 7039
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Heavy_01_XRounds.json",
+      "gitBlob": "81bda1c5b1c3ddddf46e01f313096ea5c2c44c74",
+      "bytes": 6194
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Heavy_01_Ascended.json",
+      "gitBlob": "c1a35c90be0f03a830b4f4ccb6b9dd43adc18b38",
+      "bytes": 2384
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Heavy_01_BiggerMag.json",
+      "gitBlob": "0472f3d925b786c89b517bb2460d4860177ec9c4",
+      "bytes": 2098
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Heavy_01_SemiAuto.json",
+      "gitBlob": "1a100d51eb36440475ea314e0abc61e4ccf4f645",
+      "bytes": 3558
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Heavy_01_XRounds.json",
+      "gitBlob": "26048eea48a4197c4e5dd5ec52254c4f229c6f6b",
+      "bytes": 5321
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_Item_AssaultRifle_Heavy_01.json",
+      "gitBlob": "c956e35472800f124c106146d4b900059b75ef93",
+      "bytes": 6092
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_Projectile_AssaultRifle_Heavy_01.json",
+      "gitBlob": "dbf1d8687f4bb5b05e0ce39f0fd8fc1e764d3c3a",
+      "bytes": 8166
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_WeaponQualitySet_AssaultRifle_Heavy_01.json",
+      "gitBlob": "c50a1031d205ade341ed732fd57cec4217bd27ae",
+      "bytes": 11516
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Curve_DamageFalloff_AssaultRifle_Heavy_01.json",
+      "gitBlob": "e07e30e9042e0508ce9f3de696f3de46876dca37",
+      "bytes": 1870
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/DA_Item_AssaultRifle_Heavy_01.json",
+      "gitBlob": "27d36ad3386feae342cbd8faab6c1c1bb7b71f56",
+      "bytes": 3745
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/DA_UIMetaData_AssaultRifle_Heavy_01.json",
+      "gitBlob": "a0d67d681c03092b072046a0dddc868282a0355f",
+      "bytes": 29138
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/DA_UIMetaData_AssaultRifle_Heavy_01_Stats.json",
+      "gitBlob": "8db6cde104d20b5b221d11e81ce8a014873b0c01",
+      "bytes": 1319
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/BP_Item_AssaultRifle_LowTier_01_Ascended.json",
+      "gitBlob": "16df88d68c0bb303225bd56e74c3d6b0bfc9fc8d",
+      "bytes": 2526
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/BP_Projectile_AssaultRifle_LowTier_Incendiary.json",
+      "gitBlob": "73d550dccff936db90dc3a07c539daf0c84e3b32",
+      "bytes": 8963
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/DA_Item_AssaultRifle_LowTier_01_Ascended.json",
+      "gitBlob": "b42caedd0fe1a7d7542684107dc0b3a7d17f781b",
+      "bytes": 3784
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_IncendiaryRounds.json",
+      "gitBlob": "c40a9805bcc66cce1281ca7f94c7cd0ef2781cdd",
+      "bytes": 3293
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload.json",
+      "gitBlob": "30fadf6c9d243cd6ef6b218a81ca6aa7a545477f",
+      "bytes": 2938
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload_DrumMag.json",
+      "gitBlob": "d0b2c5707e4a16d6783df25c89a4c99fb843c2b0",
+      "bytes": 3377
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload_DrumMag_IncendiaryRounds.json",
+      "gitBlob": "9f09f39efb1d0add2a9ed8ebc03bb1ed98d72bc0",
+      "bytes": 4124
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload_IncendiaryRounds.json",
+      "gitBlob": "f379e8c2a6996c6e59bd537a8e35e89ad03cd308",
+      "bytes": 3685
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/DA_Item_AssaultRifle_LowTier_01_IncendiaryRounds.json",
+      "gitBlob": "293348e2566ee176a92c71c0e5f8878f5e57b865",
+      "bytes": 3871
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/DA_Item_AssaultRifle_LowTier_01_MoreReload.json",
+      "gitBlob": "2f1e7e2018648ac0121311a9bf82a4908cc9fbde",
+      "bytes": 3835
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/DA_Item_AssaultRifle_LowTier_01_MoreReload_DrumMag.json",
+      "gitBlob": "1a59119b918b3ec976ac726ef3e539ed892113f9",
+      "bytes": 3556
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/DA_Item_AssaultRifle_LowTier_01_MoreReload_DrumMag_IncendiaryRounds.json",
+      "gitBlob": "f0a969781331f58aa3100a4d5117ce4af2d8877b",
+      "bytes": 3658
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/DA_Item_AssaultRifle_LowTier_01_MoreReload_IncendiaryRounds.json",
+      "gitBlob": "168d92442b78be81b82240d584c965fe7fcc29d3",
+      "bytes": 3937
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_DrumMag.json",
+      "gitBlob": "63fd972108ac075930ccc331a45fa7345910a071",
+      "bytes": 6952
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_MoreReload.json",
+      "gitBlob": "8076a5c5448de94c98f414ad468bc8780ec4141f",
+      "bytes": 4678
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_LowTier_01_Ascended.json",
+      "gitBlob": "a1f3f9c12248ee7bf423c045416f2df2d0f555d1",
+      "bytes": 1791
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_LowTier_01_DrumMag.json",
+      "gitBlob": "b7dddbaae01f59d40b03d9471ee2cf7757862112",
+      "bytes": 5920
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_LowTier_01_IncendiaryRounds.json",
+      "gitBlob": "46c34c1d0911ee5b3fbab2c00f5278ae7735fdd9",
+      "bytes": 2557
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_LowTier_01_MoreReload.json",
+      "gitBlob": "42a3c2d07c9f1d63156f6b8ba6f2f3f480642d2e",
+      "bytes": 2516
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_Item_AssaultRifle_LowTier_01.json",
+      "gitBlob": "47d4abe0fa1a0471f9a41bd5de46fd1d5642a891",
+      "bytes": 4805
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_Projectile_AssaultRifle_LowTier_01.json",
+      "gitBlob": "96bb272842d6658b1f32c57ae7b9c73fc1aeca6e",
+      "bytes": 7770
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_WeaponQualitySet_AssaultRifle_LowTier_01.json",
+      "gitBlob": "23d301006ec5bbbb16d7e3c13472bb129c210ba5",
+      "bytes": 10657
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Curve_DamageFalloff_AssaultRifle_LowTier_01.json",
+      "gitBlob": "cbc059949aa096965c8bb8cc23390e6ef28150ec",
+      "bytes": 1875
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/DA_Item_AssaultRifle_LowTier_01.json",
+      "gitBlob": "3dc4fe0f9c694e2168f424da5ee65b6b769df839",
+      "bytes": 3803
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/DA_UIMetaData_AssaultRifle_LowTier_01.json",
+      "gitBlob": "f0d754da9e4f0b7571078f52dd73d0d229202340",
+      "bytes": 25370
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/DA_UIMetaData_AssaultRifle_LowTier_01_Stats.json",
+      "gitBlob": "6485aa5726e7657b799c92d8ff5995df0fea4d80",
+      "bytes": 1343
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/BP_Item_AssaultRifle_Pneumatic_01_Ascended.json",
+      "gitBlob": "084921756317463e02e7bf828e2d0bce21cb6c52",
+      "bytes": 2580
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/BP_Projectile_AssaultRifle_Pneumatic_01_AntiShield.json",
+      "gitBlob": "ac36bfe4ba5dca45b60941663438d9d327390852",
+      "bytes": 9045
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/BP_Projectile_AssaultRifle_Pneumatic_01_XRounds.json",
+      "gitBlob": "89afdd12f192f2a47fa6c253abdb16047655f738",
+      "bytes": 9017
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/DA_Item_AssaultRifle_Pneumatic_01_Ascended.json",
+      "gitBlob": "6947e6ba1996bf24fcd334c3a671f73957dd3ea4",
+      "bytes": 3868
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_AntiShield.json",
+      "gitBlob": "f86a5f3f49fdd84a60f9c180331e485941a8a2a2",
+      "bytes": 3382
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_AntiShield_FullAuto.json",
+      "gitBlob": "3876247000082ad2efbf642529f0c8fd7c34942e",
+      "bytes": 3807
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_FullAuto.json",
+      "gitBlob": "8cd1b763dd196e708f1e74891d9b206c18da37bc",
+      "bytes": 3060
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_XRounds.json",
+      "gitBlob": "ac75bb0d3b3915586406ad6a58961ac7785cb145",
+      "bytes": 4362
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/DA_Item_AssaultRifle_Pneumatic_01_AntiShield.json",
+      "gitBlob": "e7a454b8c535556922ddcc1245b95111921f5ae7",
+      "bytes": 3919
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/DA_Item_AssaultRifle_Pneumatic_01_AntiShield_FullAuto.json",
+      "gitBlob": "e26640733a0011288c5cdaa2c336a36a018a7fb4",
+      "bytes": 3973
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/DA_Item_AssaultRifle_Pneumatic_01_FullAuto.json",
+      "gitBlob": "fe874d8db0beb012450631ca1da1b73f971969f5",
+      "bytes": 3907
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/DA_Item_AssaultRifle_Pneumatic_01_XRounds.json",
+      "gitBlob": "4873ff07449f4c13beffdbca3ccc0f961890bf17",
+      "bytes": 3901
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Pneumatic_01_AntiShield.json",
+      "gitBlob": "32288a05dd49ce4c8f4040eea3a14774a7017917",
+      "bytes": 4921
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Pneumatic_01_FullAuto.json",
+      "gitBlob": "7b022c6568669b97d5921f55d546c3b552f27cab",
+      "bytes": 6240
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Pneumatic_01_XRounds.json",
+      "gitBlob": "d5e6b30e24c29b6b8405de4d6dce421abf534596",
+      "bytes": 6389
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Pneumatic_01_AntiShield.json",
+      "gitBlob": "7f37629dc360044f6069373a58d9244d36cbf728",
+      "bytes": 2814
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Pneumatic_01_Ascended.json",
+      "gitBlob": "f2816a44c58c7745c81c23a7ed568115cd0b1c14",
+      "bytes": 3313
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Pneumatic_01_FullAuto.json",
+      "gitBlob": "28334a3db76e704458edb8d4e679b2004203e006",
+      "bytes": 4663
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/DA_Upgrade_AssaultRifle_Pneumatic_01_XRounds.json",
+      "gitBlob": "bf5ecfa44bf5f5d253046a689e360a1697f9a019",
+      "bytes": 6221
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Item_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "56c9bc846d8723178dfeb441d363c6cf55a1439d",
+      "bytes": 7295
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Projectile_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "64b4e2014b2f43ac1ddafd0c26ebc3471fb78b90",
+      "bytes": 8526
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_WeaponQualitySet_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "fcbe2d5526abc9cc356f19728fa92af77a0f5409",
+      "bytes": 11631
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Curve_DamageFalloff_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "0474f54fd7414878923428cdadc2335d8886f371",
+      "bytes": 2238
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/DA_Item_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "fb523d7a4d145cd22ce14804dafbb5b927a5e210",
+      "bytes": 3886
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/DA_UIMetaData_AssaultRifle_Pneumatic_01.json",
+      "gitBlob": "14889bdd2be1ad244fc6eb3222173d2173ad3ccc",
+      "bytes": 29308
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/DA_UIMetaData_AssaultRifle_Pneumatic_01_Stats.json",
+      "gitBlob": "86abae5a8da57235cc5fdaf65d42424c0e78f92b",
+      "bytes": 1367
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BP_WeaponItem_RifleBase.json",
+      "gitBlob": "0096308099b870cdc2fa53d2418dbccf72516f5d",
+      "bytes": 2331
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Item_BattleRifle_BreachAction_01.json",
+      "gitBlob": "f037a810824215f1fff5a1b13323be544c6a4537",
+      "bytes": 6480
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Projectile_BattleRifle_BreachAction_01.json",
+      "gitBlob": "1de6624350d34a9480fce283a4462355ab4732e3",
+      "bytes": 8400
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_WeaponQualitySet_BattleRifle_BreachAction_01.json",
+      "gitBlob": "bfe669505097976217399da72e2e2c796d35a79c",
+      "bytes": 10239
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/Curve_DamageFalloff_BattleRifle_BreachAction_01.json",
+      "gitBlob": "f22f0387cd1457b170fc7fdc762631f62d114ae7",
+      "bytes": 2244
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/DA_Item_BattleRifle_BreachAction_01.json",
+      "gitBlob": "1ea43e5c88e21cda0754ef54d97b6b86de9eebe4",
+      "bytes": 3857
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/DA_UIMetaData_BattleRifle_BreachAction_01.json",
+      "gitBlob": "73ec06341d6c7582dd0af128826d79562f65ffb5",
+      "bytes": 27500
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/DA_UIMetaData_BattleRifle_BreachAction_01_Stats.json",
+      "gitBlob": "7e5a2a205a0d43990b39bb9d7ac5d695697279be",
+      "bytes": 1391
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/BP_Item_BattleRifle_EnergyBurst_01_Ascended.json",
+      "gitBlob": "4b742c90752bbe3564ed1a2ed50134ef711c4c05",
+      "bytes": 2607
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/BP_Projectile_BattleRifle_EnergyBurst_Incendiary.json",
+      "gitBlob": "537c785028d122e5e846c449587f3379a1ef71da",
+      "bytes": 9551
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/DA_Item_BattleRifle_EnergyBurst_01_Ascended.json",
+      "gitBlob": "b90ec67666226c65fb633fb5c01d833393bd2160",
+      "bytes": 3853
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag.json",
+      "gitBlob": "a3ceb83b7c853a181a60e1be830ef2a941d030a6",
+      "bytes": 3014
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst.json",
+      "gitBlob": "3ad2d74951a23e02d772ae1108fb80a0d9f6aeed",
+      "bytes": 3669
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncendiaryRounds.json",
+      "gitBlob": "5c657089c7be1618f8b2c62e0dcfa495c5e3d04a",
+      "bytes": 4434
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncreasedBurst.json",
+      "gitBlob": "8b25699beee72c5e76ec16baf38532bc93cc7143",
+      "bytes": 4126
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncreasedBurst_IncendiaryRounds.json",
+      "gitBlob": "cb70dcc1eccaef1b912506937c9e8b28d53b189f",
+      "bytes": 4891
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_IncendiaryRounds.json",
+      "gitBlob": "f6c04f5c0dba9309e9f58b5c64e9c613ebc04bbc",
+      "bytes": 3779
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+      "gitBlob": "7546a6701f588f051f7d2cd79150315c770858ed",
+      "bytes": 3282
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncendiaryRounds.json",
+      "gitBlob": "dac1f2a1e959eea6f89eaa2fa3f7bd90fafe3175",
+      "bytes": 4047
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncreasedBurst.json",
+      "gitBlob": "b7c78a39979272bee38185bdda0994bea1eceab7",
+      "bytes": 3739
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncreasedBurst_IncendiaryRounds.json",
+      "gitBlob": "579506c88d48f07eb8a7d54dde530e09e13c0b69",
+      "bytes": 4504
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_IncendiaryRounds.json",
+      "gitBlob": "b2202deb404f831dabd3efa8b2cb90a81af8773e",
+      "bytes": 3392
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_BiggerMag.json",
+      "gitBlob": "f975eb73195e99df879be2a77cd87da93326f5cf",
+      "bytes": 3898
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst.json",
+      "gitBlob": "3db49b0da31cff529a5ad3ca29b5ed93adc5f029",
+      "bytes": 4075
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncendiaryRounds.json",
+      "gitBlob": "f1ee5ec782d56828ee2dfb305ca625aad7e27fd9",
+      "bytes": 4177
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncreasedBurst.json",
+      "gitBlob": "bb364f2e7ea622b053e4f2e31fb0b0125e9d6799",
+      "bytes": 4165
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncreasedBurst_IncendiaryRounds.json",
+      "gitBlob": "1ef650b6c4e6cb04e755e3886d6de7394053117a",
+      "bytes": 4267
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_BiggerMag_IncendiaryRounds.json",
+      "gitBlob": "3b17e9b648751d95aca9fa6a9906d8731e9c3654",
+      "bytes": 4000
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+      "gitBlob": "2aba03d0f9d5a9877c67616b9f5d9c6370bea5a8",
+      "bytes": 4015
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncendiaryRounds.json",
+      "gitBlob": "a26ed5064e1df7a8ab5cafbeacf9bc3c604df3da",
+      "bytes": 4117
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncreasedBurst.json",
+      "gitBlob": "e6b6757df3a591a6c0cf23a458f3edbe316179dc",
+      "bytes": 4105
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncreasedBurst_IncendiaryRounds.json",
+      "gitBlob": "70936f32943d0a1fe5e7bbd9484ca5b6307c631b",
+      "bytes": 4207
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/DA_Item_BattleRifle_EnergyBurst_01_IncendiaryRounds.json",
+      "gitBlob": "7e07b74952fd59816f047e0a69a071ee3cb2ae0b",
+      "bytes": 3940
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/UniqueWeapons/BP_Item_BattleRifle_EnergyBurst_ChargedBurst_Base.json",
+      "gitBlob": "8a713c0e3c4cbd81cd8536305aaad2df006f7e6f",
+      "bytes": 6999
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+      "gitBlob": "6d69eae829e43e6cb134bfa97a53cd32bb8dcb57",
+      "bytes": 4592
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+      "gitBlob": "93ce07701eed2de7a54f4949be73e88c499c1e76",
+      "bytes": 5751
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_IncreasedBurst.json",
+      "gitBlob": "978b97b369fa2d7dbebecf3c0814e0b289ec22ed",
+      "bytes": 4680
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_EnergyBurst_01_Ascended.json",
+      "gitBlob": "ba110dcf763c934e1a05fccb2476e9eaf38676a2",
+      "bytes": 2089
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_EnergyBurst_01_BiggerMag.json",
+      "gitBlob": "0e7bd4983bd245d0bcf498c9621ede65b74bddb9",
+      "bytes": 2127
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+      "gitBlob": "4f2d12bf3c72c50b767e7871901b8d646af5acff",
+      "bytes": 5030
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_EnergyBurst_01_IncendiaryRounds.json",
+      "gitBlob": "b0023138087797640f8bedd145842a10297858fc",
+      "bytes": 2566
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_EnergyBurst_01_IncreasedBurst.json",
+      "gitBlob": "5e44abdec1e92e0885add98ede44f720f7522c09",
+      "bytes": 2241
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/BP_Item_BattleRifle_EnergyBurst_01.json",
+      "gitBlob": "8c0278bfd6297f829fd82627a30a9771ffbe22bc",
+      "bytes": 6316
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/BP_Projectile_BattleRifle_EnergyBurst_01.json",
+      "gitBlob": "c3c9db6a3945f275b4487c1c27ce6e449eb0470e",
+      "bytes": 8532
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/BP_WeaponQualitySet_BattleRifle_EnergyBurst_01.json",
+      "gitBlob": "e60d4855cebfd21aa162c691f6fa6f7ccc8797e1",
+      "bytes": 1933
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Curve_DamageFalloff_BattleRifle_EnergyBurst_01.json",
+      "gitBlob": "bc45dd8ae433a9ed2aebaffe91503f844c2332eb",
+      "bytes": 1884
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/DA_Item_BattleRifle_EnergyBurst_01.json",
+      "gitBlob": "641073833f22795422eb4ab80d44aea7a31d1f76",
+      "bytes": 3651
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/DA_UIMetaData_BattleRifle_EnergyBurst_01.json",
+      "gitBlob": "29109d4b09ae78fc7792960307a682749a66a4a9",
+      "bytes": 10155
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/DA_UIMetaData_BattleRifle_EnergyBurst_01_Stats.json",
+      "gitBlob": "a51abe57daaee8c7e25662ed667a4aefa96b6a1a",
+      "bytes": 1379
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/BP_Item_BattleRifle_LeverAction_01_Ascended.json",
+      "gitBlob": "1d4e45e741a8968dd9c3da56dd19e5d08f79ac96",
+      "bytes": 2607
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/DA_Item_BattleRifle_LeverAction_01_Ascended.json",
+      "gitBlob": "60a4f07b6f2aa745f6213f370a58662c3fddbe4b",
+      "bytes": 3876
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/BP_Item_BattleRifle_LeverAction_01_MoreReload.json",
+      "gitBlob": "79156d6399a7919b2ad3561c198253e0e7528f59",
+      "bytes": 3028
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/BP_Item_BattleRifle_LeverAction_01_MoreReload_Scoped.json",
+      "gitBlob": "f775bf69d1c17af68b28b7698f691402922cfa78",
+      "bytes": 4388
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/BP_Item_BattleRifle_LeverAction_01_Scoped.json",
+      "gitBlob": "94ad7310e957f19258e02bb91f313671ebdca834",
+      "bytes": 3987
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/DA_ItemAnimationContainer_BattleRifle_LeverAction_01_Scoped.json",
+      "gitBlob": "cae3acec9d297e8eb9ed802051235a0bb07380ac",
+      "bytes": 37711
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/DA_Item_BattleRifle_LeverAction_01_MoreReload.json",
+      "gitBlob": "2ad7a12a973fe84077b0320db24b27d040317735",
+      "bytes": 3927
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/DA_Item_BattleRifle_LeverAction_01_MoreReload_Scoped.json",
+      "gitBlob": "3e3cafba3a5a4ba4c17c7cac4a00a03ee6ec8bda",
+      "bytes": 3658
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/DA_Item_BattleRifle_LeverAction_01_Scoped.json",
+      "gitBlob": "d25b40108193d3e6f6e4268280fb93711e8228a4",
+      "bytes": 3592
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_LeverAction_01_MoreReload.json",
+      "gitBlob": "cd1f133f7c21e9caf1cf6684de10d4a21a0dfe48",
+      "bytes": 4624
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_LeverAction_01_Scoped.json",
+      "gitBlob": "d7261d0e724082e2c96713171cfb18f69afa9051",
+      "bytes": 3860
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_LeverAction_01_Ascended.json",
+      "gitBlob": "d39ccd16410d4dad37452d8ab1a4dbfbb3f02806",
+      "bytes": 1798
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_LeverAction_01_MoreReload.json",
+      "gitBlob": "ae0d46cb7cc8df570a5375c3539250aa157c8e39",
+      "bytes": 2252
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Upgrades/DA_Upgrade_BattleRifle_LeverAction_01_Scoped.json",
+      "gitBlob": "d6036404779b207f2a025a8de598bccd78e9dc73",
+      "bytes": 1863
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_Item_BattleRifle_LeverAction_01.json",
+      "gitBlob": "8ec911fbceb37ff31bc69b667bf04813ac709b5e",
+      "bytes": 6288
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_Projectile_BattleRifle_LeverAction_01.json",
+      "gitBlob": "12045079c28e691bd4041c2ce5fc4e8227340a3c",
+      "bytes": 9984
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_WeaponQualitySet_BattleRifle_LeverAction_01.json",
+      "gitBlob": "bbf517943a6b00a4739024b950c861e34cefefde",
+      "bytes": 11654
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Curve_DamageFalloff_BattleRifle_LeverAction_01.json",
+      "gitBlob": "bf45732463fed42f386c8d81385f0ed6e5cb1540",
+      "bytes": 2241
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/DA_Item_BattleRifle_LeverAction_01.json",
+      "gitBlob": "47debf059cbb76e282a96586cb44a41508f05687",
+      "bytes": 3894
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/DA_UIMetaData_BattleRifle_LeverAction_01.json",
+      "gitBlob": "ac692cf10a5cd9e42d755a9a8f6003ee43c2e1f8",
+      "bytes": 29270
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/DA_UIMetaData_BattleRifle_LeverAction_01_Stats.json",
+      "gitBlob": "05170a238ed935f63981bee966fe887931ce4a32",
+      "bytes": 10613
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_Item_BattleRifle_SemiAuto_Light_01.json",
+      "gitBlob": "edadcab8771f2e93ce2a2805b2641d39a2c72e2a",
+      "bytes": 6771
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_Projectile_BattleRifle_SemiAuto_Light_01.json",
+      "gitBlob": "ec2646adc0bcda94caa3034e3909b4e7a5571cc4",
+      "bytes": 8725
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_WeaponQualitySet_BattleRifle_SemiAuto_Light_01.json",
+      "gitBlob": "ee4eff84f17e5869aedbfa2b354ebf4ffabac282",
+      "bytes": 13629
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/Curve_DamageFalloff_BattleRifle_SemiAuto_Light_01.json",
+      "gitBlob": "3e5108e6b750728ae5cd085289282534b161fcea",
+      "bytes": 1529
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/DA_Item_BattleRifle_SemiAuto_Light_01.json",
+      "gitBlob": "b4174cbbf1531b5db717cca302fdb82b8261fcc3",
+      "bytes": 3946
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/DA_UIMetaData_BattleRifle_SemiAuto_Light_01.json",
+      "gitBlob": "fd5cfe44b2c8fcd60d773598c8a0052446858dcc",
+      "bytes": 30181
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_Item_HandCannon_DoubleAction_Snubnose_01.json",
+      "gitBlob": "d1505e2935d72d2df164410a7b1b7e1e087f8a4b",
+      "bytes": 7056
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_Projectile_HandCannon_DoubleAction_Snubnose_01.json",
+      "gitBlob": "3535718dff0e28fdc763b7b94582de8024123fd2",
+      "bytes": 9096
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_WeaponQualitySet_HandCannon_DoubleAction_Snubnose_01.json",
+      "gitBlob": "5630ff89a781edb020413213cfacf6c9fea0a170",
+      "bytes": 14365
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/Curve_DamageFalloff_HandCannon_DoubleAction_Snubnose_01.json",
+      "gitBlob": "757046b41e4f47f5e34aa63f6dcacdcd3d2c72d2",
+      "bytes": 1549
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/DA_Item_HandCannon_DoubleAction_Snubnose_01.json",
+      "gitBlob": "864cc23efc5614fc34e222373499ff5cfb621974",
+      "bytes": 4005
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/DA_UIMetaData_HandCannon_DoubleAction_Snubnose_01.json",
+      "gitBlob": "4d62051cefb7e92588d3aa15b69e6d98b9f7de4a",
+      "bytes": 32461
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/BP_Item_HandCannon_SingleAction_01_Ascended.json",
+      "gitBlob": "1b1f461c59b9d661ab26ca853c4661c649c1f749",
+      "bytes": 2607
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/BP_Projectile_HandCannon_SingleAction_01_ProjectileSplitter.json",
+      "gitBlob": "a893042e2c937d98990319d4900d191c0861e383",
+      "bytes": 8868
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/BP_Projectile_HandCannon_SingleAction_01_XRounds.json",
+      "gitBlob": "70c86b17fa3b425acdc9c6ca399c8545b0c09898",
+      "bytes": 10570
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/DA_Item_HandCannon_SingleAction_01_Ascended.json",
+      "gitBlob": "89b58c2299a5ef4ec08ea3a0a842ce372e61b52c",
+      "bytes": 3853
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Permutations/BP_Item_HandCannon_SingleAction_01_ProjectileSplitter.json",
+      "gitBlob": "ca563503253c7cde36ef92c156b47e1227a25c25",
+      "bytes": 3985
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Permutations/BP_Item_HandCannon_SingleAction_01_XRounds.json",
+      "gitBlob": "6f9428e267b65244f0dd572973b3af2f6f33f1e1",
+      "bytes": 3440
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Permutations/DA_Item_HandCannon_SingleAction_01_ProjectileSplitter.json",
+      "gitBlob": "8af2ee3dc6d70e1e769733292e6a677d3ec25a3a",
+      "bytes": 3937
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Permutations/DA_Item_HandCannon_SingleAction_01_XRounds.json",
+      "gitBlob": "cefed7c21655413f381ac592f799bb72bdb768ff",
+      "bytes": 3886
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_HandCannon_SingleAction_01_ProjectileSplitter.json",
+      "gitBlob": "5be9893bb40cfc105e27e61acd103b3fe231d6c0",
+      "bytes": 7005
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_HandCannon_SingleAction_01_XRounds.json",
+      "gitBlob": "3fdf79ab208f1f2167d6b10ccbc0b84b9bc5bde5",
+      "bytes": 5981
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Upgrades/DA_Upgrade_HandCannon_SingleAction_01_Ascended.json",
+      "gitBlob": "a108509e89f7e699c9b463a647f52eda11bcee3d",
+      "bytes": 2491
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Upgrades/DA_Upgrade_HandCannon_SingleAction_01_ProjectileSplitter.json",
+      "gitBlob": "77b8609f62ca652fca1fe1523c7fec9f52727cba",
+      "bytes": 5390
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Upgrades/DA_Upgrade_HandCannon_SingleAction_01_XRounds.json",
+      "gitBlob": "ef28da935400555d0916043f79891b6c23cdf7c3",
+      "bytes": 5404
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Item_HandCannon_SingleAction_01.json",
+      "gitBlob": "dccda3381877592df947029886e4abc7873f5fdb",
+      "bytes": 5071
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Projectile_HandCannon_SingleAction_01.json",
+      "gitBlob": "2fddfc726330727bb561005c051b46a286b1c526",
+      "bytes": 9978
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_WeaponQualitySet_HandCannon_SingleAction_01.json",
+      "gitBlob": "ec96e2c4ae6810b4db9543b3ef90ca3499b69b66",
+      "bytes": 11655
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Curve_DamageFalloff_HandCannon_SingleAction_01.json",
+      "gitBlob": "620b2878ea827509d77adcf63223f71396f5e084",
+      "bytes": 2241
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/DA_Item_HandCannon_SingleAction_01.json",
+      "gitBlob": "243641f32b92e4fc228179fc3cdd4c24d9632851",
+      "bytes": 3843
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/DA_UIMetaData_HandCannon_SingleAction_01.json",
+      "gitBlob": "b66a8f5ce329a6c56fba08cf954a8a4ab02a4d50",
+      "bytes": 29231
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/DA_UIMetaData_HandCannon_SingleAction_01_Stats.json",
+      "gitBlob": "4301a5d867356cb1b82881d352f3a77e7e440971",
+      "bytes": 10782
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_Item_LMG_Medium_01.json",
+      "gitBlob": "67307afdc51563285382fa56182e7e3e9b40031a",
+      "bytes": 6716
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_Projectile_LMG_Medium_01.json",
+      "gitBlob": "05bb4487cb3400ca118383a95d00a3bfb11ca551",
+      "bytes": 7094
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_WeaponQualitySet_LMG_Medium_01.json",
+      "gitBlob": "0c038a260efba8c4f3019b980f94f2662894c351",
+      "bytes": 11758
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/Curve_DamageFalloff_LMG_Medium_01.json",
+      "gitBlob": "25b43219b0466e7d29e1f147849172366c921a3a",
+      "bytes": 1845
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/DA_Item_LMG_Medium_01.json",
+      "gitBlob": "106750b2ef6a59cf78ee474c6470d57eae3a0906",
+      "bytes": 3444
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/DA_UIMetaData_LMG_Medium_01.json",
+      "gitBlob": "0e975372055c886af76aca69718e88a1bfdbd612",
+      "bytes": 26285
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/DA_UIMetaData_LMG_Medium_01_Stats.json",
+      "gitBlob": "f2ffe07a7b6b9181824a141acfb56724de5a5211",
+      "bytes": 1223
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/BP_Item_Pistol_01_Ascended.json",
+      "gitBlob": "263a8e1f0ee2fc861b5a1d3ccc9da12f77394f08",
+      "bytes": 2129
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/DA_Item_Pistol_01_Ascended.json",
+      "gitBlob": "663d75c6db16b4da28142d9897ec206a1f2450ef",
+      "bytes": 3366
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst.json",
+      "gitBlob": "db82bcde3e5c4f485c096f33524b199b1413b2b0",
+      "bytes": 2538
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst_IncreasedBurst.json",
+      "gitBlob": "0305f539d01b02270c993d43aad9fc99f54453ed",
+      "bytes": 2927
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst_IncreasedBurst_SprintShooting.json",
+      "gitBlob": "ec9f28d445abf31c5dbe8b505256b6116dbaba5b",
+      "bytes": 3379
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst_SprintShooting.json",
+      "gitBlob": "2ba5385e7204f8875fecbd0284df22bf31dc219c",
+      "bytes": 2971
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_FullAuto.json",
+      "gitBlob": "bea4d8d8bd82132fca6dee1c87ee5129fa0de99d",
+      "bytes": 2632
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_FullAuto_SprintShooting.json",
+      "gitBlob": "ca909917d12e803e8b9e450cd193cc912845d451",
+      "bytes": 3038
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_SprintShooting.json",
+      "gitBlob": "63082b6a07f80472b0fd1b92073eaa153cdc71b2",
+      "bytes": 2636
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_Burst.json",
+      "gitBlob": "6c7ccd2fb469055d202bc3dbf78834829df675fe",
+      "bytes": 3437
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_Burst_IncreasedBurst.json",
+      "gitBlob": "d2e48529d9fdaaa78411ce62b42ab2a2fd553eba",
+      "bytes": 3527
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_Burst_IncreasedBurst_SprintShooting.json",
+      "gitBlob": "125cbdcc78f48988a2052430a8ed0e37517de283",
+      "bytes": 3617
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_Burst_SprintShooting.json",
+      "gitBlob": "4fcf600ddc750e6fca61a9306ead4efd19ce4262",
+      "bytes": 3527
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_FullAuto.json",
+      "gitBlob": "260369da95a961b302a3060449edac49cb2f7c68",
+      "bytes": 3405
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_FullAuto_SprintShooting.json",
+      "gitBlob": "3648f85b791e960addeb00ffe9621a6d2b46d6a4",
+      "bytes": 3495
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/DA_Item_Pistol_01_SprintShooting.json",
+      "gitBlob": "366497c869c50eeea62f8f1563a9218d6b4f3d9d",
+      "bytes": 3441
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_Burst.json",
+      "gitBlob": "838c7232e2086398caa94b1ef3293f30f829628d",
+      "bytes": 5558
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_FullAuto.json",
+      "gitBlob": "a382d1f6e0c06bed2a14f77077d2c1689d532e49",
+      "bytes": 7919
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_IncreasedBurst.json",
+      "gitBlob": "752dd4ff9a821cda901b1c16fc60c16c565a202f",
+      "bytes": 4941
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_SprintShooting.json",
+      "gitBlob": "463320f596ce1dd61fecd69327e072a9300f3e58",
+      "bytes": 4752
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/DA_Upgrade_Pistol_01_Ascended.json",
+      "gitBlob": "e4d4039f01b3595f07da6439832483a2feb75a63",
+      "bytes": 2414
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/DA_Upgrade_Pistol_01_Burst.json",
+      "gitBlob": "fd5a1324b5b3c45161a85aba35ba631d7c12ec08",
+      "bytes": 2274
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/DA_Upgrade_Pistol_01_FullAuto.json",
+      "gitBlob": "fd9262b2db670fa8da2dade0f7172c8bf8d5a5e0",
+      "bytes": 6371
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/DA_Upgrade_Pistol_01_IncreasedBurst.json",
+      "gitBlob": "f6a72058155daf2d1526e67757a68c429f043bd4",
+      "bytes": 2721
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/DA_Upgrade_Pistol_01_SprintShooting.json",
+      "gitBlob": "ee7b3945e79d2c824ce2db739c1c1df714490da8",
+      "bytes": 1560
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_Item_Pistol_01.json",
+      "gitBlob": "ea9f186caea74bd07c8276f3dd3c15e460968f15",
+      "bytes": 5890
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_Projectile_Pistol_01.json",
+      "gitBlob": "8659bc75a8de248e0ec4e46d6073bad14d06b548",
+      "bytes": 8836
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_WeaponQualitySet_Pistol_01.json",
+      "gitBlob": "797382c2f6d0d48c1e150e8a0bb32fdcdbe30282",
+      "bytes": 6816
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Curve_DamageFalloff_Pistol_01.json",
+      "gitBlob": "b65c4eb9fb83bdd3038b6cd1cf3e8781b9e6c494",
+      "bytes": 2190
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/DA_Item_Pistol_01.json",
+      "gitBlob": "78ba64d8748e69d95a5a87645a129097c6c734cb",
+      "bytes": 3386
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/DA_UIMetaData_Pistol_01.json",
+      "gitBlob": "8a3b476e887e987ddba29820920ade69253a5dad",
+      "bytes": 25693
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/DA_UIMetaData_Pistol_01_Stats.json",
+      "gitBlob": "68e0230d0b326ddb4f7e9aebad1c7fccddae0a9c",
+      "bytes": 9762
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_Item_Pistol_HighPower_01.json",
+      "gitBlob": "9cd0250d49c4c1f96835f0e8bd84300a7e09244a",
+      "bytes": 6360
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_Projectile_Pistol_HighPower_01.json",
+      "gitBlob": "d9b9c25e2d50abcfca41a3a9390d9e40fd3f5692",
+      "bytes": 8204
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_WeaponQualitySet_Pistol_HighPower_01.json",
+      "gitBlob": "438332e600dffb0cb791ae7cb8b7bf0b61f18d36",
+      "bytes": 11467
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/Curve_DamageFalloff_Pistol_HighPower_01.json",
+      "gitBlob": "98bdbf9c5a9563d1db3405c927776e765ca9c64a",
+      "bytes": 2224
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/DA_Item_Pistol_HighPower_01.json",
+      "gitBlob": "effe92c8cbba4ac18d366884d1f64cf29c9d9133",
+      "bytes": 3660
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/DA_UIMetaData_Pistol_HighPower_01.json",
+      "gitBlob": "fe0b8e56ff8586265a637b5554f8a2e15af4dc22",
+      "bytes": 30890
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/DA_UIMetaData_Pistol_HighPower_01_Stats.json",
+      "gitBlob": "812ba972e36e78f019c6db5da2072f377916b853",
+      "bytes": 1295
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/BP_Item_Pistol_Silenced_01_Ascended.json",
+      "gitBlob": "0a5ad444f5ff6cfd49c586d20612c3ec5303f122",
+      "bytes": 2428
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/BP_Projectile_Pistol_Silenced_Incendiary.json",
+      "gitBlob": "08b21a20bf9536898bc0ab3b3329b490e0bc8791",
+      "bytes": 8813
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/DA_Item_Pistol_Silenced_01_Ascended.json",
+      "gitBlob": "636a12aeeec4e82673add4b981f80060816e367d",
+      "bytes": 3665
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_IncendiaryRounds.json",
+      "gitBlob": "b213aff6ba5a0839bb1436b620a9100ce148c69b",
+      "bytes": 3128
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_SemiAuto.json",
+      "gitBlob": "f140de48df867ff6e5d54c9084b48b5461bba04f",
+      "bytes": 2850
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_SemiAuto_SprintShooting.json",
+      "gitBlob": "4668cdd535e99ddfd9a74663b0fa2396f444280f",
+      "bytes": 3310
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_TrackerRounds.json",
+      "gitBlob": "e02b774e52efc4b0663680d712345a4dcb418fb4",
+      "bytes": 2830
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/DA_Item_Pistol_Silenced_01_IncendiaryRounds.json",
+      "gitBlob": "8f214e8c1865dc3176618c5adb57fb34f06c0f3f",
+      "bytes": 3752
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/DA_Item_Pistol_Silenced_01_SemiAuto.json",
+      "gitBlob": "ee5ff084c5ed0cf5c83a457376f747ade4096da4",
+      "bytes": 3744
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/DA_Item_Pistol_Silenced_01_SemiAuto_SprintShooting.json",
+      "gitBlob": "c016d9c22ca6fe0f6f6967b5c5b55d0bfe4717bd",
+      "bytes": 3834
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/DA_Item_Pistol_Silenced_01_TrackerRounds.json",
+      "gitBlob": "7c9c58f60acba9d99dd7ddc8e6ec504e1cb607c1",
+      "bytes": 3734
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_Silenced_01_SemiAuto.json",
+      "gitBlob": "458d554ca9079d577fd7c08089b834aae8ae11ba",
+      "bytes": 5631
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_Silenced_01_SprintShooting.json",
+      "gitBlob": "7bc2218999d7c0ee508261ea91c09f857084ee45",
+      "bytes": 3927
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_Silenced_01_TrackerRounds.json",
+      "gitBlob": "6ff78369e1e6129a75aa7355a20ca9cc0900e18b",
+      "bytes": 4482
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/DA_Upgrade_Pistol_Silenced_01_Ascended.json",
+      "gitBlob": "efe69c96f1f0d60b03dd5ed1f14b7de99818cf10",
+      "bytes": 2885
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/DA_Upgrade_Pistol_Silenced_01_IncendiaryRounds.json",
+      "gitBlob": "25ddd7485fc3ee5b80442d8e45aa5dd8207082c8",
+      "bytes": 2542
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/DA_Upgrade_Pistol_Silenced_01_SemiAuto.json",
+      "gitBlob": "8ecfc7e623df5a57202a2075f140307c58181088",
+      "bytes": 3606
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/DA_Upgrade_Pistol_Silenced_01_SprintShooting.json",
+      "gitBlob": "2786949f526ebf7f052f9062c0ec221c860660ed",
+      "bytes": 1614
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Upgrades/DA_Upgrade_Pistol_Silenced_01_TrackerRounds.json",
+      "gitBlob": "70c91c3dd818a89ce2a04aceff68db5df2e4fcdb",
+      "bytes": 2254
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_Item_Pistol_Silenced_01.json",
+      "gitBlob": "a39660478dee0ac5f5d4b16acbc5c9a50c5d4b6f",
+      "bytes": 5631
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_Projectile_Pistol_Silenced_01.json",
+      "gitBlob": "e5b76fda02e14fb80c626c3f643832f0a3475eb0",
+      "bytes": 7620
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_WeaponQualitySet_Pistol_Silenced_01.json",
+      "gitBlob": "815e1560665da022d1e4d6266d19f77a1173ae0e",
+      "bytes": 11442
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Curve_DamageFalloff_Pistol_Silenced_01.json",
+      "gitBlob": "d8e05a597bdedcb2a1bdf81f0244eec9d8273b66",
+      "bytes": 2217
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/DA_Item_Pistol_Silenced_01.json",
+      "gitBlob": "3c5a5865cebe5044da7af5db5742fa0d1703c46e",
+      "bytes": 3683
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/DA_UIMetaData_Pistol_Silenced_01.json",
+      "gitBlob": "f0c6064e184c7f4ae4e4b2c14662f0efb8c69815",
+      "bytes": 31424
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/DA_UIMetaData_Pistol_Silenced_01_Stats.json",
+      "gitBlob": "acdf0a4dca3eca71f7d76f5b8134ce946e2ede7b",
+      "bytes": 1283
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_Item_SMG_01.json",
+      "gitBlob": "f045fb130f6da92d756fa8f7f3086302b072c662",
+      "bytes": 6066
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_Projectile_SMG_01.json",
+      "gitBlob": "234970a9dd768b2bb3692e715d4c75c470f6adeb",
+      "bytes": 8636
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_WeaponQualitySet_SMG_01.json",
+      "gitBlob": "801caa115b1911507da528448a344c64e9db714e",
+      "bytes": 13182
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/Curve_DamageFalloff_SMG_01.json",
+      "gitBlob": "603802024f5beb15d9838e4056bced15e485702f",
+      "bytes": 2181
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/DA_Item_SMG_01.json",
+      "gitBlob": "d06b7e9bf50cb2bc119bb46b29c2afc06e094e63",
+      "bytes": 3282
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/DA_UIMetaData_SMG_01.json",
+      "gitBlob": "8b1ef7cf90688c97c2939c7546bdb0becf92864d",
+      "bytes": 29114
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/DA_UIMetaData_SMG_01_Stats.json",
+      "gitBlob": "a7d971db6a831f35d6d8f603820238fd245f1ee6",
+      "bytes": 9582
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_Item_SMG_LowTier_01.json",
+      "gitBlob": "84009887fd6c4a5fd2005f7c59e3083838ce0989",
+      "bytes": 6353
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_Projectile_SMG_LowTier_01.json",
+      "gitBlob": "0451262c62678e5fcd6dfb39d0aad8aca0224714",
+      "bytes": 7326
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_WeaponQualitySet_SMG_LowTier_01.json",
+      "gitBlob": "42289931ebcc8575c0382d5ea90101f678992a8d",
+      "bytes": 11376
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/Curve_DamageFalloff_SMG_LowTier_01.json",
+      "gitBlob": "9f26880e36464f81bcc2da36e864ca88a5ad353b",
+      "bytes": 2205
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/DA_Item_SMG_LowTier_01.json",
+      "gitBlob": "a1b1c8df957a4d49034853f2d566dc70e4924c02",
+      "bytes": 3506
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/DA_UIMetaData_SMG_LowTier_01.json",
+      "gitBlob": "b72075947d4bfa6d5601f4ba374a81cdadd05019",
+      "bytes": 28468
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/DA_UIMetaData_SMG_LowTier_01_Stats.json",
+      "gitBlob": "363c483c1a3665e1d4cf06a3fec35fb88d0b27a5",
+      "bytes": 1235
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/BP_Item_SMG_Medium_01_Ascended.json",
+      "gitBlob": "518b1bdbb058551071881440bfc4a3589984688d",
+      "bytes": 2256
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/BP_Projectile_SMG_Medium_Incendiary.json",
+      "gitBlob": "0a499ae613a5951a19cfe9c1601184cbb98c7881",
+      "bytes": 8666
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/DA_Item_SMG_Medium_01_Ascended.json",
+      "gitBlob": "972de3402ec6f8fb17b6e07289c03bf7736ee085",
+      "bytes": 3505
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_Carbine.json",
+      "gitBlob": "9b739431593c5220fdb2ee07f1bae058225252c3",
+      "bytes": 3939
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "43461608301c5c9017e6bb64d45357f6e9ccaf19",
+      "bytes": 2963
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_IncendiaryRounds_Carbine.json",
+      "gitBlob": "8ca95b3b8ab597dbb8cb02de9232bf90ef6250d3",
+      "bytes": 4626
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_IncendiaryRounds_SprintShooting.json",
+      "gitBlob": "76ce24619f1209daefd9f963fe93aa10c52e1159",
+      "bytes": 4646
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_SprintShooting.json",
+      "gitBlob": "4327d0c94aae6db5a2f19bc95252b918fbde4235",
+      "bytes": 3959
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/DA_Item_SMG_Medium_01_Carbine.json",
+      "gitBlob": "0fe921265e5001fff403eb9087ec475a58c864f4",
+      "bytes": 3298
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/DA_Item_SMG_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "2f47993503dbf3a82cca19241a38c57dcf91b0f9",
+      "bytes": 3592
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/DA_Item_SMG_Medium_01_IncendiaryRounds_Carbine.json",
+      "gitBlob": "f3eb508b9f7a4f0aa94b981eccf2089fb8cbeb02",
+      "bytes": 3400
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/DA_Item_SMG_Medium_01_IncendiaryRounds_SprintShooting.json",
+      "gitBlob": "1ee9d2376b0e3a27b7d64ee84651a25145ebc6b0",
+      "bytes": 3703
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/DA_Item_SMG_Medium_01_SprintShooting.json",
+      "gitBlob": "818df5198273c4cc06228f2bc493902ec5629c4c",
+      "bytes": 3601
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SMG_Medium_01_Carbine.json",
+      "gitBlob": "606bb5dc58f9a12705d5b552dcc0bc6d855563d2",
+      "bytes": 6422
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SMG_Medium_01_SprintShooting.json",
+      "gitBlob": "e71f28b89f6b1ad4677932bbf568577be6c3e043",
+      "bytes": 4120
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/DA_Upgrade_SMG_Medium_01_Ascended.json",
+      "gitBlob": "ae378a886e66c174e58588aefe4f518b7636f932",
+      "bytes": 2522
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/DA_Upgrade_SMG_Medium_01_Carbine.json",
+      "gitBlob": "5a2dd6e31fc2e4684f2ab3562e9cbe9e7b3b48fb",
+      "bytes": 6123
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/DA_Upgrade_SMG_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "d84354eae1038e16abb3ddfff0fd22997fdb771f",
+      "bytes": 2527
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/DA_Upgrade_SMG_Medium_01_SprintShooting.json",
+      "gitBlob": "443fa8ed6602a724e5e1f3f4991d0544e51f7161",
+      "bytes": 1875
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_Item_SMG_Medium_01.json",
+      "gitBlob": "9bfa2748fbe62be7ee72a1d2521fb96a6cb60493",
+      "bytes": 6531
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_Projectile_SMG_Medium_01.json",
+      "gitBlob": "62b4c7a51bf5f9e4b721bd710dc200ee758b5d5e",
+      "bytes": 7473
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_WeaponQualitySet_SMG_Medium_01.json",
+      "gitBlob": "335d84db44a4ee01124096dd093dee7bb2352134",
+      "bytes": 13845
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Curve_DamageFalloff_SMG_Medium_01.json",
+      "gitBlob": "fbc0e8d1efe04812cf78cf749ebcd318d4f4a366",
+      "bytes": 1483
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/DA_Item_SMG_Medium_01.json",
+      "gitBlob": "b1641166168312cbc97b05628b3298466813d40a",
+      "bytes": 3275
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/DA_UIMetaData_SMG_Medium_01.json",
+      "gitBlob": "2b197e2f1bc88d7c78509a61b59e133bf2cdcd33",
+      "bytes": 30639
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/DA_UIMetaData_SMG_Medium_01_Stats.json",
+      "gitBlob": "1257dc56e8e9a781c6265f86257617d502645d3a",
+      "bytes": 1223
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/AssaultRifle_Base/BP_Item_AssaultRifle_Base.json",
+      "gitBlob": "480581c975df477d9fe732adf9c143c96317fee2",
+      "bytes": 3746
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/AssaultRifle_Base/BP_Projectile_AssaultRifle_Base.json",
+      "gitBlob": "d6d2d520b9a73edfd658e11febf9581117082c83",
+      "bytes": 9430
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/BattleRifle_Base/BP_Item_BattleRifle_Base.json",
+      "gitBlob": "8a781621afd47320f99a0c6384017d318fed1175",
+      "bytes": 4311
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/BattleRifle_Base/BP_Projectile_BattleRifle_Base.json",
+      "gitBlob": "f5a1589c44a557fe1aa56380c207af5ba97c7a53",
+      "bytes": 9458
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/LMG_Base/BP_Item_LMG_Base.json",
+      "gitBlob": "8d629ba094cc8489e8ed680574985e94e60d99d9",
+      "bytes": 3394
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/LMG_Base/BP_Projectile_LMG_Base.json",
+      "gitBlob": "8477ec94d99a6a171b479adb5caa893270644c28",
+      "bytes": 8873
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/Pistol_Base/BP_Item_Pistol_Base.json",
+      "gitBlob": "ecd04cdb6da37d063fa3bece50d8455f1f11bcb2",
+      "bytes": 2955
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/Pistol_Base/BP_Projectile_Pistol_Base.json",
+      "gitBlob": "4f74d3027b17008776fb8f73193b8fda3c69c6fb",
+      "bytes": 9059
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/SMG_Base/BP_Item_SMG_Base.json",
+      "gitBlob": "11a292a72b58b1c52e1e8c6291392dd879ad9839",
+      "bytes": 3602
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/SMG_Base/BP_Projectile_SMG_Base.json",
+      "gitBlob": "29ce1b1a11aeb6d84fd00205351250b6d4a74fd5",
+      "bytes": 8873
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/Shotgun_Base/BP_Projectile_Shotgun_Base.json",
+      "gitBlob": "6f59056f9d15f6185526bf71bd48ae22917199d9",
+      "bytes": 9123
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/SniperRifle_Base/BP_Item_SniperRifle_Base.json",
+      "gitBlob": "8a643239214c4708fce6522faaa10b0ed4b7b8c5",
+      "bytes": 4205
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/SniperRifle_Base/BP_Projectile_SniperRifle_Base.json",
+      "gitBlob": "3b306dfb586a7d7f54cc0395d27c67de06d9e934",
+      "bytes": 9458
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shared/BaseClasses/Special_Base/BP_Projectile_Special_Base.json",
+      "gitBlob": "e8aaa82cc16892e5497a1484eadac32f1f3dc2b2",
+      "bytes": 9120
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_Energy_Adjustable_01/BP_Item_Shotgun_Energy_Adjustable_01.json",
+      "gitBlob": "55a5a0b71bedb1c930deffa2bce9e0689c5d3e32",
+      "bytes": 7027
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_Energy_Adjustable_01/BP_Projectile_Shotgun_Energy_Adjustable_01.json",
+      "gitBlob": "d168cb6409e62675dd57f370c7cb5341ee6d53bd",
+      "bytes": 8781
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_Energy_Adjustable_01/Curve_DamageFalloff_Shotgun_Energy_Adjustable_01.json",
+      "gitBlob": "c29bf3b075ed0cf874f9688fbd63480520a14c5e",
+      "bytes": 1527
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_Energy_Adjustable_01/DA_Item_Shotgun_Energy_Adjustable_01.json",
+      "gitBlob": "e7eaf0303263df72b0acaca1829782b4e5dc41c6",
+      "bytes": 3375
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_Energy_Adjustable_01/DA_UIMetaData_Shotgun_Energy_Adjustable_01.json",
+      "gitBlob": "1833e8955a93a938c1331caabdcabe0987b577fe",
+      "bytes": 10730
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/BP_Item_Shotgun_PumpAction_01_Ascended.json",
+      "gitBlob": "50be14d5f7b86dfecca8f9e9a6507316ed33558e",
+      "bytes": 2453
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/BP_Projectile_Shotgun_PumpAction_01_SlugRounds.json",
+      "gitBlob": "b50d2757744fff0aa5e06f16b06cc8a15e8b6824",
+      "bytes": 10360
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/DA_Item_Shotgun_PumpAction_01_Ascended.json",
+      "gitBlob": "2c1512e6204a7372242b2986d51a21bde410d917",
+      "bytes": 3761
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/BP_Item_Shotgun_PumpAction_01_MoreReload.json",
+      "gitBlob": "2f5a5c27f017f307cacdfa91b102983a160da709",
+      "bytes": 2859
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/BP_Item_Shotgun_PumpAction_01_MoreReload_SlugRounds.json",
+      "gitBlob": "09c1aff512a7b26d85eada15591d22f0d885eb58",
+      "bytes": 3743
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/BP_Item_Shotgun_PumpAction_01_SlugRounds.json",
+      "gitBlob": "e258410a149b6db295e565bf9e79c910c2d3fd03",
+      "bytes": 3357
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/DA_Item_Shotgun_PumpAction_01_MoreReload.json",
+      "gitBlob": "34246266cd65da9d96e1f29860aa12d4ff1393c2",
+      "bytes": 3812
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/DA_Item_Shotgun_PumpAction_01_MoreReload_SlugRounds.json",
+      "gitBlob": "2e18ea150f259b11c5f8498e4d88b9fdf538bc65",
+      "bytes": 3883
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/DA_Item_Shotgun_PumpAction_01_SlugRounds.json",
+      "gitBlob": "28691e3923c52cd2ec4dfdbb124613d7d0aa7153",
+      "bytes": 3817
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Shotgun_PumpAction_01_MoreReload.json",
+      "gitBlob": "1a33de1a49f4eb94462f31e90cb4c940a6a10b62",
+      "bytes": 4509
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Shotgun_PumpAction_01_SlugRounds.json",
+      "gitBlob": "0f5ec54f144eb55f973254101a1fc5dacafeb23c",
+      "bytes": 6677
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/DA_Upgrade_Shotgun_PumpAction_01_Ascended.json",
+      "gitBlob": "6fb22537015d84d60d2951c0074a1146bcffa82a",
+      "bytes": 1761
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/DA_Upgrade_Shotgun_PumpAction_01_MoreReload.json",
+      "gitBlob": "db89720e7ca0fb74eca02ab7c416d6c762c59ef9",
+      "bytes": 2220
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/DA_Upgrade_Shotgun_PumpAction_01_SlugRounds.json",
+      "gitBlob": "bafe8cff18f35240101285d988a86df5b59f9398",
+      "bytes": 4664
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Item_Shotgun_PumpAction_01.json",
+      "gitBlob": "2a8b10b8c5a9cae7ed62ef953f3d1a7554da068a",
+      "bytes": 6751
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Projectile_Shotgun_PumpAction_01.json",
+      "gitBlob": "d3159c673ff2a20c5ddd7034b2d2798a6e1c93f7",
+      "bytes": 9737
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_WeaponQualitySet_Shotgun_PumpAction_01.json",
+      "gitBlob": "8c25d8c4e4796a4b664a3e11cd5f54c1d8e21279",
+      "bytes": 11508
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Curve_DamageFalloff_Shotgun_PumpAction_01.json",
+      "gitBlob": "328f64c1be004c4fde5b3338d8165d258f75c471",
+      "bytes": 1505
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/DA_Item_Shotgun_PumpAction_01.json",
+      "gitBlob": "a1b800450f270b51239cddbd572f043cdf488834",
+      "bytes": 3783
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/DA_UIMetaData_Shotgun_PumpAction_01.json",
+      "gitBlob": "6206c3d8827e1c9720fc16fde17f103fd16b9930",
+      "bytes": 26979
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/DA_UIMetaData_Shotgun_PumpAction_01_Stats.json",
+      "gitBlob": "cab2558c69f1906bcf38fc0737e656c03c572d67",
+      "bytes": 10477
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_Item_Shotgun_SemiAuto_01.json",
+      "gitBlob": "93601ccb084fc930a06d7bd458adda1f5bbc3510",
+      "bytes": 7781
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_Projectile_Shotgun_SemiAuto_01.json",
+      "gitBlob": "09d737870fe240cd18e8bb5928f843698f38a9aa",
+      "bytes": 9613
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_WeaponQualitySet_Shotgun_SemiAuto_01.json",
+      "gitBlob": "3069eca856a5d6ca00e975b430af7f019ee068cf",
+      "bytes": 11976
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/Curve_DamageFalloff_Shotgun_SemiAuto_01.json",
+      "gitBlob": "7ad6e7acb8766a94aafb29e1939ce7597d5ae0c4",
+      "bytes": 1499
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/DA_Item_Shotgun_SemiAuto_01.json",
+      "gitBlob": "6299e1c21c7b7ab296378350a168ba38767bc95c",
+      "bytes": 3712
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/DA_UIMetaData_Shotgun_SemiAuto_01.json",
+      "gitBlob": "73a63004f2ffb3ca8229476a639b7ad659ff9e83",
+      "bytes": 28346
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/DA_UIMetaData_Shotgun_SemiAuto_01_Stats.json",
+      "gitBlob": "2300bcedfc167b8bc48f11d0fb76b250340e18f5",
+      "bytes": 10357
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/BP_Item_SniperRifle_BoltAction_Medium_01_Ascended.json",
+      "gitBlob": "a6fd3600c105253f6da805a124db1418dadef78f",
+      "bytes": 2750
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/DA_Item_SniperRifle_BoltAction_Medium_01_Ascended.json",
+      "gitBlob": "d9bbe6900979fdbb2cfb54fe09f8c4c46c9a0b25",
+      "bytes": 4028
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_AntiWeakPoint.json",
+      "gitBlob": "43ba2623acf1c5f8dce759eb357a6d7e3a466383",
+      "bytes": 3231
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_StraightBolt.json",
+      "gitBlob": "bbb15c0cfd866b227bcf25d249eca5c95e0ca27e",
+      "bytes": 4488
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_StraightBolt_AntiWeakPoint.json",
+      "gitBlob": "71cb86e993f0ca77cfbbfe6b7387a01bb455d8bc",
+      "bytes": 4949
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_TrackerRounds.json",
+      "gitBlob": "1d8f05dddd00cce2ae04fb62884f6f31d789a898",
+      "bytes": 3308
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_TrackerRounds_StraightBolt.json",
+      "gitBlob": "c6b579b259fe27f2b8b2d5df19f63a50c13fa496",
+      "bytes": 4972
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/DA_ItemAnimationContainer_SniperRifle_BoltAction_Medium_01_StraightBolt.json",
+      "gitBlob": "7217e87256e79ed67e1bda32da7779a19a5c29da",
+      "bytes": 38720
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/DA_Item_SniperRifle_BoltAction_Medium_01_AntiWeakPoint.json",
+      "gitBlob": "df3075a9fb777a40a96e1bfbe4b64244d22297b1",
+      "bytes": 4097
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/DA_Item_SniperRifle_BoltAction_Medium_01_StraightBolt.json",
+      "gitBlob": "f30eb28ee4f31daaed562a1effa67e4eea81c85a",
+      "bytes": 4139
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/DA_Item_SniperRifle_BoltAction_Medium_01_StraightBolt_AntiWeakPoint.json",
+      "gitBlob": "4b97ee35336b773d5e9b6f3f5460fbe45e03319d",
+      "bytes": 4223
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/DA_Item_SniperRifle_BoltAction_Medium_01_TrackerRounds.json",
+      "gitBlob": "0391d27147dd62efec568487fc0212bd0329ec7d",
+      "bytes": 4097
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/DA_Item_SniperRifle_BoltAction_Medium_01_TrackerRounds_StraightBolt.json",
+      "gitBlob": "0cb6b78301d92894a51a944d2796a0ed7bef355e",
+      "bytes": 4223
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SniperRifle_BoltAction_Medium_01_AntiWeakPoint.json",
+      "gitBlob": "7a1a3522d3b896c087cb3aa1d85bf6f12857bc1f",
+      "bytes": 4804
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SniperRifle_BoltAction_Medium_01_StraightBolt.json",
+      "gitBlob": "ede9a9f4aa6446d99725249a864d18706485446e",
+      "bytes": 4187
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SniperRifle_BoltAction_Medium_01_TrackerRounds.json",
+      "gitBlob": "81346ed066ddf5491af73baf7b3eae6ebfe141d1",
+      "bytes": 5179
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/DA_Upgrade_SniperRifle_BoltAction_Medium_01_AntiWeakPoint.json",
+      "gitBlob": "f4d55e0f20856ea2c9e47834c419e0491153db48",
+      "bytes": 2363
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/DA_Upgrade_SniperRifle_BoltAction_Medium_01_Ascended.json",
+      "gitBlob": "833e32c5fb881d578c36f446039ae1767bc933aa",
+      "bytes": 2876
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/DA_Upgrade_SniperRifle_BoltAction_Medium_01_StraightBolt.json",
+      "gitBlob": "b05aaede7987ef104e65db701adad80582872d4f",
+      "bytes": 1961
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Upgrades/DA_Upgrade_SniperRifle_BoltAction_Medium_01_TrackerRounds.json",
+      "gitBlob": "03e0311e08f6ce2e98897702709a1fca550d0cff",
+      "bytes": 2935
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_Item_SniperRifle_BoltAction_Medium_01.json",
+      "gitBlob": "7a9f853948235c977647c2dd23cfc02215d3d230",
+      "bytes": 7628
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_Projectile_SniperRifle_BoltAction_Medium_01.json",
+      "gitBlob": "4c2c7b43fe9c60660263874e931b986449e1b059",
+      "bytes": 8320
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_WeaponQualitySet_SniperRifle_BoltAction_Medium_01.json",
+      "gitBlob": "32c90e96212d9da94c871d454dfb317667abc7f3",
+      "bytes": 12177
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Curve_DamageFalloff_SniperRifle_BoltAction_Medium_01.json",
+      "gitBlob": "8bc4ae519835867739679c38f6bb8337da8f50dd",
+      "bytes": 1902
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/DA_Item_SniperRifle_BoltAction_Medium_01.json",
+      "gitBlob": "9dbfb3e9bf6640a7d5f724a7611a0840dc4f209e",
+      "bytes": 4039
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/DA_UIMetaData_SniperRifle_BoltAction_Medium_01.json",
+      "gitBlob": "65dc7a649e95657ea07ea3760f261cb9745af84c",
+      "bytes": 32309
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/DA_UIMetaData_SniperRifle_BoltAction_Medium_01_Stats.json",
+      "gitBlob": "921fb8e6f7c79c165747b92ed094b2fde8d75330",
+      "bytes": 1451
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/BP_Item_Special_BeamRifle_01_Ascended.json",
+      "gitBlob": "47f47eabe8e19d2431e538b80ff5bc2f99d5a03c",
+      "bytes": 2445
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/DA_Item_Special_BeamRifle_01_Ascended.json",
+      "gitBlob": "d09435ab8508439310b67759e8f6df111d1094c4",
+      "bytes": 3357
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_AntiWeakPoint.json",
+      "gitBlob": "7ef9dc453406f8a8cdc337de949432f5dd6b8635",
+      "bytes": 2909
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_AntiWeakPoint_BiggerMag.json",
+      "gitBlob": "036bbb3b6f8cba0e5c647eb818c8d5d1500b3cf4",
+      "bytes": 3278
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_BiggerMag.json",
+      "gitBlob": "15130af73e522078008752a941ddfef99137c00e",
+      "bytes": 2815
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_RampingDamage.json",
+      "gitBlob": "78f6782402ab9b168f0402d93cee8f3a06294c59",
+      "bytes": 3257
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_RampingDamage_BiggerMag.json",
+      "gitBlob": "efea98b7294000206295f3ebc9a948dc4506128d",
+      "bytes": 3626
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/DA_Item_Special_BeamRifle_01_AntiWeakPoint.json",
+      "gitBlob": "a9e28da18bf7e286d3b1823717de05fb639816d5",
+      "bytes": 3426
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/DA_Item_Special_BeamRifle_01_AntiWeakPoint_BiggerMag.json",
+      "gitBlob": "ce11c55066400aa594ee960c28a703c82adc42d8",
+      "bytes": 3486
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/DA_Item_Special_BeamRifle_01_BiggerMag.json",
+      "gitBlob": "261386e0836b4ac554e3faebb5a27c62bf5b9a83",
+      "bytes": 3402
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/DA_Item_Special_BeamRifle_01_RampingDamage.json",
+      "gitBlob": "df198c54071adf62f68504b2087cd7f33f524856",
+      "bytes": 3426
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/DA_Item_Special_BeamRifle_01_RampingDamage_BiggerMag.json",
+      "gitBlob": "e50a7dd5d6f4e30b2bf41b5885e87b6032bc7083",
+      "bytes": 3486
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Special_BeamRifle_01_AntiWeakPoint.json",
+      "gitBlob": "9e25c1f18d89c028befcbf8fea65a8dae9d3695d",
+      "bytes": 4563
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Special_BeamRifle_01_BiggerMag.json",
+      "gitBlob": "662cb837b22b165f4f9e1d120f54e5a6eb6f2e77",
+      "bytes": 4502
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/Curve_DamagePerConsecutiveShot_Special_BeamRifle_01_RampingDamage.json",
+      "gitBlob": "712f1e3d534cda80e55ea495553f37d5903da01b",
+      "bytes": 1203
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/DA_Upgrade_Special_BeamRifle_01_AntiWeakPoint.json",
+      "gitBlob": "b6bbe681b35bebf008c1d6f4fb743b0dcffecbce",
+      "bytes": 2900
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/DA_Upgrade_Special_BeamRifle_01_Ascended.json",
+      "gitBlob": "90bf1684147065d2ef57991ba0453b816f233698",
+      "bytes": 2654
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/DA_Upgrade_Special_BeamRifle_01_BiggerMag.json",
+      "gitBlob": "4c00973cb1ff71d85be319fd10dbce9363cd6b14",
+      "bytes": 2092
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/DA_Upgrade_Special_BeamRifle_01_RampingDamage.json",
+      "gitBlob": "3fc855e7829ba942e7a6661d6e8707a1efd912ad",
+      "bytes": 1364
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/BP_Item_Special_BeamRifle_01.json",
+      "gitBlob": "8a9fe154cecacf30d0f3c95c95f477738ccc7a50",
+      "bytes": 5533
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/BP_Projectile_Special_BeamRifle_01.json",
+      "gitBlob": "f9b9ba42008413a5bdb8c3c02a7121d835ee5938",
+      "bytes": 7973
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Curve_DamageFalloff_Special_BeamRifle_01.json",
+      "gitBlob": "f5266c602ee78021aac0925387fbf4e88874917a",
+      "bytes": 2582
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/DA_Item_Special_BeamRifle_01.json",
+      "gitBlob": "3dbfc868467991db2ca66329bff0adb27dd07b24",
+      "bytes": 3409
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/DA_UIMetaData_Special_BeamRifle_01.json",
+      "gitBlob": "d399238221c44d1ef59d39a50b6c4d375c70be58",
+      "bytes": 10233
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/DA_UIMetaData_Special_BeamRifle_01_Stats.json",
+      "gitBlob": "0649820c64920073afc23b49c04ea50c9790c593",
+      "bytes": 1307
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/BP_Item_Special_Railgun_01_Ascended.json",
+      "gitBlob": "d15b676a5f6383db8b1131db60dd0d36d686189c",
+      "bytes": 2391
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/DA_Item_Special_Railgun_01_Ascended.json",
+      "gitBlob": "e6680f76f2c45550952be5d11c9fb46b5a1bfe53",
+      "bytes": 3330
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag.json",
+      "gitBlob": "69f55ac51e4bb1f6cf50549c26a16ec54c833cf1",
+      "bytes": 2774
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag_Scoped.json",
+      "gitBlob": "ba181a73f9c6293b995a2a5e74966c76c30e69db",
+      "bytes": 3210
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag_Scoped_StraightBolt.json",
+      "gitBlob": "00d0e0c3c8764575d1dda81715a162adda86bfcc",
+      "bytes": 3640
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag_StraightBolt.json",
+      "gitBlob": "01caaa8c6cfeb178c84d27cde2f408c2824d1e74",
+      "bytes": 3239
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_Scoped.json",
+      "gitBlob": "9c3484c7996d7cfabbd7b8db43c6b5c581f00819",
+      "bytes": 2847
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_Scoped_StraightBolt.json",
+      "gitBlob": "7f4f1c949a14ef451588ac2e661f15946ca1ea16",
+      "bytes": 3277
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_StraightBolt.json",
+      "gitBlob": "392c0e502148bf7b03d4cc6e6ed85d4f14371c8f",
+      "bytes": 2876
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_ItemAnimationContainer_Special_Railgun_01_Scoped.json",
+      "gitBlob": "6b7c9e8dc967d2849b4d7d386927db2ea02efbd2",
+      "bytes": 42008
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_ItemAnimationContainer_Special_Railgun_01_StraightBolt.json",
+      "gitBlob": "a47cb763ea23e65e638a233264de383e555f9218",
+      "bytes": 42013
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_BiggerMag.json",
+      "gitBlob": "21a303c23441602e853277f60a20c5a3a0514a61",
+      "bytes": 3375
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_BiggerMag_Scoped.json",
+      "gitBlob": "eba49c7b0ab85a8f8a390b5398eb9574ba2c12f3",
+      "bytes": 3459
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_BiggerMag_Scoped_StraightBolt.json",
+      "gitBlob": "b74e4ae2cf3aea7f7b85657c93833ae38ca22ea2",
+      "bytes": 3563
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_BiggerMag_StraightBolt.json",
+      "gitBlob": "fec05e7a693100b72e3984d0cf8b11e16af0f14f",
+      "bytes": 3501
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_Scoped.json",
+      "gitBlob": "4d39f746280c3d1b902ee3d8378176d875d1ec92",
+      "bytes": 3399
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_Scoped_StraightBolt.json",
+      "gitBlob": "aa45f36f98b3a2ef7082014f34a247bc58e557a2",
+      "bytes": 3503
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/DA_Item_Special_Railgun_01_StraightBolt.json",
+      "gitBlob": "e5dd92b9a6a36fd12925afaeb9e4e1c498e59fec",
+      "bytes": 3441
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Special_Railgun_01_BiggerMag.json",
+      "gitBlob": "394b3371d9080ab3cc806cb222a26c31493d3820",
+      "bytes": 4456
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Special_Railgun_01_StraightBolt.json",
+      "gitBlob": "25e7ac294f3928c26e47fdd0d8335bcb131f5e88",
+      "bytes": 3894
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Upgrades/DA_Upgrade_Special_Railgun_01_Ascended.json",
+      "gitBlob": "b09ee41c81cb355324ec09df16910e5c67f5af38",
+      "bytes": 1973
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Upgrades/DA_Upgrade_Special_Railgun_01_BiggerMag.json",
+      "gitBlob": "31f3a8ba421569b5828e20c04552bc4617d32087",
+      "bytes": 2079
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Upgrades/DA_Upgrade_Special_Railgun_01_Scoped.json",
+      "gitBlob": "ecca7eb12dd4d66eba0317a246393ea60e13bfdb",
+      "bytes": 1258
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Upgrades/DA_Upgrade_Special_Railgun_01_StraightBolt.json",
+      "gitBlob": "cf4d6887aa6bc6643d93cbd3f1cfc4c57fba3326",
+      "bytes": 1586
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/BP_Item_Special_Railgun_01.json",
+      "gitBlob": "f1a8a3d8c35877042b9923e0fd060e639dc5e94f",
+      "bytes": 6308
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/BP_Projectile_Special_Railgun_01.json",
+      "gitBlob": "470a99d44f9ee0f8ca295b9d13e462e356f258a0",
+      "bytes": 8816
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/BP_WeaponQualitySet_Special_Railgun_01.json",
+      "gitBlob": "7dabd739f8642ee176d3ee50fabacdd3db7be1ed",
+      "bytes": 6565
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Curve_DamageFalloff_Special_Railgun_01.json",
+      "gitBlob": "67a2cd51817225c8fe5908a4091d765de1efe220",
+      "bytes": 2217
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/DA_Item_Special_Railgun_01.json",
+      "gitBlob": "6746381ad85cbedf46ac97803dd2b689047c3903",
+      "bytes": 3357
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/DA_UIMetaData_Special_Railgun_01.json",
+      "gitBlob": "a9abd278a02f09835c9bcbbda98f39cc4ed06e31",
+      "bytes": 10135
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/DA_WeaponAnimations_Special_Railgun_01.json",
+      "gitBlob": "e3d42a60c4550fca013725194baf1ed7f01ec45d",
+      "bytes": 5727
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Gadgets/SprayCan_Fire/DA_Item_SprayCan_Fire.json",
+      "gitBlob": "08665737e51bd66064e2ba61e53a3b012adb6543",
+      "bytes": 4917
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Gadgets/SprayCan_Fire/GE_SprayCan_Fire.json",
+      "gitBlob": "3b20fe492dfbeec2d7b7bf96ababf0dc285797a3",
+      "bytes": 9553
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/BP_Item_Launcher_AntiArc_Medium_01_Ascended.json",
+      "gitBlob": "aea56e5235f1e540e1640163faad7b06e60e96b7",
+      "bytes": 3799
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/BP_Projectile_Launcher_AntiArc_Medium_01_Incendiary.json",
+      "gitBlob": "673e10e5deb6baa841575ecdb58aff5a9916b912",
+      "bytes": 10383
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/DA_Item_Launcher_AntiArc_Medium_01_Ascended.json",
+      "gitBlob": "07afdee679a925208c58300481bcc8ee333eb3e4",
+      "bytes": 3640
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "5b7f204aa0e4d629174ddbe67f1ed31feadc5732",
+      "bytes": 3490
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_Medium_01_IncendiaryRounds_MagReload.json",
+      "gitBlob": "c1f882456cffc0353df883c0f7b6bf60e5e8901f",
+      "bytes": 3940
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_Medium_01_MagReload.json",
+      "gitBlob": "14bc3afaa98bbc7c0a8c94d92b913c1b5bb44a9c",
+      "bytes": 3066
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "66dd824ef122af75dc807e75e08230c51bc248cc",
+      "bytes": 3727
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_Medium_01_IncendiaryRounds_MagReload.json",
+      "gitBlob": "0fdfe50a9c2b7f6e988cd94f6619ad85cc3d2758",
+      "bytes": 3775
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_Medium_01_MagReload.json",
+      "gitBlob": "d08c6d751bfc0c4eacbd36f641caf0a6d29082ac",
+      "bytes": 3673
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "1078d94348eeac840beef163949453f4a8862c5f",
+      "bytes": 4730
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_Medium_01_MagReload.json",
+      "gitBlob": "053c4d94c541633f64983e7d055811010e41c868",
+      "bytes": 5344
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_Medium_01_Ascended.json",
+      "gitBlob": "39383c38e4211279eaed257734ef9ebb3fffb5d0",
+      "bytes": 1819
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_Medium_01_IncendiaryRounds.json",
+      "gitBlob": "7996e746b803d25a89b426f5f3b9476a244adaa7",
+      "bytes": 4147
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_Medium_01_MagReload.json",
+      "gitBlob": "16a5756b3d3ef60321eb17ae5657227db49c607d",
+      "bytes": 1562
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Item_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "1460cf8c13eb7c103969887d23ddb98c4b24555f",
+      "bytes": 6017
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Projectile_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "4075c81ef368eac729dc72eb7a0673399c8c6e37",
+      "bytes": 10612
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_WeaponQualitySet_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "562325288c88eb08d270c645a262b7b6b7aa1eec",
+      "bytes": 10220
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Curve_RadialDamageFalloff_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "aa921708b278e6afe53078ef85194505ccd92a33",
+      "bytes": 1190
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/DA_Item_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "d04d6e45b201a1e2138c2760e366708e9f658ff0",
+      "bytes": 3620
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/DA_UIMetaData_Launcher_AntiArc_Medium_01.json",
+      "gitBlob": "784933f921ad54614946f52f008653be1fe44c56",
+      "bytes": 27597
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/GETT_Launcher_AntiARC_Medium_01.json",
+      "gitBlob": "6910054002067e4609909548da8c0472dcf13d39",
+      "bytes": 1791
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/BP_Item_Launcher_AntiArc_SingleShot_01_Ascended.json",
+      "gitBlob": "96cbcbd764ed90151b62017c80bc9b9fb6d783c4",
+      "bytes": 2704
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/BP_Projectile_Launcher_AntiArc_SingleShot_01_Incendiary.json",
+      "gitBlob": "209638903936b8ad2e27da33dcf772cc7b713d90",
+      "bytes": 10707
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/DA_Item_Launcher_AntiArc_SingleShot_01_Ascended.json",
+      "gitBlob": "1234041906a4ebb49b86c7df45f2a822e488e004",
+      "bytes": 3358
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity.json",
+      "gitBlob": "c94545ea6b287d7c653c9eab8359d4d57fd4b293",
+      "bytes": 3243
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_IncendiaryRounds.json",
+      "gitBlob": "e4c84feeafb8fe06ccd931cf7454e49a5d73a495",
+      "bytes": 4064
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_SprintShooting.json",
+      "gitBlob": "a6caffb597c4789ff9e6f444e250b16c53a03cdb",
+      "bytes": 3738
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_SprintShooting_IncendiaryRounds.json",
+      "gitBlob": "f022bbce30025bcdba6972ac029cd7436864a4ba",
+      "bytes": 4559
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_IncendiaryRounds.json",
+      "gitBlob": "c7567f5ac42c1b454150de5009b300f5e6d7ab08",
+      "bytes": 3604
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+      "gitBlob": "725cb3b68adf802df1d063f9211401f725cf9a51",
+      "bytes": 3273
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_SprintShooting_IncendiaryRounds.json",
+      "gitBlob": "4c4dc8bef2f41e25bd4a019617b503611177450f",
+      "bytes": 4118
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_HighVelocity.json",
+      "gitBlob": "b8f50d910c997a09c8be104a574773d0481b097f",
+      "bytes": 3421
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_IncendiaryRounds.json",
+      "gitBlob": "fc90cc9cc3bf841545082c6fe6ab0aec6a315984",
+      "bytes": 3523
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_SprintShooting.json",
+      "gitBlob": "9a68427a4f6b8953cf5caf86101645d660c0356e",
+      "bytes": 3511
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_SprintShooting_IncendiaryRounds.json",
+      "gitBlob": "a7ced968c15fbab9b8df32c2123ed9c34314ad3f",
+      "bytes": 3613
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_IncendiaryRounds.json",
+      "gitBlob": "543c6056d1c3d7d29da6721eb92c96841a8fd737",
+      "bytes": 3445
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+      "gitBlob": "e0544e7dd23c41234f83bd978e4e3be2cd745eed",
+      "bytes": 3433
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/DA_Item_Launcher_AntiArc_SingleShot_01_SprintShooting_IncendiaryRounds.json",
+      "gitBlob": "4c4ebb275b95e8ed0ceed0fa39477a9c799910f9",
+      "bytes": 3535
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_HighVelocity.json",
+      "gitBlob": "513fa69345bd28dd84e0c39d924ae006477c99ba",
+      "bytes": 5155
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_IncendiaryRounds.json",
+      "gitBlob": "3053d044bbf51470a70ef7f3a886addff77ac0c5",
+      "bytes": 4823
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+      "gitBlob": "777ae21e2bd8e1e4b993c39239fd408efbc1f101",
+      "bytes": 5223
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_SingleShot_01_Ascended.json",
+      "gitBlob": "35a686da4b0baf3c51ef61fbed2a1c192c8e58fb",
+      "bytes": 2151
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_SingleShot_01_HighVelocity.json",
+      "gitBlob": "faf4fb873d1e9b83cb58162531d0913ce06d82b6",
+      "bytes": 2869
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_SingleShot_01_IncendiaryRounds.json",
+      "gitBlob": "49055605f9f59151992c72564a722a10d8203e96",
+      "bytes": 4171
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/DA_Upgrade_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+      "gitBlob": "06261b76a2103867d1dd55e17cde84c68255364d",
+      "bytes": 1688
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_Item_Launcher_AntiArc_SingleShot_01.json",
+      "gitBlob": "85575cc1857fd4f46ff67093b73c646a4e464aff",
+      "bytes": 6388
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_Projectile_Launcher_AntiArc_SingleShot_01.json",
+      "gitBlob": "c799aa291803a56ceeb0e39212384a0013820ff9",
+      "bytes": 10871
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_WeaponQualitySet_Launcher_AntiArc_SingleShot_01.json",
+      "gitBlob": "428c8975a659bf1e430f9ae787b67f22392111ed",
+      "bytes": 10311
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Curve_RadialDamageFalloff_Launcher_AntiArc_SingleShot_01.json",
+      "gitBlob": "6e2ea02cf367c89b86ef8459bb771103e48d3954",
+      "bytes": 1202
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/DA_Item_Launcher_AntiArc_SingleShot_01.json",
+      "gitBlob": "bf7419570cf814b1fdebc6762a45611bca37c0e3",
+      "bytes": 3354
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/DA_UIMetaData_Launcher_AntiArc_SingleShot_01.json",
+      "gitBlob": "87f00bbdc3797acdd5a513f1486e874591cb54ad",
+      "bytes": 28494
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/GETT_Launcher_AntiARC_SingleShot_01.json",
+      "gitBlob": "0efcb52eb8f6125f22279400be847f2fd3f22e36",
+      "bytes": 1859
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Projectiles/BP_ModifiedProjectileBase.json",
+      "gitBlob": "4c7f491d1a61b9c4d0ede9be67ded606f637beaa",
+      "bytes": 9846
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Shared/Damage/BP_WItem_IncendiarySpread_Ascended.json",
+      "gitBlob": "f1fa3c22dc4867f4e5f04c7c1213354b86784296",
+      "bytes": 23426
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/TemplateDefaults/Armor/BP_Item_ArmorBase.json",
+      "gitBlob": "bf821a02e98bdd637a38edec0c052ed110871d9a",
+      "bytes": 1593
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Throwable/FireflyPart_01/BP_WItem_Salvage_Hornetflamethrower_Part.json",
+      "gitBlob": "09d6d498e5a8fca93efe1fa0d328cee3cd6e37af",
+      "bytes": 13745
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/_GENERATED_/SimpleConsumable/AdrenalinShot/BP_Item_AdrenalinShot.json",
+      "gitBlob": "5b6a7e5fc0d9f36a4b0a94f84f993e47c885c6ec",
+      "bytes": 3152
+    },
+    {
+      "path": "Stats/Sources/PioneerGame/Content/Pioneer/Items/_GENERATED_/SimpleConsumable/AdrenalinShot/GE_AdrenalinShot.json",
+      "gitBlob": "9f88db15ad9bd6ea27581499d747384fc8b8987d",
+      "bytes": 6665
+    },
+    {
+      "path": "Stats/Weapons/Anvil.md",
+      "gitBlob": "d2499aa1aedae24652994ed81286f1f95ceffb6e",
+      "bytes": 4837
+    },
+    {
+      "path": "Stats/Weapons/Aphelion.md",
+      "gitBlob": "6c4a0c31d66a679cb836e5992f3c45a4e7730ea7",
+      "bytes": 5987
+    },
+    {
+      "path": "Stats/Weapons/Arpeggio.md",
+      "gitBlob": "ae500caa942079b8d8fababb9b1ef9fc5b58dac3",
+      "bytes": 2247
+    },
+    {
+      "path": "Stats/Weapons/Bantam.md",
+      "gitBlob": "2f5fec8d5bdccc2cadfd6231a31d6d620a9c84aa",
+      "bytes": 2371
+    },
+    {
+      "path": "Stats/Weapons/Bettina.md",
+      "gitBlob": "6d72cc91eaba29299b2faf83e639eb201fb426dc",
+      "bytes": 5081
+    },
+    {
+      "path": "Stats/Weapons/Bobcat.md",
+      "gitBlob": "70c83a0763b4d453793a720f355f75405762fcab",
+      "bytes": 2089
+    },
+    {
+      "path": "Stats/Weapons/Burletta.md",
+      "gitBlob": "8fb487f560a27323d57287a21cae398f74d93d01",
+      "bytes": 5059
+    },
+    {
+      "path": "Stats/Weapons/Canto.md",
+      "gitBlob": "025d47126974ba721de3a83da7458c92d43a800d",
+      "bytes": 4749
+    },
+    {
+      "path": "Stats/Weapons/Dolabra.md",
+      "gitBlob": "2f2bb2e3acb38da9a295006280bfbfa0f6734e84",
+      "bytes": 1566
+    },
+    {
+      "path": "Stats/Weapons/Equalizer.md",
+      "gitBlob": "81c82330ee60656fb48f8e0a39610c42530545ad",
+      "bytes": 4377
+    },
+    {
+      "path": "Stats/Weapons/Ferro.md",
+      "gitBlob": "7e064883cc3e847bf267ae13a92cdc23c8be1c5d",
+      "bytes": 2235
+    },
+    {
+      "path": "Stats/Weapons/Hairpin.md",
+      "gitBlob": "2374b7a6f2b28b6ffd0dbb046dbb2a334035b751",
+      "bytes": 5652
+    },
+    {
+      "path": "Stats/Weapons/Hullcracker.md",
+      "gitBlob": "0c2c0b14c4672349d478c1af8ac3c4bbd6a66842",
+      "bytes": 4823
+    },
+    {
+      "path": "Stats/Weapons/Il Toro.md",
+      "gitBlob": "bced1b374af7928f5947a0347a1efe9ea0fec0f9",
+      "bytes": 4272
+    },
+    {
+      "path": "Stats/Weapons/Jupiter.md",
+      "gitBlob": "95683c28d32f60cc185b5e688ceae305408fbe88",
+      "bytes": 5078
+    },
+    {
+      "path": "Stats/Weapons/Kettle.md",
+      "gitBlob": "2c79ffb6bdf6bf335a96bd2cd4fa7e2f82381ff1",
+      "bytes": 5191
+    },
+    {
+      "path": "Stats/Weapons/Mechanics.md",
+      "gitBlob": "11b18725f76fe00e7acf0cfae0cb8fc8ff5746e3",
+      "bytes": 2051
+    },
+    {
+      "path": "Stats/Weapons/Osprey.md",
+      "gitBlob": "9d3e52e0a5be6a845948c689bc9413a3cf84b022",
+      "bytes": 5601
+    },
+    {
+      "path": "Stats/Weapons/README.md",
+      "gitBlob": "81337f154890f4394e6904a69fdafdae19110a01",
+      "bytes": 2218
+    },
+    {
+      "path": "Stats/Weapons/Rascal.md",
+      "gitBlob": "eb482e9216b65292a6cd3007e083a9edc7873f1a",
+      "bytes": 5519
+    },
+    {
+      "path": "Stats/Weapons/Rattler.md",
+      "gitBlob": "32dab229ee586b1a5c1ea4465d9b3a936abfa272",
+      "bytes": 5157
+    },
+    {
+      "path": "Stats/Weapons/Renegade.md",
+      "gitBlob": "59e750b08cc8314f058fdea2e4199d4d7ab735c5",
+      "bytes": 4694
+    },
+    {
+      "path": "Stats/Weapons/Stiletto.md",
+      "gitBlob": "2fb64c5aea57beb6b0ab88d262c5dca0a48fddfd",
+      "bytes": 2132
+    },
+    {
+      "path": "Stats/Weapons/Stitcher.md",
+      "gitBlob": "e7793f8e21049f19b46bd1ae99bf191d131a32c7",
+      "bytes": 2194
+    },
+    {
+      "path": "Stats/Weapons/Tempest.md",
+      "gitBlob": "576f614f1abeb0e32363bbf139ed812312c00760",
+      "bytes": 2164
+    },
+    {
+      "path": "Stats/Weapons/Torrente.md",
+      "gitBlob": "9899fa07bee0fdebdaa322825468aafd3b6ea46b",
+      "bytes": 1928
+    },
+    {
+      "path": "Stats/Weapons/Venator.md",
+      "gitBlob": "79c18c64f11d8cd47e2b5a7f7c9069fe73fc2da7",
+      "bytes": 2107
+    },
+    {
+      "path": "Stats/Weapons/Vulcano.md",
+      "gitBlob": "f3ee3b47dc4fc91624c81c78a599bd5ee41f804c",
+      "bytes": 2063
+    }
+  ]
+}

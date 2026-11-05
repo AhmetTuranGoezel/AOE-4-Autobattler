@@ -1,0 +1,554 @@
+{
+  "sourceObject": "Skulker | Default Mesh",
+  "sourceRig": "Skulker | Default",
+  "sourceComponents": [
+    {
+      "object": "Skulker | Default Mesh",
+      "rig": "Skulker | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Meerkat\\Meerkat\\Art\\SK_Meerkat_02_A.psk",
+      "vertices": 10035,
+      "faces": 7350
+    }
+  ],
+  "vertices": 10035,
+  "sourceFaces": 7350,
+  "bones": [
+    {
+      "id": "Frame",
+      "parent": null,
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_01",
+      "parent": "Frame",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_02",
+      "parent": "Arm_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Arm_03",
+      "parent": "Arm_02",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Barrel_01",
+      "parent": "Arm_03",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Hatch_R_01",
+      "parent": "Barrel_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "BodyArmor_L_01",
+      "parent": "Frame",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "BodyArmor_R_01",
+      "parent": "Frame",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Frame",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegUpper_L_01",
+      "parent": "Frame",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegLower_L_01",
+      "parent": "LegUpper_L_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegArmor_L_01",
+      "parent": "LegLower_L_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegArmor_L_02",
+      "parent": "LegLower_L_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01",
+      "parent": "LegLower_L_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02",
+      "parent": "LegLower_L_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegUpper_R_01",
+      "parent": "Frame",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegLower_R_01",
+      "parent": "LegUpper_R_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegArmor_R_01",
+      "parent": "LegLower_R_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "LegArmor_R_02",
+      "parent": "LegLower_R_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01",
+      "parent": "LegLower_R_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02",
+      "parent": "LegLower_R_01",
+      "sourceRig": "Skulker | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Skulker | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Arm_01",
+      "node": "Arm_01",
+      "sourceVertexGroup": "Arm_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 506,
+      "faces": 326,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_02",
+      "node": "Arm_02",
+      "sourceVertexGroup": "Arm_02",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 364,
+      "faces": 240,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Arm_03",
+      "node": "Arm_03",
+      "sourceVertexGroup": "Arm_03",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 166,
+      "faces": 104,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Barrel_01",
+      "node": "Barrel_01",
+      "sourceVertexGroup": "Barrel_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 476,
+      "faces": 363,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "BodyArmor_L_01",
+      "node": "BodyArmor_L_01",
+      "sourceVertexGroup": "BodyArmor_L_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 599,
+      "faces": 456,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "BodyArmor_R_01",
+      "node": "BodyArmor_R_01",
+      "sourceVertexGroup": "BodyArmor_R_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 601,
+      "faces": 456,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame",
+      "node": "Frame",
+      "sourceVertexGroup": "Frame",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 702,
+      "faces": 440,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Hatch_R_01",
+      "node": "Hatch_R_01",
+      "sourceVertexGroup": "Hatch_R_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 169,
+      "faces": 88,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 525,
+      "faces": 393,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "LegArmor_L_01",
+      "node": "LegArmor_L_01",
+      "sourceVertexGroup": "LegArmor_L_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 444,
+      "faces": 380,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegArmor_L_02",
+      "node": "LegArmor_L_02",
+      "sourceVertexGroup": "LegArmor_L_02",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 438,
+      "faces": 348,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegArmor_R_01",
+      "node": "LegArmor_R_01",
+      "sourceVertexGroup": "LegArmor_R_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 444,
+      "faces": 380,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegArmor_R_02",
+      "node": "LegArmor_R_02",
+      "sourceVertexGroup": "LegArmor_R_02",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 441,
+      "faces": 348,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegLower_L_01",
+      "node": "LegLower_L_01",
+      "sourceVertexGroup": "LegLower_L_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 618,
+      "faces": 441,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegLower_R_01",
+      "node": "LegLower_R_01",
+      "sourceVertexGroup": "LegLower_R_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 618,
+      "faces": 441,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegUpper_L_01",
+      "node": "LegUpper_L_01",
+      "sourceVertexGroup": "LegUpper_L_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 480,
+      "faces": 285,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LegUpper_R_01",
+      "node": "LegUpper_R_01",
+      "sourceVertexGroup": "LegUpper_R_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 480,
+      "faces": 285,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_01",
+      "node": "Thruster_L_01",
+      "sourceVertexGroup": "Thruster_L_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 495,
+      "faces": 404,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_02",
+      "node": "Thruster_L_02",
+      "sourceVertexGroup": "Thruster_L_02",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 489,
+      "faces": 384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_01",
+      "node": "Thruster_R_01",
+      "sourceVertexGroup": "Thruster_R_01",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 491,
+      "faces": 404,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_02",
+      "node": "Thruster_R_02",
+      "sourceVertexGroup": "Thruster_R_02",
+      "sourceObject": "Skulker | Default Mesh",
+      "sourceRig": "Skulker | Default",
+      "vertices": 489,
+      "faces": 384,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 7350,
+  "glbBytes": 1931904,
+  "glbSha256": "ef7230c952bf358637d0d72bb738586260ca925c6aba1ce0f7b5325d8c897514"
+}

@@ -1,0 +1,1355 @@
+{
+  "sourceObject": "Leaper | Default Mesh",
+  "sourceRig": "Leaper | Default",
+  "sourceComponents": [
+    {
+      "object": "Leaper | Default Mesh",
+      "rig": "Leaper | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\Bullcrab\\Art\\SK_BullCrab_01.psk",
+      "vertices": 52037,
+      "faces": 49118
+    }
+  ],
+  "vertices": 52037,
+  "sourceFaces": 49118,
+  "bones": [
+    {
+      "id": "Body",
+      "parent": null,
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_C_01",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_C_02",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_01_C_03",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_02",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Jaw_01_L_01",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Jaw_01_L_02",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Jaw_01_R_01",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Jaw_01_R_02",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "CoreSocket",
+      "parent": "Core",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_L_01",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_L_02",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_L_03",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_L_04",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_R_01",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_R_02",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_R_03",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Cylinder_01_R_04",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_01_C_01",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_01_C_02",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_L_01",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_07_L_01",
+      "parent": "UpperLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01_L_01",
+      "parent": "UpperLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_L_01",
+      "parent": "UpperLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_L_01",
+      "parent": "Armor_03_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_02_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_03_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "SOCKET_Foot_L_01",
+      "parent": "LowerLeg_L_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_L_02",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_07_L_02",
+      "parent": "UpperLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01_L_02",
+      "parent": "UpperLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_L_02",
+      "parent": "UpperLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_L_02",
+      "parent": "Armor_03_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_02_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_03_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "SOCKET_Foot_L_02",
+      "parent": "LowerLeg_L_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_R_01",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_07_R_01",
+      "parent": "UpperLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01_R_01",
+      "parent": "UpperLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_R_01",
+      "parent": "UpperLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_R_01",
+      "parent": "Armor_03_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_02_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_03_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "SOCKET_Foot_R_01",
+      "parent": "LowerLeg_R_01",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "UpperLeg_R_02",
+      "parent": "Body",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_07_R_02",
+      "parent": "UpperLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_01_R_02",
+      "parent": "UpperLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "LowerLeg_R_02",
+      "parent": "UpperLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_03_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_06_R_02",
+      "parent": "Armor_03_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_04_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_05_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_02_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "Insides_03_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    },
+    {
+      "id": "SOCKET_Foot_R_02",
+      "parent": "LowerLeg_R_02",
+      "sourceRig": "Leaper | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Textured",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Break Off | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Damage Targets | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | HP | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Part Type | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Leaper | Salvage | NO_ARMOR Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Armor_01_C_01",
+      "node": "Armor_01_C_01",
+      "sourceVertexGroup": "Armor_01_C_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 354,
+      "faces": 472,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_01_C_02",
+      "node": "Armor_01_C_02",
+      "sourceVertexGroup": "Armor_01_C_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 354,
+      "faces": 472,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_01_C_03",
+      "node": "Armor_01_C_03",
+      "sourceVertexGroup": "Armor_01_C_03",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 354,
+      "faces": 472,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_02",
+      "node": "Armor_02",
+      "sourceVertexGroup": "Armor_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 186,
+      "faces": 210,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_L_01",
+      "node": "Armor_03_L_01",
+      "sourceVertexGroup": "Armor_03_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 176,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_L_02",
+      "node": "Armor_03_L_02",
+      "sourceVertexGroup": "Armor_03_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 176,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_R_01",
+      "node": "Armor_03_R_01",
+      "sourceVertexGroup": "Armor_03_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 176,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_03_R_02",
+      "node": "Armor_03_R_02",
+      "sourceVertexGroup": "Armor_03_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 176,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_L_01",
+      "node": "Armor_04_L_01",
+      "sourceVertexGroup": "Armor_04_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 247,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_L_02",
+      "node": "Armor_04_L_02",
+      "sourceVertexGroup": "Armor_04_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 247,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_R_01",
+      "node": "Armor_04_R_01",
+      "sourceVertexGroup": "Armor_04_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 247,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_04_R_02",
+      "node": "Armor_04_R_02",
+      "sourceVertexGroup": "Armor_04_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 247,
+      "faces": 156,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_L_01",
+      "node": "Armor_05_L_01",
+      "sourceVertexGroup": "Armor_05_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 279,
+      "faces": 148,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_L_02",
+      "node": "Armor_05_L_02",
+      "sourceVertexGroup": "Armor_05_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 279,
+      "faces": 148,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_R_01",
+      "node": "Armor_05_R_01",
+      "sourceVertexGroup": "Armor_05_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 279,
+      "faces": 148,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_05_R_02",
+      "node": "Armor_05_R_02",
+      "sourceVertexGroup": "Armor_05_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 279,
+      "faces": 148,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_L_01",
+      "node": "Armor_06_L_01",
+      "sourceVertexGroup": "Armor_06_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 165,
+      "faces": 112,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_L_02",
+      "node": "Armor_06_L_02",
+      "sourceVertexGroup": "Armor_06_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 165,
+      "faces": 112,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_R_01",
+      "node": "Armor_06_R_01",
+      "sourceVertexGroup": "Armor_06_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 165,
+      "faces": 112,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_06_R_02",
+      "node": "Armor_06_R_02",
+      "sourceVertexGroup": "Armor_06_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 165,
+      "faces": 112,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_07_L_01",
+      "node": "Armor_07_L_01",
+      "sourceVertexGroup": "Armor_07_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 174,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_07_L_02",
+      "node": "Armor_07_L_02",
+      "sourceVertexGroup": "Armor_07_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 174,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_07_R_01",
+      "node": "Armor_07_R_01",
+      "sourceVertexGroup": "Armor_07_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 174,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Armor_07_R_02",
+      "node": "Armor_07_R_02",
+      "sourceVertexGroup": "Armor_07_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 174,
+      "faces": 100,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        2
+      ]
+    },
+    {
+      "id": "Body",
+      "node": "Body",
+      "sourceVertexGroup": "Body",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 6069,
+      "faces": 5026,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "Core",
+      "node": "Core",
+      "sourceVertexGroup": "Core",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1465,
+      "faces": 1484,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "Cylinder_01_L_01",
+      "node": "Cylinder_01_L_01",
+      "sourceVertexGroup": "Cylinder_01_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_L_02",
+      "node": "Cylinder_01_L_02",
+      "sourceVertexGroup": "Cylinder_01_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_L_03",
+      "node": "Cylinder_01_L_03",
+      "sourceVertexGroup": "Cylinder_01_L_03",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_L_04",
+      "node": "Cylinder_01_L_04",
+      "sourceVertexGroup": "Cylinder_01_L_04",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_R_01",
+      "node": "Cylinder_01_R_01",
+      "sourceVertexGroup": "Cylinder_01_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_R_02",
+      "node": "Cylinder_01_R_02",
+      "sourceVertexGroup": "Cylinder_01_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_R_03",
+      "node": "Cylinder_01_R_03",
+      "sourceVertexGroup": "Cylinder_01_R_03",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Cylinder_01_R_04",
+      "node": "Cylinder_01_R_04",
+      "sourceVertexGroup": "Cylinder_01_R_04",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 50,
+      "faces": 46,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Insides_01_L_01",
+      "node": "Insides_01_L_01",
+      "sourceVertexGroup": "Insides_01_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 462,
+      "faces": 574,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_01_L_02",
+      "node": "Insides_01_L_02",
+      "sourceVertexGroup": "Insides_01_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 461,
+      "faces": 574,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_01_R_01",
+      "node": "Insides_01_R_01",
+      "sourceVertexGroup": "Insides_01_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 461,
+      "faces": 574,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_01_R_02",
+      "node": "Insides_01_R_02",
+      "sourceVertexGroup": "Insides_01_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 461,
+      "faces": 574,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_02_L_01",
+      "node": "Insides_02_L_01",
+      "sourceVertexGroup": "Insides_02_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 581,
+      "faces": 632,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_02_L_02",
+      "node": "Insides_02_L_02",
+      "sourceVertexGroup": "Insides_02_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 581,
+      "faces": 632,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_02_R_01",
+      "node": "Insides_02_R_01",
+      "sourceVertexGroup": "Insides_02_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 581,
+      "faces": 632,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_02_R_02",
+      "node": "Insides_02_R_02",
+      "sourceVertexGroup": "Insides_02_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 581,
+      "faces": 632,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_03_L_01",
+      "node": "Insides_03_L_01",
+      "sourceVertexGroup": "Insides_03_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 691,
+      "faces": 926,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_03_L_02",
+      "node": "Insides_03_L_02",
+      "sourceVertexGroup": "Insides_03_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 691,
+      "faces": 926,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_03_R_01",
+      "node": "Insides_03_R_01",
+      "sourceVertexGroup": "Insides_03_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 691,
+      "faces": 926,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Insides_03_R_02",
+      "node": "Insides_03_R_02",
+      "sourceVertexGroup": "Insides_03_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 691,
+      "faces": 926,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        5
+      ]
+    },
+    {
+      "id": "Jaw_01_L_01",
+      "node": "Jaw_01_L_01",
+      "sourceVertexGroup": "Jaw_01_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 88,
+      "faces": 86,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Jaw_01_L_02",
+      "node": "Jaw_01_L_02",
+      "sourceVertexGroup": "Jaw_01_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 88,
+      "faces": 86,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Jaw_01_R_01",
+      "node": "Jaw_01_R_01",
+      "sourceVertexGroup": "Jaw_01_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 88,
+      "faces": 86,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Jaw_01_R_02",
+      "node": "Jaw_01_R_02",
+      "sourceVertexGroup": "Jaw_01_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 88,
+      "faces": 86,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "LowerLeg_L_01",
+      "node": "LowerLeg_L_01",
+      "sourceVertexGroup": "LowerLeg_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 5368,
+      "faces": 4738,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "LowerLeg_L_02",
+      "node": "LowerLeg_L_02",
+      "sourceVertexGroup": "LowerLeg_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 5364,
+      "faces": 4738,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "LowerLeg_R_01",
+      "node": "LowerLeg_R_01",
+      "sourceVertexGroup": "LowerLeg_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 5363,
+      "faces": 4738,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "LowerLeg_R_02",
+      "node": "LowerLeg_R_02",
+      "sourceVertexGroup": "LowerLeg_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 5362,
+      "faces": 4738,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "Thruster_01_C_01",
+      "node": "Thruster_01_C_01",
+      "sourceVertexGroup": "Thruster_01_C_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1528,
+      "faces": 1975,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_01_C_02",
+      "node": "Thruster_01_C_02",
+      "sourceVertexGroup": "Thruster_01_C_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1528,
+      "faces": 1975,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "UpperLeg_L_01",
+      "node": "UpperLeg_L_01",
+      "sourceVertexGroup": "UpperLeg_L_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1724,
+      "faces": 1594,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_L_02",
+      "node": "UpperLeg_L_02",
+      "sourceVertexGroup": "UpperLeg_L_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1722,
+      "faces": 1594,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_R_01",
+      "node": "UpperLeg_R_01",
+      "sourceVertexGroup": "UpperLeg_R_01",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1723,
+      "faces": 1594,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    },
+    {
+      "id": "UpperLeg_R_02",
+      "node": "UpperLeg_R_02",
+      "sourceVertexGroup": "UpperLeg_R_02",
+      "sourceObject": "Leaper | Default Mesh",
+      "sourceRig": "Leaper | Default",
+      "vertices": 1724,
+      "faces": 1594,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        1
+      ]
+    }
+  ],
+  "exportFaces": 49118,
+  "glbBytes": 7032920,
+  "glbSha256": "1cad2e161677cacb1d934d2a0d0845e6cab7573531cf931317242708fe06fe0b"
+}

@@ -1,0 +1,422 @@
+{
+  "sourceObject": "Wasp | Default Mesh",
+  "sourceRig": "Wasp | Default",
+  "sourceComponents": [
+    {
+      "object": "Wasp | Default Mesh",
+      "rig": "Wasp | Default",
+      "modelSource": "D:\\ARC_extract\\Unpacks\\Unpack_2.2.0\\PioneerGame\\Content\\Pioneer\\Enemies\\LightDrone\\Wasp\\Art\\SK_LightDrone_01_A.psk",
+      "vertices": 14897,
+      "faces": 13211
+    }
+  ],
+  "vertices": 14897,
+  "sourceFaces": 13211,
+  "bones": [
+    {
+      "id": "Frame_01",
+      "parent": null,
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_Side_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Armor_Side_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Core_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Head_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_01_Socket",
+      "parent": "Thruster_L_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_L_02_Socket",
+      "parent": "Thruster_L_02",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_01_Socket",
+      "parent": "Thruster_R_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Thruster_R_02_Socket",
+      "parent": "Thruster_R_02",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_LightRifle_L_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_L_01_Muzzle_Socket",
+      "parent": "Weapon_LightRifle_L_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_L_01_ShellEject_Socket",
+      "parent": "Weapon_LightRifle_L_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_LightRifle_R_01",
+      "parent": "Frame_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_R_01_Muzzle_Socket",
+      "parent": "Weapon_LightRifle_R_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    },
+    {
+      "id": "Weapon_R_01_ShellEject_Socket",
+      "parent": "Weapon_LightRifle_R_01",
+      "sourceRig": "Wasp | Default",
+      "properties": {}
+    }
+  ],
+  "excludedObjects": [
+    {
+      "name": "Camera | 01 Original Materials",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 02 Part Type",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 03 Part Health",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 04 Break-off Probability",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 05 Scavenge Interaction",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Camera | 06 Damage Targets",
+      "type": "CAMERA",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "SK_LightDroneInfected_01_A",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "SK_LightDroneInfected_01_A.001",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Break Off",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Break Off Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Break Off | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Break Off | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Damage Targets",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Damage Targets Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Damage Targets | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Damage Targets | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | HP",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | HP Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | HP | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | HP | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Part Type",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Part Type Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Part Type | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Part Type | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Salvage",
+      "type": "ARMATURE",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Salvage Mesh",
+      "type": "MESH",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Salvage | CORE Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    },
+    {
+      "name": "Wasp | Salvage | FULL Legend",
+      "type": "FONT",
+      "reason": "Duplicate inspection view, legend, camera, light, or staging object"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Armor_Side_L_01",
+      "node": "Armor_Side_L_01",
+      "sourceVertexGroup": "Armor_Side_L_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 100,
+      "faces": 78,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Armor_Side_R_01",
+      "node": "Armor_Side_R_01",
+      "sourceVertexGroup": "Armor_Side_R_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 100,
+      "faces": 78,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Core_01",
+      "node": "Core_01",
+      "sourceVertexGroup": "Core_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 399,
+      "faces": 346,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Frame_01",
+      "node": "Frame_01",
+      "sourceVertexGroup": "Frame_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 2868,
+      "faces": 2606,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Head_01",
+      "node": "Head_01",
+      "sourceVertexGroup": "Head_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1286,
+      "faces": 1389,
+      "materialPrimitives": 2,
+      "sourceMaterialIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Thruster_L_01",
+      "node": "Thruster_L_01",
+      "sourceVertexGroup": "Thruster_L_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_L_02",
+      "node": "Thruster_L_02",
+      "sourceVertexGroup": "Thruster_L_02",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_01",
+      "node": "Thruster_R_01",
+      "sourceVertexGroup": "Thruster_R_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Thruster_R_02",
+      "node": "Thruster_R_02",
+      "sourceVertexGroup": "Thruster_R_02",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1746,
+      "faces": 1548,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon_LightRifle_L_01",
+      "node": "Weapon_LightRifle_L_01",
+      "sourceVertexGroup": "Weapon_LightRifle_L_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1580,
+      "faces": 1261,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    },
+    {
+      "id": "Weapon_LightRifle_R_01",
+      "node": "Weapon_LightRifle_R_01",
+      "sourceVertexGroup": "Weapon_LightRifle_R_01",
+      "sourceObject": "Wasp | Default Mesh",
+      "sourceRig": "Wasp | Default",
+      "vertices": 1580,
+      "faces": 1261,
+      "materialPrimitives": 1,
+      "sourceMaterialIndices": [
+        0
+      ]
+    }
+  ],
+  "exportFaces": 13211,
+  "glbBytes": 1688364,
+  "glbSha256": "4b426dd3ff61d8be3d11e48d1fbd129261af0313fc0963616afa8d44675b55b1"
+}
