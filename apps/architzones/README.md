@@ -11,8 +11,10 @@ because the archive supplies stats but no model.
 The compact toolbar selects ARC, weapon and configuration. The desktop dashboard
 places the model beside pinned target/results, with sortable weapon comparisons
 directly underneath. Mobile retains the model and selected result and provides
-a one-tap comparison link. Hover previews a different target with a gold outline;
-the pinned target has a white outline. Analysis colors are lighting-independent,
+a one-tap comparison link. Hover previews a different target with a subtle gold
+silhouette; the pinned target has a subtle white silhouette. Highlights use a
+depth-tested screen-space mask, not mesh edges, so fine geometry stays readable
+and covered parts do not show through armor. Analysis colors are lighting-independent,
 with directional shading for shape. Cards do not have a word-count limit.
 
 Parts is a closed searchable drawer. It lists model parts unless Include
@@ -23,17 +25,17 @@ WeakPoint/Critical assignments without removing armor.
 One channel selector changes the color map, not the weapon's ammunition.
 Model tools contains visual-only isolation, hiding, peek under armor, cutaway,
 separated view and materials. On a selected armor plate, **Remove plate**
-changes the target setup instead. With an aim line it selects the next mapped
-surface; directory selection never invents an aim line. Undo and Restore armor
+changes the target setup instead. It clears the aim and leaves the removed plate
+selected until the user explicitly picks another surface. A geometric intersection
+or model parent is not a verified underlying-part relationship. Undo and Restore armor
 reverse setup edits without applying damage or triggering destruction rules.
 Basic camera controls stay visible. Camera state is remembered per ARC and reset
 fits the complete model to the viewport.
 
-Guide opens the existing machine-specific guide. Details is the
-single entry for formulas, technical records, source provenance, calculator and
-field notes. All these disclosures start closed; selection never opens them.
-`src/machine-guides.mjs` owns the source-grounded advice; `src/dashboard.mjs`
-owns results, placement controls, rankings, burn charts and saved setups.
+Details is the single entry for formulas, technical records, source provenance,
+calculator and field notes. All these disclosures start closed; selection never
+opens them. `src/dashboard.mjs` owns results, placement controls, rankings,
+burn charts and saved setups.
 Analysis options gates passthrough, sampled blast coverage and burn independently.
 With all three off, selecting a part only needs a normal pick and direct damage.
 Reference comparisons do not use the placed blast's exposure. Burn contact is
@@ -96,9 +98,6 @@ The source must include an inspection `.blend` and its game
 exports. Run the pipeline and review its generated coverage report, unknowns,
 source warnings and source-version differences before considering it supported.
 Extend `part_name()` for any gameplay labels that need hand interpretation.
-Add a source-grounded entry to `MACHINE_GUIDES` in `src/machine-guides.mjs`.
-Review each highlight pattern against actual geometry and distinguish unknown
-exposure/takedown conditions. The guide coverage test rejects empty targets.
 The UI builds its alphabetical picker from `data/catalog.json`; no rendering
 changes are needed for another compatible rigid-part model.
 
