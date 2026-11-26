@@ -287,30 +287,6 @@ main {
   padding:5px 8px;
   font-size:.85rem
 }
-.hint-bar {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 12px;
-  margin-top:auto;
-  border-top:1px solid var(--line);
-  flex-wrap:wrap
-}
-.hint-bar p {
-  font-size:.87rem;
-  max-width:65%
-}
-.guide-targets {
-  display:flex;
-  gap:4px
-}
-.guide-targets button {
-  padding:4px 7px;
-  font-size:.8rem
-}
-.hint-bar summary {
-  font-size:.85rem
-}
 .details-panel {
   padding:14px;
   min-width:0
@@ -750,19 +726,6 @@ td button {
 .is-hidden {
   opacity:.6
 }
-.guide-step {
-  display:flex;
-  gap:10px;
-  margin-bottom:15px
-}
-.step-number {
-  color:var(--accent)
-}
-.guide-step p {
-  font-size:.88rem;
-  line-height:1.6;
-  margin:6px 0
-}
 .more-details {
   margin-top:12px
 }
@@ -865,9 +828,6 @@ footer {
   .analysis-grid {
     grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr)
   }
-  .hint-bar p {
-    max-width:100%
-  }
   .viewer-actions {
     gap:4px
   }
@@ -948,13 +908,6 @@ footer {
   }
   .damage-types button {
     font-size:.82rem
-  }
-  .hint-bar {
-    padding:8px 10px;
-    gap:7px
-  }
-  .hint-bar p {
-    font-size:.83rem
   }
   .section-title {
     margin-top:10px
@@ -1077,17 +1030,6 @@ footer {
   .stage {
     height:270px;
     min-height:250px
-  }
-  .hint-bar p {
-    max-width:100%;
-    flex:1;
-    font-size:.8rem
-  }
-  .hint-bar {
-    gap:5px
-  }
-  .hint-bar .guide-targets {
-    display:none
   }
   .legend {
     padding:6px 10px
