@@ -94,7 +94,33 @@ regulation filtering, update commands, and verification results.
 - **Derived fields** (offensive bias, ability/move rarity) are computed in the script
   over the real Champions movepools.
 
-### Refresh after a balance patch / new regulation
+### December 2, 2026 balance rules
+
+The app uses the [official December 2 battle adjustments](https://champions-news.pokemon-home.com/en/page/877.html)
+as a planning preview ahead of maintenance. The header distinguishes these battle
+rules from the existing M-C roster and historical tournament usage.
+
+Rock Slide is 95% accurate with 20% flinch chance per hit target. Screech, Steel
+Wing, Metal Sound and Frost Breath are 100% accurate before battle modifiers.
+Psych Up, Slack Off, Roost, Tailwind, Wonder Room and Play Rough gained all the
+announced learners. For the affected Mega and Castform battle forms, the update
+only carries over the newly allowed moves; it does not merge form learnsets.
+Flash Fire and Stalwart descriptions reflect the patch. Fire Boost activation /
+Mega carryover and Substitute interactions are not simulated by Damage.
+
+`tools/balance_patch.py` records the exact patch, source and form mappings.
+Full generation applies it after upstream merges. To apply it to the existing
+static snapshot and learnset report without fetching anything:
+
+```
+python -X utf8 apps/pokemon-champions/tools/generate_data.py --apply-balance-patch
+```
+
+This preserves move IDs, the base snapshot's generation date and regulation,
+and all tournament files. A future balance update should revise the overlay
+only where confirmed by a newer official notice.
+
+### Refresh for a new regulation
 
 For a new regulation, first update **only `tools/regulation.json`** with the
 official identifier, announcement URL and UTC dates. Do not infer a regulation
@@ -109,8 +135,8 @@ python apps/pokemon-champions/tools/generate_items.py --refresh
 Requires Python 3.9+ (stdlib only). All HTTP caches live under
 `tools/.cache/v2/<regulation>/` and expire after **24 hours**. A regulation change
 automatically selects a fresh namespace; old unscoped cache files are ignored.
-`--refresh` bypasses every source's cache immediately (also use it for balance
-patches). Repeated requests within that same run reuse newly fetched responses.
+`--refresh` bypasses every source's cache immediately. Repeated requests within
+that same run reuse newly fetched responses.
 Running without the flag is useful for quick reruns/resuming a failed generation;
 it can reuse same-regulation responses younger than 24 hours. Failed network
 refreshes abort instead of quietly substituting expired data. No manual cache

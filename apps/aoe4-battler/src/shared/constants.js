@@ -23,6 +23,8 @@ export const CIV_ORDER = [
   "Sengoku Daimyo",
   "Tughlaq Dynasty",
   "Jin Dynasty",
+  "Scots",
+  "Vikings",
 ];
 
 export const CIV_FLAGS = {
@@ -49,6 +51,8 @@ export const CIV_FLAGS = {
   "Sengoku Daimyo": "assets/flags/Sengoku_Daimyo_AoE4.webp",
   "Tughlaq Dynasty": "assets/flags/Tughlaq_Dynasty_AoE4.webp",
   "Jin Dynasty": "assets/flags/Jin_Dynasty_AoE4.webp",
+  "Scots": "assets/flags/Scots_AoE4.webp",
+  "Vikings": "assets/flags/Vikings_AoE4.webp",
 };
 
 export const UNIT_REPLACEMENTS = {
@@ -72,6 +76,9 @@ export const TYPE_ORDER = [
   "Ranged Cavalry",
   "Elephants",
   "Siege",
+  "Naval",
+  "Support",
+  "Civilian",
 ];
 
 export function getCivFlagHtml(civ, size = 18) {

@@ -14,7 +14,15 @@ Page numbers below are English ones.
 Three sections, and the third one matters as much as the first: **verified**,
 **approximated**, and **invented**.
 
-## Latest focused checkpoint — 2026-09-14
+## Current audit — 2026-11-06
+
+See [PLAYTEST-2026-11-06.md](PLAYTEST-2026-11-06.md) for current executions,
+confirmed fixes and limitations. The older totals below are historical. This
+audit corrected Science wrapping, takeover rejoining, stale heartbeat handling,
+the civilization chooser overlap, test discovery/reporting, and the inaccurate
+fortress test/documentation. A linked test is not proof of complete correctness.
+
+## Historical focused checkpoint — 2026-09-14
 
 The production recovery/UI batch passed all 30 gates of `tools/check-all.js`:
 1,733 rule assertions, 31 playtest assertions, 32 production assertions, 85
@@ -311,19 +319,14 @@ face, clockwise from the starting space:
 - A fortress must touch at least 2 core spaces, and may not touch another
   fortress or a city-state space.
 - A capital tile must touch at least 4 spaces of core tiles and/or fortresses.
-- **A fort has no terrain of its own.** Its whole rules footprint is a defence
-  of 6. Setup used to stamp `forest` on the space as well, lifting it from
-  difficulty 1 to 3 — a number no rule asks for, and one this document never
-  disclosed as invented. It was not cosmetic: `getReachable` discards an
-  over-limit space *before* adding it to the reachable set, so a caravan on a
-  slot-1 or slot-2 Economy card could not enter a fort at all, and an army on a
-  slot-1 or slot-2 Military card could not attack one — while forts are legal
-  targets and **both fort victory cards must be held to win**. A captured fort
-  kept the forest for ever, and a city defends at *doubled* terrain difficulty,
-  so every captured fort quietly carried +6 defence instead of +2; the
-  Industrial district even collected trade for the forest that was not there.
-  Removed. Passing *through* a fort is a separate rule and is still refused, by
-  `isForcedStopHex`.
+- **Fortresses are forest spaces (difficulty 3)**, explicitly stated in the
+  English Terra rules, p11. An uncontrolled fortress defends at 6; caravans may
+  pass through, while an army entering must stop and attack. A captured fortress
+  uses normal city rules. The previous paragraph incorrectly denied its terrain;
+  the current setup already used forest. The regression now checks actual setup
+  placements as well as terrain-limited movement (`independent-rules-test.js`
+  and `test.html`). Winning requires four of the five victory cards; holding both
+  fortress cards is not an additional requirement.
 
 ### Victory (base p12, Terra p8)
 

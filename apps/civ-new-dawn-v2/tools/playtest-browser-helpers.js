@@ -127,7 +127,16 @@ async function hex(tab, key, clickIt = true) {
       }
       return {p,visible}; })()`);
     if (!view) throw Error("Unknown hex: " + key);
-    if (view.visible) break;
+    if (view.visible) {
+      await pointer(tab,view.p);
+      // A unit click can reveal the movement bar on the following frame.
+      // Recheck after hover/layout, then pan if it now covers the destination.
+      const stable=await tab.eval(`(async()=>{await new Promise(r=>setTimeout(r,40));
+        const p=UI.hexPoint(${JSON.stringify(key)});return p&&Math.abs(p.x-${view.p.x})<1&&Math.abs(p.y-${view.p.y})<1&&
+          document.elementFromPoint(p.x,p.y)===document.querySelector('#map canvas');})()`);
+      if(stable){if(clickIt)await pointer(tab,view.p,true);return;}
+      continue;
+    }
     if (!view.target) throw Error('No unobscured map area for panning: '+JSON.stringify(view));
     const end = view.end;
     await pointer(tab, view.target);
@@ -137,12 +146,9 @@ async function hex(tab, key, clickIt = true) {
     tab.lastPlaytestPointer = end;
     panTrace.push({before:view.p,start:view.target,end,after:await tab.eval(`UI.hexPoint(${JSON.stringify(key)})`)});
   }
-  const point = await tab.eval(`UI.hexPoint(${JSON.stringify(key)})`);
-  if (!point) throw Error("Hex not visible: " + key);
   const hit = await tab.eval(`(() => {const p=UI.hexPoint(${JSON.stringify(key)}),el=document.elementFromPoint(p.x,p.y);
     return {ok:el===document.querySelector('#map canvas'),tag:el?.tagName,id:el?.id,point:p};})()`);
-  if (!hit.ok) throw Error("Map space remains obscured: " + key + ' ' + JSON.stringify({hit,panTrace}));
-  await pointer(tab, point, clickIt);
+  throw Error("Map space did not settle under pointer: " + key + ' ' + JSON.stringify({hit,panTrace}));
 }
 async function settled(tab) {
   if (await waitUntil(() => tab.eval("!UI.debugInfo().actionPending && !Net.getStatus().pendingActionId"), 15000) < 0) throw Error("Action did not settle");

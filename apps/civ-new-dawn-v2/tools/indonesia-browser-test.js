@@ -19,7 +19,7 @@ async function clickHex(tab, key) {
 }
 
 (async function main() {
-  if (!CHROME) { console.log("No Chrome/Edge found; skipping Indonesia browser test."); return; }
+  require('./browser-discovery').requireBrowser();
   const { child: server, port } = await startServer();
   let tab = null;
   try {

@@ -700,7 +700,7 @@ export const BO_GOLDEN_HORDE_TENT_CHOICES = {
     id: "khanAndTorguuds",
     label: "Khan and Torguuds",
     targetAge: 2,
-    description: "+30 HP and -20% stone cost for Batu Khan and Torguud."
+    description: "+25 HP and -15% stone cost for Batu Khan and Torguud."
   },
   buildingCarts: {
     id: "buildingCarts",

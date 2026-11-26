@@ -58,7 +58,7 @@ Champions data: 215 abilities, 508 moves. Regenerate with `python tools/generate
 | Filter | ✅ modeled | super-effective taken ×0.75 |
 | Fire Mane | ✅ modeled | Fire moves ×1.5 (Mega Pyroar, Champions-original) |
 | Flame Body | ➖ no-op | status-condition utility — prevents/inflicts/heals status; no effect on a hit's damage |
-| Flash Fire | ✅ modeled | immune to Fire |
+| Flash Fire | ✅ modeled | Fire immunity applied; Fire Boost activation and Mega Evolution carryover are not simulated |
 | Flower Veil | ➖ no-op | status-condition utility — prevents/inflicts/heals status; no effect on a hit's damage |
 | Fluffy | ✅ modeled | contact taken ×0.5 (bypassed by Long Reach) · Fire taken ×2 |
 | Forecast | ➖ no-op | weather utility (immunity/chip healing) — no effect on hit damage; weather itself is a control |
@@ -188,7 +188,7 @@ Champions data: 215 abilities, 508 moves. Regenerate with `python tools/generate
 | Spicy Spray | ➖ no-op | status-condition utility — prevents/inflicts/heals status; no effect on a hit's damage |
 | Stakeout | ➖ no-op | ×2 vs a Pokémon that switched in this turn — switch state isn't tracked |
 | Stall | ➖ no-op | priority interaction — only Gale Wings and the Dazzling family change the modeled speed layer |
-| Stalwart | ➖ no-op | no effect on first-hit damage/speed/accuracy: This Pokemon's moves cannot be redirected to a different target by any effect. |
+| Stalwart | ➖ no-op | redirection interactions are accounted for in Team recommendations; Damage does not simulate Substitute |
 | Stamina | ➖ no-op | +1 Def when hit — applies after the first hit; model it with the Def stage stepper |
 | Stance Change | ➖ no-op | Aegislash form swap per move — needs per-turn form state; stats shown are the listed form's |
 | Static | ➖ no-op | status-condition utility — prevents/inflicts/heals status; no effect on a hit's damage |

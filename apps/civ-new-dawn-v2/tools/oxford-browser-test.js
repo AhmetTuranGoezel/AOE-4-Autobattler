@@ -46,7 +46,7 @@ const SETUP = `(async () => {
 })()`;
 
 (async function main() {
-  if (!CHROME) { console.log("No Chrome/Edge found; skipping Oxford browser test."); return; }
+  require('./browser-discovery').requireBrowser();
   const { child: server, port } = await startServer();
   const url = `http://127.0.0.1:${port}/`;
   let host = null, guest = null;

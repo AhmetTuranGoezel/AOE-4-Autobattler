@@ -1,0 +1,11 @@
+# Keep generated data stable across Windows and Linux.
+*.json text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+# Evidence hashes cover original upstream bytes, including line endings.
+data/evidence/** -text -eol
+data/observations/original-arc_hitzones.json -text -eol
+assets/models/*.glb -text

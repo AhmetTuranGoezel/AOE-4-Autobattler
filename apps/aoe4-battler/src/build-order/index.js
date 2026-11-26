@@ -679,7 +679,7 @@ function renderBoCivBonuses(civ) {
     parts.push("No Farms or Mill: food is herded Sheep and the Stockyard; Ger is a movable dropoff");
     parts.push("Ovoo: builds on Stone and generates stone passively (60/min base, boosted +30%/+30%/+20% by Ovoo Offering/Ceremony/Relic Ovoos), +1 max per Age");
     parts.push("Stockyard: food hub; under Fortified Outpost influence with the Stockyard Edict each working Villager (max 4/Stockyard) generates 10 gold/min — set the covered count under Local Effect Coverage");
-    parts.push("Muscovy Yasak: Golden Tent generates 200 wood/min, reduced 2/min per active heavy unit");
+    parts.push("Muscovy Yasak: Golden Tent generates 200 wood/min, reduced 3/min per active heavy unit");
     parts.push("Yam Network Trade: Golden Tent generates 60 gold/min per Fortified Outpost (max 6)");
     parts.push("Most units (Villagers, Traders, military) train in batches of 2");
     parts.push("Golden Tent age-up and edict choices are researched at the Golden Tent (stone-costed)");
@@ -2657,7 +2657,7 @@ function getBoPreviewTrainSpec(unitName, buildingType, civ, options = {}) {
     cost.food = Math.round((cost.food || 0) * 0.6);
   }
   if (civ === "Golden Horde" && ["Batu Khan", "Torguud"].includes(resolveBoUnitName(unitName)) && previewTechState.researchedTechs.has("Khan and Torguuds")) {
-    cost.stone = Math.round((cost.stone || 0) * 0.8);
+    cost.stone = Math.round((cost.stone || 0) * 0.85);
   }
   if (civ === "Mongols" && /horseman/i.test(resolveBoUnitName(unitName))) {
     const civBonus = BO_CIV_BONUSES?.[civ] || {};
@@ -8721,7 +8721,7 @@ function simulateBuildOrder(commands, config) {
       cost.food = Math.round((cost.food || 0) * 0.6);
     }
     if (civ === "Golden Horde" && ["Batu Khan", "Torguud"].includes(resolveBoUnitName(unitName)) && isTechResearched("Khan and Torguuds")) {
-      cost.stone = Math.round((cost.stone || 0) * 0.8);
+      cost.stone = Math.round((cost.stone || 0) * 0.85);
     }
     if (civ === "Mongols" && /horseman/i.test(unitName)) {
       timePerUnit *= civBonus.horsemenTrainTimeMult || 0.75;

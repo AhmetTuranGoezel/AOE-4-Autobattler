@@ -25,7 +25,7 @@ def read(path):
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=True) + "\n", encoding="utf-8", newline="\n")
 
 
 def query_matches(query, tags):
@@ -473,6 +473,8 @@ def main():
                             "frameHp": result["frameHp"], "coverage": result["coverage"]})
     write(DATA / "catalog.json", {"schemaVersion": 1, "arcs": catalog, "withoutModels": WITHOUT_MODELS,
                                  "commit": COMMIT, "observationIssues": len(review)})
+    from audit_transfer import audit
+    audit()
     retain_evidence()
 
 

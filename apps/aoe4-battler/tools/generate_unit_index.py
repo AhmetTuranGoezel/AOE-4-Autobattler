@@ -30,6 +30,8 @@ CIV_ORDER = [
     "Sengoku Daimyo",
     "Tughlaq Dynasty",
     "Jin Dynasty",
+    "Scots",
+    "Vikings",
 ]
 
 UNIT_REPLACEMENTS = {
@@ -46,11 +48,19 @@ TYPE_ORDER = [
     "Ranged Cavalry",
     "Elephants",
     "Siege",
+    "Naval",
+    "Support",
+    "Civilian",
 ]
 
 
 def get_unit_category(tags: list[str]) -> str:
     tag_set = set(tags or [])
+    for category in ("Support", "Civilian"):
+        if category in tag_set:
+            return category
+    if "Ship" in tag_set:
+        return "Naval"
     has_infantry = "Infantry" in tag_set
     has_cavalry = "Cavalry" in tag_set
     has_heavy = "Heavy" in tag_set

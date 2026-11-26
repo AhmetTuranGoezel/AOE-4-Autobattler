@@ -861,6 +861,25 @@ for (const [techName, effectId] of Object.entries(TECH_TO_EFFECT)) {
 // Fields: attackAbs, meleeArmor, rangedArmor, hpAbs, hpPct, attackPct, speedPct
 // Arrays = variable-level techs with labels
 export const TECH_EFFECTS = {
+  "Field Work|hitpoints": { passiveRegen: true },
+  "Saint's Relic|hitpoints": { passiveRegen: true },
+  "Clan Traditions|attack": { attackPct: 15 },
+  "King's Blessing|attackSpeed": { speedPct: 15 },
+  "Lion's Duty|armor": { meleeArmor: 1, rangedArmor: 1 },
+  "Fear-Taic|attack": { attackAbs: 1 },
+  "Feuds Aside|attackSpeed": { speedPct: 20 },
+  "Snaphance Locks|attack": { bonusVs: { "Melee Infantry": 5 } },
+  "Basket-hilted Broadswords|attackSpeed": { speedPct: 25, meleeArmor: 2 },
+  "Lochaber Axes|attack": { attackAbs: 3, bonusVs: { Cavalry: 4 } },
+  "Birlinn Crews|attackSpeed": { speedPct: 20 },
+  "Leikr Training|attack": { attackPct: 15, hpPct: 20 },
+  "Ulfberht Swords|attack": { attackAbs: 5 },
+  "Allied Buildings|attack": { attackAbs: 2 },
+  "Extra Oars|attack": { attackAbs: 1 },
+  "Snaerisspjot|attack": { attackAbs: 2 },
+  "Ship Barding|armor": { hpPct: 25, rangedArmor: 1 },
+  "Reinforced Keel|armor": { hpPct: 25, rangedArmor: 1 },
+  "Hamingja|armor": { meleeArmor: 1, rangedArmor: 1 },
   // === ATTACK (blacksmith line & civ) ===
   "Bloomery|attack": { attackAbs: 1 },
   "Decarbonization|attack": { attackAbs: 1 },
@@ -912,7 +931,7 @@ export const TECH_EFFECTS = {
   },
   "Elite Army Tactics|attack": { attackPct: 15 },
   "Improved Elite Army Tactics|attack": { attackPct: 5 },
-  "Inspiration Bonus|attack": { attackPct: 15 },
+  "Inspiration Bonus|attack": { attackPct: 10 },
   "Khan Warcry|attack": {
     attackPct: [10, 20, 30],
     labels: ["Low Charge (+10%)", "Mid Charge (+20%)", "High Charge (+30%)"],
@@ -1032,7 +1051,7 @@ export const TECH_EFFECTS = {
   "Improved Elite Army Tactics|hitpoints": { hpPct: 5 },
   "Battlefield Salvage|hitpoints": { hpAbs: 25 },
   "Padded Armor|hitpoints": { hpAbs: 20 },
-  "Khan and Torguuds|hitpoints": { hpAbs: 30 },
+  "Khan and Torguuds|hitpoints": { hpAbs: 25 },
   "Enlist Mansa Musofadi|hitpoints": { hpAbs: 10 },
   "Defensive Aura Edict|hitpoints": { hpPct: 10 },
   "Knights Hospitaller|hitpoints": {},
@@ -1116,7 +1135,6 @@ export const TECH_EFFECTS = {
   },
   "Sarai Lancers|attackSpeed": { speedPct: 10 },
   "3 units|attackSpeed": {},
-  "Khan and Torguuds|attackSpeed": { speedPct: -20 },
   // Stone Armies is a cost/training unlock, not attack speed — not modeled here
   "Stronger Together|attackSpeed": { speedPct: 5 },
   "Lightweight Beams|attackSpeed": { speedPct: 20 },

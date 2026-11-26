@@ -18,12 +18,7 @@ const FOCUS_BAR = path.join(APP, "assets/tts-web/tokens",
 const CARD = path.join(APP, "assets/tts-web/cards/focus",
   "astrology__deck-216-cell-03__5d799f9ae4a4bc96.webp");
 const VIEWPORTS = [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [768, 1024]];
-const CHROME = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-  "/usr/bin/google-chrome", "/usr/bin/chromium"
-].find(fs.existsSync);
+const CHROME = require('./browser-discovery').requireBrowser();
 
 function fixture() {
   const cards = ["culture", "growth", "science", "economy", "military", "industry"]

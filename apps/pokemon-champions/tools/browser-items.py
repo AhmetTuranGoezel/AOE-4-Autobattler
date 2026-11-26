@@ -181,9 +181,42 @@ def run():
             print("Team save/load and v5 exact-build share round-trip passed", flush=True)
 
             page.locator('[data-tab="moves"]').click()
+            crit = page.get_by_label("include crits")
+            accuracy = page.get_by_label("weight by accuracy")
+            assert crit.is_checked() and accuracy.is_checked()
+            move_search = page.locator(".mv-search")
+            move_search.fill("Frost Breath")
+            frost_row = page.locator(f'tr[data-move="{moves["Frost Breath"]}"]')
+            assert frost_row.locator(".mv-expp .mv-expv").inner_text() == "90"
+            crit.uncheck()
+            assert frost_row.locator(".mv-expp .mv-expv").inner_text() == "60"
+            assert "always crits" in frost_row.locator(".mv-sec").inner_text()
+            assert accuracy.is_checked()
+            move_search.fill("Rock Slide")
+            rock_power = page.locator(f'tr[data-move="{moves["Rock Slide"]}"] .mv-expp .mv-expv')
+            assert rock_power.inner_text() == "53"
+            accuracy.uncheck()
+            assert rock_power.inner_text() == "56"
+            assert not crit.is_checked()
+            accuracy.check()
+            crit.check()
+            assert rock_power.inner_text() == "55"
+            move_search.fill("")
             page.locator(".mv-mon").fill("Sirfetch")
             page.locator(".mv-mon").press("ArrowDown")
             page.locator(".mv-mon").press("Enter")
+            move_search.fill("Leaf Blade")
+            leaf_damage = page.locator(f'tr[data-move="{moves["Leaf Blade"]}"] .mv-expd .mv-expv')
+            with_crit = int(leaf_damage.inner_text().replace(",", ""))
+            crit.uncheck()
+            without_crit = int(leaf_damage.inner_text().replace(",", ""))
+            assert 0 < without_crit < with_crit
+            page.locator('[data-mvmode="rank"]').click()
+            assert not crit.is_checked(), "Browse and Best users share the crit toggle like accuracy"
+            page.locator('[data-mvmode="browse"]').click()
+            crit.check()
+            assert int(leaf_damage.inner_text().replace(",", "")) == with_crit
+            move_search.fill("")
             page.locator('[data-mon-cfg="sirfetchd"]').click()
             assert "on" in (page.locator('.mv-cfg-pop [data-cfg-nature="auto"]').get_attribute("class") or "")
             for stat in ["atk", "spa", "def", "spe"]:
@@ -231,6 +264,13 @@ def run():
             page.locator('.mvr-preset [data-cfg-item="type-item"]').click()
             assert leek.get_attribute("aria-pressed") == "true", "Individual item overrides survive global preset changes"
             assert rank_damage() == leek_damage
+            crit.uncheck()
+            assert abs(leek_damage - rank_damage() * 1.5) <= 2, (leek_damage, rank_damage())
+            assert "crits ignored" in page.locator(".mv-count").inner_text()
+            assert "crit; averaged" not in sirfetchd_row.inner_text()
+            crit.check()
+            assert rank_damage() == leek_damage
+            print("Moves crit toggle passed: default-on, non-crit estimates, independent accuracy, Browse and Best users", flush=True)
             print("Moves quick presets, numerical boosts, Custom item and species-specific overrides passed", flush=True)
             folder = APP / ".tmp-smoke"
             folder.mkdir(exist_ok=True)
@@ -238,6 +278,7 @@ def run():
             page.set_viewport_size({"width": 390, "height": 844})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Moves overflow on mobile"
             assert leek.is_visible()
+            assert crit.is_visible()
             page.screenshot(path=str(folder / "items-rank-mobile.png"))
             page.locator('[data-tab="team"]').click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Team overflow on mobile"

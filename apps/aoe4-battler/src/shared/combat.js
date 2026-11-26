@@ -64,6 +64,7 @@ export function applyBuffs(unitData, time) {
   let attackSpeed = unitData.stats.attackSpeed;
   let meleeArmor = unitData.stats.meleeArmor;
   let rangedArmor = unitData.stats.rangedArmor;
+  const inspirationExpired = time >= 90;
 
   if (unitData.buffs.hpAbsDur === 0 || time < unitData.buffs.hpAbsDur) {
     hp += unitData.buffs.hpAbs;
@@ -78,7 +79,8 @@ export function applyBuffs(unitData, time) {
   }
 
   if (unitData.buffs.attackPctDur === 0 || time < unitData.buffs.attackPctDur) {
-    attack *= 1 + unitData.buffs.attackPct / 100;
+    const expired = inspirationExpired && unitData.effects?.inspiredAttack ? 10 : 0;
+    attack *= 1 + (unitData.buffs.attackPct - expired) / 100;
   }
 
   if (unitData.buffs.speedPctDur === 0 || time < unitData.buffs.speedPctDur) {
@@ -86,8 +88,9 @@ export function applyBuffs(unitData, time) {
   }
 
   if (unitData.buffs.armorDur === 0 || time < unitData.buffs.armorDur) {
-    meleeArmor += unitData.buffs.meleeArmor;
-    rangedArmor += unitData.buffs.rangedArmor;
+    const expired = inspirationExpired && unitData.effects?.inspiredArmor ? 1 : 0;
+    meleeArmor += unitData.buffs.meleeArmor - expired;
+    rangedArmor += unitData.buffs.rangedArmor - expired;
   }
 
   return {
@@ -99,6 +102,20 @@ export function applyBuffs(unitData, time) {
     rangedResistance: unitData.stats.rangedResistance || 0,
     bonusDamageResistance: unitData.stats.bonusDamageResistance || 0,
   };
+}
+
+// Situational effects are enabled by the same selected tech keys in all battle modes.
+export function applyRosterTech(effects, key, age) {
+  if (key === "Inspiration Bonus|attack") effects.inspiredAttack = true;
+  if (key === "Inspiration Bonus|armor") effects.inspiredArmor = true;
+  if (key === "Lochaber Axes|attack") effects.spearwall = { stunDuration: 0.7 };
+  if (key === "Field Work|hitpoints") effects.passiveRegen = { hps: [0, 0.5, 0.8, 2, 3][age] };
+  if (key === "Saint's Relic|hitpoints") effects.passiveRegen = { hps: Number(age) };
+}
+
+export function effectiveUnitCost(costs, hasKhanDiscount) {
+  if (!hasKhanDiscount || !costs.stone) return costs;
+  return { ...costs, stone: Math.round(costs.stone * 0.85) };
 }
 
 export function calcEffectiveAttackSpeed(unit, baseAttackSpeed, time, team) {
@@ -179,6 +196,7 @@ export function calcWeaponDamage(
   damageMultiplier = 1,
 ) {
   let bonusDamage = 0;
+  if (weaponType === "none") return 0;
 
   for (let tag of enemyTags) {
     if (weaponBonus && weaponBonus[tag]) {
@@ -200,7 +218,7 @@ export function calcWeaponDamage(
   }
 
   let armor =
-    weaponType === "ranged" ? enemyStats.rangedArmor : enemyStats.meleeArmor;
+    weaponType === "siege" ? 0 : weaponType === "ranged" ? enemyStats.rangedArmor : enemyStats.meleeArmor;
   armor = Math.max(0, armor - armorPen);
 
   return Math.max(1, damage - armor);

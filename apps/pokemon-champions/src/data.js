@@ -67,9 +67,10 @@ export function learnsetNotice(mon) {
   if (mon.learnset?.status !== "verified") {
     return "Champions learnset unverified. Move choices are withheld; this does not mean the Pokémon learns no moves.";
   }
-  return mon.learnset.source === "serebii-champions"
+  const source = mon.learnset.source === "serebii-champions"
     ? "Champions learnset sourced from Serebii's form-specific Champions table."
     : "Champions learnset marked verified by the community dataset.";
+  return mon.learnset.balancePatch ? `${source} Includes official balance-patch additions.` : source;
 }
 
 export function confirmedMoveIds(mon, ids = []) {

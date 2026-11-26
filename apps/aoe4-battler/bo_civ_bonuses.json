@@ -1098,7 +1098,7 @@
         "gold": 0,
         "stone": 300
       },
-      "time": 150,
+      "time": 165,
       "minAge": 2,
       "type": "civic"
     },
@@ -5792,7 +5792,7 @@
       "khanAndTorguudsHpBonus": 30,
       "khanAndTorguudsStoneCostMult": 0.8,
       "muscovyYasakWoodPerMin": 200,
-      "muscovyYasakWoodPenaltyPerHeavyUnit": 2,
+      "muscovyYasakWoodPenaltyPerHeavyUnit": 3,
       "yamNetworkTradeGoldPerMinPerOutpost": 60,
       "yamNetworkTradeOutpostCap": 6,
       "stockyardEdictGoldPerWorkerPerMin": 10,

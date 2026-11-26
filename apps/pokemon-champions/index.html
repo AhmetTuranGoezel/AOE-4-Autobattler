@@ -29,7 +29,15 @@
           <button class="tab" data-tab="coverage">Coverage</button>
         </nav>
         <a id="regulation-label" class="snapshot-label" target="_blank" rel="noopener noreferrer">Regulation: loading…</a>
-        <details class="data-rules"><summary>Data &amp; rules <span id="rules-warning"></span></summary><div><p id="meta-line" class="meta"></p><a id="learnset-quality" class="snapshot-label" href="learnset-report.json" target="_blank" rel="noopener noreferrer">Learnset report</a><p>Roster availability, ranked eligibility, and tournament snapshots are separate. Follow the regulation link for ranked rules.</p></div></details>
+        <details class="data-rules">
+          <summary>Data &amp; rules <span id="rules-warning"></span><span id="balance-patch-label" hidden></span></summary>
+          <div>
+            <p id="balance-patch-note" hidden><a id="balance-patch-source" target="_blank" rel="noopener noreferrer"></a> <span>Calculations and learnsets use the announced rules. The roster and tournament usage still reflect their own snapshots.</span></p>
+            <p id="meta-line" class="meta"></p>
+            <a id="learnset-quality" class="snapshot-label" href="learnset-report.json" target="_blank" rel="noopener noreferrer">Learnset report</a>
+            <p>Roster availability, ranked eligibility, and tournament snapshots are separate. Follow the regulation link for ranked rules.</p>
+          </div>
+        </details>
         <button id="btn-sync" class="sync-pill" title="Sync your pins, teams and bans across devices"><span class="sync-dot"></span>Sync</button>
       </div>
     </header>

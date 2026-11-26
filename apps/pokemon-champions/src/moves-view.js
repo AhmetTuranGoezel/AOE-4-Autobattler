@@ -183,6 +183,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
     mons: [], ownMode: "any", focus: null, sort: structuredClone(DEFAULT_SORT),
     expBest: false,     // best case: conditional move effects AND conditional abilities assumed active
     useAcc: true,       // × accuracy in Exp. Pow — off = potential damage (low-acc moves at full power)
+    useCrit: true,      // average critical-hit damage into Exp. Pow — off = non-critical hits only
     weather: "none",    // Rain/Sun scale Water/Fire move power (Sand/Snow are defender buffs — see the Damage tab)
     terrain: "none",    // Electric/Grassy/Psychic boost the matching type ×1.3; also retypes/doubles Terrain Pulse
     tw: 70, ts: 100,    // global assumed-target weight (kg) / Speed for weight- & speed-scaled moves (browse)
@@ -265,7 +266,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
     if (!ep || bp == null) return null;
     // "× accuracy" toggle off → potential damage: every move counted as if it always hits
     const acc = state.useAcc ? accMult : 1;   // accMult already folds in weather / No Guard / ability accuracy
-    let v = bp * ep.crit * expectedHitsForAccuracy(m, ep.hits, acc);
+    let v = bp * (state.useCrit ? ep.crit : 1) * expectedHitsForAccuracy(m, ep.hits, acc);
     if (isSpread(m.target)) v *= 0.75;                       // Champions is doubles (Reg M-B)
     if (state.expBest && ep.cond) v *= ep.cond.mult;         // conditional signature effects
     return v;
@@ -365,9 +366,10 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
       ? `expected ${expectedHitsForAccuracy(m, m._ep.hits, accuracy).toFixed(2)} hits`
       : "";
     const fNote = [wM !== 1 ? `${state.weather} ×${wM}` : "", tM !== 1 ? `${state.terrain} ×${tM}` : "", fcM !== 1 ? fc.note : "", accNote, wideLensNote, hitNote].filter(Boolean).join(" · ");
-    const pCrit = mon ? critChance(m, mon.cfg.item, mon.ability, mon) : 0;
-    const critM = mon ? (1 + pCrit * (mon.ability === "sniper" ? 1.25 : 0.5)) / m._ep.crit : 1;
-    const critNote = mon && ["leek", "scope-lens"].includes(mon.cfg.item) ? `${(100 * pCrit).toFixed(1)}% crit; averaged` : "";
+    const includeMonCrit = state.useCrit && mon;
+    const pCrit = includeMonCrit ? critChance(m, mon.cfg.item, mon.ability, mon) : 0;
+    const critM = includeMonCrit ? (1 + pCrit * (mon.ability === "sniper" ? 1.25 : 0.5)) / m._ep.crit : 1;
+    const critNote = includeMonCrit && ["leek", "scope-lens"].includes(mon.cfg.item) ? `${(100 * pCrit).toFixed(1)}% crit; averaged` : "";
     return { power: ip * stab * o.mult * itemM * wM * tM * fcM * critM, stab, note: [dyn && dyn.note, o.note, itemNote, critNote, fNote].filter(Boolean).join(" · ") };
   }
   // Foul Play uses the TARGET's Atk — no target exists here, so it gets no Eff. Dmg.
@@ -404,7 +406,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
     if (m._exppNote) notes.push(m._exppNote);   // ability (Huge Power / Sand Force / → retype …)
     if (isSpread(m.target)) notes.push("×0.75");
     if (ep.hitNote) notes.push(ep.hitNote);
-    if (ep.critNote) notes.push(ep.critNote);
+    if (state.useCrit && ep.critNote) notes.push(ep.critNote);
     if (state.expBest && ep.cond) notes.push(ep.cond.note);
     return `<b class="mv-expv">${m._expp}</b>${notes.length ? `<small class="mv-exp-note">${notes.slice(0, 2).join(" · ")}</small>` : ""}`;
   }
@@ -471,6 +473,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
       <span class="mv-lab">Damage assumes</span>
       <label class="mv-exp-bestwrap" title="Assume conditional move effects and pinch abilities (Torrent …) are active"><input type="checkbox" class="mv-exp-best"> best-case effects</label>
       <label class="mv-exp-bestwrap" title="Off = potential damage: low-accuracy moves count as if they always hit"><input type="checkbox" class="mv-exp-acc" checked> weight by accuracy</label>
+      <label class="mv-exp-bestwrap" title="Off: estimate damage without critical hits, including moves that always crit"><input type="checkbox" class="mv-exp-crit" checked> include crits</label>
       <label class="mv-weather-wrap" title="Rain: Water ×1.5, Fire ×0.5. Sun: Fire ×1.5, Water ×0.5. Weather Ball becomes the weather's type (Water/Fire/Rock/Ice) and doubles power; Solar Beam/Blade are halved in Rain/Sand/Snow. (Sandstorm/Snow also buff a defender's Rock Sp.Def / Ice Def — set that in the Damage tab.)">weather
         <select class="cl-sel mv-weather"><option value="none">None</option><option value="rain">Rain</option><option value="sun">Sun</option><option value="sand">Sandstorm</option><option value="snow">Snow</option></select></label>
       <label class="mv-weather-wrap" title="Electric/Grassy/Psychic Terrain boost the matching move type ×1.3 (grounded users). Terrain Pulse becomes the terrain's type and doubles power.">terrain
@@ -877,7 +880,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
       ${q.presetOpen ? `<div class="mvr-preset-edit">${cfgEditorBody({ cfg: q.preset, dmgAbils: [] }, { assume: false })}</div>` : ""}`;
   }
   // Every damaging move the mon learns, with its Eff.Dmg under the mon's current setup — sorted desc.
-  // Same math as the ranking (rankDmg respects ability / cfg / useAcc / expBest / ignored abilities).
+  // Same math as the ranking (including shared accuracy/crit assumptions).
   function monMoveList(e) {
     const out = [];
     for (const id of e.moves) {
@@ -936,7 +939,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
     const m = q.moveId != null ? moveById.get(q.moveId) : null;
     const desc = m ? m.name
       : `best ${q.cat === "physical" ? "physical" : q.cat === "special" ? "special" : "phys/spec"} ${q.type || "any-type"} move`;
-    $(".mv-count").textContent = `${rows.length} Pokémon ranked — ${desc}${state.useAcc ? "" : " · accuracy ignored"}${state.expBest ? " · best case" : ""}`;
+    $(".mv-count").textContent = `${rows.length} Pokémon ranked — ${desc}${state.useAcc ? "" : " · accuracy ignored"}${state.useCrit ? "" : " · crits ignored"}${state.expBest ? " · best case" : ""}`;
     const rowHtml = ({ e, m: mv, d, ability }, i) => {
       const editing = state.rq.editing === e.slug;
       // notes minus the ability's own name (the ability gets its own clickable chip)
@@ -983,6 +986,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
   $(".mv-search").addEventListener("input", (e) => { state.search = e.target.value; draw(); });
   $(".mv-exp-best").addEventListener("change", (e) => { state.expBest = e.target.checked; draw(); });
   $(".mv-exp-acc").addEventListener("change", (e) => { state.useAcc = e.target.checked; draw(); });
+  $(".mv-exp-crit").addEventListener("change", (e) => { state.useCrit = e.target.checked; draw(); });
   $(".mv-weather").addEventListener("change", (e) => { state.weather = e.target.value; updateMonUI(); draw(); });
   $(".mv-terrain").addEventListener("change", (e) => { state.terrain = e.target.value; updateMonUI(); draw(); });
   // global assumed-target: one weight/Speed for every loaded Pokémon (was buried in each mon's ⚙)
@@ -1371,7 +1375,7 @@ export function initMovesView({ toolbarEl, contentEl, data, onInfo, onFilter, on
           }),
           ...m._fx.chips.map((ch) => `<span class="mv-chance ${ch.cls}" title="${ch.title || "Primary status effect"}">${ch.txt}</span>`),
           ...(m._ep && m._ep.cond ? [`<span class="mv-chance cond" title="conditional damage — folds into Expected with 'best-case effects' on">${m._ep.cond.note}</span>`] : []),
-          ...(m._ep && m._ep.critNote ? [`<span class="mv-chance often" title="raises Expected damage">${m._ep.critNote}</span>`] : []),
+          ...(m._ep && m._ep.critNote ? [`<span class="mv-chance often" title="${state.useCrit ? "raises Expected damage" : "intrinsic move effect; crits are ignored in the estimate"}">${m._ep.critNote}</span>`] : []),
           ...(OHKO_MV.has(m.name) ? [`<span class="mv-chance sure" title="One-hit KO — KOs any target it hits, ignoring HP">OHKO</span>`] : []),
         ].join(" ") || "<span class='muted'>—</span>"}</td>
         <td class="mv-flags">${flags || "<span class='muted'>—</span>"}</td>

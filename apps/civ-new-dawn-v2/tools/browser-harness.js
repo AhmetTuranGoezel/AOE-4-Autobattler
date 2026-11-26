@@ -14,12 +14,8 @@ const path = require("path");
 const { spawn } = require("child_process");
 
 const HEADED = process.argv.includes("--headed");
-const CHROME = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-  "C:/Program Files/Microsoft/Edge/Application/msedge.exe"
-].find((p) => fs.existsSync(p));
+const {findBrowser,requireBrowser}=require('./browser-discovery');
+const CHROME = findBrowser();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -49,22 +45,36 @@ function startServer() {
 
 async function attach(wsUrl) {
   const ws = new WebSocket(wsUrl);
-  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  await new Promise((res, rej) => {
+    const timer=setTimeout(()=>{ws.close();rej(new Error('Browser debugger connection timed out'));},10000);
+    ws.onopen=()=>{clearTimeout(timer);res();};ws.onerror=e=>{clearTimeout(timer);rej(e);};
+  });
   const api = { ws, id: 0, pending: new Map(), errors: [] };
+  const rejectPending=message=>{
+    for(const {reject,timer} of api.pending.values()){clearTimeout(timer);reject(new Error(message));}
+    api.pending.clear();
+  };
+  ws.onclose=()=>rejectPending('Browser debugger connection closed');
+  ws.onerror=()=>rejectPending('Browser debugger connection failed');
   ws.onmessage = (ev) => {
     const m = JSON.parse(ev.data);
     if (m.id && api.pending.has(m.id)) {
-      const { resolve, reject } = api.pending.get(m.id);
+      const { resolve, reject, timer } = api.pending.get(m.id);
+      clearTimeout(timer);
       api.pending.delete(m.id);
       m.error ? reject(new Error(JSON.stringify(m.error))) : resolve(m.result);
     } else if (m.method === "Runtime.exceptionThrown") {
       const d = m.params.exceptionDetails;
       api.errors.push(d.exception?.description || d.text || "error");
+    } else if (m.method === 'Inspector.targetCrashed') {
+      api.errors.push('Browser renderer crashed');
+      rejectPending('Browser renderer crashed');
     }
   };
   api.send = (method, params) => new Promise((resolve, reject) => {
     const id = ++api.id;
-    api.pending.set(id, { resolve, reject });
+    const timer=setTimeout(()=>{api.pending.delete(id);reject(new Error('Browser command timed out: '+method));},45000);
+    api.pending.set(id, { resolve, reject, timer });
     ws.send(JSON.stringify({ id, method, params: params || {} }));
   });
   api.eval = async (expr) => {
@@ -72,6 +82,7 @@ async function attach(wsUrl) {
       expression: `(async () => { try { return JSON.stringify(await (${expr})); } catch (e) { return JSON.stringify({__err: String(e && e.stack || e)}); } })()`,
       awaitPromise: true, returnByValue: true
     });
+    if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text || 'Browser evaluation failed');
     const raw = r.result?.value;
     if (raw === undefined) return undefined;
     const v = JSON.parse(raw);
@@ -92,6 +103,7 @@ class Tab {
     this.closed = false;
   }
   static async open(name, url) {
+    requireBrowser();
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "civ-tab-"));
     const args = ["--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run",
       "--no-default-browser-check", "--disable-extensions", "--disable-gpu", "--mute-audio",
@@ -100,13 +112,15 @@ class Tab {
     args.push(url);
     const proc = spawn(CHROME, args, { stdio: ["ignore", "pipe", "pipe"] });
     let ws = null;
+    let launchError=null;
+    proc.on('error',error=>{launchError=error;});
     proc.stderr.on("data", (b) => {
       const m = String(b).match(/DevTools listening on (ws:\/\/\S+)/);
       if (m) ws = m[1];
     });
     const t0 = Date.now();
-    while (!ws && Date.now() - t0 < 25000) await sleep(150);
-    if (!ws) throw new Error(name + ": no DevTools endpoint");
+    while (!ws && !launchError && proc.exitCode===null && Date.now() - t0 < 25000) await sleep(150);
+    if (!ws) {proc.kill();throw new Error(name + ': required browser failed to start: '+(launchError?.message || 'no DevTools endpoint'));}
     const hostPort = ws.split("/devtools/")[0].replace("ws://", "");
     let target = null;
     for (let i = 0; i < 60 && !target; i++) {

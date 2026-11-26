@@ -61,6 +61,19 @@ const doubles = evaluateBuildMatchup(garchomp, steelix, data, { doubles: true })
 assert.ok(singles.maxPct > doubles.maxPct);
 assert.equal(effectivePower(data.moves[mid("Heavy Slam")], { userWeight: 400, targetWeight: 100 }).bp, 100);
 
+// The patch changes expected output via accuracy, not damage on a hit.
+const rockId = mid("Rock Slide");
+const rockAttacker = build("garchomp", ["Rock Slide"]);
+const patchedRock = evaluateBuildMatchup(rockAttacker, steelix, data).best;
+const priorRules = { ...data, moves: { ...data.moves, [rockId]: { ...data.moves[rockId], accuracy: 90 } } };
+const priorRock = evaluateBuildMatchup(rockAttacker, steelix, priorRules).best;
+assert.equal(patchedRock.acc, 95);
+assert.deepEqual([patchedRock.minPct, patchedRock.maxPct], [priorRock.minPct, priorRock.maxPct]);
+assert.ok(Math.abs(patchedRock.expected / priorRock.expected - 95 / 90) < 1e-12);
+// A new move is usable by the exact learned form in the shared evaluator.
+const umbreon = build("umbreon", ["Play Rough"]);
+assert.equal(evaluateBuildMatchup(umbreon, garchomp, data).best.mv.name, "Play Rough");
+
 // An unselected or non-learnable attack cannot create imagined pressure.
 assert.equal(evaluateBuildMatchup({ ...steelix, moves: [] }, floette, data).best, null);
 assert.equal(evaluateBuildMatchup({ ...steelix, moves: [mid("Moonblast")] }, floette, data).best, null);

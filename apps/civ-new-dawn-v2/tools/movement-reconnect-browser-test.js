@@ -28,7 +28,15 @@ const R = reporter();
     R.ok("live targets reconcile to the authoritative graph without reconnect",
       JSON.stringify(before.ui.validHexes.slice().sort()) === JSON.stringify(authority.authoritative), before);
     await mover.eval("window.__movementOldDocument=true"); await mover.reload();
-    if(await waitUntil(() => mover.eval("!window.__movementOldDocument && !!document.querySelector('.resume-session')"),20000)<0)
+    if(await waitUntil(async () => {
+      try { return await mover.eval("!window.__movementOldDocument && !!document.querySelector('.resume-session')"); }
+      catch(error) {
+        // Page.reload destroys the old execution context before the new page
+        // can answer. Retry that transition only; real script errors still fail.
+        if(/navigated or closed|[Cc]ontext.*destroyed|Cannot find context/.test(error.message))return false;
+        throw error;
+      }
+    },20000)<0)
       throw Error('Saved session was not offered after reload');
     await click(mover,'.resume-session');
     if(await waitUntil(() => mover.eval("!!UI.debugState()?.players?.length && Net.getStatus().phase==='synced'"),45000)<0)

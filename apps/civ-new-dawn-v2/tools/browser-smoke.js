@@ -21,14 +21,6 @@ const APP = path.resolve(__dirname, "..");
 const HEADED = process.argv.includes("--headed");
 const KEEP = process.argv.includes("--keep");
 
-const CHROME_CANDIDATES = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-  "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"
-];
-
 const MIME = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".webp": "image/webp", ".png": "image/png",
@@ -72,8 +64,7 @@ function serve() {
 }
 
 function findChrome() {
-  for (const p of CHROME_CANDIDATES) if (fs.existsSync(p)) return p;
-  return null;
+  return require('./browser-discovery').requireBrowser();
 }
 
 async function getJSON(url) {
@@ -118,6 +109,7 @@ class CDP {
       expression: `(async () => { try { return JSON.stringify(await (${expr})); } catch (e) { return JSON.stringify({__err: String(e && e.stack || e)}); } })()`,
       awaitPromise: true, returnByValue: true
     });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text || "Browser evaluation failed");
     const raw = r.result?.value;
     if (raw === undefined) return undefined;
     const v = JSON.parse(raw);
@@ -139,7 +131,6 @@ async function waitFor(cdp, expr, label, timeoutMs = 8000) {
 
 (async function main() {
   const chrome = findChrome();
-  if (!chrome) { console.log("No Chrome/Edge found; skipping browser smoke."); return; }
 
   const { server, port } = await serve();
   const base = `http://127.0.0.1:${port}/`;

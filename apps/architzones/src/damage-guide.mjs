@@ -20,7 +20,7 @@ export function multiplierExplanation(n) {
 export function multiplierColor(n) {
   const category = multiplierCategory(n);
   if (!['reduced', 'increased'].includes(category)) return MULTIPLIER_COLORS[category];
-  const [from, to, weight] = category === 'reduced' ? [0xa2603b, 0xe1ba67, n] : [0x77d5c8, 0x4cdda8, Math.min(1, n - 1)];
+  const [from, to, weight] = category === 'reduced' ? (n <= 0.5 ? [0xc44a29, 0xf5913b, n * 2] : [0x4279bd, 0x68b2ef, (n - 0.5) * 2]) : (n <= 1.5 ? [0x32cbaa, 0x55f0bf, (n - 1) * 2] : [0xdd5396, 0xff7cbb, Math.min(1, n - 1.5)]);
   const channel = shift => Math.round(((from >> shift) & 255) * (1 - weight) + ((to >> shift) & 255) * weight);
   return '#' + [16, 8, 0].map(shift => channel(shift).toString(16).padStart(2, '0')).join('');
 }

@@ -1,0 +1,63 @@
+{
+  "browser": "Chrome software WebGL; external network blocked",
+  "results": [
+    {
+      "arc": "bastion",
+      "pickedSurface": "Head_01_Armor_01_L_01",
+      "interactions": "shot, direction, saves, reset, config, blast movement, time, ranking, inspection independence, mobile comparison"
+    },
+    {
+      "arc": "rocketeer",
+      "pickedSurface": "HeavyDrone_01_Missile_Armor_C_01",
+      "interactions": "shot, direction, saves, reset, config, blast movement, time, ranking, inspection independence, mobile comparison"
+    },
+    {
+      "arc": "leaper",
+      "pickedSurface": "Armor_01_C_01",
+      "interactions": "shot, direction, saves, reset, config, blast movement, time, ranking, inspection independence, mobile comparison"
+    },
+    {
+      "arc": "hydra",
+      "pickedSurface": "Armor_01",
+      "interactions": "shot, direction, saves, reset, config, blast movement, time, ranking, inspection independence, mobile comparison"
+    }
+  ],
+  "explicitSurfacePicks": [
+    "bastion/Weakpoint_02",
+    "bastion/Weakpoint_01_L_01",
+    "bastion/Head_01_Armor_01_L_01",
+    "rocketeer/ThrusterArmor_01",
+    "rocketeer/Thruster_L_01",
+    "leaper/Core",
+    "leaper/Thruster_01_C_01"
+  ],
+  "modelsLoaded": [
+    "bastion",
+    "wasp",
+    "snitch",
+    "leaper",
+    "bombardier",
+    "bully",
+    "comet",
+    "fireball",
+    "firefly",
+    "hornet",
+    "hydra",
+    "matriarch",
+    "pop",
+    "queen",
+    "reclaimer",
+    "rocketeer",
+    "sentinel",
+    "shredder",
+    "skulker",
+    "spotter",
+    "surveyor",
+    "tick",
+    "turbine",
+    "turret",
+    "vaporizer"
+  ],
+  "errors": [],
+  "httpErrors": []
+}

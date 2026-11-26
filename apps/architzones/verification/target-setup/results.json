@@ -1,0 +1,41 @@
+{
+  "surfaces": [
+    {
+      "arc": "bastion",
+      "viewport": "desktop",
+      "plate": "Head_01_Armor_01_L_01",
+      "behind": "Head_01"
+    },
+    {
+      "arc": "rocketeer",
+      "viewport": "desktop",
+      "plate": "HeavyDrone_01_Missile_Armor_C_01",
+      "behind": "HeavyDrone_01_Missile_Armor_L_03"
+    },
+    {
+      "arc": "leaper",
+      "viewport": "desktop",
+      "plate": "Armor_01_C_03",
+      "behind": "Body"
+    },
+    {
+      "arc": "bastion",
+      "viewport": "mobile",
+      "plate": "Head_01_Armor_01_L_01",
+      "behind": null
+    },
+    {
+      "arc": "rocketeer",
+      "viewport": "mobile",
+      "plate": "HeavyDrone_01_Missile_Armor_C_01",
+      "behind": "Frame"
+    },
+    {
+      "arc": "leaper",
+      "viewport": "mobile",
+      "plate": "Armor_01_C_03",
+      "behind": "Body"
+    }
+  ],
+  "errors": []
+}

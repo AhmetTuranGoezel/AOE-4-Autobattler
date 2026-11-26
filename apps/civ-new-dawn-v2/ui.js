@@ -1129,26 +1129,35 @@ const UI = (() => {
   async function heartbeatHost() {
     clearTimeout(heartbeatTimer);
     if (!sessionCredentials?.gameId || sessionCredentials.role !== "host") return;
+    const authority = sessionCredentials;
+    const { gameId, hostToken, hostEpoch, hostPeerId } = authority;
+    const isCurrent = () => sessionCredentials === authority && authority.role === "host" &&
+      authority.gameId === gameId && authority.hostToken === hostToken &&
+      authority.hostEpoch === hostEpoch && authority.hostPeerId === hostPeerId;
     try {
-      const result = await CivSessionApi.heartbeat(sessionCredentials.gameId, {
-        hostToken: sessionCredentials.hostToken,
-        hostEpoch: sessionCredentials.hostEpoch,
-        hostPeerId: sessionCredentials.hostPeerId
-      });
+      const result = await CivSessionApi.heartbeat(gameId, { hostToken, hostEpoch, hostPeerId });
+      if (!isCurrent()) return;
       sessionCredentials.leaseUntil = result.leaseUntil;
       // A lease heartbeat does not prove the gameplay head is synchronized.
       if (backupFailure) {
         await recoverAuthoritativeState();
+        if (!isCurrent()) return;
         Net.broadcast(state, state.revision);
       }
       backupFailure = null;
       await saveSessionCredentials();
     } catch (error) {
+      if (!isCurrent()) return;
       backupFailure = error;
-      if (["host_epoch_stale", "session_active_elsewhere", "host_peer_mismatch"].includes(error.code)) {
+      if (["host_epoch_stale", "host_auth_failed", "session_active_elsewhere", "host_peer_mismatch"].includes(error.code)) {
         readOnlySession = true;
+        if (["host_epoch_stale", "host_auth_failed"].includes(error.code)) {
+          await resumeSavedSession(gameId);
+          return;
+        }
       }
     }
+    if (!isCurrent()) return;
     updateNetworkChrome();
     heartbeatTimer = setTimeout(heartbeatHost, backupFailure ? 5000 : HEARTBEAT_MS);
   }
@@ -1753,7 +1762,7 @@ const UI = (() => {
     Net.leaveRoom?.();
     resetCapitalPreview();
     try {
-      const savedCredentials = await CivSessionStore.loadCredentials(gameId);
+      let savedCredentials = await CivSessionStore.loadCredentials(gameId);
       const checkpoint = await CivSessionStore.loadLatest(gameId);
       if (!savedCredentials || !checkpoint) throw new Error("No valid local checkpoint remains.");
       sessionCredentials = savedCredentials;
@@ -1764,11 +1773,28 @@ const UI = (() => {
       integrityWitness=await CivSessionStore.loadIntegrityWitness(gameId);
       if(checkStateIntegrity(checkpoint.fullState).some(f=>f.severity==='fatal'))return;
 
+      let remote;
       if (savedCredentials.role === "host") {
-        const remote = await CivSessionApi.status(gameId, {
-          hostToken: savedCredentials.hostToken,
-          includeState: true
-        });
+        try {
+          remote = await CivSessionApi.status(gameId, {
+            hostToken: savedCredentials.hostToken, includeState: true
+          });
+        } catch (error) {
+          if (!["host_auth_failed", "host_epoch_stale"].includes(error.code)) throw error;
+          // Takeover revokes host authority, not this player's seat. Verify
+          // with the independent seat credential and require a newer epoch;
+          // a network error or an invalid token alone must not change roles.
+          remote = await CivSessionApi.status(gameId, {
+            seatId: savedCredentials.seatId, seatToken: savedCredentials.seatToken,
+            includeState: false
+          });
+          if (!(remote.hostEpoch > (savedCredentials.hostEpoch || 1)) ||
+              !remote.hostPeerId || remote.hostPeerId === savedCredentials.hostPeerId) throw error;
+          savedCredentials = { ...savedCredentials, role: "client", peerId: null };
+          delete savedCredentials.hostToken;
+        }
+      }
+      if (savedCredentials.role === "host") {
         assertRecoveryDoesNotRegress(remote, checkpoint.fullState);
         if(checkStateIntegrity(remote.fullState,{witness:integrityWitness}).some(f=>f.severity==='fatal'))return;
         state = await hydrateTurnRecovery(remote.fullState);
@@ -1795,12 +1821,13 @@ const UI = (() => {
           Net.broadcast(state, state.revision);
         });
       } else {
-        const remote = await CivSessionApi.status(gameId, {
+        remote = remote || await CivSessionApi.status(gameId, {
           seatId: savedCredentials.seatId,
           seatToken: savedCredentials.seatToken,
           includeState: false
         });
         state = Game.migrateState ? Game.migrateState(checkpoint.fullState) : checkpoint.fullState;
+        if (!state.stateView) state = Game.projectState(state, savedCredentials.seatId);
         state.revision = checkpoint.revision;
         sessionCredentials = {
           ...savedCredentials,

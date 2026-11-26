@@ -783,6 +783,24 @@
         "civs": [
           "Mongols"
         ]
+      },
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
       }
     ],
     "exceptCivs": [
@@ -1329,7 +1347,8 @@
     "speed": 1.625,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "effects": {
       "camelUnease": {
@@ -1741,7 +1760,7 @@
     "weapons": {
       "primary": {
         "type": "melee",
-        "range": 0.75,
+        "range": 0.6,
         "attackSpeed": 1.75,
         "ages": {
           "2": {
@@ -1920,7 +1939,17 @@
         ]
       }
     ],
-    "auras": []
+    "auras": [
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
+      }
+    ]
   },
   "Ghazi Raider": {
     "civs": [
@@ -2511,6 +2540,24 @@
         "civs": [
           "English"
         ]
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      },
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
       }
     ],
     "exceptCivs": [
@@ -2526,7 +2573,8 @@
       "Golden Horde",
       "Macedonian Dynasty",
       "Sengoku Daimyo",
-      "Jin Dynasty"
+      "Jin Dynasty",
+      "Vikings"
     ]
   },
   "Royal Knight": {
@@ -3783,6 +3831,16 @@
         "civs": [
           "Tughlaq Dynasty"
         ]
+      },
+      {
+        "name": "Hagl Brodda",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 3,
+        "description": "Two weaker arrows land near the target; random impacts are not simulated.",
+        "displayOnly": true
       }
     ],
     "auras": [
@@ -4229,6 +4287,24 @@
         "civs": [
           "Delhi Sultanate"
         ]
+      },
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      },
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
       }
     ],
     "exceptCivs": [
@@ -4239,7 +4315,8 @@
       "Order of the Dragon",
       "Sengoku Daimyo",
       "Zhu Xi's Legacy",
-      "Jin Dynasty"
+      "Jin Dynasty",
+      "Scots"
     ],
     "effects": {
       "poisonedArrows": {
@@ -5823,6 +5900,15 @@
         "civs": [
           "Delhi Sultanate"
         ]
+      },
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
       }
     ],
     "effects": {
@@ -5835,7 +5921,9 @@
     "exceptCivs": [
       "Byzantines",
       "Malians",
-      "Order of the Dragon"
+      "Order of the Dragon",
+      "Scots",
+      "Vikings"
     ]
   },
   "Gilded Spearman": {
@@ -6592,6 +6680,34 @@
         "civs": [
           "Golden Horde"
         ]
+      },
+      {
+        "name": "Clan Traditions",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 3,
+        "description": "+15% melee and torch damage"
+      },
+      {
+        "name": "Lochaber Axes",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 3,
+        "description": "+3 damage and +4 vs cavalry; enables bracing"
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
       }
     ],
     "auras": [
@@ -6935,6 +7051,42 @@
         "civs": [
           "Delhi Sultanate"
         ]
+      },
+      {
+        "name": "King's Blessing",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+15% barracks attack speed"
+      },
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      },
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
       }
     ],
     "exceptCivs": [
@@ -6948,7 +7100,8 @@
       "Zhu Xi's Legacy",
       "House of Lancaster",
       "Macedonian Dynasty",
-      "Sengoku Daimyo"
+      "Sengoku Daimyo",
+      "Vikings"
     ]
   },
   "Gilded MAA": {
@@ -7616,7 +7769,7 @@
         "attackSpeed": 1.375,
         "ages": {
           "2": {
-            "hp": 120,
+            "hp": 115,
             "meleeArmor": 4,
             "rangedArmor": 2,
             "attack": 11,
@@ -8499,6 +8652,16 @@
         "civs": [
           "Macedonian Dynasty"
         ]
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
       }
     ],
     "auras": [
@@ -8994,6 +9157,33 @@
         "civs": [
           "Delhi Sultanate"
         ]
+      },
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      },
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
       }
     ],
     "exceptCivs": [
@@ -9002,7 +9192,8 @@
       "Japanese",
       "Malians",
       "Sengoku Daimyo",
-      "Order of the Dragon"
+      "Order of the Dragon",
+      "Vikings"
     ]
   },
   "Onna Musha": {
@@ -9018,7 +9209,8 @@
     "speed": 1.625,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "effects": {
       "movementBurst": {
@@ -9502,7 +9694,8 @@
     "speed": 1.56,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "effects": {
       "movingAttack": {
@@ -9759,7 +9952,8 @@
     "speed": 1.62,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -9886,7 +10080,17 @@
         "category": "creationSpeed"
       }
     ],
-    "auras": []
+    "auras": [
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
+      }
+    ]
   },
   "Tower Elephant": {
     "civs": [
@@ -9902,7 +10106,8 @@
     "tags": [
       "Cavalry",
       "Ranged",
-      "Elephant"
+      "Elephant",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -10151,7 +10356,8 @@
     "tags": [
       "Cavalry",
       "Ranged",
-      "Elephant"
+      "Elephant",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -10309,7 +10515,8 @@
     "speed": 1.625,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "effects": {
       "camelUnease": {
@@ -10524,7 +10731,8 @@
     "speed": 1.625,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -11459,6 +11667,15 @@
         "civs": [
           "Delhi Sultanate"
         ]
+      },
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
       }
     ],
     "exceptCivs": [
@@ -11469,7 +11686,8 @@
       "Malians",
       "Knights Templar",
       "Zhu Xi's Legacy",
-      "Jin Dynasty"
+      "Jin Dynasty",
+      "Scots"
     ]
   },
   "Streltsy": {
@@ -11693,7 +11911,7 @@
             "rangedArmor": 0,
             "attack": 16,
             "bonus": {
-              "Cavalry": 11
+              "Cavalry": 10
             }
           },
           "4": {
@@ -11702,7 +11920,7 @@
             "rangedArmor": 0,
             "attack": 20,
             "bonus": {
-              "Cavalry": 13
+              "Cavalry": 12
             }
           }
         }
@@ -11804,6 +12022,15 @@
         "civs": [
           "Ottomans"
         ]
+      },
+      {
+        "name": "Field Work",
+        "category": "hitpoints",
+        "civs": [
+          "Ottomans"
+        ],
+        "minAge": 1,
+        "description": "Within an Imam's healing aura: 0.5 / 0.8 / 2 / 3 HP per second by age"
       }
     ]
   },
@@ -11820,7 +12047,8 @@
     "speed": 1.625,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "effects": {
       "bleed": {
@@ -12203,7 +12431,7 @@
       },
       {
         "name": "Khan and Torguuds",
-        "description": "+30",
+        "description": "+25 HP, -15% stone cost",
         "category": "hitpoints"
       },
       {
@@ -12269,11 +12497,6 @@
       {
         "name": "Sarai Lancers",
         "description": "+10%",
-        "category": "attackSpeed"
-      },
-      {
-        "name": "Khan and Torguuds",
-        "description": "-20%",
         "category": "attackSpeed"
       },
       {
@@ -12897,7 +13120,8 @@
     "tags": [
       "Cavalry",
       "Ranged",
-      "Elephant"
+      "Elephant",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -15210,7 +15434,8 @@
     "speed": 2.0,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -17023,7 +17248,8 @@
     "speed": 1.62,
     "tags": [
       "Cavalry",
-      "Ranged"
+      "Ranged",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -17490,7 +17716,8 @@
     "tags": [
       "Infantry",
       "Melee",
-      "Melee Infantry"
+      "Melee Infantry",
+      "Heavy"
     ],
     "weapons": {
       "primary": {
@@ -17642,7 +17869,7 @@
       "Holy Roman Empire"
     ],
     "costs": {
-      "food": 60,
+      "food": 50,
       "gold": 100
     },
     "trainingTime": 22.5,
@@ -17849,7 +18076,7 @@
       "Order of the Dragon"
     ],
     "costs": {
-      "food": 120,
+      "food": 100,
       "gold": 200
     },
     "trainingTime": 27.0,
@@ -17988,7 +18215,7 @@
       "food": 150,
       "gold": 150
     },
-    "trainingTime": 35.0,
+    "trainingTime": 30,
     "population": 1,
     "speed": 1.62,
     "tags": [
@@ -18522,7 +18749,20 @@
         }
       }
     },
-    "upgrades": []
+    "upgrades": [
+      {
+        "name": "Feuds Aside",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+20% attack speed"
+      }
+    ],
+    "exceptCivs": [
+      "Vikings"
+    ]
   },
   "Battering Ram": {
     "civs": [
@@ -18549,7 +18789,7 @@
         "attackSpeed": 5.125,
         "ages": {
           "2": {
-            "hp": 370,
+            "hp": 410,
             "meleeArmor": 0,
             "rangedArmor": 0,
             "rangedResistance": 95,
@@ -18559,7 +18799,7 @@
             }
           },
           "3": {
-            "hp": 370,
+            "hp": 410,
             "meleeArmor": 0,
             "rangedArmor": 0,
             "rangedResistance": 95,
@@ -18569,7 +18809,7 @@
             }
           },
           "4": {
-            "hp": 370,
+            "hp": 410,
             "meleeArmor": 0,
             "rangedArmor": 0,
             "rangedResistance": 95,
@@ -18595,7 +18835,8 @@
       "Jeanne d'Arc",
       "Order of the Dragon",
       "Ottomans",
-      "Knights Templar"
+      "Knights Templar",
+      "Scots"
     ],
     "costs": {
       "wood": 350,
@@ -18707,7 +18948,7 @@
         "attackSpeed": 8.25,
         "ages": {
           "3": {
-            "hp": 310,
+            "hp": 330,
             "meleeArmor": 0,
             "rangedArmor": 0,
             "rangedResistance": 95,
@@ -18715,7 +18956,7 @@
             "bonus": {}
           },
           "4": {
-            "hp": 310,
+            "hp": 330,
             "meleeArmor": 0,
             "rangedArmor": 0,
             "rangedResistance": 95,
@@ -18789,7 +19030,8 @@
       "Abbasid Dynasty",
       "Ayyubids",
       "Holy Roman Empire",
-      "Order of the Dragon"
+      "Order of the Dragon",
+      "Scots"
     ],
     "costs": {
       "wood": 325,
@@ -18824,7 +19066,17 @@
         }
       }
     },
-    "upgrades": []
+    "upgrades": [
+      {
+        "name": "Feuds Aside",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+20% attack speed"
+      }
+    ]
   },
   "Great Bombard": {
     "civs": [
@@ -19202,26 +19454,26 @@
         "attackSpeed": 1.5,
         "ages": {
           "2": {
-            "hp": 200,
+            "hp": 210,
             "meleeArmor": 4,
             "rangedArmor": 3,
-            "attack": 16,
+            "attack": 17,
             "chargeDamage": 8,
             "bonus": {}
           },
           "3": {
-            "hp": 250,
+            "hp": 255,
             "meleeArmor": 6,
             "rangedArmor": 4,
-            "attack": 20,
+            "attack": 21,
             "chargeDamage": 10,
             "bonus": {}
           },
           "4": {
-            "hp": 290,
+            "hp": 295,
             "meleeArmor": 7,
             "rangedArmor": 5,
-            "attack": 23,
+            "attack": 24,
             "chargeDamage": 12,
             "bonus": {}
           }
@@ -19230,10 +19482,11 @@
     },
     "upgrades": [],
     "effects": {
-      "aoeSplash": {
+      "aoeFalloff": {
         "name": "Pagoda Splash",
-        "description": "Moderate area splash damage around the target.",
-        "unitsHit": 2
+        "description": "Splash fades to 20% at the far edge.",
+        "unitsHit": 2,
+        "farMultiplier": 0.2
       }
     }
   },
@@ -19251,7 +19504,8 @@
     "tags": [
       "Cavalry",
       "Ranged",
-      "Light"
+      "Light",
+      "Ranged Cavalry"
     ],
     "weapons": {
       "primary": {
@@ -19396,35 +19650,35 @@
         "attackSpeed": 3.125,
         "ages": {
           "2": {
-            "hp": 85,
-            "meleeArmor": 0,
-            "rangedArmor": 0,
-            "rangedResistance": 60,
-            "attack": 8,
-            "bonus": {
-              "Melee Infantry": 4,
-              "Ship": 10
-            }
-          },
-          "3": {
-            "hp": 95,
+            "hp": 90,
             "meleeArmor": 0,
             "rangedArmor": 0,
             "rangedResistance": 60,
             "attack": 10,
             "bonus": {
-              "Melee Infantry": 4,
+              "Melee Infantry": 6,
+              "Ship": 10
+            }
+          },
+          "3": {
+            "hp": 95,
+            "meleeArmor": 1,
+            "rangedArmor": 0,
+            "rangedResistance": 60,
+            "attack": 11,
+            "bonus": {
+              "Melee Infantry": 6,
               "Ship": 15
             }
           },
           "4": {
-            "hp": 110,
-            "meleeArmor": 0,
+            "hp": 115,
+            "meleeArmor": 2,
             "rangedArmor": 0,
             "rangedResistance": 60,
-            "attack": 13,
+            "attack": 14,
             "bonus": {
-              "Melee Infantry": 5,
+              "Melee Infantry": 7,
               "Ship": 20
             }
           }
@@ -19536,7 +19790,8 @@
       "Cavalry",
       "Heavy",
       "Ranged",
-      "Gunpowder"
+      "Gunpowder",
+      "Ranged Cavalry"
     ],
     "effects": {
       "aoeSplash": {
@@ -19705,5 +19960,2747 @@
       }
     },
     "upgrades": []
+  },
+  "Border Reiver": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 120,
+      "gold": 30
+    },
+    "trainingTime": 17,
+    "population": 1,
+    "speed": 1.6875,
+    "tags": [
+      "Cavalry",
+      "Gunpowder",
+      "Ranged",
+      "Ranged Cavalry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Pistol",
+        "range": 3.75,
+        "attackSpeed": 2.125,
+        "ages": {
+          "3": {
+            "hp": 140,
+            "meleeArmor": 0,
+            "rangedArmor": 4,
+            "attack": 19,
+            "bonus": {
+              "Ranged Cavalry": 10
+            }
+          },
+          "4": {
+            "hp": 140,
+            "meleeArmor": 0,
+            "rangedArmor": 4,
+            "attack": 19,
+            "bonus": {
+              "Ranged Cavalry": 10
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Feuds Aside",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+20% attack speed"
+      },
+      {
+        "name": "Snaphance Locks",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+5 vs melee infantry"
+      }
+    ],
+    "usesBuildingTorch": true,
+    "auras": [
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Cateran": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 90
+    },
+    "trainingTime": 10,
+    "population": 1,
+    "speed": 1.5,
+    "tags": [
+      "Infantry",
+      "Melee",
+      "Melee Infantry",
+      "Light Infantry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Axe",
+        "range": 0.295,
+        "attackSpeed": 1.375,
+        "ages": {
+          "2": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 9,
+            "bonus": {
+              "Worker": 4
+            }
+          },
+          "3": {
+            "hp": 135,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 11,
+            "bonus": {
+              "Worker": 5
+            }
+          },
+          "4": {
+            "hp": 155,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 12,
+            "bonus": {
+              "Worker": 6
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Clan Traditions",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 3,
+        "description": "+15% melee and torch damage"
+      },
+      {
+        "name": "Basket-hilted Broadswords",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+25% attack speed and +2 melee armor"
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "torchBonus": 4,
+    "auras": [
+      {
+        "name": "King's Blessing",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+15% barracks attack speed"
+      },
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Fear-Taic",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+1 damage near another Tacksman"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Gallowglass": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 140,
+      "gold": 80
+    },
+    "trainingTime": 28,
+    "population": 1,
+    "speed": 1.125,
+    "tags": [
+      "Infantry",
+      "Heavy",
+      "Melee",
+      "Melee Infantry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Claymore",
+        "range": 0.295,
+        "attackSpeed": 1.625,
+        "ages": {
+          "3": {
+            "hp": 180,
+            "meleeArmor": 3,
+            "rangedArmor": 2,
+            "attack": 19,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 210,
+            "meleeArmor": 4,
+            "rangedArmor": 3,
+            "attack": 23,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Clan Traditions",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 3,
+        "description": "+15% melee and torch damage"
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "effects": {
+      "spearwall": {
+        "name": "Spearwall",
+        "stunDuration": 0.7,
+        "description": "Stuns charging cavalry for 0.7s, cancels charge bonus"
+      },
+      "aoeSplash": {
+        "name": "Area Damage",
+        "description": "Attacks hit multiple nearby enemies",
+        "unitsHit": 3
+      }
+    },
+    "auras": [
+      {
+        "name": "King's Blessing",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+15% barracks attack speed"
+      },
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Fear-Taic",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+1 damage near another Tacksman"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Highland Archer": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 45,
+      "wood": 35
+    },
+    "trainingTime": 15,
+    "population": 1,
+    "speed": 1.25,
+    "tags": [
+      "Infantry",
+      "Ranged"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Bow",
+        "range": 4.5,
+        "attackSpeed": 1.625,
+        "ages": {
+          "2": {
+            "hp": 70,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 6,
+            "bonus": {
+              "Light Melee Infantry": 6,
+              "Light Gunpowder": 6
+            }
+          },
+          "3": {
+            "hp": 80,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 8,
+            "bonus": {
+              "Light Melee Infantry": 8,
+              "Light Gunpowder": 8
+            }
+          },
+          "4": {
+            "hp": 95,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 9,
+            "bonus": {
+              "Light Melee Infantry": 9,
+              "Light Gunpowder": 9
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Steeled Arrow",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Balanced Projectiles",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Platecutter Point",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Incendiary Arrows",
+        "description": "+20%, +3 siege damage vs buildings, all except Malians",
+        "category": "attack",
+        "exceptCivs": [
+          "Malians"
+        ]
+      },
+      {
+        "name": "Silk Bowstrings",
+        "description": "+1.5",
+        "category": "range"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "auras": [
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Fear-Taic",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+1 damage near another Tacksman"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Pikeman": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 60,
+      "wood": 25
+    },
+    "trainingTime": 15,
+    "population": 1,
+    "speed": 1.25,
+    "tags": [
+      "Infantry",
+      "Melee",
+      "Melee Infantry",
+      "Light Infantry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Spear",
+        "range": 0.8,
+        "attackSpeed": 1.875,
+        "ages": {
+          "1": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 7,
+            "bonus": {
+              "Cavalry": 17,
+              "Elephant": 3,
+              "Worker Elephant": 20
+            }
+          },
+          "2": {
+            "hp": 100,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 8,
+            "bonus": {
+              "Cavalry": 20,
+              "Elephant": 4,
+              "Worker Elephant": 24
+            }
+          },
+          "3": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 9,
+            "bonus": {
+              "Cavalry": 23,
+              "Elephant": 5,
+              "Worker Elephant": 28
+            }
+          },
+          "4": {
+            "hp": 140,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 11,
+            "bonus": {
+              "Cavalry": 28,
+              "Elephant": 6,
+              "Worker Elephant": 34
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Clan Traditions",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 3,
+        "description": "+15% melee and torch damage"
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "effects": {
+      "spearwall": {
+        "name": "Spearwall",
+        "stunDuration": 0.7,
+        "description": "Stuns charging cavalry for 0.7s, cancels charge bonus"
+      }
+    },
+    "auras": [
+      {
+        "name": "King's Blessing",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+15% barracks attack speed"
+      },
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Tacksman": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 160,
+      "gold": 90
+    },
+    "trainingTime": 35,
+    "population": 1,
+    "speed": 1.125,
+    "tags": [
+      "Infantry",
+      "Gunpowder",
+      "Ranged"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Heron Butt Musket",
+        "range": 4,
+        "attackSpeed": 2.125,
+        "ages": {
+          "4": {
+            "hp": 130,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 38,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Feuds Aside",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+20% attack speed"
+      },
+      {
+        "name": "Snaphance Locks",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+5 vs melee infantry"
+      },
+      {
+        "name": "Highland Ambush",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Forest ambush bonus. Forest position and timing are not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "auras": [
+      {
+        "name": "Lion's Duty",
+        "category": "armor",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near defensive buildings"
+      },
+      {
+        "name": "Fear-Taic",
+        "category": "attack",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 4,
+        "description": "+1 damage near another Tacksman"
+      },
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Ghillie": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 65
+    },
+    "trainingTime": 23,
+    "population": 1,
+    "speed": 1.625,
+    "tags": [
+      "Cavalry",
+      "Melee"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Short Sword",
+        "range": 0.2875,
+        "attackSpeed": 2,
+        "ages": {
+          "1": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          },
+          "2": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          },
+          "3": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          },
+          "4": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Biology",
+        "description": "+25%",
+        "category": "hitpoints"
+      },
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Ghillie Stealth",
+        "category": "ability",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 1,
+        "description": "Can conceal itself until revealed or engaged; detection is not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "auras": [
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Highland Cattle": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 75,
+      "gold": 25
+    },
+    "trainingTime": 25,
+    "population": 0,
+    "speed": 1,
+    "tags": [
+      "Worker",
+      "Civilian"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "none",
+        "name": "No attack",
+        "range": 0,
+        "attackSpeed": 1,
+        "ages": {
+          "1": {
+            "hp": 75,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "2": {
+            "hp": 75,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 75,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 75,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": []
+  },
+  "Kirkman": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "gold": 150
+    },
+    "trainingTime": 30,
+    "population": 1,
+    "speed": 1.125,
+    "tags": [
+      "Support"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "none",
+        "name": "No attack",
+        "range": 0,
+        "attackSpeed": 1,
+        "ages": {
+          "2": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": [],
+    "auras": [
+      {
+        "name": "Saint's Relic",
+        "category": "hitpoints",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "In range of the relic: regenerate HP each second according to age"
+      }
+    ]
+  },
+  "Galley": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 80,
+      "wood": 150
+    },
+    "trainingTime": 25,
+    "population": 3,
+    "speed": 1.75,
+    "tags": [
+      "Ship",
+      "Archer Ship"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Bow",
+        "range": 6.5,
+        "attackSpeed": 1.5,
+        "ages": {
+          "2": {
+            "hp": 300,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 6,
+            "bonus": {
+              "Demolition Ship": 18
+            }
+          },
+          "3": {
+            "hp": 300,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 6,
+            "bonus": {
+              "Demolition Ship": 18
+            }
+          },
+          "4": {
+            "hp": 300,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 6,
+            "bonus": {
+              "Demolition Ship": 18
+            }
+          }
+        },
+        "projectiles": 5
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Birlinn Crews",
+        "category": "attackSpeed",
+        "civs": [
+          "Scots"
+        ],
+        "minAge": 2,
+        "description": "+20% attack speed"
+      }
+    ]
+  },
+  "Hulk": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 110,
+      "wood": 200,
+      "gold": 30
+    },
+    "trainingTime": 30,
+    "population": 3,
+    "speed": 1.375,
+    "tags": [
+      "Ship",
+      "Springald Ship"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Ballista",
+        "range": 6,
+        "attackSpeed": 4.125,
+        "ages": {
+          "2": {
+            "hp": 450,
+            "meleeArmor": 0,
+            "rangedArmor": 3,
+            "attack": 35,
+            "bonus": {
+              "Archer Ship": 45,
+              "Building": 55
+            }
+          },
+          "3": {
+            "hp": 450,
+            "meleeArmor": 0,
+            "rangedArmor": 3,
+            "attack": 35,
+            "bonus": {
+              "Archer Ship": 45,
+              "Building": 55
+            }
+          },
+          "4": {
+            "hp": 450,
+            "meleeArmor": 0,
+            "rangedArmor": 3,
+            "attack": 35,
+            "bonus": {
+              "Archer Ship": 45,
+              "Building": 55
+            }
+          }
+        }
+      }
+    },
+    "upgrades": []
+  },
+  "Carrack": {
+    "civs": [
+      "Scots"
+    ],
+    "costs": {
+      "food": 200,
+      "wood": 200,
+      "gold": 200
+    },
+    "trainingTime": 45,
+    "population": 5,
+    "speed": 1.25,
+    "tags": [
+      "Gunpowder",
+      "Ship"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "siege",
+        "name": "Cannon",
+        "range": 9,
+        "attackSpeed": 5.625,
+        "ages": {
+          "4": {
+            "hp": 700,
+            "meleeArmor": 0,
+            "rangedArmor": 5,
+            "attack": 45,
+            "bonus": {
+              "Building": 70
+            }
+          }
+        },
+        "projectiles": 3
+      }
+    },
+    "upgrades": []
+  },
+  "Berserker": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 75,
+      "gold": 40
+    },
+    "trainingTime": 22,
+    "population": 1,
+    "speed": 1.3,
+    "tags": [
+      "Infantry",
+      "Melee",
+      "Melee Infantry",
+      "Light Infantry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Bearded Axe",
+        "range": 0.295,
+        "attackSpeed": 1.25,
+        "ages": {
+          "1": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 8,
+            "bonus": {}
+          },
+          "2": {
+            "hp": 105,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 12,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 125,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 14,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 145,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 16,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Leikr Training",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 4,
+        "description": "+15% melee and torch damage, +20% HP and +0.3 range"
+      },
+      {
+        "name": "Berserkergang",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 1,
+        "description": "Below 25% health, the individual Berserker heals and gains damage. Not simulated.",
+        "displayOnly": true
+      },
+      {
+        "name": "Hamrammr",
+        "category": "hitpoints",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "Berserkergang activates at 50% HP and heals 50% more. Not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "auras": [
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Bondi": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 75,
+      "wood": 25
+    },
+    "trainingTime": 17,
+    "population": 1,
+    "speed": 1.25,
+    "tags": [
+      "Infantry",
+      "Melee",
+      "Melee Infantry",
+      "Light Infantry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Spear",
+        "range": 0.295,
+        "attackSpeed": 1.875,
+        "ages": {
+          "1": {
+            "hp": 90,
+            "meleeArmor": 1,
+            "rangedArmor": 0,
+            "attack": 7,
+            "bonus": {
+              "Cavalry": 17,
+              "Elephant": 3,
+              "Worker Elephant": 20
+            }
+          },
+          "2": {
+            "hp": 105,
+            "meleeArmor": 1,
+            "rangedArmor": 0,
+            "attack": 8,
+            "bonus": {
+              "Cavalry": 20,
+              "Elephant": 4,
+              "Worker Elephant": 24
+            }
+          },
+          "3": {
+            "hp": 125,
+            "meleeArmor": 1,
+            "rangedArmor": 0,
+            "attack": 9,
+            "bonus": {
+              "Cavalry": 23,
+              "Elephant": 5,
+              "Worker Elephant": 28
+            }
+          },
+          "4": {
+            "hp": 145,
+            "meleeArmor": 1,
+            "rangedArmor": 0,
+            "attack": 11,
+            "bonus": {
+              "Cavalry": 28,
+              "Elephant": 6,
+              "Worker Elephant": 34
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Leikr Training",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 4,
+        "description": "+15% melee and torch damage, +20% HP and +0.3 range"
+      },
+      {
+        "name": "Bondi Shield Wall",
+        "category": "hitpoints",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 1,
+        "description": "Nearby Bondi temporarily gain health; formation is not simulated.",
+        "displayOnly": true
+      }
+    ],
+    "effects": {
+      "spearwall": {
+        "name": "Spearwall",
+        "stunDuration": 0.7,
+        "description": "Stuns charging cavalry for 0.7s, cancels charge bonus"
+      }
+    },
+    "auras": [
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Hirdman": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 120,
+      "gold": 30
+    },
+    "trainingTime": 26,
+    "population": 1,
+    "speed": 1.175,
+    "tags": [
+      "Infantry",
+      "Heavy",
+      "Melee",
+      "Melee Infantry"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Sword",
+        "range": 0.295,
+        "attackSpeed": 1.375,
+        "ages": {
+          "2": {
+            "hp": 125,
+            "meleeArmor": 4,
+            "rangedArmor": 3,
+            "attack": 12,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 165,
+            "meleeArmor": 5,
+            "rangedArmor": 4,
+            "attack": 15,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 190,
+            "meleeArmor": 6,
+            "rangedArmor": 6,
+            "attack": 16,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack",
+        "exceptCivs": [
+          "Japanese",
+          "Sengoku Daimyo"
+        ]
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Leikr Training",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 4,
+        "description": "+15% melee and torch damage, +20% HP and +0.3 range"
+      },
+      {
+        "name": "Ulfberht Swords",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 3,
+        "description": "+5 damage"
+      }
+    ],
+    "auras": [
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Jylland Knight": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 120,
+      "gold": 90
+    },
+    "trainingTime": 30,
+    "population": 1,
+    "speed": 1.625,
+    "tags": [
+      "Cavalry",
+      "Heavy",
+      "Melee"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Sword",
+        "range": 0.2875,
+        "attackSpeed": 1.5,
+        "ages": {
+          "3": {
+            "hp": 200,
+            "meleeArmor": 4,
+            "rangedArmor": 4,
+            "attack": 22,
+            "bonus": {},
+            "chargeDamage": 11
+          },
+          "4": {
+            "hp": 235,
+            "meleeArmor": 5,
+            "rangedArmor": 5,
+            "attack": 26,
+            "bonus": {},
+            "chargeDamage": 12
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Biology",
+        "description": "+25%",
+        "category": "hitpoints"
+      },
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      }
+    ],
+    "auras": [
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Shield Maiden": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 90,
+      "gold": 40
+    },
+    "trainingTime": 13,
+    "population": 1,
+    "speed": 1,
+    "tags": [
+      "Infantry",
+      "Heavy",
+      "Ranged"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Javelin",
+        "range": 5,
+        "attackSpeed": 2.125,
+        "ages": {
+          "2": {
+            "hp": 100,
+            "meleeArmor": 2,
+            "rangedArmor": 2,
+            "attack": 8,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 100,
+            "meleeArmor": 2,
+            "rangedArmor": 2,
+            "attack": 8,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 100,
+            "meleeArmor": 2,
+            "rangedArmor": 2,
+            "attack": 8,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Steeled Arrow",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Balanced Projectiles",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Platecutter Point",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Incendiary Arrows",
+        "description": "+20%, +3 siege damage vs buildings, all except Malians",
+        "category": "attack",
+        "exceptCivs": [
+          "Malians"
+        ]
+      },
+      {
+        "name": "Silk Bowstrings",
+        "description": "+1.5",
+        "category": "range"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      }
+    ],
+    "auras": [
+      {
+        "name": "Allied Buildings",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+2 damage near allied buildings"
+      },
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Skåne Crossbowmen": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 75,
+      "gold": 30
+    },
+    "trainingTime": 19.5,
+    "population": 1,
+    "speed": 1.125,
+    "tags": [
+      "Infantry",
+      "Ranged"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Crossbow",
+        "range": 5,
+        "attackSpeed": 2.125,
+        "ages": {
+          "3": {
+            "hp": 75,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 9,
+            "bonus": {
+              "Heavy": 9
+            }
+          },
+          "4": {
+            "hp": 85,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 12,
+            "bonus": {
+              "Heavy": 11
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Steeled Arrow",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Balanced Projectiles",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Platecutter Point",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Incendiary Arrows",
+        "description": "+20%, +4 siege damage vs buildings",
+        "category": "attack"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      }
+    ],
+    "auras": [
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Drakkar": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 110,
+      "wood": 200,
+      "gold": 30
+    },
+    "trainingTime": 30,
+    "population": 3,
+    "speed": 1.5,
+    "tags": [
+      "Ship",
+      "Springald Ship"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Throwing Axe",
+        "range": 5.25,
+        "attackSpeed": 4.875,
+        "ages": {
+          "2": {
+            "hp": 500,
+            "meleeArmor": 0,
+            "rangedArmor": 3,
+            "attack": 6,
+            "bonus": {
+              "Archer Ship": 7,
+              "Heavy": 2
+            }
+          },
+          "3": {
+            "hp": 500,
+            "meleeArmor": 0,
+            "rangedArmor": 3,
+            "attack": 6,
+            "bonus": {
+              "Archer Ship": 7,
+              "Heavy": 2
+            }
+          },
+          "4": {
+            "hp": 500,
+            "meleeArmor": 0,
+            "rangedArmor": 3,
+            "attack": 6,
+            "bonus": {
+              "Archer Ship": 7,
+              "Heavy": 2
+            }
+          }
+        },
+        "projectiles": 2
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Snaerisspjot",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 3,
+        "description": "+2 damage and +1 range"
+      },
+      {
+        "name": "Ship Barding",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 4,
+        "description": "+25% HP and +1 ranged armor"
+      },
+      {
+        "name": "Reinforced Keel",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 3,
+        "description": "+25% HP and +1 ranged armor"
+      }
+    ]
+  },
+  "Longship": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 80,
+      "wood": 150
+    },
+    "trainingTime": 25,
+    "population": 3,
+    "speed": 1.85,
+    "tags": [
+      "Ship",
+      "Archer Ship"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Bow",
+        "range": 6.5,
+        "attackSpeed": 1.5,
+        "ages": {
+          "2": {
+            "hp": 300,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 6,
+            "bonus": {
+              "Demolition Ship": 18
+            }
+          },
+          "3": {
+            "hp": 300,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 6,
+            "bonus": {
+              "Demolition Ship": 18
+            }
+          },
+          "4": {
+            "hp": 300,
+            "meleeArmor": 0,
+            "rangedArmor": 1,
+            "attack": 6,
+            "bonus": {
+              "Demolition Ship": 18
+            }
+          }
+        },
+        "projectiles": 5
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Extra Oars",
+        "category": "attack",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 damage per arrow"
+      },
+      {
+        "name": "Ship Barding",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 4,
+        "description": "+25% HP and +1 ranged armor"
+      },
+      {
+        "name": "Reinforced Keel",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 3,
+        "description": "+25% HP and +1 ranged armor"
+      }
+    ]
+  },
+  "Warship": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 200,
+      "wood": 200,
+      "gold": 200
+    },
+    "trainingTime": 45,
+    "population": 5,
+    "speed": 1.25,
+    "tags": [
+      "Gunpowder",
+      "Ship"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "siege",
+        "name": "Cannon",
+        "range": 9,
+        "attackSpeed": 5.625,
+        "ages": {
+          "4": {
+            "hp": 700,
+            "meleeArmor": 0,
+            "rangedArmor": 5,
+            "attack": 45,
+            "bonus": {
+              "Building": 70
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Ship Barding",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 4,
+        "description": "+25% HP and +1 ranged armor"
+      },
+      {
+        "name": "Reinforced Keel",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 3,
+        "description": "+25% HP and +1 ranged armor"
+      }
+    ]
+  },
+  "Fishing Knarr": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "wood": 80
+    },
+    "trainingTime": 30,
+    "population": 1,
+    "speed": 1.5,
+    "tags": [
+      "Ship",
+      "Worker",
+      "Civilian"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "none",
+        "name": "No attack",
+        "range": 0,
+        "attackSpeed": 1,
+        "ages": {
+          "2": {
+            "hp": 100,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 100,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 100,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": []
+  },
+  "Völur": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 50,
+      "gold": 100
+    },
+    "trainingTime": 25,
+    "population": 1,
+    "speed": 1.12,
+    "tags": [
+      "Support"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "none",
+        "name": "No attack",
+        "range": 0,
+        "attackSpeed": 1,
+        "ages": {
+          "2": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "3": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          },
+          "4": {
+            "hp": 90,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 0,
+            "bonus": {}
+          }
+        }
+      }
+    },
+    "upgrades": []
+  },
+  "Scout": {
+    "civs": [
+      "Vikings"
+    ],
+    "costs": {
+      "food": 65
+    },
+    "trainingTime": 23,
+    "population": 1,
+    "speed": 1.625,
+    "tags": [
+      "Cavalry",
+      "Melee"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "melee",
+        "name": "Short Sword",
+        "range": 0.2875,
+        "attackSpeed": 2,
+        "ages": {
+          "1": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          },
+          "2": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          },
+          "3": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          },
+          "4": {
+            "hp": 110,
+            "meleeArmor": 0,
+            "rangedArmor": 0,
+            "attack": 1,
+            "bonus": {
+              "Scout": 10,
+              "Siege": 10
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Biology",
+        "description": "+25%",
+        "category": "hitpoints"
+      },
+      {
+        "name": "Bloomery",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Decarbonization",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Damascus Steel",
+        "description": "+1",
+        "category": "attack"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor"
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor"
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor"
+      }
+    ],
+    "auras": [
+      {
+        "name": "Hamingja",
+        "category": "armor",
+        "civs": [
+          "Vikings"
+        ],
+        "minAge": 2,
+        "description": "+1 melee and ranged armor near a Sacred Grove"
+      }
+    ]
+  },
+  "Ozutsu": {
+    "civs": [
+      "Sengoku Daimyo",
+      "Japanese"
+    ],
+    "costs": {
+      "food": 85,
+      "gold": 155
+    },
+    "trainingTime": 35,
+    "population": 1,
+    "speed": 1,
+    "tags": [
+      "Infantry",
+      "Heavy",
+      "Gunpowder",
+      "Ranged"
+    ],
+    "weapons": {
+      "primary": {
+        "type": "ranged",
+        "name": "Ozutsu",
+        "range": 5.5,
+        "attackSpeed": 4.75,
+        "ages": {
+          "3": {
+            "hp": 140,
+            "meleeArmor": 0,
+            "rangedArmor": 2,
+            "attack": 24,
+            "bonus": {
+              "Building": 80
+            }
+          },
+          "4": {
+            "hp": 160,
+            "meleeArmor": 0,
+            "rangedArmor": 4,
+            "attack": 28,
+            "bonus": {
+              "Building": 130
+            }
+          }
+        }
+      }
+    },
+    "upgrades": [
+      {
+        "name": "Serpentine Powder",
+        "description": "+5 damage vs melee infantry",
+        "category": "attack"
+      },
+      {
+        "name": "Fitted Leatherwork",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Insulated Helm",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Master Smiths",
+        "description": "+1 melee",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Iron Undermesh",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Wedge Rivets",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      },
+      {
+        "name": "Angled Surfaces",
+        "description": "+1 ranged",
+        "category": "armor",
+        "exceptCivs": [
+          "Macedonian Dynasty"
+        ]
+      }
+    ],
+    "minAgeByCiv": {
+      "Japanese": 4
+    }
   }
 }

@@ -3289,8 +3289,9 @@ kbd {
 .leader-art-fallback { display: grid; place-items: center; min-height: 120px; color: #fff2c8; }
 .leader-art-fallback.large { min-height: 240px; }
 .lobby-footer {
-  position: sticky;
-  bottom: -13px;
+  /* Keep controls in normal flow: a sticky footer covered Choose Civilization
+     on laptop-height screens, making the visible button impossible to click. */
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;

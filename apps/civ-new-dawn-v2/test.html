@@ -1360,32 +1360,27 @@
       }
 
       {
-        // A fort's whole rules footprint is its defence of 6. Setup used to
-        // also stamp "forest" on the space, lifting it from difficulty 1 to 3,
-        // and getReachable drops an over-limit space before it ever enters the
-        // reachable set — so a caravan on a slot-1 Economy card could not enter
-        // a fort at all, and an army on a slot-1 Military card could not attack
-        // one, though forts are legal targets and both fort victory cards must
-        // be held to win. Passing THROUGH a fort is a separate rule and is
-        // still refused, by isForcedStopHex.
+        // Terra p11: fortresses are forest spaces (difficulty 3). Caravans may
+        // pass through; an army entering an uncontrolled fortress must attack.
         const st = rulesState();
         const me = st.players[0];
         me.focusRow = ["economy", "growth", "science", "culture", "military", "industry"];
         activate(st, "0,0");
-        activate(st, "1,0", { fortress: true });
+        activate(st, "1,0", { fortress: true, terrain: "forest" });
         activate(st, "2,0");
-        assert("a fort is difficulty 1, not an invented forest",
-          st.map.hexes["1,0"].terrain !== "forest");
+        assert("a slot-1 caravan cannot enter forest fortress terrain",
+          !Game.getReachable(st, "0,0", 3, "caravan", me.id).has("1,0"));
+        me.focusRow = ["growth", "science", "culture", "economy", "military", "industry"];
         const reach = Game.getReachable(st, "0,0", 3, "caravan", me.id);
-        assert("a slot-1 caravan can enter a fort", reach.has("1,0"));
+        assert("a slot-3 caravan can enter a fort", reach.has("1,0"));
         assert("caravans can pass through forts (Terra p11)", reach.has("2,0"));
 
         const st2 = rulesState();
         const me2 = st2.players[0];
-        me2.focusRow = ["military", "growth", "science", "culture", "economy", "industry"];
+        me2.focusRow = ["growth", "science", "culture", "military", "economy", "industry"];
         activate(st2, "0,0");
-        activate(st2, "1,0", { fortress: true });
-        assert("a slot-1 army can reach a fort to attack it",
+        activate(st2, "1,0", { fortress: true, terrain: "forest" });
+        assert("a slot-3 army can reach a fort to attack it",
           Game.getReachable(st2, "0,0", 3, "army", me2.id).has("1,0"));
       }
 
@@ -4264,7 +4259,7 @@
         const st2 = rulesState();
         st2.players[0].tech = 22;
         Game.advanceTech(st2, st2.players[0], 4);
-        assert("past space 24 the arrow goes to 15", st2.players[0].tech === 15);
+        assert("past space 24 the arrow passes 15 and spends the remaining points", st2.players[0].tech === 16);
       }
 
       {
@@ -12144,11 +12139,10 @@
               d.me.tech === 7, String(d.me.tech));
           }
           {
-            // The dial does not wrap by the overshoot: it returns to 15, so the
-            // 15-24 stretch can be run again for further level IV cards.
+            // FAQ p1: after 24 comes 15, then continue spending movement.
             const d = dialTo(23, 4);     // would be 27
-            assert("overshooting the end of the dial returns it to 15",
-              d.me.tech === Game.CFG.techResetAt && d.me.tech === 15,
+            assert("four advances from 23 finish at 17",
+              d.me.tech === 17,
               String(d.me.tech));
             const offers = (d.st.pendingChoices || [])
               .filter((c) => c.kind === "science_upgrade");

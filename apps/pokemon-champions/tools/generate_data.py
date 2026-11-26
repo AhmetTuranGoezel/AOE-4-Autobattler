@@ -25,6 +25,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from balance_patch import added_moves, apply_balance_patch, offensive_profile
 from mechanics import apply_mechanics, repair_snapshot
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -822,11 +823,27 @@ def main(argv=None):
                         help="Write the report but refuse to publish if any learnsets are unverified")
     parser.add_argument("--repair-mechanics", action="store_true",
                         help="Offline: regenerate only structured move effects and ability corrections from the existing Showdown cache")
+    parser.add_argument("--apply-balance-patch", action="store_true",
+                        help="Offline: apply the official balance changes to the existing static snapshot and learnset report")
     args = parser.parse_args(argv)
+    if args.apply_balance_patch and (args.refresh or args.strict_learnsets or args.repair_mechanics):
+        parser.error("--apply-balance-patch is a standalone offline operation")
     if args.repair_mechanics and (args.refresh or args.strict_learnsets):
         parser.error("--repair-mechanics cannot be combined with live-generation options")
     REGULATION, REFRESH = load_regulation(), args.refresh
     FETCHED.clear()
+    if args.apply_balance_patch:
+        with open(OUT, encoding="utf-8") as f:
+            data = json.load(f)
+        with open(REPORT_PATH, encoding="utf-8") as f:
+            report = json.load(f)
+        if any(report.get(key) != data["meta"].get(key) for key in ("generated", "regulation")):
+            raise ValueError("Static data and learnset report are from different generations")
+        added = apply_balance_patch(data, report)
+        write_json(REPORT_PATH, report, indent=2)
+        write_json(OUT, data, separators=(",", ":"))
+        print(f"Applied {data['meta']['balancePatch']['date']} rules offline: {added} new form/move pairs. No source refresh.")
+        return
     if args.repair_mechanics:
         # Intentionally read the recorded cache directly: no TTL refresh/network,
         # no roster/learnset/tournament fetch or timestamp changes.
@@ -866,15 +883,18 @@ def main(argv=None):
           f"to PokeAPI{(' -> ' + ', '.join(afb)) if afb else ''}")
 
     # Replace pokebase's mainline movepools with the curated Champions learnsets.
-    learnset_report = apply_repo_learnsets(mons)
     generated = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    write_json(REPORT_PATH, {"regulation": REGULATION["id"], "generated": generated,
-                            "skippedRosterEntries": misses, **learnset_report}, indent=2)
+    learnset_report = {"regulation": REGULATION["id"], "generated": generated,
+                       "skippedRosterEntries": misses, **apply_repo_learnsets(mons)}
     if args.strict_learnsets and learnset_report["unverified"]:
+        write_json(REPORT_PATH, learnset_report, indent=2)
         raise ValueError("Unverified learnsets; see learnset-report.json. Snapshot not replaced.")
 
     # ---- unique moves ----
-    all_moves = sorted({m for mon in mons for m in mon["_moves"]})
+    # Resolve metadata/IDs even if a verified upstream set has not caught up
+    # and no other upstream learner has published this move yet.
+    all_moves = sorted({m for mon in mons for m in mon["_moves"]}
+                       | {slugify(name) for mon in mons for name in added_moves(mon)})
     print(f"\nFetching {len(all_moves)} unique moves ...")
     move_meta, move_misses = {}, []
     for i, mv in enumerate(all_moves, 1):
@@ -1027,20 +1047,10 @@ def main(argv=None):
     # ---- derived per-mon fields + rarity tallies ----
     out_mons = []
     for mon in mons:
-        phys = spec = 0
-        phys_top = spec_top = 0
         ids = []
         for mv in mon["_moves"]:
             move_count[mv] += 1
             ids.append(move_id[mv])
-            cls = move_meta[mv]["class"]
-            pw = move_meta[mv]["power"] or 0
-            if cls == "physical":
-                phys += 1
-                phys_top = max(phys_top, pw)
-            elif cls == "special":
-                spec += 1
-                spec_top = max(spec_top, pw)
         for a in mon["abilities"]:
             abil_count[a["slug"]] += 1
         out_mons.append({
@@ -1053,8 +1063,7 @@ def main(argv=None):
                           for a in mon["abilities"]],
             "moves": sorted(ids),
             "learnset": mon["learnset"],
-            "off": {"phys": phys, "spec": spec,
-                    "physTop": phys_top, "specTop": spec_top},
+            "off": offensive_profile(move_meta[mv] for mv in mon["_moves"]),
             "gen": mon["gen"],
             "sprite": mon["sprite"], "artwork": mon["artwork"],
         })
@@ -1113,8 +1122,12 @@ def main(argv=None):
         "typeChart": fetch_type_chart(),
         "pokemon": out_mons,
     }
+    # Official patch wins over any stale PokéAPI, PokéBase or community data.
+    # Use the same path when updating an existing snapshot without network I/O.
+    apply_balance_patch(data, learnset_report)
     # Reserve new IDs before publishing the snapshot (old IDs are never removed).
     write_json(ids_path, name_ids, indent=0, sort_keys=True)
+    write_json(REPORT_PATH, learnset_report, indent=2)
     write_json(OUT, data, separators=(",", ":"))
     size = os.path.getsize(OUT) / 1024
     print(f"\nWrote {OUT}")

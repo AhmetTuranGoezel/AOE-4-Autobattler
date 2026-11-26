@@ -42,16 +42,17 @@
   <main class="container app-workspace">
     <section class="battle-rules battle-only" aria-label="Combat rules">
       <div class="battle-rules-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Combat Rules</span></div>
+      <a class="balance-version" href="https://www.ageofempires.com/news/age-of-empires-iv-update-17-0/" target="_blank" rel="noopener" title="Official balance notes">Patch 17.0.12303</a>
       <div class="auto-balance-toggle">
-        <label id="autoBalanceToggleItem" class="battle-toggle-item" for="autoBalance">
+        <label id="autoBalanceToggleItem" class="battle-toggle-item battle-check" for="autoBalance">
           <input type="checkbox" id="autoBalance" checked>
           <span>Auto-balance units by cost</span>
         </label>
-        <label id ="overkillToggleItem" class="battle-toggle-item" for="overkillEnabled">
+        <label id="overkillToggleItem" class="battle-toggle-item battle-check" for="overkillEnabled">
           <input type="checkbox" id="overkillEnabled">
           <span>Overkill waste</span>
         </label>
-        <label id="rangeSpeedToggleItem" class="battle-toggle-item" for="rangeSpeedEnabled">
+        <label id="rangeSpeedToggleItem" class="battle-toggle-item battle-check" for="rangeSpeedEnabled">
           <input type="checkbox" id="rangeSpeedEnabled">
           <span>Consider range & speed</span>
         </label>
@@ -242,7 +243,7 @@
               <div class="collapse" id="collapseA_splitDmg">
                 <div class="pt-2">
                   <div class="battler-inline-control">
-                    <div class="form-check">
+                    <div class="form-check battle-check">
                       <input class="form-check-input" type="checkbox" id="A_splitDamage">
                       <label class="form-check-label" for="A_splitDamage" style="font-size:0.85rem;">
                         Enable split damage
@@ -453,7 +454,7 @@
               </h6>
               <div class="collapse" id="collapseA_firstHit">
                 <div class="pt-3">
-                  <div class="form-check mb-2">
+                  <div class="form-check battle-check mb-2">
                     <input class="form-check-input" type="checkbox" id="A_firstHitEnabled">
                     <label class="form-check-label" for="A_firstHitEnabled">Enable free hits</label>
                   </div>
@@ -473,7 +474,7 @@
 
       <!-- ==================== BATTLE BUTTON ==================== -->
       <div class="col-lg-2 d-flex align-items-center justify-content-center battle-btn-wrapper">
-        <button id="battleBtn" class="battle-btn" type="button" aria-label="Run battle simulation" title="Run battle simulation"><span class="battle-btn-icon" aria-hidden="true">&#9876;</span><span class="btn-label">Battle</span></button>
+        <button id="battleBtn" class="battle-btn" type="button" aria-label="Run battle simulation" aria-keyshortcuts="Control+Enter Meta+Enter" title="Run battle (Ctrl / Cmd + Enter)"><span class="battle-btn-icon" aria-hidden="true">&#9876;</span><span class="btn-label">Battle</span></button>
       </div>
 
       <!-- ==================== UNIT B PANEL ==================== -->
@@ -733,7 +734,7 @@
               <div class="collapse" id="collapseB_splitDmg">
                 <div class="pt-2">
                   <div class="battler-inline-control">
-                    <div class="form-check">
+                    <div class="form-check battle-check">
                       <input class="form-check-input" type="checkbox" id="B_splitDamage">
                       <label class="form-check-label" for="B_splitDamage" style="font-size:0.85rem;">
                         Enable split damage
@@ -944,7 +945,7 @@
               </h6>
               <div class="collapse" id="collapseB_firstHit">
                 <div class="pt-3">
-                  <div class="form-check mb-2">
+                  <div class="form-check battle-check mb-2">
                     <input class="form-check-input" type="checkbox" id="B_firstHitEnabled">
                     <label class="form-check-label" for="B_firstHitEnabled">Enable free hits</label>
                   </div>
@@ -978,7 +979,7 @@
               </div>
               <div class="multi-stack-split">
                 <div class="battler-inline-control">
-                  <div class="form-check">
+                  <div class="form-check battle-check">
                     <input class="form-check-input" type="checkbox" id="multiSplitA">
                     <label class="form-check-label" for="multiSplitA" style="font-size:0.85rem;">
                       Enable split damage
@@ -1003,7 +1004,7 @@
         </div>
       </div>
       <div class="col-lg-2 d-flex align-items-center justify-content-center battle-btn-wrapper">
-        <button id="battleBtnMulti" class="battle-btn" type="button" aria-label="Run multi-battle simulation" title="Run multi-battle simulation"><span class="battle-btn-icon" aria-hidden="true">&#9876;</span><span class="btn-label">Battle</span></button>
+        <button id="battleBtnMulti" class="battle-btn" type="button" aria-label="Run multi-battle simulation" aria-keyshortcuts="Control+Enter Meta+Enter" title="Run multi-battle (Ctrl / Cmd + Enter)"><span class="battle-btn-icon" aria-hidden="true">&#9876;</span><span class="btn-label">Battle</span></button>
       </div>
       <div class="col-lg-5">
         <div class="card card-team-b multi-stack-card">
@@ -1017,7 +1018,7 @@
               </div>
               <div class="multi-stack-split">
                 <div class="battler-inline-control">
-                  <div class="form-check">
+                  <div class="form-check battle-check">
                     <input class="form-check-input" type="checkbox" id="multiSplitB">
                     <label class="form-check-label" for="multiSplitB" style="font-size:0.85rem;">
                       Enable split damage
@@ -1751,10 +1752,10 @@
           <div class="first-hit-box">
             <h6 class="fw-bold mb-2">First-Hit Advantage</h6>
             <div class="pt-2">
-              <div class="form-check mb-2">
+              <label class="form-check battle-check mb-2">
                 <input class="form-check-input" type="checkbox" data-field="firstHitEnabled">
-                <label class="form-check-label">Enable free hits</label>
-              </div>
+                <span class="form-check-label">Enable free hits</span>
+              </label>
               <div class="compact-field compact-field--short">
                 <label class="compact-field-label">Free Hits</label>
                 <div class="compact-field-shell">
@@ -1870,7 +1871,7 @@
     </div>
 
     <!-- ==================== RESULTS DISPLAY ==================== -->
-    <div id="results" style="display: none;" class="results-card mt-4">
+    <section id="results" hidden tabindex="-1" aria-labelledby="winnerText" class="results-card mt-4">
       <div class="results-intro">
         <span class="results-kicker">Battle Report</span>
       <!-- Winner Banner -->
@@ -1983,16 +1984,13 @@
       </div>
 
       <!-- Battle Log (collapsible) -->
-      <div class="mt-4 text-center">
-        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse"
-                data-bs-target="#battleLogCollapse" aria-expanded="false">
+      <details id="battleLogCollapse" class="mt-4 text-center">
+        <summary>
           <i class="bi bi-list-ol"></i> Battle Log
-        </button>
-        <div class="collapse mt-2" id="battleLogCollapse">
-          <div class="table-responsive" id="battleLogContainer"></div>
-        </div>
-      </div>
-    </div>
+        </summary>
+        <div class="table-responsive mt-2" id="battleLogContainer"></div>
+      </details>
+    </section>
 
   </main>
 

@@ -2,6 +2,7 @@
 // elsewhere is what filters the roster).
 import { TYPE_COLORS, rarityTier, displayName, targetLabel, isSpread } from "./data.js";
 import { DYNAMIC_BP } from "./moves-view.js";
+import { escapeHtml } from "./set-model.js";
 
 function learnerSprites(mons, cap) {
   const shown = mons.slice(0, cap).map((m) =>
@@ -50,6 +51,7 @@ export function renderAbilityPopup(ability, learners, total) {
       <span class="rarity ${r.cls}">${r.label} · ${ability.count} have it</span>
     </div>
     <p class="info-effect">${ability.desc || "No description available."}</p>
+    ${ability.modelNote ? `<p class="info-effect muted">${escapeHtml(ability.modelNote)}</p>` : ""}
     <button class="btn accent filter-btn" data-ability-filter="${ability.slug}">🔍 Show the ${learners.length} Pokémon with this ability</button>
     <div class="info-learners">${learnerSprites(learners, 60)}</div>
   </div>`;

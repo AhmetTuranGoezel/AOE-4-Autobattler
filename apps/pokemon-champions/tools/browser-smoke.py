@@ -23,7 +23,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def run(screenshots=False):
     data = json.loads((APP / "champions-data.json").read_text(encoding="utf-8"))
-    surf = next(int(i) for i, m in data["moves"].items() if m["name"] == "Surf")
+    move_ids = {m["name"]: int(i) for i, m in data["moves"].items()}
+    surf = move_ids["Surf"]
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(APP)))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -49,6 +50,19 @@ def run(screenshots=False):
                 print("  app loaded", flush=True)
                 assert page.locator("#regulation-label").is_visible()
                 assert page.locator("#regulation-label").inner_text() == f"Regulation: {data['meta']['regulation']}"
+                assert "Dec 2" in page.locator("#balance-patch-label").inner_text()
+                rules = page.locator(".data-rules > summary")
+                rules.click()
+                source = page.locator("#balance-patch-source")
+                assert source.is_visible()
+                assert source.get_attribute("href") == "https://champions-news.pokemon-home.com/en/page/877.html"
+                bounds = page.locator(".data-rules > div").bounding_box()
+                assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width + 1, bounds
+                if screenshots:
+                    folder = APP / ".tmp-smoke"
+                    folder.mkdir(exist_ok=True)
+                    page.screenshot(path=str(folder / f"balance-rules-{width}.png"))
+                rules.click()
                 if width < 640:
                     assert page.locator(".grid-view").is_visible()
                 page.locator("#view-table").click()
@@ -92,15 +106,41 @@ def run(screenshots=False):
                 assert member.locator('.tm-move-name').is_visible()
                 assert "Points unknown" in member.inner_text()
                 print("  Team Builder compact build values remain visible", flush=True)
+                add_mon = page.locator("#team-results .team-add")
+                add_mon.fill("Hydreigon")
+                add_mon.press("Enter")
+                add_move = page.locator('.tm-move-add[data-slug="hydreigon"]')
+                add_move.fill("Roost")
+                assert add_move.locator("..").get_by_role("option", name="Roost").is_visible()
+                add_move.press("Enter")
+                assert page.locator(".tm-move-name", has_text="Roost").is_visible()
+                print("  Team Builder accepts Hydreigon's new Roost", flush=True)
                 for tab in ("moves", "abilities", "calc", "coverage", "pokemon"):
                     page.locator(f'[data-tab="{tab}"]').click()
                     if tab == "moves":
-                        page.get_by_placeholder('Search move or effect…', exact=True).fill('Shift Gear')
-                        shift_id = next(key for key, move in data['moves'].items() if move['name'] == 'Shift Gear')
-                        chips = page.locator(f'tr[data-move="{shift_id}"] .mv-sec .mv-chance').all_text_contents()
+                        search = page.get_by_placeholder('Search move or effect…', exact=True)
+                        search.fill('Shift Gear')
+                        chips = page.locator(f'tr[data-move="{move_ids["Shift Gear"]}"] .mv-sec .mv-chance').all_text_contents()
                         assert sorted(chips) == ['+1 Atk self', '+2 Spe self'], chips
-                        page.get_by_placeholder('Search move or effect…', exact=True).fill('')
                         print('  Shift Gear renders +1 Atk self and +2 Spe self', flush=True)
+                        for name, accuracy in (("Rock Slide", "95"), ("Screech", "100"), ("Steel Wing", "100"),
+                                               ("Metal Sound", "100"), ("Frost Breath", "100")):
+                            search.fill(name)
+                            row = page.locator(f'tr[data-move="{move_ids[name]}"]')
+                            assert row.locator(".mv-acc").inner_text() == accuracy
+                            if name == "Rock Slide":
+                                assert row.locator(".mv-sec .mv-chance").all_text_contents() == ["20% flinch"]
+                                assert "20%" in row.locator(".mv-eff").inner_text()
+                        search.fill("")
+                        print("  All five patched accuracies and Rock Slide's flinch display passed", flush=True)
+                    elif tab == "abilities":
+                        for slug, detail, limit in (("flash-fire", "persists through Mega Evolution", "not Fire Boost activation"),
+                                                    ("stalwart", "bypass the target's Substitute", "does not simulate Substitute")):
+                            page.locator(f'.ability-card[data-ability="{slug}"] .ac-desc').click()
+                            assert detail in page.locator("#popup-body").inner_text()
+                            assert limit in page.locator("#popup-body").inner_text()
+                            page.locator("#popup-body [data-close-popup]").click()
+                        print("  Flash Fire and Stalwart descriptions and calculation limits passed", flush=True)
                 print("  tabs checked", flush=True)
                 if width < 640:
                     page.locator("#view-grid").click()

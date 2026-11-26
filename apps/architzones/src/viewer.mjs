@@ -1,8 +1,10 @@
+import { remainingMeshes, nextSurface } from './target-setup.mjs';
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/three/OrbitControls.js';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
 import { GROUP_COLORS, shouldSelectPointer, visiblePart } from './combat.mjs';
 import { analyzeMultiplier, MULTIPLIER_COLORS } from './damage-guide.mjs';
+import { technicalPart } from './spatial-combat.mjs';
 
 export class ArcViewer {
   constructor(container, onSelect, onHover = () => {}) {
@@ -37,8 +39,12 @@ export class ArcViewer {
     this.raycaster = new THREE.Raycaster();
     this.nodes = new Map();
     this.meshes = [];
+    this.simulationMeshes = [];
+    this.shotOverlay = new THREE.Group();
+    this.scene.add(this.shotOverlay);
     this.clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
     this.selectionEdges = new THREE.Group();
+    this.edgeGeometry = new Map();
     this.scene.add(this.selectionEdges);
     this.pointers = new Set();
     canvas.addEventListener('pointerdown', e => {
@@ -64,7 +70,7 @@ export class ArcViewer {
     canvas.addEventListener('pointerup', e => {
       if (this.pointer?.distance <= 5 && shouldSelectPointer(this.pointer, { x: e.clientX, y: e.clientY, pointerId: e.pointerId })) {
         const hit = this.pick(e.clientX, e.clientY);
-        if (hit) onSelect(hit);
+        if (hit) onSelect(hit, this.lastHit);
       }
       this.pointers.delete(e.pointerId);
       if (!this.pointers.size) this.pointer = null;
@@ -86,6 +92,11 @@ export class ArcViewer {
 
   disposeModel() {
     this.clearHover();
+    this.edgeGeometry.forEach(g => g.dispose());
+    this.edgeGeometry.clear();
+    this.drawPlacement(null);
+    this.simulationMeshes.forEach(m => m.material.dispose());
+    this.simulationMeshes = [];
     this.loadToken = Symbol();
     if (!this.root) return;
     this.scene.remove(this.root);
@@ -143,9 +154,19 @@ export class ArcViewer {
         mesh.userData.original = Array.isArray(mesh.material) ? originals : originals[0];
         mesh.material = mesh.userData.original;
         mesh.userData.colorMaterial = new THREE.MeshStandardMaterial({ color: GROUP_COLORS[byId.get(id).resistanceGroup] || GROUP_COLORS.Unknown, roughness: 0.72, metalness: 0.12, side: THREE.DoubleSide });
-        mesh.userData.responseMaterial = new THREE.MeshStandardMaterial({ color: MULTIPLIER_COLORS.unknown, roughness: 0.72, metalness: 0.12, side: THREE.DoubleSide });
+        mesh.userData.responseMaterial = new THREE.MeshBasicMaterial({ color: MULTIPLIER_COLORS.unknown, side: THREE.DoubleSide, toneMapped: false });
+        mesh.userData.responseMaterial.onBeforeCompile = shader => {
+          shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 analysisNormal;').replace('#include <begin_vertex>', '#include <begin_vertex>\nanalysisNormal = normalize(normalMatrix * normal);');
+          shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 analysisNormal;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= 0.64 + 0.36 * abs(dot(normalize(analysisNormal), normalize(vec3(0.4,0.8,1.0))));');
+        };
         for (const material of originals) { material.side = THREE.DoubleSide; material.clippingPlanes = []; }
         this.meshes.push(mesh);
+        const simulation = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+        simulation.userData.partId = id;
+        simulation.matrixAutoUpdate = false;
+        simulation.matrix.copy(mesh.matrixWorld);
+        simulation.matrixWorld.copy(mesh.matrixWorld);
+        this.simulationMeshes.push(simulation);
       });
     });
     const expected = data.parts.filter(p => p.geometry);
@@ -158,7 +179,7 @@ export class ArcViewer {
   }
 
   clearEdges() {
-    for (const child of [...this.selectionEdges.children]) { child.geometry.dispose(); child.material.dispose(); this.selectionEdges.remove(child); }
+    for (const child of [...this.selectionEdges.children]) { child.material.dispose(); this.selectionEdges.remove(child); }
   }
 
   clearHover() {
@@ -196,12 +217,13 @@ export class ArcViewer {
     });
     this.clearEdges();
     this.root.updateMatrixWorld(true);
-    const outlined = new Set([state.selected, ...(state.highlighted || [])]);
+    const outlined = new Set([state.selected, state.hovered, ...(state.highlighted || []), ...(state.affected || [])]);
     for (const id of outlined) {
       const selected = this.nodes.get(id);
       if (selected?.visible) selected.traverse(mesh => {
       if (!mesh.isMesh) return;
-      const lines = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 32), new THREE.LineBasicMaterial({ color: 0x9afff7, transparent: true, opacity: 0.9, depthTest: false, clippingPlanes: state.cutaway ? [this.clip] : [] }));
+      if (!this.edgeGeometry.has(mesh.geometry)) this.edgeGeometry.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 32));
+      const lines = new THREE.LineSegments(this.edgeGeometry.get(mesh.geometry), new THREE.LineBasicMaterial({ color: id === state.hovered ? 0xffd15c : id === state.selected ? 0xffffff : 0x5af5c5, transparent: true, opacity: 0.9, depthTest: false, clippingPlanes: state.cutaway ? [this.clip] : [] }));
       lines.applyMatrix4(mesh.matrixWorld);
       lines.renderOrder = 10;
       this.selectionEdges.add(lines);
@@ -230,11 +252,75 @@ export class ArcViewer {
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.raycaster.setFromCamera(new THREE.Vector2((x - rect.left) / rect.width * 2 - 1, -(y - rect.top) / rect.height * 2 + 1), this.camera);
     const hits = this.raycaster.intersectObjects(this.meshes).filter(hit => {
+      const part = this.data.parts.find(p => p.id === hit.object.userData.partId);
+      if (!this.state?.technical && technicalPart(part)) return false;
       let node = hit.object;
       while (node) { if (!node.visible) return false; node = node.parent; }
       return !this.state?.cutaway || this.clip.distanceToPoint(hit.point) >= 0;
     });
+    const first = hits[0];
+    const simulation = first && this.simulationMeshes.find(m => m.geometry === first.object.geometry && m.userData.partId === first.object.userData.partId);
+    const assemblyPoint = first ? first.point.clone().applyMatrix4(first.object.matrixWorld.clone().invert()).applyMatrix4(simulation?.matrixWorld || first.object.matrixWorld) : null;
+    this.lastHit = first ? { point: assemblyPoint.toArray(), direction: this.raycaster.ray.direction.toArray(), origin: this.raycaster.ray.origin.toArray() } : null;
     return hits[0]?.object.userData.partId || null;
+  }
+
+  surfaceBehind(aim, removed) {
+    const d = new THREE.Vector3().fromArray(aim.direction).normalize();
+    const origin = new THREE.Vector3().fromArray(aim.point).addScaledVector(d, -this.radius * 1e-6);
+    const hits = new THREE.Raycaster(origin, d).intersectObjects(remainingMeshes(this.simulationMeshes, removed), false);
+    const hit = nextSurface(hits, new Map(this.data.parts.map(p => [p.id, p])));
+    return hit && { id: hit.object.userData.partId, point: hit.point.toArray() };
+  }
+
+  traceShot(point, direction, removed) {
+    const d = new THREE.Vector3().fromArray(direction).normalize();
+    const origin = new THREE.Vector3().fromArray(point).addScaledVector(d, -(this.radius * 3));
+    const ray = new THREE.Raycaster(origin, d);
+    return ray.intersectObjects(remainingMeshes(this.simulationMeshes, removed), false).map(h => ({ id: h.object.userData.partId, distance: h.distance, point: h.point.toArray() }));
+  }
+
+  blastSamples(point, radius, removed) {
+    const assembly = remainingMeshes(this.simulationMeshes, removed);
+    const origin = new THREE.Vector3().fromArray(point), samples = [], ray = new THREE.Raycaster();
+    const sphere = new THREE.Sphere(origin, radius);
+    const candidates = assembly.filter(m => {
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      return new THREE.Box3().copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld).intersectsSphere(sphere);
+    });
+    for (const mesh of candidates) {
+      const pos = mesh.geometry.attributes.position, index = mesh.geometry.index;
+      const count = (index ? index.count : pos.count) / 3;
+      const stride = Math.max(1, Math.ceil(count / 24));
+      for (let i = 0; i < count; i += stride) {
+        const vertices = [0, 1, 2].map(k => new THREE.Vector3().fromBufferAttribute(pos, index ? index.getX(i * 3 + k) : i * 3 + k).applyMatrix4(mesh.matrixWorld));
+        const triangle = new THREE.Triangle(...vertices), target = triangle.getMidpoint(new THREE.Vector3());
+        const distance = origin.distanceTo(target);
+        let exposed = false;
+        if (distance <= radius && distance > 1e-7) {
+          ray.set(origin, target.clone().sub(origin).normalize());
+          ray.near = 0.00001; ray.far = Math.max(0, distance - 0.0002);
+          exposed = ray.intersectObjects(assembly, false).length === 0;
+        } else if (distance <= 1e-7) exposed = true;
+        samples.push({ id: mesh.userData.partId, distance, exposed, weight: triangle.getArea() * Math.min(stride, count - i) });
+      }
+    }
+    return samples;
+  }
+
+  drawPlacement(placement, radius = null) {
+    this.shotOverlay?.children.slice().forEach(o => { o.geometry?.dispose(); o.material?.dispose(); this.shotOverlay.remove(o); });
+    if (!placement) { this.render(); return; }
+    const point = new THREE.Vector3().fromArray(placement.point), d = new THREE.Vector3().fromArray(placement.direction).normalize();
+    const geometry = new THREE.BufferGeometry().setFromPoints([point.clone().addScaledVector(d, -this.radius * 2), point.clone().addScaledVector(d, this.radius * 2)]);
+    this.shotOverlay.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({ color: 0xffd15c, depthTest: false })));
+    const marker = new THREE.Mesh(new THREE.SphereGeometry(this.radius * 0.018, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }));
+    marker.position.copy(point); marker.renderOrder = 20; this.shotOverlay.add(marker);
+    if (radius > 0) {
+      const blast = new THREE.Mesh(new THREE.SphereGeometry(radius, 28, 16), new THREE.MeshBasicMaterial({ color: 0xff9454, wireframe: true, transparent: true, opacity: 0.25, depthWrite: false }));
+      blast.position.copy(point); this.shotOverlay.add(blast);
+    }
+    this.render();
   }
 
   resetCamera() {
@@ -242,8 +328,22 @@ export class ArcViewer {
     this.controls.target.set(0, 0, 0);
     const vertical = THREE.MathUtils.degToRad(this.camera.fov);
     const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * this.camera.aspect);
-    const distance = r / Math.sin(Math.min(vertical, horizontal) / 2) * 1.05;
-    this.camera.position.set(1.55, 1, 1.9).normalize().multiplyScalar(distance);
+    const direction = new THREE.Vector3(1.55, 1, 1.9).normalize();
+    this.root.updateMatrixWorld(true);
+    const rotation = new THREE.Matrix4().lookAt(direction, new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
+    const inverse = rotation.clone().invert();
+    let distance = 0;
+    // Fit actual assembled primitives rather than the empty corners of the whole ARC's box.
+    const p = new THREE.Vector3();
+    for (const mesh of this.simulationMeshes) {
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      const box = mesh.geometry.boundingBox;
+      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+        p.set(x,y,z).applyMatrix4(mesh.matrixWorld).applyMatrix4(inverse);
+        distance = Math.max(distance, Math.abs(p.x) / Math.tan(horizontal / 2) + p.z, Math.abs(p.y) / Math.tan(vertical / 2) + p.z);
+      }
+    }
+    this.camera.position.copy(direction).multiplyScalar(distance * 1.08);
     this.camera.near = r / 1000;
     this.camera.far = r * 100;
     this.camera.updateProjectionMatrix();

@@ -1339,7 +1339,7 @@ const BUILDING_DETAIL_DATA = {
     type: "Economy and Population Building",
     age: "Feudal Age",
     cost: { wood: 400, stone: 350 },
-    buildTime: 150,
+    buildTime: 165,
     size: "4 x 4 tiles",
     summary:
       "The Town Center is the core economic building for every civilization. It trains and improves Villagers, drops off all resources, and provides 10 population.",
@@ -1433,7 +1433,7 @@ const BUILDING_DETAIL_DATA = {
   Fortress: {
     type: "Defensive Landmark",
     age: "Feudal Age",
-    cost: { gold: 300, stone: 600 },
+    cost: { gold: 350, stone: 650 },
     buildTime: 180,
     size: "4 x 4 tiles",
     summary:

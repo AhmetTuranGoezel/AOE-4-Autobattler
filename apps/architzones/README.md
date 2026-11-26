@@ -8,37 +8,46 @@ All 25 inspection models in the pinned archive are available on demand. Search
 the ARC selector to find a machine. Frigate Cannon is listed as unavailable
 because the archive supplies stats but no model.
 
-The default screen is one compact ARC/weapon/type toolbar, the model, a short
-practical hint, and a selected-part card under 40 words. Ammo and penetration
-appear only beside the weapon. The card shows the effective multiplier once,
-one percentage change, HP or Indestructible, and at most one established effect.
-`src/part-card.mjs` is shared by the selected card and compact hover.
+The compact toolbar selects ARC, weapon and configuration. The desktop dashboard
+places the model beside pinned target/results, with sortable weapon comparisons
+directly underneath. Mobile retains the model and selected result and provides
+a one-tap comparison link. Hover previews a different target with a gold outline;
+the pinned target has a white outline. Analysis colors are lighting-independent,
+with directional shading for shape. Cards do not have a word-count limit.
 
 Parts is a closed searchable drawer. It lists model parts unless Include
 technical parts is checked. Grouped components remain individually selectable;
 the grouping never claims shared health. Show weak points outlines explicit
 WeakPoint/Critical assignments without removing armor.
 
-Compare types opens the other four responses, without duplicating the selected
-type in another tile. Model tools contains isolation, hide, focus, armor
-inspection, cutaway, explosion, original materials, class colors and the legend.
+One channel selector changes the color map, not the weapon's ammunition.
+Model tools contains visual-only isolation, hiding, peek under armor, cutaway,
+separated view and materials. On a selected armor plate, **Remove plate**
+changes the target setup instead. With an aim line it selects the next mapped
+surface; directory selection never invents an aim line. Undo and Restore armor
+reverse setup edits without applying damage or triggering destruction rules.
 Basic camera controls stay visible. Camera state is remembered per ARC and reset
 fits the complete model to the viewport.
 
-How it works opens the existing machine-specific guide. More details is the
+Guide opens the existing machine-specific guide. Details is the
 single entry for formulas, technical records, source provenance, calculator and
 field notes. All these disclosures start closed; selection never opens them.
-`src/machine-guides.mjs` owns the source-grounded advice; `src/damage-guide.mjs`
-owns comparisons/grouping. No machine combat JSON or model was changed by the
-visual simplification.
+`src/machine-guides.mjs` owns the source-grounded advice; `src/dashboard.mjs`
+owns results, placement controls, rankings, burn charts and saved setups.
+Analysis options gates passthrough, sampled blast coverage and burn independently.
+With all three off, selecting a part only needs a normal pick and direct damage.
+Reference comparisons do not use the placed blast's exposure. Burn contact is
+an explicit assumption, not an automatic consequence of selecting a launcher.
+`src/spatial-combat.mjs` and `src/weapon-performance.mjs` are pure calculation
+modules. Full weapon extraction evidence loads only when Details is opened.
 
 Bullet responses use the actual weapon's modifiers, not an ammo-tier factor.
-Distance and projectile counts affect only the optional calculator, not the
+Distance and projectile counts affect direct-hit results, not the
 resistance map. Explosive live settings remain unknown; OFF/ON are explicitly
 labeled inspection scenarios. Indestructible is a destruction tag, not proof
 of zero surface damage or zero machine-health transfer.
 
-**Look under armor** hides Armor-class surfaces for inspection only. It does not
+**Peek under armor** hides Armor-class surfaces for inspection only. It does not
 destroy the component underneath. Gameplay previews hide only the explicit
 targets of recovered threshold rules; parentage, visualization removal settings
 and break-off probability are never used to invent a destruction sequence.
@@ -135,7 +144,8 @@ cache is only required when re-exporting models or rebuilding normalized data.
 Weapon ammo categories and ARC penetration ratings are imported from the actual
 level-I `DA_UIMetaData_*` records: `TinyIcon.AssetPathName` and the
 `ID_ITEMSTATS_STATIC_ARCARMOREFFICIENCY` trait's `DescriptionText.SourceString`.
-All six UI exports are retained with the same pinned Git blob verification.
+Available UI exports are retained with pinned Git blob verification. Unlevelled
+weapons use their actual display record; absent penetration labels remain null.
 These displayed labels are distinct from numeric `AiArmorDamageMultiplier` and
 `AiWeakpointDamageMultiplier` properties used by the calculation.
 
@@ -146,18 +156,65 @@ In particular, Leaper's core group has a configured 1000 damage event; it is not
 zero destruction damage. An unknown part-break bonus is not replaced by these
 group values, nor is a group value's destination inferred from an empty query.
 
-Damage calculations support Anvil, Ferro, Kettle, Rattler, Il Toro and Hullcracker
-in explicitly labeled standard level-I configurations. Physical calculations use
+The importer includes 26 weapons and 181 exported/quality configurations, including
+Amplified incendiary launchers. `weapon_catalog.py` follows class/default-object
+inheritance and component templates, retains raw effects/targeting/reload inputs,
+and distinguishes active baked modifiers from disabled stale deltas. Anvil's
+quality RPM adjustment is additive; Il Toro, Vulcano and Hullcracker use
+maintainer-recovered fractional operations. Missing graph bytecode stays a gap;
+unambiguous maintainer upgrade calculations are labeled secondary evidence.
+Physical calculations use
 the actual weapon's base damage, armor/weak-point modifiers, projectile count,
 and exported falloff curves. Unavailable native defaults are explicitly labeled
 as maintainer-reported; the underlying script cache is not published. Unsupported
-curve extrapolation returns unknown. Hullcracker offers the two recovered
-explosive-setting branches at full exposure; neither is claimed to be the live
-setting. Shooter distance is not treated as blast exposure.
+curve extrapolation returns unknown. Dolabra's missing HitsForFullDamage consumer
+blocks its pellet-total calculation. Both recovered explosive-setting branches
+remain explicitly labeled scenarios, not a confirmed live setting.
+
+Clicking records an assembly-space point and view direction. Shot lines report
+ordered logical recipients, deduplicating material primitives, repeated triangle
+intersections and verified shared Frame bindings. Jupiter's 0.75 penetration
+attenuation is separate from its 0.4 armor propagation. Later geometric hits
+receive numeric damage only when the eligibility-estimate option is enabled.
+
+Blast placement is movable on X/Y/Z. The estimate uses 24 area-weighted triangle
+samples per primitive, distance falloff and render-mesh ray occlusion. Inner
+curve extrapolation assumes a constant first key. Radius is the documented 1 m
+effect radius, never projectile radius or visual/physics effect size. A Blender
+unit audit records the metric scene and 0.01 rigs; model/game calibration remains
+estimated (editable units/m). Occlusion and native target aggregation are not
+claimed exact. The separate simulation meshes never inherit hide/isolate,
+cutaway or exploded inspection changes. Clicking an offset inspection surface
+maps the impact back to its original assembly position.
+
+Burn charts distinguish impact, blast and periodic status damage. Launcher fire
+lasts 4 s, applies every 0.5 s, and the status ticks 1.125 thermal every 0.1 s for
+1.5 s. Small bullet burns use their own 0.5/tick and 2 s configuration. There is
+no immediate damage tick. One stack per target is enforced; overlapping
+applications refresh rather than multiply full burns. Continuous contact, one
+ARC recipient, duration refresh and exclusive expiry are explicit scenarios:
+the omitted native defaults/recipient consumer are unavailable. Hit effects
+with bIgnoreHitDamageMultipliers=true bypass the part multiplier for that effect,
+not the ordinary bullet. The UI allows a refresh/no-refresh comparison.
+
+Weapon rankings are selected-target, not universal tiers. Firing DPS is provided
+only for ordinary established cadence; charge, burst and one-round scheduling
+are not inferred from raw RPM. Exact reload-cycle consumers remain unresolved,
+so sustained DPS is unavailable. Magazine potential assumes unchanged surfaces
+and all configured pellets hitting; incendiary rows contain blast/impact only,
+not a full burn multiplied by magazine capacity. Up to four placements can be
+saved locally with weapon, pellets, aim, plate removals and analysis settings.
+Loading a setup restores the ARC first, then recomputes results.
 
 Reference hits to configured HP are conditional arithmetic, not a verified break
 time. Actual shots-to-break, downstream frame transfer, and whole-machine STK
-remain unavailable where health-pool and runtime rules are missing. Frame-tagged
+remain unavailable where health-pool and runtime rules are missing.
+`tools/audit_transfer.py` inspects inheritance, health groups and destruction
+components and writes `data/transfer-audit.json`. In particular, missing
+BP_ConstructableBase, C_HeavyDrone_SharedBase, HealthGroupService templates and
+the unresolved downstream pool-health application prevent a verified
+numeric main-health transfer factor. This is an audited source gap, not an
+inference from the old hardcoded null. Frame-tagged
 surfaces are identified, but a tag alone never establishes 1:1 transfer. Pellet results assume the chosen
 number of projectiles hits the same current surface; destruction and retargeting
 between projectiles are not simulated.
@@ -179,7 +236,7 @@ machines without an interactive model. It never labels ambiguous zeros immunity.
 
 ```powershell
 python apps/architzones/tools/test_import.py
-node --test apps/architzones/tools/combat.test.mjs apps/architzones/tools/shot-tooltip.test.mjs apps/architzones/tools/damage-guide.test.mjs apps/architzones/tools/part-card.test.mjs
+node --test apps/architzones/tools/combat.test.mjs apps/architzones/tools/shot-tooltip.test.mjs apps/architzones/tools/damage-guide.test.mjs apps/architzones/tools/part-card.test.mjs apps/architzones/tools/spatial-combat.test.mjs apps/architzones/tools/target-setup.test.mjs
 python apps/architzones/tools/browser_check.py
 ```
 
@@ -187,21 +244,15 @@ The Python tests exercise query semantics, lossless migration, primary health
 rules, conditional zero-valued events, and full record coverage. Node checks all
 GLB nodes/primitives, direct damage against independent source examples, falloff,
 pellets, unknown-vs-zero, frame separation, explosive scenarios and pointer guards.
-The browser harness blocks external requests and checks real WebGL. Fresh Hydra
-loads produce default, selected and hover captures at desktop and mobile sizes;
-no panels are manually collapsed to manufacture those screenshots. It checks
-closed-state invariants, complete-model framing, type/color updates, comparison,
-technical opt-in, keyboard/touch, camera controls, guide, tools and evidence.
-The full run hovers/clicks every model part and checks retained Bastion/Rocketeer
-destruction/inspection behavior. A focused pass is available with
-`--arc hydra --all-parts`.
-
-The stable `browser_check.py` entry delegates to `simplify_browser_check.py`.
-Current results and before/after images are in `verification/simplification/`.
-`verification/guide/` and `verification/screenshots/` retain earlier UI captures.
-Reports cover published named records and
+The browser harness exercises real WebGL on Bastion, Rocketeer and Leaper at
+desktop and touch-phone sizes. It checks picking, armor removal and undo,
+inspection independence, analysis call counts, burn assumptions, comparison
+sorting and cross-ARC saved setups. Set ARC_TEST_URL to reuse a running site.
+Current results and screenshots: `verification/target-setup/`. Older captures
+in `verification/combat-dashboard/`, `simplification/` and `guide/` describe
+prior layouts. Reports cover published named records and
 render surfaces; they do not establish unexported runtime behavior or collision.
 
-See `verification/SIMPLIFICATION.md` for current layout validation and before/after
-screenshots, and `verification/REPORT.md` for source coverage and specific
+See `verification/COMBAT_DASHBOARD.md` for the preceding dashboard audit,
+and `verification/REPORT.md` for source/model coverage and specific
 gaps. See `CREDITS.md` for requested asset attribution and ownership.

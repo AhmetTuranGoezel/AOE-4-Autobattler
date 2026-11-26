@@ -2113,6 +2113,7 @@ tr.pin-end td { padding: 0; height: 8px; border-bottom: 2px solid color-mix(in s
 .data-rules { position: relative; font-size: 11px; color: var(--muted); }
 .data-rules > summary { cursor: pointer; white-space: nowrap; }
 #rules-warning { color: var(--warn); }
+#balance-patch-label, #balance-patch-source { color: var(--info); }
 .data-rules > div { position: absolute; right: 0; top: 28px; width: 310px; max-width: 85vw; background: var(--panel-2); border: 1px solid var(--border-2); border-radius: 9px; padding: 14px; box-shadow: 0 12px 30px #0008; line-height: 1.6; }
 .data-rules p { margin-bottom: 8px; }
 .roster-settings { position: relative; }
@@ -2455,7 +2456,8 @@ tr.pin-end td { padding: 0; height: 8px; border-bottom: 2px solid color-mix(in s
     scroll-snap-type: inline proximity;
   }
   .tabs .tab { flex: 0 0 auto; min-height: 40px; padding: 8px 12px; font-size: 12px; scroll-snap-align: start; }
-  .data-rules > div { right: 0; left: auto; width: min(310px, calc(100vw - 24px)); }
+  .data-rules { position: static; }
+  .data-rules > div { top: 100%; right: var(--mobile-gutter); left: auto; width: min(310px, calc(100vw - 24px)); max-width: none; }
   .view-tools { padding: 0 var(--mobile-gutter); }
   .toolbar { gap: 8px; margin-top: 9px; }
   .main, .results, .view-tools, .toolbar, .calc, .team, .cov { min-width: 0; }

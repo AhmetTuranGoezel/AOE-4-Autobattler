@@ -24,8 +24,10 @@ def main():
     subprocess.run([args.blender, "--background", "--factory-startup", "--python-exit-code", "1",
                     "--python", str(APP / "tools/export_catalog.py")], check=True)
     subprocess.run([sys.executable, str(APP / "tools/build_data.py")], check=True)
+    subprocess.run([args.blender, "--background", "--factory-startup", "--python-exit-code", "1",
+                    "--python", str(APP / "tools/audit_spatial.py")], check=True)
     subprocess.run([sys.executable, str(APP / "tools/test_import.py")], check=True)
-    subprocess.run(["node", "--test", str(APP / "tools/combat.test.mjs"), str(APP / "tools/shot-tooltip.test.mjs"), str(APP / "tools/damage-guide.test.mjs"), str(APP / "tools/part-card.test.mjs")], check=True)
+    subprocess.run(["node", "--test", str(APP / "tools/combat.test.mjs"), str(APP / "tools/shot-tooltip.test.mjs"), str(APP / "tools/damage-guide.test.mjs"), str(APP / "tools/part-card.test.mjs"), str(APP / "tools/spatial-combat.test.mjs")], check=True)
     if args.browser:
         subprocess.run([sys.executable, str(APP / "tools/browser_check.py")], check=True)
 

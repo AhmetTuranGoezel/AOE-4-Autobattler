@@ -5,15 +5,18 @@ const {install,converge}=require('./runtime-test-helpers');
 const R=reporter();
 (async()=>{let table;try{
  table=await room(2);const [host,guest]=table.tabs,order=[table.profiles[1],table.profiles[0]];
+ let syntaxRejected=false;try{await guest.eval('const =');}catch(e){syntaxRejected=/SyntaxError/.test(e.message);}
+ R.ok('browser evaluation syntax errors fail instead of silently returning undefined',syntaxRejected);
  for(const trade of [0,2]){
   await install(table,`p.focusRow=[{type:'science',tier:1,trade:${trade}},'economy','culture','science','military','industry'];p.trade.science=${trade};p.tech=0;`,order);
-  await guest.eval(`window.__submitted=0;window.__submitOriginal ||= Net.submitAction;Net.submitAction=(...a)=>{window.__submitted++;return window.__submitOriginal(...a);}`);
+  await guest.eval(`(()=>{window.__submitted=0;window.__submitOriginal ||= Net.submitAction;Net.submitAction=(...a)=>{window.__submitted++;return window.__submitOriginal(...a);};})()`);
+  await waitUntil(()=>guest.eval('(async()=>{const c=await CivSessionStore.loadLatest(Net.getCredentials().gameId);return c?.revision===UI.debugState().revision;})()'),10000);
   const before=await guest.eval('JSON.stringify(UI.debugState())');
   const checkpoints=await guest.eval('CivSessionStore.listCheckpoints(Net.getCredentials().gameId)');
   for(const index of [0,3])for(const input of ['mouse','Enter','Space','double']){
    const selector=`.fcard[data-idx="${index}"]`;
    if(input==='mouse')await click(guest,selector);
-   else if(input==='double')await guest.eval(`document.querySelector('${selector}').click();document.querySelector('${selector}').click();true`);
+   else if(input==='double')await guest.eval(`(()=>{document.querySelector('${selector}').click();document.querySelector('${selector}').click();return true;})()`);
    else {await guest.eval(`document.querySelector('${selector}').focus()`);await guest.cdp.send('Input.dispatchKeyEvent',{type:'keyDown',key:input==='Space'?' ':input,code:input,windowsVirtualKeyCode:input==='Space'?32:13});await guest.cdp.send('Input.dispatchKeyEvent',{type:'keyUp',key:input==='Space'?' ':input,code:input,windowsVirtualKeyCode:input==='Space'?32:13});}
    await sleep(80);
    R.ok(`${input}, trade ${trade}, physical Science ${index}: preview only`,before===await guest.eval('JSON.stringify(UI.debugState())')&&await guest.eval(`UI.debugInfo().subPhase==='card_selected'&&UI.debugInfo().cardIndex===${index}&&!!document.querySelector('#wiz-start')&&window.__submitted===0`),await guest.eval(`(()=>{const old=JSON.parse(${JSON.stringify(before)}),s=UI.debugState();return {info:UI.debugInfo(),submitted:window.__submitted,changed:Object.keys(s).filter(k=>JSON.stringify(s[k])!==JSON.stringify(old[k]))};})()`));
@@ -37,7 +40,7 @@ const R=reporter();
   R.ok(`${code}: visible problem, map untouched, no capital-placement controls`,before===await guest.eval('JSON.stringify(UI.debugState())')&&await guest.eval(`!!document.querySelector('#integrity-panel')&&!document.querySelector('#rot-inc')&&UI.debugInfo().integrityProblem.some(f=>f.code==='${code}')`));
   const report=await guest.eval('UI.debugDiagnostics()');
   R.ok(`${code}: diagnostics excludes credential fields and secrets`,!/hostToken|seatToken|TokenHash|hostTokenHash|seatTokenHashes|privateKey|tileStack|wonderDeck|snapshot/.test(JSON.stringify(report)));
-  await host.eval('UI.debugState().revision+=2;Net.broadcast(UI.debugState(),UI.debugState().revision)');
+  await host.eval('(()=>{UI.debugState().revision+=2;Net.broadcast(UI.debugState(),UI.debugState().revision);})()');
   await waitUntil(()=>guest.eval('!UI.debugInfo().integrityProblem'),10000);
  }
  // Even with no previous in-memory board, the persistent witness blocks setup.

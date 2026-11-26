@@ -1,21 +1,2908 @@
 {
-  "configuration": "Level I where levelled; standard unlevelled otherwise",
-  "scope": "All 26 standard profiles in pinned Stats/Weapons; no Amplified or attachments",
+  "configurationCount": 181,
+  "configurationEvidence": [
+    {
+      "id": "HandCannon_SingleAction_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Item_HandCannon_SingleAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_SingleAction_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Item_HandCannon_SingleAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_SingleAction_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Item_HandCannon_SingleAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_SingleAction_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/BP_Item_HandCannon_SingleAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_SingleAction_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/BP_Item_HandCannon_SingleAction_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_SingleAction_01:ProjectileSplitter",
+      "configuration": "Amplified / Anvil Splitter",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Permutations/BP_Item_HandCannon_SingleAction_01_ProjectileSplitter.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_SingleAction_01:XRounds",
+      "configuration": "Amplified / X-Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Permutations/BP_Item_HandCannon_SingleAction_01_XRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_SingleAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_HandCannon_SingleAction_01_XRounds.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01",
+      "configuration": "Standard",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/BP_Item_BattleRifle_EnergyBurst_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "burst-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/BP_Item_BattleRifle_EnergyBurst_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:BiggerMag",
+      "configuration": "Amplified / Bigger Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:BiggerMag_ChargedBurst",
+      "configuration": "Amplified / Bigger Mag + Charged Burst",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:BiggerMag_ChargedBurst_IncendiaryRounds",
+      "configuration": "Amplified / Bigger Mag + Charged Burst + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:BiggerMag_ChargedBurst_IncreasedBurst",
+      "configuration": "Amplified / Bigger Mag + Charged Burst + Increased Burst",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncreasedBurst.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:BiggerMag_ChargedBurst_IncreasedBurst_IncendiaryRounds",
+      "configuration": "Amplified / Bigger Mag + Charged Burst + Increased Burst + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_ChargedBurst_IncreasedBurst_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:BiggerMag_IncendiaryRounds",
+      "configuration": "Amplified / Bigger Mag + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_BiggerMag_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_BiggerMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:ChargedBurst",
+      "configuration": "Amplified / Charged Burst",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:ChargedBurst_IncendiaryRounds",
+      "configuration": "Amplified / Charged Burst + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:ChargedBurst_IncreasedBurst",
+      "configuration": "Amplified / Charged Burst + Increased Burst",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncreasedBurst.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:ChargedBurst_IncreasedBurst_IncendiaryRounds",
+      "configuration": "Amplified / Charged Burst + Increased Burst + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_ChargedBurst_IncreasedBurst_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Upgrades/BP_UpgradeWeaponMod_BattleRifle_EnergyBurst_01_ChargedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_EnergyBurst_01:IncendiaryRounds",
+      "configuration": "Amplified / Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_EnergyBurst_01/Ascended/Permutations/BP_Item_BattleRifle_EnergyBurst_01_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Burst_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_Item_AssaultRifle_Burst_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "burst-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Burst_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_Item_AssaultRifle_Burst_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "burst-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Burst_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_Item_AssaultRifle_Burst_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "burst-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Burst_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Burst_01/BP_Item_AssaultRifle_Burst_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "burst-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_DoubleAction_Snubnose_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_Item_HandCannon_DoubleAction_Snubnose_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_DoubleAction_Snubnose_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_Item_HandCannon_DoubleAction_Snubnose_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_DoubleAction_Snubnose_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_Item_HandCannon_DoubleAction_Snubnose_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "HandCannon_DoubleAction_Snubnose_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/HandCannon_DoubleAction_Snubnose_01/BP_Item_HandCannon_DoubleAction_Snubnose_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_Item_AssaultRifle_Heavy_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_Item_AssaultRifle_Heavy_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_Item_AssaultRifle_Heavy_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/BP_Item_AssaultRifle_Heavy_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/BP_Item_AssaultRifle_Heavy_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:BiggerMag",
+      "configuration": "Amplified / Bigger Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/BP_Item_AssaultRifle_Heavy_01_BiggerMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:SemiAuto",
+      "configuration": "Amplified / Semi-Auto",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/BP_Item_AssaultRifle_Heavy_01_SemiAuto.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Heavy_01_SingleFire.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Heavy_01:SemiAuto_XRounds",
+      "configuration": "Amplified / Semi-Auto + X-Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Permutations/BP_Item_AssaultRifle_Heavy_01_SemiAuto_XRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Heavy_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Heavy_01_SingleFire.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_Item_SMG_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_Item_SMG_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_Item_SMG_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_01/BP_Item_SMG_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_Item_Pistol_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_Item_Pistol_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_Item_Pistol_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/BP_Item_Pistol_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/BP_Item_Pistol_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:Burst",
+      "configuration": "Amplified / Burst Fire",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_Burst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:Burst_IncreasedBurst",
+      "configuration": "Amplified / Burst Fire + Increased Burst",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst_IncreasedBurst.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_Burst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_IncreasedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:Burst_IncreasedBurst_SprintShooting",
+      "configuration": "Amplified / Burst Fire + Increased Burst + Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst_IncreasedBurst_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_Burst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_IncreasedBurst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:Burst_SprintShooting",
+      "configuration": "Amplified / Burst Fire + Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_Burst_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_Burst.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:FullAuto",
+      "configuration": "Amplified / Full-Auto",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_FullAuto.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:FullAuto_SprintShooting",
+      "configuration": "Amplified / Full-Auto + Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_FullAuto_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_01:SprintShooting",
+      "configuration": "Amplified / Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Permutations/BP_Item_Pistol_01_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Pistol_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_Item_SMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_Item_SMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_Item_SMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/BP_Item_SMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/BP_Item_SMG_Medium_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:Carbine",
+      "configuration": "Amplified / Carbine Conversion",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_Carbine.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SMG_Medium_01_Carbine.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:IncendiaryRounds",
+      "configuration": "Amplified / Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:IncendiaryRounds_Carbine",
+      "configuration": "Amplified / Incendiary Rounds + Carbine Conversion",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_IncendiaryRounds_Carbine.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_SMG_Medium_01_Carbine.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:IncendiaryRounds_SprintShooting",
+      "configuration": "Amplified / Incendiary Rounds + Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_IncendiaryRounds_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_Medium_01:SprintShooting",
+      "configuration": "Amplified / Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_Medium_01/Ascended/Permutations/BP_Item_SMG_Medium_01_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_Energy_Adjustable_01",
+      "configuration": "Standard",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_Energy_Adjustable_01/BP_Item_Shotgun_Energy_Adjustable_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01",
+      "configuration": "Standard",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/BP_Item_Special_BeamRifle_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/BP_Item_Special_BeamRifle_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01:AntiWeakPoint",
+      "configuration": "Amplified / Anti-Weak Point",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_AntiWeakPoint.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Special_BeamRifle_01_AntiWeakPoint.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01:AntiWeakPoint_BiggerMag",
+      "configuration": "Amplified / Anti-Weak Point + Bigger Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_AntiWeakPoint_BiggerMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Special_BeamRifle_01_AntiWeakPoint.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01:BiggerMag",
+      "configuration": "Amplified / Bigger Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_BiggerMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01:RampingDamage",
+      "configuration": "Amplified / Ramping Damage",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_RampingDamage.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_BeamRifle_01:RampingDamage_BiggerMag",
+      "configuration": "Amplified / Ramping Damage + Bigger Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_BeamRifle_01/Ascended/Permutations/BP_Item_Special_BeamRifle_01_RampingDamage_BiggerMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_BreachAction_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Item_BattleRifle_BreachAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "single-round-reload-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_BreachAction_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Item_BattleRifle_BreachAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "single-round-reload-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_BreachAction_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Item_BattleRifle_BreachAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "single-round-reload-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_BreachAction_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_BreachAction_01/BP_Item_BattleRifle_BreachAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "single-round-reload-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_Item_Pistol_Silenced_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_Item_Pistol_Silenced_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_Item_Pistol_Silenced_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/BP_Item_Pistol_Silenced_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/BP_Item_Pistol_Silenced_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:IncendiaryRounds",
+      "configuration": "Amplified / Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:SemiAuto",
+      "configuration": "Amplified / Semi-Auto",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_SemiAuto.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:SemiAuto_SprintShooting",
+      "configuration": "Amplified / Semi-Auto + Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_SemiAuto_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_Silenced_01:TrackerRounds",
+      "configuration": "Amplified / Tracker Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_Silenced_01/Ascended/Permutations/BP_Item_Pistol_Silenced_01_TrackerRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Item_Launcher_AntiArc_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Item_Launcher_AntiArc_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Item_Launcher_AntiArc_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/BP_Item_Launcher_AntiArc_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/BP_Item_Launcher_AntiArc_Medium_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:IncendiaryRounds",
+      "configuration": "Amplified / Incendiary Grenades",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_Medium_01_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:IncendiaryRounds_MagReload",
+      "configuration": "Amplified / Incendiary Grenades + Mag Reload",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_Medium_01_IncendiaryRounds_MagReload.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_Medium_01_MagReload.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_Medium_01:MagReload",
+      "configuration": "Amplified / Mag Reload",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_Medium_01_MagReload.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_Medium_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_Medium_01_MagReload.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Item_Shotgun_PumpAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Item_Shotgun_PumpAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Item_Shotgun_PumpAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/BP_Item_Shotgun_PumpAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/BP_Item_Shotgun_PumpAction_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:MoreReload",
+      "configuration": "Amplified / More Reload",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/BP_Item_Shotgun_PumpAction_01_MoreReload.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:MoreReload_SlugRounds",
+      "configuration": "Amplified / More Reload + Slug Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/BP_Item_Shotgun_PumpAction_01_MoreReload_SlugRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Shotgun_PumpAction_01_SlugRounds.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_PumpAction_01:SlugRounds",
+      "configuration": "Amplified / Slug Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Permutations/BP_Item_Shotgun_PumpAction_01_SlugRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_PumpAction_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Shotgun_PumpAction_01_SlugRounds.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01",
+      "configuration": "Standard",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/BP_Item_Special_Railgun_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/BP_Item_Special_Railgun_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:BiggerMag",
+      "configuration": "Amplified / Bigger Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:BiggerMag_Scoped",
+      "configuration": "Amplified / Bigger Mag + Scoped",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag_Scoped.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:BiggerMag_Scoped_StraightBolt",
+      "configuration": "Amplified / Bigger Mag + Scoped + Ergonomic Bolt",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag_Scoped_StraightBolt.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:BiggerMag_StraightBolt",
+      "configuration": "Amplified / Bigger Mag + Ergonomic Bolt",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_BiggerMag_StraightBolt.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:Scoped",
+      "configuration": "Amplified / Scoped",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_Scoped.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:Scoped_StraightBolt",
+      "configuration": "Amplified / Scoped + Ergonomic Bolt",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_Scoped_StraightBolt.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Special_Railgun_01:StraightBolt",
+      "configuration": "Amplified / Ergonomic Bolt",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Special_Railgun_01/Ascended/Permutations/BP_Item_Special_Railgun_01_StraightBolt.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Item_AssaultRifle_Pneumatic_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Item_AssaultRifle_Pneumatic_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Item_AssaultRifle_Pneumatic_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/BP_Item_AssaultRifle_Pneumatic_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/BP_Item_AssaultRifle_Pneumatic_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:AntiShield",
+      "configuration": "Amplified / Anti-Shield",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_AntiShield.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:AntiShield_FullAuto",
+      "configuration": "Amplified / Anti-Shield + Full-Auto",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_AntiShield_FullAuto.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:FullAuto",
+      "configuration": "Amplified / Full-Auto",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_FullAuto.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Pneumatic_01:XRounds",
+      "configuration": "Amplified / X-Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Permutations/BP_Item_AssaultRifle_Pneumatic_01_XRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Pneumatic_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_Pneumatic_01_XRounds.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_Item_SniperRifle_BoltAction_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_Item_SniperRifle_BoltAction_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_Item_SniperRifle_BoltAction_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/BP_Item_SniperRifle_BoltAction_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/BP_Item_SniperRifle_BoltAction_Medium_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:AntiWeakPoint",
+      "configuration": "Amplified / Anti-Weak Point",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_AntiWeakPoint.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:StraightBolt",
+      "configuration": "Amplified / Ergonomic Bolt",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_StraightBolt.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:StraightBolt_AntiWeakPoint",
+      "configuration": "Amplified / Ergonomic Bolt + Anti-Weak Point",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_StraightBolt_AntiWeakPoint.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:TrackerRounds",
+      "configuration": "Amplified / Tracker Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_TrackerRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SniperRifle_BoltAction_Medium_01:TrackerRounds_StraightBolt",
+      "configuration": "Amplified / Tracker Rounds + Ergonomic Bolt",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SniperRifle_BoltAction_Medium_01/Ascended/Permutations/BP_Item_SniperRifle_BoltAction_Medium_01_TrackerRounds_StraightBolt.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_Item_Launcher_AntiArc_SingleShot_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_Item_Launcher_AntiArc_SingleShot_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_Item_Launcher_AntiArc_SingleShot_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/BP_Item_Launcher_AntiArc_SingleShot_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "charge-or-cooldown-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/BP_Item_Launcher_AntiArc_SingleShot_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:HighVelocity",
+      "configuration": "Amplified / High Velocity",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:HighVelocity_IncendiaryRounds",
+      "configuration": "Amplified / High Velocity + Incendiary Grenades",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:HighVelocity_SprintShooting",
+      "configuration": "Amplified / High Velocity + Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:HighVelocity_SprintShooting_IncendiaryRounds",
+      "configuration": "Amplified / High Velocity + Sprint Shooting + Incendiary Grenades",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_HighVelocity_SprintShooting_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:IncendiaryRounds",
+      "configuration": "Amplified / Incendiary Grenades",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:SprintShooting",
+      "configuration": "Amplified / Sprint Shooting",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Launcher_AntiArc_SingleShot_01:SprintShooting_IncendiaryRounds",
+      "configuration": "Amplified / Sprint Shooting + Incendiary Grenades",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Permutations/BP_Item_Launcher_AntiArc_SingleShot_01_SprintShooting_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Launchers/Launcher_AntiArc_SingleShot_01/Ascended/Upgrades/BP_UpgradeWeaponMod_Launcher_AntiArc_SingleShot_01_SprintShooting.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "native-cycle-unresolved",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_Item_AssaultRifle_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_Item_AssaultRifle_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_Item_AssaultRifle_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/BP_Item_AssaultRifle_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/BP_Item_AssaultRifle_LowTier_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:IncendiaryRounds",
+      "configuration": "Amplified / Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:MoreReload",
+      "configuration": "Amplified / More Reload",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_MoreReload.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:MoreReload_DrumMag",
+      "configuration": "Amplified / More Reload + Drum Mag",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload_DrumMag.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_MoreReload.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_DrumMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:MoreReload_DrumMag_IncendiaryRounds",
+      "configuration": "Amplified / More Reload + Drum Mag + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload_DrumMag_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_MoreReload.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        },
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_DrumMag.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_LowTier_01:MoreReload_IncendiaryRounds",
+      "configuration": "Amplified / More Reload + Incendiary Rounds",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Permutations/BP_Item_AssaultRifle_LowTier_01_MoreReload_IncendiaryRounds.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [
+        {
+          "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_LowTier_01/Ascended/Upgrades/BP_UpgradeWeaponMod_AssaultRifle_LowTier_01_MoreReload.json",
+          "property": "Properties.ModData",
+          "commit": "21d92d55cba888658b4751547029cc4947f60733",
+          "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+          "status": "extracted"
+        }
+      ],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_Item_BattleRifle_LeverAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_Item_BattleRifle_LeverAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_Item_BattleRifle_LeverAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/BP_Item_BattleRifle_LeverAction_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:Ascended",
+      "configuration": "Amplified",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/BP_Item_BattleRifle_LeverAction_01_Ascended.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:MoreReload",
+      "configuration": "Amplified / More Reload",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/BP_Item_BattleRifle_LeverAction_01_MoreReload.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:MoreReload_Scoped",
+      "configuration": "Amplified / More Reload + Scoped",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/BP_Item_BattleRifle_LeverAction_01_MoreReload_Scoped.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_LeverAction_01:Scoped",
+      "configuration": "Amplified / Scoped",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_LeverAction_01/Ascended/Permutations/BP_Item_BattleRifle_LeverAction_01_Scoped.json",
+        "property": "Default properties; inherited level-IV quality",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_SemiAuto_Light_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_Item_BattleRifle_SemiAuto_Light_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_SemiAuto_Light_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_Item_BattleRifle_SemiAuto_Light_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_SemiAuto_Light_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_Item_BattleRifle_SemiAuto_Light_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "BattleRifle_SemiAuto_Light_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/BattleRifle_SemiAuto_Light_01/BP_Item_BattleRifle_SemiAuto_Light_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_LowTier_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_Item_SMG_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_LowTier_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_Item_SMG_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_LowTier_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_Item_SMG_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "SMG_LowTier_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/SMG_LowTier_01/BP_Item_SMG_LowTier_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Bullpup_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_Item_AssaultRifle_Bullpup_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Bullpup_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_Item_AssaultRifle_Bullpup_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Bullpup_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_Item_AssaultRifle_Bullpup_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "AssaultRifle_Bullpup_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/AssaultRifle_Bullpup_01/BP_Item_AssaultRifle_Bullpup_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "LMG_Medium_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_Item_LMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "LMG_Medium_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_Item_LMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "LMG_Medium_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_Item_LMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "LMG_Medium_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/LMG_Medium_01/BP_Item_LMG_Medium_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_HighPower_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_Item_Pistol_HighPower_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_HighPower_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_Item_Pistol_HighPower_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_HighPower_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_Item_Pistol_HighPower_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Pistol_HighPower_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Pistol_HighPower_01/BP_Item_Pistol_HighPower_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "configured-cadence",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_SemiAuto_01",
+      "configuration": "Level I",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_Item_Shotgun_SemiAuto_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_SemiAuto_01:level-2",
+      "configuration": "Level II",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_Item_Shotgun_SemiAuto_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_SemiAuto_01:level-3",
+      "configuration": "Level III",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_Item_Shotgun_SemiAuto_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    },
+    {
+      "id": "Shotgun_SemiAuto_01:level-4",
+      "configuration": "Level IV",
+      "sources": {
+        "file": "Stats/Sources/PioneerGame/Content/Pioneer/Items/Firearms/Shotgun_SemiAuto_01/BP_Item_Shotgun_SemiAuto_01.json",
+        "property": "Default properties and inherited templates",
+        "commit": "21d92d55cba888658b4751547029cc4947f60733",
+        "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+        "status": "extracted"
+      },
+      "unresolvedModifiers": [],
+      "firingStatus": "level-I-conflict",
+      "reloadStatus": "Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle."
+    }
+  ],
+  "scope": "26 documented weapons; quality levels and exported Amplified permutations. Unpublished modifier bytecode and native timing consumers remain unresolved.",
   "weapons": [
     {
       "name": "Anvil",
       "status": "imported",
       "damagePath": "projectile",
-      "timing": "level-I-conflict",
+      "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "rpm",
-          "primaryLevelI": -450.0,
-          "maintainerLevelI": 40.0,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Aphelion",
@@ -42,7 +2929,7 @@
       "conflicts": [
         {
           "field": "rpm",
-          "primaryLevelI": -2700.0,
+          "primaryLevelI": 290.0,
           "maintainerLevelI": 300.0,
           "status": "unresolved; excluded from performance"
         }
@@ -52,22 +2939,9 @@
       "name": "Bettina",
       "status": "imported",
       "damagePath": "projectile",
-      "timing": "level-I-conflict",
+      "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "rpm",
-          "primaryLevelI": -3990.0,
-          "maintainerLevelI": 270.0,
-          "status": "unresolved; excluded from performance"
-        },
-        {
-          "field": "reloadTimeStat",
-          "primaryLevelI": 4.0,
-          "maintainerLevelI": 4.5,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Bobcat",
@@ -121,16 +2995,9 @@
       "name": "Hairpin",
       "status": "imported",
       "damagePath": "projectile",
-      "timing": "level-I-conflict",
+      "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "rpm",
-          "primaryLevelI": -210.0,
-          "maintainerLevelI": 55.5,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Hullcracker",
@@ -162,14 +3029,7 @@
       "damagePath": "projectile",
       "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "reloadTimeStat",
-          "primaryLevelI": 4.5,
-          "maintainerLevelI": 5.0,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Osprey",
@@ -199,31 +3059,17 @@
       "name": "Renegade",
       "status": "imported",
       "damagePath": "projectile",
-      "timing": "level-I-conflict",
+      "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "rpm",
-          "primaryLevelI": -840.0,
-          "maintainerLevelI": 45.0,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Stiletto",
       "status": "imported",
       "damagePath": "projectile",
-      "timing": "level-I-conflict",
+      "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "rpm",
-          "primaryLevelI": -2660.0,
-          "maintainerLevelI": 175.0,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Stitcher",
@@ -239,14 +3085,7 @@
       "damagePath": "projectile",
       "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "reloadTimeStat",
-          "primaryLevelI": 2.75,
-          "maintainerLevelI": 3.75,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Torrente",
@@ -254,29 +3093,15 @@
       "damagePath": "projectile",
       "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "reloadTimeStat",
-          "primaryLevelI": 7.0,
-          "maintainerLevelI": 8.0,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Venator",
       "status": "imported",
       "damagePath": "projectile",
-      "timing": "level-I-conflict",
+      "timing": "configured-cadence",
       "reload": "unavailable",
-      "conflicts": [
-        {
-          "field": "rpm",
-          "primaryLevelI": -7395.0,
-          "maintainerLevelI": 225.0,
-          "status": "unresolved; excluded from performance"
-        }
-      ]
+      "conflicts": []
     },
     {
       "name": "Vulcano",

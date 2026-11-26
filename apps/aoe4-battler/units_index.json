@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-02T00:31:08.970441+00:00",
+  "generatedAt": "2026-11-26T15:46:51.219435+00:00",
   "generatedFrom": "units_restructured.json",
   "civOrder": [
     "Common",
@@ -25,7 +25,9 @@
     "Macedonian Dynasty",
     "Sengoku Daimyo",
     "Tughlaq Dynasty",
-    "Jin Dynasty"
+    "Jin Dynasty",
+    "Scots",
+    "Vikings"
   ],
   "typeOrder": [
     "Light Infantry",
@@ -35,7 +37,10 @@
     "Heavy Cavalry",
     "Ranged Cavalry",
     "Elephants",
-    "Siege"
+    "Siege",
+    "Naval",
+    "Support",
+    "Civilian"
   ],
   "unitReplacements": {
     "Chinese": {
@@ -48,6 +53,7 @@
     }
   },
   "allTags": [
+    "Archer Ship",
     "Cavalry",
     "Civilian",
     "Elephant",
@@ -60,7 +66,10 @@
     "Melee",
     "Melee Infantry",
     "Ranged",
+    "Ranged Cavalry",
+    "Ship",
     "Siege",
+    "Springald Ship",
     "Support",
     "Trader",
     "Worker"
@@ -81,7 +90,8 @@
       "speed": 1.62,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -92,7 +102,7 @@
         3,
         4
       ],
-      "hasAuras": false,
+      "hasAuras": true,
       "hasEffects": false
     },
     "Arbaletrier": {
@@ -138,7 +148,8 @@
         "Order of the Dragon",
         "Sengoku Daimyo",
         "Zhu Xi's Legacy",
-        "Jin Dynasty"
+        "Jin Dynasty",
+        "Scots"
       ],
       "costs": {
         "food": 30,
@@ -210,7 +221,8 @@
       "tags": [
         "Cavalry",
         "Ranged",
-        "Elephant"
+        "Elephant",
+        "Ranged Cavalry"
       ],
       "category": "Elephants",
       "weaponModes": [
@@ -281,6 +293,38 @@
       "hasAuras": false,
       "hasEffects": true
     },
+    "Berserker": {
+      "name": "Berserker",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 75,
+        "gold": 40
+      },
+      "trainingTime": 22,
+      "population": 1,
+      "speed": 1.3,
+      "tags": [
+        "Infantry",
+        "Melee",
+        "Melee Infantry",
+        "Light Infantry"
+      ],
+      "category": "Light Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
     "Black Rider": {
       "name": "Black Rider",
       "civs": [
@@ -291,7 +335,7 @@
         "food": 150,
         "gold": 150
       },
-      "trainingTime": 35.0,
+      "trainingTime": 30,
       "population": 1,
       "speed": 1.62,
       "tags": [
@@ -351,7 +395,8 @@
         "Jeanne d'Arc",
         "Order of the Dragon",
         "Ottomans",
-        "Knights Templar"
+        "Knights Templar",
+        "Scots"
       ],
       "costs": {
         "wood": 350,
@@ -374,6 +419,68 @@
       "hasAuras": false,
       "hasEffects": true
     },
+    "Bondi": {
+      "name": "Bondi",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 75,
+        "wood": 25
+      },
+      "trainingTime": 17,
+      "population": 1,
+      "speed": 1.25,
+      "tags": [
+        "Infantry",
+        "Melee",
+        "Melee Infantry",
+        "Light Infantry"
+      ],
+      "category": "Light Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": true
+    },
+    "Border Reiver": {
+      "name": "Border Reiver",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 120,
+        "gold": 30
+      },
+      "trainingTime": 17,
+      "population": 1,
+      "speed": 1.6875,
+      "tags": [
+        "Cavalry",
+        "Gunpowder",
+        "Ranged",
+        "Ranged Cavalry"
+      ],
+      "category": "Ranged Cavalry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
     "Camel Archer": {
       "name": "Camel Archer",
       "civs": [
@@ -389,7 +496,8 @@
       "speed": 1.625,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -490,6 +598,34 @@
       "hasAuras": false,
       "hasEffects": false
     },
+    "Carrack": {
+      "name": "Carrack",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 200,
+        "wood": 200,
+        "gold": 200
+      },
+      "trainingTime": 45,
+      "population": 5,
+      "speed": 1.25,
+      "tags": [
+        "Gunpowder",
+        "Ship"
+      ],
+      "category": "Naval",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
     "Cataphract": {
       "name": "Cataphract",
       "civs": [
@@ -519,6 +655,36 @@
       ],
       "hasAuras": true,
       "hasEffects": true
+    },
+    "Cateran": {
+      "name": "Cateran",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 90
+      },
+      "trainingTime": 10,
+      "population": 1,
+      "speed": 1.5,
+      "tags": [
+        "Infantry",
+        "Melee",
+        "Melee Infantry",
+        "Light Infantry"
+      ],
+      "category": "Light Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
     },
     "Cheirosiphon": {
       "name": "Cheirosiphon",
@@ -593,9 +759,10 @@
       "tags": [
         "Infantry",
         "Melee",
-        "Melee Infantry"
+        "Melee Infantry",
+        "Heavy"
       ],
-      "category": "Light Infantry",
+      "category": "Heavy Infantry",
       "weaponModes": [
         "primary"
       ],
@@ -647,7 +814,8 @@
         "Japanese",
         "Malians",
         "Sengoku Daimyo",
-        "Order of the Dragon"
+        "Order of the Dragon",
+        "Vikings"
       ],
       "costs": {
         "food": 80,
@@ -678,7 +846,8 @@
         "Abbasid Dynasty",
         "Ayyubids",
         "Holy Roman Empire",
-        "Order of the Dragon"
+        "Order of the Dragon",
+        "Scots"
       ],
       "exceptCivs": [],
       "costs": {
@@ -718,7 +887,8 @@
       "speed": 1.625,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -763,6 +933,36 @@
       ],
       "hasAuras": true,
       "hasEffects": true
+    },
+    "Drakkar": {
+      "name": "Drakkar",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 110,
+        "wood": 200,
+        "gold": 30
+      },
+      "trainingTime": 30,
+      "population": 3,
+      "speed": 1.5,
+      "tags": [
+        "Ship",
+        "Springald Ship"
+      ],
+      "category": "Naval",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
     },
     "Earls Guard": {
       "name": "Earls Guard",
@@ -811,7 +1011,7 @@
         "Worker",
         "Support"
       ],
-      "category": "Light Infantry",
+      "category": "Support",
       "weaponModes": [
         "primary"
       ],
@@ -879,6 +1079,94 @@
       "hasAuras": true,
       "hasEffects": true
     },
+    "Fishing Knarr": {
+      "name": "Fishing Knarr",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "wood": 80
+      },
+      "trainingTime": 30,
+      "population": 1,
+      "speed": 1.5,
+      "tags": [
+        "Ship",
+        "Worker",
+        "Civilian"
+      ],
+      "category": "Civilian",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
+    "Galley": {
+      "name": "Galley",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 80,
+        "wood": 150
+      },
+      "trainingTime": 25,
+      "population": 3,
+      "speed": 1.75,
+      "tags": [
+        "Ship",
+        "Archer Ship"
+      ],
+      "category": "Naval",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
+    "Gallowglass": {
+      "name": "Gallowglass",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 140,
+        "gold": 80
+      },
+      "trainingTime": 28,
+      "population": 1,
+      "speed": 1.125,
+      "tags": [
+        "Infantry",
+        "Heavy",
+        "Melee",
+        "Melee Infantry"
+      ],
+      "category": "Heavy Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": true
+    },
     "Genitour": {
       "name": "Genitour",
       "civs": [
@@ -894,7 +1182,8 @@
       "speed": 1.62,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -958,6 +1247,35 @@
         "primary"
       ],
       "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
+    "Ghillie": {
+      "name": "Ghillie",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 65
+      },
+      "trainingTime": 23,
+      "population": 1,
+      "speed": 1.625,
+      "tags": [
+        "Cavalry",
+        "Melee"
+      ],
+      "category": "Light Cavalry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        1,
         2,
         3,
         4
@@ -1119,7 +1437,7 @@
       ],
       "exceptCivs": [],
       "costs": {
-        "food": 120,
+        "food": 100,
         "gold": 200
       },
       "trainingTime": 27.0,
@@ -1275,7 +1593,8 @@
         "Malians",
         "Knights Templar",
         "Zhu Xi's Legacy",
-        "Jin Dynasty"
+        "Jin Dynasty",
+        "Scots"
       ],
       "costs": {
         "food": 120,
@@ -1330,6 +1649,96 @@
       "hasAuras": true,
       "hasEffects": true
     },
+    "Highland Archer": {
+      "name": "Highland Archer",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 45,
+        "wood": 35
+      },
+      "trainingTime": 15,
+      "population": 1,
+      "speed": 1.25,
+      "tags": [
+        "Infantry",
+        "Ranged"
+      ],
+      "category": "Ranged Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
+    "Highland Cattle": {
+      "name": "Highland Cattle",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 75,
+        "gold": 25
+      },
+      "trainingTime": 25,
+      "population": 0,
+      "speed": 1,
+      "tags": [
+        "Worker",
+        "Civilian"
+      ],
+      "category": "Civilian",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
+    "Hirdman": {
+      "name": "Hirdman",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 120,
+        "gold": 30
+      },
+      "trainingTime": 26,
+      "population": 1,
+      "speed": 1.175,
+      "tags": [
+        "Infantry",
+        "Heavy",
+        "Melee",
+        "Melee Infantry"
+      ],
+      "category": "Heavy Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
     "Hobelar": {
       "name": "Hobelar",
       "civs": [
@@ -1374,7 +1783,8 @@
       "speed": 1.625,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -1453,6 +1863,36 @@
       ],
       "hasAuras": true,
       "hasEffects": true
+    },
+    "Hulk": {
+      "name": "Hulk",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 110,
+        "wood": 200,
+        "gold": 30
+      },
+      "trainingTime": 30,
+      "population": 3,
+      "speed": 1.375,
+      "tags": [
+        "Ship",
+        "Springald Ship"
+      ],
+      "category": "Naval",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
     },
     "Imperial Guard": {
       "name": "Imperial Guard",
@@ -1573,6 +2013,35 @@
       "hasAuras": true,
       "hasEffects": false
     },
+    "Jylland Knight": {
+      "name": "Jylland Knight",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 120,
+        "gold": 90
+      },
+      "trainingTime": 30,
+      "population": 1,
+      "speed": 1.625,
+      "tags": [
+        "Cavalry",
+        "Heavy",
+        "Melee"
+      ],
+      "category": "Heavy Cavalry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
     "Kanabo Samurai": {
       "name": "Kanabo Samurai",
       "civs": [
@@ -1680,7 +2149,8 @@
       "speed": 1.625,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -1692,6 +2162,33 @@
       ],
       "hasAuras": false,
       "hasEffects": true
+    },
+    "Kirkman": {
+      "name": "Kirkman",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "gold": 150
+      },
+      "trainingTime": 30,
+      "population": 1,
+      "speed": 1.125,
+      "tags": [
+        "Support"
+      ],
+      "category": "Support",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
     },
     "Knight/Lancer": {
       "name": "Knight/Lancer",
@@ -1711,7 +2208,8 @@
         "Golden Horde",
         "Macedonian Dynasty",
         "Sengoku Daimyo",
-        "Jin Dynasty"
+        "Jin Dynasty",
+        "Vikings"
       ],
       "costs": {
         "food": 140,
@@ -1744,7 +2242,7 @@
       ],
       "exceptCivs": [],
       "costs": {
-        "food": 60,
+        "food": 50,
         "gold": 100
       },
       "trainingTime": 22.5,
@@ -1827,6 +2325,35 @@
       "hasAuras": true,
       "hasEffects": true
     },
+    "Longship": {
+      "name": "Longship",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 80,
+        "wood": 150
+      },
+      "trainingTime": 25,
+      "population": 3,
+      "speed": 1.85,
+      "tags": [
+        "Ship",
+        "Archer Ship"
+      ],
+      "category": "Naval",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
     "MAA": {
       "name": "MAA",
       "civs": [
@@ -1843,7 +2370,8 @@
         "Zhu Xi's Legacy",
         "House of Lancaster",
         "Macedonian Dynasty",
-        "Sengoku Daimyo"
+        "Sengoku Daimyo",
+        "Vikings"
       ],
       "costs": {
         "food": 90,
@@ -1916,7 +2444,8 @@
       "speed": 1.56,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -1972,7 +2501,8 @@
       "tags": [
         "Cavalry",
         "Ranged",
-        "Light"
+        "Light",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -2000,7 +2530,8 @@
         "Cavalry",
         "Heavy",
         "Ranged",
-        "Gunpowder"
+        "Gunpowder",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -2061,7 +2592,7 @@
         "Melee",
         "Ranged"
       ],
-      "category": "Light Infantry",
+      "category": "Civilian",
       "weaponModes": [
         "primary",
         "secondary"
@@ -2210,7 +2741,8 @@
       "speed": 1.625,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -2254,6 +2786,37 @@
       "hasAuras": true,
       "hasEffects": false
     },
+    "Ozutsu": {
+      "name": "Ozutsu",
+      "civs": [
+        "Sengoku Daimyo",
+        "Japanese"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 85,
+        "gold": 155
+      },
+      "trainingTime": 35,
+      "population": 1,
+      "speed": 1,
+      "tags": [
+        "Infantry",
+        "Heavy",
+        "Gunpowder",
+        "Ranged"
+      ],
+      "category": "Ranged Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
     "Palace Guard": {
       "name": "Palace Guard",
       "civs": [
@@ -2285,6 +2848,38 @@
       ],
       "hasAuras": true,
       "hasEffects": false
+    },
+    "Pikeman": {
+      "name": "Pikeman",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 60,
+        "wood": 25
+      },
+      "trainingTime": 15,
+      "population": 1,
+      "speed": 1.25,
+      "tags": [
+        "Infantry",
+        "Melee",
+        "Melee Infantry",
+        "Light Infantry"
+      ],
+      "category": "Light Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": true
     },
     "Raider Elephant": {
       "name": "Raider Elephant",
@@ -2334,7 +2929,7 @@
         "Worker",
         "Trader"
       ],
-      "category": "Light Infantry",
+      "category": "Civilian",
       "weaponModes": [
         "primary"
       ],
@@ -2351,7 +2946,9 @@
       "civs": [
         "Common"
       ],
-      "exceptCivs": [],
+      "exceptCivs": [
+        "Vikings"
+      ],
       "costs": {
         "wood": 350,
         "gold": 500
@@ -2464,6 +3061,35 @@
       "hasAuras": true,
       "hasEffects": true
     },
+    "Scout": {
+      "name": "Scout",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 65
+      },
+      "trainingTime": 23,
+      "population": 1,
+      "speed": 1.625,
+      "tags": [
+        "Cavalry",
+        "Melee"
+      ],
+      "category": "Light Cavalry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
     "Serjeant": {
       "name": "Serjeant",
       "civs": [
@@ -2484,6 +3110,36 @@
         "Melee Infantry"
       ],
       "category": "Heavy Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
+    },
+    "Shield Maiden": {
+      "name": "Shield Maiden",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 90,
+        "gold": 40
+      },
+      "trainingTime": 13,
+      "population": 1,
+      "speed": 1,
+      "tags": [
+        "Infantry",
+        "Heavy",
+        "Ranged"
+      ],
+      "category": "Ranged Infantry",
       "weaponModes": [
         "primary"
       ],
@@ -2521,8 +3177,36 @@
         3,
         4
       ],
-      "hasAuras": false,
+      "hasAuras": true,
       "hasEffects": true
+    },
+    "Sk\u00e5ne Crossbowmen": {
+      "name": "Sk\u00e5ne Crossbowmen",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 75,
+        "gold": 30
+      },
+      "trainingTime": 19.5,
+      "population": 1,
+      "speed": 1.125,
+      "tags": [
+        "Infantry",
+        "Ranged"
+      ],
+      "category": "Ranged Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        3,
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
     },
     "Sofa": {
       "name": "Sofa",
@@ -2562,7 +3246,9 @@
       "exceptCivs": [
         "Byzantines",
         "Malians",
-        "Order of the Dragon"
+        "Order of the Dragon",
+        "Scots",
+        "Vikings"
       ],
       "costs": {
         "food": 60,
@@ -2660,7 +3346,8 @@
       "tags": [
         "Cavalry",
         "Ranged",
-        "Elephant"
+        "Elephant",
+        "Ranged Cavalry"
       ],
       "category": "Elephants",
       "weaponModes": [
@@ -2701,6 +3388,34 @@
       ],
       "hasAuras": true,
       "hasEffects": true
+    },
+    "Tacksman": {
+      "name": "Tacksman",
+      "civs": [
+        "Scots"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 160,
+        "gold": 90
+      },
+      "trainingTime": 35,
+      "population": 1,
+      "speed": 1.125,
+      "tags": [
+        "Infantry",
+        "Gunpowder",
+        "Ranged"
+      ],
+      "category": "Ranged Infantry",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        4
+      ],
+      "hasAuras": true,
+      "hasEffects": false
     },
     "Tanegashima Ashigaru": {
       "name": "Tanegashima Ashigaru",
@@ -2835,7 +3550,8 @@
       "tags": [
         "Cavalry",
         "Ranged",
-        "Elephant"
+        "Elephant",
+        "Ranged Cavalry"
       ],
       "category": "Elephants",
       "weaponModes": [
@@ -2910,6 +3626,34 @@
       "hasAuras": true,
       "hasEffects": true
     },
+    "V\u00f6lur": {
+      "name": "V\u00f6lur",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 50,
+        "gold": 100
+      },
+      "trainingTime": 25,
+      "population": 1,
+      "speed": 1.12,
+      "tags": [
+        "Support"
+      ],
+      "category": "Support",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
+    },
     "War Elephant": {
       "name": "War Elephant",
       "civs": [
@@ -2941,6 +3685,34 @@
       ],
       "hasAuras": true,
       "hasEffects": true
+    },
+    "Warship": {
+      "name": "Warship",
+      "civs": [
+        "Vikings"
+      ],
+      "exceptCivs": [],
+      "costs": {
+        "food": 200,
+        "wood": 200,
+        "gold": 200
+      },
+      "trainingTime": 45,
+      "population": 5,
+      "speed": 1.25,
+      "tags": [
+        "Gunpowder",
+        "Ship"
+      ],
+      "category": "Naval",
+      "weaponModes": [
+        "primary"
+      ],
+      "ages": [
+        4
+      ],
+      "hasAuras": false,
+      "hasEffects": false
     },
     "Wynguard Footman": {
       "name": "Wynguard Footman",
@@ -3072,7 +3844,8 @@
       "speed": 2.0,
       "tags": [
         "Cavalry",
-        "Ranged"
+        "Ranged",
+        "Ranged Cavalry"
       ],
       "category": "Ranged Cavalry",
       "weaponModes": [
@@ -3185,14 +3958,19 @@
       "Ballista Elephant",
       "Battering Ram",
       "Bed Crossbow",
+      "Berserker",
       "Black Rider",
       "Bogma\u00f0r",
       "Bombard",
+      "Bondi",
+      "Border Reiver",
       "Camel Archer",
       "Camel Lancer",
       "Camel Rider",
       "Cannon",
+      "Carrack",
       "Cataphract",
+      "Cateran",
       "Cheirosiphon",
       "Chevalier Confrere",
       "Condottiero",
@@ -3201,13 +3979,18 @@
       "Culverin",
       "Desert Raider",
       "Donso",
+      "Drakkar",
       "Earls Guard",
       "Emissary",
       "Eruptor",
       "Fire Lancer",
+      "Fishing Knarr",
+      "Galley",
+      "Gallowglass",
       "Genitour",
       "Genoese Crossbowman",
       "Ghazi Raider",
+      "Ghillie",
       "Ghulam",
       "Gilded Archer",
       "Gilded Crossbowman",
@@ -3220,22 +4003,29 @@
       "Grenadier",
       "Handcannoneer",
       "Heavy Spearman",
+      "Highland Archer",
+      "Highland Cattle",
+      "Hirdman",
       "Hobelar",
       "Horse Archer",
       "Horseman",
       "Hospitaller Knight",
+      "Hulk",
       "Imperial Guard",
       "Iron Pagoda",
       "Jannisary",
       "Javelin Thrower",
+      "Jylland Knight",
       "Kanabo Samurai",
       "Keshik",
       "Kharash",
       "Kipchak Archer",
+      "Kirkman",
       "Knight/Lancer",
       "Landsknecht",
       "Limitanei",
       "Longbow",
+      "Longship",
       "MAA",
       "Mangonel",
       "Mangudai",
@@ -3250,21 +4040,27 @@
       "Nest of Bees",
       "Onna Musha",
       "Onna-Bugeisha",
+      "Ozutsu",
       "Palace Guard",
+      "Pikeman",
       "Raider Elephant",
       "Reindeer Trader",
       "Ribauldequin",
       "Riddari",
       "Royal Knight",
       "Samurai",
+      "Scout",
       "Serjeant",
+      "Shield Maiden",
       "Sipahi",
+      "Sk\u00e5ne Crossbowmen",
       "Sofa",
       "Spearman",
       "Springald",
       "Streltsy",
       "Sultans Tower Elephant",
       "Szlachta Cavalry",
+      "Tacksman",
       "Tanegashima Ashigaru",
       "Templar Brother",
       "Teutonic Knight",
@@ -3272,7 +4068,9 @@
       "Tower Elephant",
       "Traction Trebuchet",
       "Varangian Guard",
+      "V\u00f6lur",
       "War Elephant",
+      "Warship",
       "Wynguard Footman",
       "Wynguard Ranger",
       "Yari Cavalry",
@@ -3485,6 +4283,7 @@
       "Mounted Samurai",
       "Onna Musha",
       "Onna-Bugeisha",
+      "Ozutsu",
       "Ribauldequin",
       "Samurai",
       "Spearman",
@@ -3634,6 +4433,7 @@
       "Mangonel",
       "Mounted Samurai",
       "Naginata Samurai",
+      "Ozutsu",
       "Ribauldequin",
       "Spearman",
       "Springald",
@@ -3678,6 +4478,52 @@
       "Spearman",
       "Traction Trebuchet",
       "Zhanma Swordsman"
+    ],
+    "Scots": [
+      "Battering Ram",
+      "Border Reiver",
+      "Carrack",
+      "Cateran",
+      "Counterweight Trebuchet",
+      "Crossbow",
+      "Culverin",
+      "Galley",
+      "Gallowglass",
+      "Ghillie",
+      "Highland Archer",
+      "Highland Cattle",
+      "Horseman",
+      "Hulk",
+      "Kirkman",
+      "Knight/Lancer",
+      "MAA",
+      "Mangonel",
+      "Pikeman",
+      "Ribauldequin",
+      "Springald",
+      "Tacksman"
+    ],
+    "Vikings": [
+      "Archer",
+      "Battering Ram",
+      "Berserker",
+      "Bombard",
+      "Bondi",
+      "Counterweight Trebuchet",
+      "Drakkar",
+      "Fishing Knarr",
+      "Handcannoneer",
+      "Hirdman",
+      "Horseman",
+      "Jylland Knight",
+      "Longship",
+      "Mangonel",
+      "Scout",
+      "Shield Maiden",
+      "Sk\u00e5ne Crossbowmen",
+      "Springald",
+      "V\u00f6lur",
+      "Warship"
     ]
   }
 }

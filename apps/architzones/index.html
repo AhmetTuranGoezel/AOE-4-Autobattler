@@ -1,70 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161c2b">
-  <meta name="description" content="Inspect ARC models and compare weapon damage on individual parts.">
-  <title>ARC Damage Guide | Owl Tools</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161c2b"><meta name="description" content="Aim at ARC model surfaces, inspect weapon damage, and compare configurations.">
+  <title>ARC Damage Guide | Owl Tools</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#parts-drawer">Skip to parts</a>
-  <header class="inspection-toolbar navigation-bar" aria-label="ARC, weapon and damage type">
+  <a class="skip-link" href="#part-details">Skip to damage results</a>
+  <header class="inspection-toolbar navigation-bar" aria-label="Combat configuration">
     <a class="hub-link" href="../../index.html" aria-label="Owl Tools" title="Owl Tools">&#8592;</a>
     <div class="arc-picker" id="arc-picker">
       <button id="arc-picker-button" aria-expanded="false" aria-controls="arc-picker-menu" aria-label="Choose ARC"><strong id="picker-name">Bastion</strong><span aria-hidden="true">&#9662;</span></button>
-      <div id="arc-picker-menu" class="arc-picker-menu menu-body panel" hidden>
-        <label for="arc-search">Find an ARC</label><input id="arc-search" type="search" placeholder="Search ARCs..." autocomplete="off">
-        <nav id="arc-selector" class="arc-selector" aria-label="ARCs, alphabetically"></nav><p id="catalog-summary" class="muted"></p>
-      </div>
+      <div id="arc-picker-menu" class="arc-picker-menu menu-body panel" hidden><label for="arc-search">Find an ARC</label><input id="arc-search" type="search" placeholder="Search ARCs..." autocomplete="off"><nav id="arc-selector" class="arc-selector" aria-label="ARCs, alphabetically"></nav><p id="catalog-summary" class="muted"></p></div>
     </div>
-    <label class="weapon-control" for="weapon"><span class="sr-only">Weapon</span><select id="weapon" title="Supported level I, without attachments or skills"></select></label>
-    <div id="weapon-info" class="weapon-info"></div>
-    <div id="damage-types" class="damage-types" role="group" aria-label="Damage type" aria-describedby="channel-note"><button data-damage-type="physical" aria-pressed="true">Bullets</button><button data-damage-type="fire" aria-pressed="false">Fire</button><button data-damage-type="electric" aria-pressed="false">Electric</button><button data-damage-type="melee" aria-pressed="false">Melee</button><button data-damage-type="explosive" aria-pressed="false">Explosives</button></div>
-    <label id="explosive-control" class="explosive-control" hidden><span class="sr-only">Explosive setting, live state unknown</span><select id="explosive-setting"><option value="unknown">Live setting unknown</option><option value="off">OFF scenario</option><option value="on">ON scenario</option></select></label>
-    <span id="channel-note" class="sr-only"></span><span id="app-status" class="sr-only" role="status" aria-live="polite">Loading...</span>
+    <div class="weapon-control"><label for="weapon">Weapon</label><input type="search" id="weapon" list="weapon-list" aria-label="Find or choose weapon" autocomplete="off" placeholder="Find weapon"><datalist id="weapon-list"></datalist></div>
+    <label class="configuration-control">Configuration<select id="configuration"></select></label>
+    <div id="weapon-info" class="weapon-info"></div><a class="mobile-comparisons" href="#weapon-comparison">Compare weapons &#8595;</a>
+    <span id="app-status" class="sr-only" role="status" aria-live="polite">Loading...</span>
   </header>
   <main>
-    <section class="workspace model-panel panel" id="workspace" aria-label="Interactive ARC model">
-      <div class="viewer-actions">
-        <details id="parts-drawer" class="overlay-menu parts-drawer"><summary>Parts</summary><div class="menu-body parts-panel panel">
-          <div class="panel-heading"><label for="part-search">Find a part</label><span id="part-count" class="count"></span></div>
-          <input id="part-search" type="search" placeholder="Plate, joint, thruster..." autocomplete="off">
-          <label class="check-label"><input id="include-technical" type="checkbox"> Include technical parts</label>
-          <select id="part-filter" aria-label="Filter parts"><option value="visible" selected>All regions</option><option value="Armor">Armor</option><option value="WeakPoint">Weak points</option><option value="Critical">Critical parts</option><option value="unknown">Unknown assignment</option></select>
-          <div id="part-list" class="part-list" aria-label="Select a part"></div>
-        </div></details>
-        <button id="show-weak-points" aria-pressed="false" title="Highlight classified weak and critical parts; armor stays in place">Show weak points</button>
-        <details id="compare-types" class="overlay-menu"><summary>Compare types</summary><div class="menu-body compare-panel panel"><div id="type-comparison"></div></div></details>
-        <details id="model-tools" class="overlay-menu"><summary>Model tools</summary><div class="menu-body tools-panel panel">
-          <div class="tool-row"><button id="isolate" aria-pressed="false">Isolate part</button><button id="hide-part">Hide part</button><button id="focus-part">Focus part</button><button id="restore">Restore model</button></div>
-          <div class="tool-row"><button id="reveal" aria-pressed="false">Look under armor</button><button id="cutaway" aria-pressed="false">Cutaway</button></div>
-          <label class="slider-label" for="explode">Explode <input id="explode" type="range" min="0" max="1" step="0.01" value="0"><output id="explode-value">0%</output></label>
-          <label id="cutaway-control" class="slider-label" for="cut-position" hidden>Cut position <input id="cut-position" type="range" min="-1" max="1" step="0.01" value="0"></label>
-          <label class="display-control" for="display-mode">Color by <select id="display-mode"><option value="damage">Damage multiplier</option><option value="hitzones">Resistance class</option><option value="original">Original materials</option></select></label>
-          <div id="legend" class="legend" aria-label="Color legend"></div><p id="view-status" class="muted" role="status"></p>
-        </div></details>
-      </div>
-      <div class="model-surface">
-        <div id="stage" class="stage"><span id="machine-name" class="sr-only">Bastion</span><div id="loading" class="loading" role="status">Loading model...</div><span id="selection-label" class="sr-only"></span><div class="camera-tools" aria-label="Camera controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">&#8722;</button><button id="reset-camera" aria-label="Reset camera">Reset view</button></div></div>
-        <aside class="details-panel compact-part-card" aria-label="Selected part" aria-live="polite"><div id="part-details"></div></aside>
-      </div>
-      <div class="hint-bar"><p id="arc-hint"></p><details id="how-it-works" class="overlay-menu machine-guide"><summary>How it works</summary><div class="menu-body guide-panel panel"><div id="machine-guide"></div></div></details></div>
-    </section>
-    <details id="more-details" class="more-details"><summary>More details</summary><div class="details-content">
-      <details id="part-evidence-section" class="panel detail-section"><summary>Selected part: formulas &amp; evidence</summary><div id="part-evidence"></div></details>
-      <details id="guide-evidence-section" class="panel detail-section"><summary>Guide evidence &amp; interpretation</summary><p>Machine HP: <strong id="frame-hp">?</strong>. Part HP is a separate local setting, not an additive kill requirement. Multipliers describe the part response, not verified machine-health transfer.</p><p>Indestructible is an explicit destruction tag. It does not establish zero damage received by that surface or zero damage transferred to machine health.</p><p>Fire, electric and melee share class responses in this build. Stun and burn duration are separate mechanics. Rendered surfaces are not collision hitboxes.</p><div id="guide-evidence"></div></details>
-      <details class="damage-section panel detail-section" id="advanced-calculator"><summary>Shot calculator</summary><p>Supported level I, without attachments or skills. Damage-type inspection does not add elemental rounds to a weapon.</p><div class="damage-controls"><label>Range <select id="damage-mode"><option value="baseline">Ignore range</option><option value="distance">Apply distance falloff</option></select></label><label>Distance (m) <input id="distance" type="number" min="0" max="500" step="1" value="5"></label><label>Projectiles hitting <input id="pellets" type="number" min="1" max="1" step="1" value="1"></label></div><div id="damage-results" aria-live="polite"></div></details>
-      <details class="evidence-section panel detail-section" id="source-details"><summary>Sources, versions &amp; coverage <span id="coverage-summary"></span></summary><div id="evidence-content"></div></details>
-      <details class="observations panel detail-section" id="observations"><summary>Field notes</summary><p>Original observations / unverified. <code>breakHp</code> meant extra Break DMG, not part HP. Missing damage with a zero multiplier is not verified immunity.</p><div class="notes-controls"><label>Observation set <select id="observation-arc"></select></label><a href="data/observations/original-arc_hitzones.json" download>Original JSON</a><a href="data/observations/review.json" download>Observation review</a></div><div id="observation-table" class="table-scroll"></div></details>
-      <footer><p>Models and material reconstruction by <a href="https://github.com/Teralix42/ArcRaidersAssets">Teralix42</a>, building on AstroVal0 and Silarious. <a href="CREDITS.md">Full credits</a>.</p><p>Unofficial fan tool. ARC Raiders and game assets belong to Embark Studios.</p></footer>
+    <div class="analysis-grid">
+      <section class="workspace model-panel panel" id="workspace" aria-label="Interactive ARC model">
+        <div class="viewer-actions">
+          <details id="parts-drawer" class="overlay-menu parts-drawer"><summary>Find part</summary><div class="menu-body parts-panel panel"><div class="panel-heading"><label for="part-search">Target picker</label><span id="part-count" class="count"></span></div><input id="part-search" type="search" placeholder="Plate, joint, thruster..." autocomplete="off"><label class="check-label"><input id="include-technical" type="checkbox"> Include technical parts</label><select id="part-filter" aria-label="Filter parts"><option value="visible">All regions</option><option value="Armor">Armor</option><option value="WeakPoint">Weak points</option><option value="Critical">Critical parts</option><option value="unknown">Unknown assignment</option></select><div id="part-list" class="part-list" aria-label="Select a part"></div></div></details>
+          <button id="show-weak-points" aria-pressed="false">Weak points</button><details id="model-tools" class="overlay-menu"><summary>Model tools</summary><div class="menu-body tools-panel panel"><button id="reveal" aria-pressed="false">Peek under armor</button><button id="isolate" aria-pressed="false">Isolate</button><button id="hide-part">Hide</button><button id="restore">Reset inspection</button><button id="focus-part">Focus target</button><button id="cutaway" aria-pressed="false">Cutaway</button><label id="cutaway-control" class="slider-label" hidden>Cut position<input id="cut-position" type="range" min="-1" max="1" step="0.01" value="0"></label><label class="slider-label">Separated view<input id="explode" type="range" min="0" max="1" step="0.01" value="0"><output id="explode-value">0%</output></label><label>Color by<select id="display-mode"><option value="damage">Damage multiplier</option><option value="hitzones">Resistance class</option><option value="original">Original materials</option></select></label><p id="view-status" class="muted" role="status"></p></div></details>
+        </div>
+        <div id="armor-changes" hidden><span id="armor-count" role="status"></span><button id="undo-plate">Undo</button><button id="restore-armor">Restore armor</button></div>
+        <div class="model-surface"><div id="stage" class="stage"><span id="machine-name" class="sr-only">Bastion</span><div id="loading" class="loading" role="status">Loading model...</div><div id="hover-preview" class="hover-preview" hidden></div><span id="selection-label" class="selection-label"></span><div class="camera-tools" aria-label="Camera controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">&#8722;</button><button id="reset-camera">Reset view</button></div></div></div>
+        <div id="legend" class="legend" aria-label="Color legend"></div>
+        <div class="response-controls"><span>Color by hit</span><div id="damage-types" class="damage-types" role="group" aria-label="Inspect damage response"><button data-damage-type="physical" aria-pressed="true">Bullets</button><button data-damage-type="fire" aria-pressed="false">Fire</button><button data-damage-type="electric" aria-pressed="false">Electric</button><button data-damage-type="melee" aria-pressed="false">Melee</button><button data-damage-type="explosive" aria-pressed="false">Blast</button></div><label id="explosive-control" hidden><select id="explosive-setting" aria-label="Explosive rule setting"><option value="unknown">Setting unresolved</option><option value="off">OFF scenario</option><option value="on">ON scenario</option></select></label><span id="channel-note" class="sr-only"></span></div>
+        <div class="hint-bar"><p id="arc-hint"></p><div id="guide-targets" class="guide-targets"></div><details id="how-it-works" class="overlay-menu"><summary>Guide</summary><div class="menu-body guide-panel panel"><div id="machine-guide"></div></div></details></div>
+      </section>
+      <aside class="details-panel panel" aria-label="Selected target and damage"><div id="part-details" aria-live="polite"></div>
+        <button id="remove-plate" class="plate-action" hidden>Remove plate</button>
+        <details id="analysis-options"><summary>Analysis options <span id="analysis-count"></span></summary>
+        <div class="analysis-switches">
+          <label id="path-option"><input type="checkbox" id="analysis-path"> Shot passthrough</label>
+          <label id="blast-option"><input type="checkbox" id="analysis-blast"> Blast coverage</label>
+          <label id="burn-option"><input type="checkbox" id="analysis-burn"> Burn over time</label>
+        </div>
+        <section class="placement-controls" aria-label="Aim and placement"><p id="placement-status">Pick a surface to place a shot.</p>
+          <div class="control-row"><button id="save-placement" disabled>Save setup</button><button id="reset-placement">Clear aim</button><button id="clear-comparisons">Clear saved</button></div>
+          <div class="direction-controls" id="direction-controls" hidden><label>Azimuth<input id="shot-azimuth" type="range" min="-180" max="180" value="0"><output id="azimuth-value">0&#176;</output></label><label>Elevation<input id="shot-elevation" type="range" min="-85" max="85" value="0"><output id="elevation-value">0&#176;</output></label></div>
+          <label id="penetration-control" class="check-label" hidden><input id="assume-penetration" type="checkbox"> Estimate eligible penetrations <span class="badge">Estimated</span></label>
+          <div id="blast-controls" hidden><div class="coordinate-controls"><label>X<input id="blast-x" type="number" step="0.1" value="0"></label><label>Y<input id="blast-y" type="number" step="0.1" value="0"></label><label>Z<input id="blast-z" type="number" step="0.1" value="0"></label><label title="Estimated conversion: original rig scale is 0.01 in a metric scene; collision calibration is unpublished.">Units / m<input id="spatial-scale" type="number" min="0.01" max="100" step="0.1" value="1"></label></div><span class="badge" title="1 m effect radius is documented; model/world calibration and collision exposure are estimated.">Estimated scale &amp; exposure</span></div>
+          <div id="spatial-results" class="spatial-results"></div>
+        </section>
+        <section id="timeline-panel" class="timeline-panel" hidden><div class="section-title"><h2>Damage over time</h2><span class="badge" title="One ARC recipient, continuous contact, refresh-duration scenario. Native target identity and omitted refresh policy are unresolved.">Estimated burn</span></div><label class="check-label"><input id="burn-contact" type="checkbox"> Assume continuous fire contact</label><label class="check-label"><input id="burn-refresh" type="checkbox" checked> Refresh duration on contact</label><label class="check-label"><input id="burn-ignore" type="checkbox"> Ignore hit multipliers (scenario)</label><div id="damage-chart"></div><label class="time-control">Time<input id="damage-time" type="range" min="0" max="6" step="0.1" value="6"><output id="time-value">6 s</output></label><div id="timeline-totals" class="component-totals"></div></section>
+        </details>
+      </aside>
+    </div>
+    <section id="weapon-comparison" class="weapon-comparison panel" aria-label="Weapon comparison"><div class="comparison-toolbar"><div><h2>Compare weapons</h2><span id="ranking-context"></span></div><button id="expand-weapons" aria-expanded="false">Show all</button><details id="more-metrics"><summary>More metrics</summary><div class="metric-tools"><label>Rank by<select id="ranking-metric"><option value="shot">Part damage / shot</option><option value="firingDps">Firing DPS</option><option value="sustainedDps">Sustained DPS</option><option value="magazineDamage">Damage / magazine</option><option value="frameDamage">ARC health damage</option><option value="armorMultiplier">Armor multiplier</option><option value="weakpointMultiplier">Weak-point multiplier</option><option value="armorPropagationMultiplier">Propagation multiplier</option></select></label><button id="ranking-direction" aria-label="Reverse ranking order">High to low</button><label>Find<input id="comparison-search" type="search" placeholder="Weapon or configuration"></label><label class="check-label"><input id="all-configurations" type="checkbox"> All configurations</label></div></details></div><div id="weapon-table" class="table-scroll"></div></section>
+    <section id="saved-comparisons" class="saved-comparisons" aria-label="Saved placements" hidden></section>
+    <details id="more-details" class="more-details"><summary>Details</summary><div class="details-content">
+      <section class="panel detail-section"><h2>Selected target &amp; rules</h2><details><summary>Compare damage types</summary><div id="type-comparison"></div></details><div id="part-evidence"></div><details><summary>Weapon extraction evidence</summary><div id="weapon-extraction-evidence"></div></details></section>
+      <section class="panel detail-section"><h2>Shot settings</h2><div class="damage-controls"><label>Range<select id="damage-mode"><option value="baseline">Ignore range</option><option value="distance">Apply falloff</option></select></label><label>Distance (m)<input id="distance" type="number" min="0" max="500" value="5"></label><label>Projectiles hitting<input id="pellets" type="number" min="1" max="1" value="1"></label></div><div id="damage-results"></div><p>Static-target magazine potential assumes unchanged surfaces, not armor destruction or machine shots-to-kill. Indestructible prevents destruction; it does not prove zero received damage or zero ARC-health damage.</p></section>
+      <section class="panel detail-section"><h2>Guide evidence</h2><p>ARC max HP: <strong id="frame-hp">?</strong></p><div id="guide-evidence"></div></section>
+      <section class="panel detail-section"><h2>Sources &amp; coverage <span id="coverage-summary"></span></h2><div id="evidence-content"></div><div id="combat-evidence"></div></section>
+      <section class="observations panel detail-section" id="observations"><h2>Field notes</h2><p>Observed / unverified. Original breakHp means extra Break DMG, not part HP. Missing damage is not verified immunity.</p><div class="notes-controls"><label>Observation set<select id="observation-arc"></select></label><a href="data/observations/original-arc_hitzones.json" download>Original JSON</a><a href="data/observations/review.json" download>Review</a></div><div id="observation-table" class="table-scroll"></div></section>
+      <footer>Models and material reconstruction by <a href="https://github.com/Teralix42/ArcRaidersAssets">Teralix42</a>, building on AstroVal0 and Silarious. <a href="CREDITS.md">Credits</a>. Unofficial fan tool; game assets belong to Embark Studios.</footer>
     </div></details>
   </main>
-  <div id="shot-tooltip" class="shot-tooltip" role="tooltip" hidden></div>
-  <noscript>The viewer needs JavaScript. <a href="data/catalog.json">Data catalog</a> / <a href="arc_hitzones.json">Field notes</a>.</noscript>
+  <div id="shot-tooltip" role="tooltip" hidden></div>
+  <noscript>The viewer needs JavaScript. <a href="data/catalog.json">Data catalog</a>.</noscript>
   <script type="module" src="src/app.mjs"></script>
 </body>
 </html>

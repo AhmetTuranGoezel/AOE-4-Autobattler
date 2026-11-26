@@ -89,7 +89,7 @@ registry.EFFECTS.forEach((effect) => {
 const totalProven = registry.EFFECTS.filter((e) => provenCounts.has(e.id)).length;
 
 console.log(`coverage-matrix: harness ${harness.passed} passed, ${harness.failed} failed`);
-console.log(`behaviourally proven card/ability effects: ${totalProven}/${registry.TOTAL}`);
+console.log(`card/ability effects with linked passing tests: ${totalProven}/${registry.TOTAL}`);
 console.log("");
 registry.CATEGORIES.forEach((category) => {
   const bucket = byCategory[category];
@@ -144,5 +144,5 @@ if (failures.length) {
   // explicit completeness claim (--require / --require-all) turns it into one.
   console.log(`\ncoverage-matrix: ${totalProven}/${registry.TOTAL} proven, ${unprovenTotal} still to prove.`);
 } else {
-  console.log(`\ncoverage-matrix: all ${registry.TOTAL} effects behaviourally proven.`);
+  console.log(`\ncoverage-matrix: ${registry.TOTAL}/${registry.TOTAL} effects have linked passing tests (not an independent rules audit).`);
 }

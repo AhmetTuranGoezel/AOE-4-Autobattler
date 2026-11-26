@@ -81,7 +81,8 @@ MODELED = {
     "dazzling": "priority moves fail against it", "queenly-majesty": "priority moves fail against it",
     "armor-tail": "priority moves fail against it",
     # type-based defense (type-defense.js)
-    "levitate": "immune to Ground", "flash-fire": "immune to Fire", "well-baked-body": "immune to Fire",
+    "levitate": "immune to Ground", "well-baked-body": "immune to Fire",
+    "flash-fire": "Fire immunity applied; Fire Boost activation and Mega Evolution carryover are not simulated",
     "heatproof": "Fire taken ×0.5", "thick-fat": "Fire/Ice taken ×0.5",
     "water-absorb": "immune to Water", "storm-drain": "immune to Water",
     "dry-skin": "immune to Water · Fire taken ×1.25", "volt-absorb": "immune to Electric",
@@ -129,7 +130,7 @@ CURATED = {
     "weak-armor": "-Def/+Spe when hit — applies after the first hit; model it with the Def/Spe stage steppers",
     "berserk": "+1 SpA below half HP — full-HP assumption; model it with the Sp.Atk stage stepper",
     "anger-point": "+6 Atk on being crit — crits aren't simulated; model it with the Atk stage stepper",
-    "flash-fire": None,  # modeled (immunity); boost-after-absorb not modeled: covered in modeled text
+    "stalwart": "redirection interactions are accounted for in Team recommendations; Damage does not simulate Substitute",
     "speed-boost": "+1 Spe per turn — turn-1 speeds shown; model later turns with the Spe stage stepper",
     "steam-engine": "+6 Spe when hit by Fire/Water — reactive; model it with the Spe stage stepper",
     "thermal-exchange": "+1 Atk when hit by Fire — reactive; its burn immunity has no damage effect",

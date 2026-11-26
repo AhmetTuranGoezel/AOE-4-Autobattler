@@ -48,10 +48,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Beedrill",
-      "moveCount": 53,
+      "moveCount": 54,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Roost"
+        ]
+      }
     },
     {
       "slug": "pidgeot",
@@ -246,10 +253,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/alakazam/",
       "entry": "Standard Moves",
-      "moveCount": 60,
+      "moveCount": 61,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "machamp",
@@ -354,10 +368,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/starmie/",
       "entry": "Standard Moves",
-      "moveCount": 62,
+      "moveCount": 63,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "mr-mime",
@@ -365,10 +386,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/mr.mime/",
       "entry": "Standard Moves",
-      "moveCount": 77,
+      "moveCount": 78,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "pinsir",
@@ -483,10 +511,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Vaporeon",
-      "moveCount": 59,
+      "moveCount": 60,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "jolteon",
@@ -494,10 +529,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Jolteon",
-      "moveCount": 59,
+      "moveCount": 60,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "flareon",
@@ -505,10 +547,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Flareon",
-      "moveCount": 57,
+      "moveCount": 58,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "aerodactyl",
@@ -650,10 +699,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/espeon/",
       "entry": "Standard Moves",
-      "moveCount": 67,
+      "moveCount": 68,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "umbreon",
@@ -661,10 +717,18 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/umbreon/",
       "entry": "Standard Moves",
-      "moveCount": 67,
+      "moveCount": 69,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Wonder Room",
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "slowking",
@@ -868,10 +932,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/mawile/",
       "entry": "Standard Moves",
-      "moveCount": 71,
+      "moveCount": 72,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "aggron",
@@ -958,10 +1029,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Altaria",
-      "moveCount": 65,
+      "moveCount": 66,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "milotic",
@@ -980,10 +1058,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/castform/",
       "entry": "Standard Moves",
-      "moveCount": 37,
+      "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "banette",
@@ -1013,12 +1098,19 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Absol",
-      "moveCount": 71,
+      "moveCount": 72,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "slash"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "glalie",
@@ -1114,10 +1206,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Roserade",
-      "moveCount": 51,
+      "moveCount": 52,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rampardos",
@@ -1226,12 +1325,19 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Weavile",
-      "moveCount": 72,
+      "moveCount": 73,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "slash"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rhyperior",
@@ -1250,10 +1356,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Leafeon",
-      "moveCount": 58,
+      "moveCount": 59,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "glaceon",
@@ -1261,10 +1374,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Glaceon",
-      "moveCount": 58,
+      "moveCount": 59,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Play Rough"
+        ]
+      }
     },
     {
       "slug": "gliscor",
@@ -1318,7 +1438,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/rotom/",
       "entry": "Standard Moves",
-      "moveCount": 42,
+      "moveCount": 43,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "air-slash",
@@ -1329,7 +1449,14 @@
       ],
       "usageMovesNotConfirmed": [
         "hydro-pump"
-      ]
+      ],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "serperior",
@@ -1348,10 +1475,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Emboar",
-      "moveCount": 79,
+      "moveCount": 80,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Slack Off"
+        ]
+      }
     },
     {
       "slug": "samurott",
@@ -1399,12 +1533,19 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Liepard",
-      "moveCount": 60,
+      "moveCount": 61,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "slash"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "simisage",
@@ -1445,10 +1586,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/musharna/",
       "entry": "Standard Moves",
-      "moveCount": 50,
+      "moveCount": 51,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "excadrill",
@@ -1469,10 +1617,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/audino/",
       "entry": "Standard Moves",
-      "moveCount": 69,
+      "moveCount": 70,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "conkeldurr",
@@ -1535,10 +1690,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/cofagrigus/",
       "entry": "Standard Moves",
-      "moveCount": 54,
+      "moveCount": 55,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "garbodor",
@@ -1612,10 +1774,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Emolga",
-      "moveCount": 46,
+      "moveCount": 47,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Tailwind"
+        ]
+      }
     },
     {
       "slug": "eelektross",
@@ -1703,10 +1872,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Hydreigon",
-      "moveCount": 78,
+      "moveCount": 79,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Roost"
+        ]
+      }
     },
     {
       "slug": "volcarona",
@@ -1957,10 +2133,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/slurpuff/",
       "entry": "Standard Moves",
-      "moveCount": 42,
+      "moveCount": 43,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "malamar",
@@ -2431,10 +2614,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Drampa",
-      "moveCount": 66,
+      "moveCount": 67,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "kommo-o",
@@ -3029,10 +3219,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/annihilape/",
       "entry": "Standard Moves",
-      "moveCount": 75,
+      "moveCount": 76,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "farigiraf",
@@ -3169,10 +3366,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Mega Beedrill",
-      "moveCount": 53,
+      "moveCount": 54,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Roost"
+        ]
+      }
     },
     {
       "slug": "pidgeot-mega",
@@ -3224,10 +3428,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/alakazam/",
       "entry": "Standard Moves",
-      "moveCount": 60,
+      "moveCount": 61,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "victreebel-mega",
@@ -3297,10 +3508,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/starmie/",
       "entry": "Standard Moves",
-      "moveCount": 62,
+      "moveCount": 63,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "pinsir-mega",
@@ -3514,10 +3732,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/mawile/",
       "entry": "Standard Moves",
-      "moveCount": 71,
+      "moveCount": 72,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "aggron-mega",
@@ -3582,10 +3807,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Mega Altaria",
-      "moveCount": 65,
+      "moveCount": 66,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "banette-mega",
@@ -3615,12 +3847,19 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Mega Absol",
-      "moveCount": 71,
+      "moveCount": 72,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "slash"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "absol-mega-z",
@@ -3628,10 +3867,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/absol/",
       "entry": "Standard Moves",
-      "moveCount": 72,
+      "moveCount": 73,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "glalie-mega",
@@ -3773,10 +4019,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Mega Emboar",
-      "moveCount": 79,
+      "moveCount": 80,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Slack Off"
+        ]
+      }
     },
     {
       "slug": "excadrill-mega",
@@ -3797,10 +4050,17 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/audino/",
       "entry": "Standard Moves",
-      "moveCount": 69,
+      "moveCount": 70,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "scolipede-mega",
@@ -4063,10 +4323,17 @@
       "source": "champions-repo",
       "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
       "entry": "Mega Drampa",
-      "moveCount": 66,
+      "moveCount": 67,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "falinks-mega",
@@ -4118,7 +4385,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/castform/",
       "entry": "Standard Moves",
-      "moveCount": 37,
+      "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "captivate",
@@ -4142,7 +4409,6 @@
         "natural-gift",
         "ominous-wind",
         "powder-snow",
-        "psych-up",
         "reflect-type",
         "retaliate",
         "return",
@@ -4157,7 +4423,14 @@
         "water-pulse",
         "work-up"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "castform-rainy",
@@ -4165,7 +4438,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/castform/",
       "entry": "Standard Moves",
-      "moveCount": 37,
+      "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "captivate",
@@ -4189,7 +4462,6 @@
         "natural-gift",
         "ominous-wind",
         "powder-snow",
-        "psych-up",
         "reflect-type",
         "retaliate",
         "return",
@@ -4204,7 +4476,14 @@
         "water-pulse",
         "work-up"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "castform-snowy",
@@ -4212,7 +4491,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/castform/",
       "entry": "Standard Moves",
-      "moveCount": 37,
+      "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "captivate",
@@ -4236,7 +4515,6 @@
         "natural-gift",
         "ominous-wind",
         "powder-snow",
-        "psych-up",
         "reflect-type",
         "retaliate",
         "return",
@@ -4251,7 +4529,14 @@
         "water-pulse",
         "work-up"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rotom-heat",
@@ -4259,7 +4544,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/rotom/",
       "entry": "Standard Moves",
-      "moveCount": 43,
+      "moveCount": 44,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "astonish",
@@ -4272,7 +4557,6 @@
         "mud-slap",
         "natural-gift",
         "ominous-wind",
-        "psych-up",
         "return",
         "secret-power",
         "shock-wave",
@@ -4286,7 +4570,14 @@
         "thunder-shock",
         "toxic"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rotom-wash",
@@ -4294,7 +4585,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/rotom/",
       "entry": "Standard Moves",
-      "moveCount": 43,
+      "moveCount": 44,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "astonish",
@@ -4307,7 +4598,6 @@
         "mud-slap",
         "natural-gift",
         "ominous-wind",
-        "psych-up",
         "return",
         "secret-power",
         "shock-wave",
@@ -4321,7 +4611,14 @@
         "thunder-shock",
         "toxic"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rotom-frost",
@@ -4329,7 +4626,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/rotom/",
       "entry": "Standard Moves",
-      "moveCount": 43,
+      "moveCount": 44,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "astonish",
@@ -4342,7 +4639,6 @@
         "mud-slap",
         "natural-gift",
         "ominous-wind",
-        "psych-up",
         "return",
         "secret-power",
         "shock-wave",
@@ -4356,7 +4652,14 @@
         "thunder-shock",
         "toxic"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rotom-fan",
@@ -4364,7 +4667,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/rotom/",
       "entry": "Standard Moves",
-      "moveCount": 43,
+      "moveCount": 44,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "astonish",
@@ -4377,7 +4680,6 @@
         "mud-slap",
         "natural-gift",
         "ominous-wind",
-        "psych-up",
         "return",
         "secret-power",
         "shock-wave",
@@ -4391,7 +4693,14 @@
         "thunder-shock",
         "toxic"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "rotom-mow",
@@ -4399,7 +4708,7 @@
       "source": "serebii-champions",
       "url": "https://www.serebii.net/pokedex-champions/rotom/",
       "entry": "Standard Moves",
-      "moveCount": 43,
+      "moveCount": 44,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "astonish",
@@ -4412,7 +4721,6 @@
         "mud-slap",
         "natural-gift",
         "ominous-wind",
-        "psych-up",
         "return",
         "secret-power",
         "shock-wave",
@@ -4425,7 +4733,14 @@
         "tera-blast",
         "thunder-shock"
       ],
-      "usageMovesNotConfirmed": []
+      "usageMovesNotConfirmed": [],
+      "balancePatch": {
+        "date": "2026-12-02",
+        "source": "https://champions-news.pokemon-home.com/en/page/877.html",
+        "moves": [
+          "Psych Up"
+        ]
+      }
     },
     {
       "slug": "vivillon",
@@ -4703,5 +5018,9 @@
       ],
       "usageMovesNotConfirmed": []
     }
-  ]
+  ],
+  "balancePatch": {
+    "date": "2026-12-02",
+    "source": "https://champions-news.pokemon-home.com/en/page/877.html"
+  }
 }

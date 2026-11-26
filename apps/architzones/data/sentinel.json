@@ -116,7 +116,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -260,7 +279,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -391,7 +429,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -569,7 +626,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -746,7 +822,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -924,7 +1019,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -1040,7 +1154,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -1124,7 +1257,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],
@@ -1257,7 +1409,26 @@
       "breakDamageStatus": "unknown: no recovered numeric break-bonus rule",
       "frameTransfer": {
         "factor": null,
-        "reason": "Downstream transfer, pool membership and runtime state are not fully recovered. Even an ID.Frame tag alone does not prove that direct part damage equals machine-health damage."
+        "status": "unresolved after source/inheritance audit",
+        "reason": "Transfer consumer unavailable: UPioneerDamageCalculation::ConsumeDamageWithPerPartResistance / unpublished PrecompiledScript.Cache. Missing base/template references and recovered health-group rules are recorded in data/transfer-audit.json.",
+        "audit": "data/transfer-audit.json#sentinel",
+        "sources": [
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthGroupService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          },
+          {
+            "file": "Stats/Sources/PioneerGame/Content/Pioneer/Enemies/Sniper/C_Sniper.json",
+            "property": "HealthService.Properties",
+            "commit": "21d92d55cba888658b4751547029cc4947f60733",
+            "gameVersion": "2.4.0 Steam / CL1438640 (archive label)",
+            "status": "extracted"
+          }
+        ],
+        "armorPropagationIsNotTransferFactor": true
       },
       "chainDestruction": [],
       "destroyedBy": [],

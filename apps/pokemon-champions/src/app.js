@@ -132,6 +132,18 @@ async function init() {
     reg.title = `${data.meta.rosterScope || "Champions roster snapshot"}. Check official rules for ranked eligibility.`;
     const source = data.meta.regulationDetails?.source;
     if (source?.startsWith("https://")) reg.href = source;
+    const patch = data.meta.balancePatch;
+    const patchDate = new Date(`${patch?.date}T00:00:00Z`);
+    if (patch?.source?.startsWith("https://") && Number.isFinite(patchDate.getTime())) {
+      const shortDate = patchDate.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const label = $("#balance-patch-label");
+      label.textContent = ` · ${shortDate} ${Date.now() < patchDate.getTime() ? "preview" : "rules"}`;
+      label.hidden = false;
+      const link = $("#balance-patch-source");
+      link.href = patch.source;
+      link.textContent = `${shortDate}, ${patchDate.getUTCFullYear()} balance patch ↗.`;
+      $("#balance-patch-note").hidden = false;
+    }
     const unverified = data.meta.learnsets?.unverified?.length || 0;
     const quality = $("#learnset-quality");
     quality.textContent = unverified ? `${unverified} unverified learnset${unverified === 1 ? "" : "s"}` : "Learnset report";

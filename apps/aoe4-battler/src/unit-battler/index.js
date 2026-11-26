@@ -25,6 +25,8 @@ import {
   getWeaponModeOptionState,
   getAttackLogLabel,
   applyBuffs,
+  applyRosterTech,
+  effectiveUnitCost,
   calcEffectiveAttackSpeed,
   calcEffectiveAttack,
   calcEffectiveArmor,
@@ -345,12 +347,17 @@ function getFilteredTechItemsForUnit(side, unit, unitName = "") {
   const auras = unit.auras || [];
   const stripKtPlaceholders = isKnightsTemplarCiv(selectedCiv);
   const allItems = [...upgrades, ...auras];
+  const age = Number(document.getElementById(`unit${side}Age`).value);
   const seen = new Set();
   const filtered = [];
   for (const item of allItems) {
     if (stripKtPlaceholders && isKtBattlerPlaceholder(item)) continue;
     if (!filterTechByCiv(item, selectedCiv)) continue;
     const key = getTechKey(item);
+    if (item.minAge && age < item.minAge) {
+      activeTechs[side].delete(key);
+      continue;
+    }
     if (seen.has(key)) continue;
     seen.add(key);
     filtered.push(item);
@@ -422,7 +429,7 @@ function getTorchAttackProfile(side, unitData = null, effectiveStats = null) {
   const currentUnit = unitData || getUnitData(side);
   const unitName = currentUnit?.name || document.getElementById(`unit${side}Select`)?.dataset.value || "";
   const unit = units[unitName];
-  const baseTorch = TORCH_BY_AGE[age] || 13;
+  const baseTorch = (TORCH_BY_AGE[age] || 10) + (unit?.torchBonus || 0);
   const { flatDamage, pctDamage } = unit
     ? getActiveTorchTotals(side, unit, unitName)
     : { flatDamage: 0, pctDamage: 0 };
@@ -517,7 +524,7 @@ function getBuildingTechEffectState(item) {
 function getProjectileAttackValue(unitName, totalAttack, overrideProjectileCount = 1) {
   const count = Math.max(1, overrideProjectileCount || 1);
   if (count === 1) return totalAttack;
-  if (unitName === "Counterweight Trebuchet" || unitName === "Bed Crossbow") return totalAttack;
+  if (units[unitName]?.tags.includes("Ship") || unitName === "Counterweight Trebuchet" || unitName === "Bed Crossbow") return totalAttack;
   return totalAttack / count;
 }
 
@@ -584,6 +591,8 @@ function getActiveRangeBonusForTechNames(hasTech) {
   let bonus = 0;
   if (hasTech("Silk Bowstrings")) bonus += 0.5;
   if (hasTech("Pili Pao")) bonus += 1;
+  if (hasTech("Leikr Training")) bonus += 0.3;
+  if (hasTech("Snaerisspjot")) bonus += 1;
   return bonus;
 }
 
@@ -599,7 +608,8 @@ function getBuildingAttackContext(unitData, side, time = 0) {
     side &&
     hasActiveTech(side, "Incendiary Arrows");
   const usesTorch =
-    unitData.weaponType === "melee" && !isSiege && bonusVsBuilding <= 0;
+    units[unitName]?.usesBuildingTorch ||
+    (unitData.weaponType === "melee" && !unitData.tags?.includes("Ship") && !isSiege && bonusVsBuilding <= 0);
 
   let damageType =
     override?.damageType ||
@@ -645,7 +655,7 @@ function getBuildingAttackContext(unitData, side, time = 0) {
     side,
     unitName,
     baseAttackPerProjectile * projectileCount,
-    bonusVsBuilding + (hasIncendiary ? 3 : 0),
+    bonusVsBuilding * (unitData.tags?.includes("Ship") ? projectileCount : 1) + (hasIncendiary ? 3 : 0),
     time,
   );
   const displayAttackPerProjectile =
@@ -667,6 +677,7 @@ function getBuildingAttackContext(unitData, side, time = 0) {
     buildingOnly: !!override?.buildingOnly,
     label: usesTorch
       ? "Torch"
+      : damageType === "none" ? "No attack"
       : damageType === "siege"
         ? "Siege"
         : unitData.weaponType === "ranged"
@@ -1169,6 +1180,7 @@ function toggleTech(side, techKey, btnEl) {
     const filtered = getFilteredTechItemsForUnit(side, unit, unitName);
     enforceKtCommanderieState(side, unitName, filtered);
   }
+  if (techKey === "Khan and Torguuds|hitpoints" && document.getElementById("autoBalance").checked) balanceCosts();
   syncTechBuffsToInputs(side);
   syncTorchAttackInputs(side);
   if (side === "A" && document.getElementById("vsBuildingToggle")?.checked) {
@@ -1360,6 +1372,9 @@ function getUnitCategory(unit) {
   const hasHeavy = tags.includes("Heavy");
   const hasRanged = tags.includes("Ranged");
   const hasElephant = tags.includes("Elephant");
+  if (tags.includes("Support")) return "Support";
+  if (tags.includes("Civilian")) return "Civilian";
+  if (tags.includes("Ship")) return "Naval";
   const hasLight = tags.includes("Light Infantry");
   const hasSiege = tags.includes("Siege");
 
@@ -2018,7 +2033,7 @@ function onCivChange(side) {
 /**
  * Helper: Returns available ages for a unit
  */
-function getAvailableAges(unitName) {
+function getAvailableAges(unitName, civ) {
   const unit = units[unitName];
   if (
     !unit ||
@@ -2027,7 +2042,7 @@ function getAvailableAges(unitName) {
     !unit.weapons.primary.ages
   )
     return [];
-  return Object.keys(unit.weapons.primary.ages);
+  return Object.keys(unit.weapons.primary.ages).filter(age => Number(age) >= (unit.minAgeByCiv?.[civ] || 1));
 }
 
 /**
@@ -2038,7 +2053,7 @@ function populateAgeDropdown(side) {
   const unitName = document.getElementById(`unit${side}Select`).dataset.value;
   const ageSelect = document.getElementById(`unit${side}Age`);
   const currentAge = ageSelect.value; // Save what the user had selected
-  const availableAges = getAvailableAges(unitName);
+  const availableAges = getAvailableAges(unitName, getSelectedCiv(side));
 
   ageSelect.innerHTML = "";
   availableAges.forEach((age) => {
@@ -2938,13 +2953,12 @@ function renderBonusInputs(side, bonuses) {
   container.innerHTML = "";
 
   // Show bonus inputs for ALL available tags (sorted)
-  const sortedTags = Array.from(allAvailableTags).sort();
-
-  sortedTags.forEach((tag) => {
+  const sortedTags = [...new Set([...allAvailableTags, ...Object.keys(bonuses)])].sort();
+  container.innerHTML = sortedTags.map((tag) => {
     const bonusValue = bonuses[tag] || 0;
     const inputId = `${side}_bonus_${tag.replace(/\s+/g, "_")}`;
-    container.innerHTML += renderBattlerBonusRow(inputId, tag, bonusValue, tag);
-  });
+    return renderBattlerBonusRow(inputId, tag, bonusValue, tag);
+  }).join("");
 }
 
 /**
@@ -3027,7 +3041,7 @@ function renderEffects(side, effects) {
     } else {
       container.innerHTML += `
         <div class="mb-2 effect-row">
-          <div class="form-check">
+          <div class="form-check battle-check">
             <input class="form-check-input effect-checkbox" type="checkbox" id="${checkId}"
                    data-effect="${effectId}" checked>
             <label class="form-check-label" for="${checkId}" style="font-size:0.85rem;">
@@ -3206,7 +3220,7 @@ function collectEffects(side) {
     } else if (effectId === "aoeSplash") {
       effects.aoeSplash = { unitsHit: getVal("unitsHit") };
     } else if (effectId === "aoeFalloff") {
-      effects.aoeFalloff = { unitsHit: getVal("unitsHit") };
+      effects.aoeFalloff = { ...unit.effects.aoeFalloff, unitsHit: getVal("unitsHit") };
     } else if (effectId === "armorPenetration") {
       effects.armorPenetration = { penetration: getVal("penetration") };
     } else if (effectId === "dmgDebuffOnHit") {
@@ -3261,6 +3275,9 @@ function collectEffects(side) {
     );
   }
 
+  for (const key of activeTechs[side].keys()) {
+    applyRosterTech(effects, key, document.getElementById(`unit${side}Age`).value);
+  }
   return effects;
 }
 
@@ -4208,19 +4225,14 @@ function filterByCiv(selectedCiv) {
  * Helper: Calculate total resource cost (uses civ-specific cost if available)
  */
 function getTotalCost(unitName, side) {
+  return Object.values(getSideCost(unitName, side)).reduce((sum, val) => sum + val, 0);
+}
+
+function getSideCost(unitName, side) {
   const unit = units[unitName];
-  if (!unit || !unit.costs) return 0;
-  if (unit.civCosts && side) {
-    const civGroup =
-      document.getElementById(`unit${side}Select`).dataset.civGroup || "";
-    if (civGroup && unit.civCosts[civGroup]) {
-      return Object.values(unit.civCosts[civGroup]).reduce(
-        (sum, val) => sum + val,
-        0,
-      );
-    }
-  }
-  return Object.values(unit.costs).reduce((sum, val) => sum + val, 0);
+  const civ = side && (getSelectedCiv(side) || document.getElementById(`unit${side}Select`).dataset.civGroup);
+  return effectiveUnitCost(unit?.civCosts?.[civ] || unit?.costs || {},
+    side && activeTechs[side].has("Khan and Torguuds|hitpoints"));
 }
 
 /**
@@ -5084,7 +5096,7 @@ function runBattle() {
         aoeTargetsA = Math.min(unitA.effects.aoeSplash.unitsHit, teamB.units);
       } else if (unitA.effects.aoeFalloff) {
         aoeTargetsA = Math.min(unitA.effects.aoeFalloff.unitsHit, teamB.units);
-        aoeFalloffA = true;
+        aoeFalloffA = unitA.effects.aoeFalloff.farMultiplier ?? true;
       }
       let primaryDamage = dmg * teamA.units * (unitA.weaponProjectiles || 1);
       if (hasKipchakTripleShot(unitA)) {
@@ -5221,7 +5233,7 @@ function runBattle() {
         aoeTargetsB = Math.min(unitB.effects.aoeSplash.unitsHit, teamA.units);
       } else if (unitB.effects.aoeFalloff) {
         aoeTargetsB = Math.min(unitB.effects.aoeFalloff.unitsHit, teamA.units);
-        aoeFalloffB = true;
+        aoeFalloffB = unitB.effects.aoeFalloff.farMultiplier ?? true;
       }
       let primaryDamage = dmg * teamB.units * (unitB.weaponProjectiles || 1);
       if (hasKipchakTripleShot(unitB)) {
@@ -5928,7 +5940,8 @@ function runBattle() {
 
   // --- RESULTS DISPLAY ---
 
-  const winner = teamA.units > 0 ? "A" : teamB.units > 0 ? "B" : "Draw";
+  const timedOut = teamA.units > 0 && teamB.units > 0;
+  const winner = timedOut ? "Draw" : teamA.units > 0 ? "A" : teamB.units > 0 ? "B" : "Draw";
 
   // Calculate stats for BOTH teams
   function calcTeamResults(team, unitData, side, splitTargetsAgainst) {
@@ -5941,16 +5954,7 @@ function runBattle() {
     const resourcesLost = costPerUnit * unitsLost;
 
     // Per-resource breakdown for tooltip (use civ-specific costs if available)
-    const unit = units[unitData.name];
-    const civGroup = side
-      ? document.getElementById(`unit${side}Select`).dataset.civGroup || ""
-      : "";
-    const costs =
-      unit && unit.civCosts && civGroup && unit.civCosts[civGroup]
-        ? unit.civCosts[civGroup]
-        : unit && unit.costs
-          ? unit.costs
-          : {};
+    const costs = getSideCost(unitData.name, side);
     const costBreakdown = {};
     for (const [res, val] of Object.entries(costs)) {
       costBreakdown[res] = val * unitsLost;
@@ -6008,7 +6012,6 @@ function runBattle() {
   const resultsB = calcTeamResults(teamB, unitB, "B", splitAgainstB);
 
   // Show results container with animation
-  const resultsEl = showResultsContainer();
   const multiResults = document.getElementById("multiResultsContainer");
   if (multiResults) multiResults.style.display = "none";
   document.getElementById("resultPanelA").style.display = "";
@@ -6017,7 +6020,7 @@ function runBattle() {
   // Winner text
   const winnerTextEl = document.getElementById("winnerText");
   if (winner === "Draw") {
-    winnerTextEl.textContent = "Perfect Draw!";
+    winnerTextEl.textContent = timedOut ? "Draw at time limit" : "Perfect Draw!";
     winnerTextEl.classList.add("draw-banner");
     winnerTextEl.classList.remove("winner-banner");
   } else {
@@ -6106,10 +6109,13 @@ function runBattle() {
     });
   });
 
-  // Render battle log table
+  setBattleLog(() => renderUnitBattleLog(battleLog, overkillEnabled));
+  presentBattleReport();
+}
+
+function renderUnitBattleLog(battleLog, showWaste) {
   const logContainer = document.getElementById("battleLogContainer");
   if (battleLog.length > 0) {
-    const showWaste = overkillEnabled;
     let html = `<table class="battle-log-table">
       <thead><tr>
         <th>Time</th>
@@ -6135,13 +6141,6 @@ function runBattle() {
     logContainer.innerHTML = "<p class='text-muted'>No events recorded.</p>";
   }
 
-  // Collapse the log by default on new battle
-  const logCollapse = document.getElementById("battleLogCollapse");
-  if (logCollapse.classList.contains("show")) {
-    logCollapse.classList.remove("show");
-  }
-
-  resultsEl.scrollIntoView({ behavior: "smooth" });
 }
 
 // ========================================
@@ -6157,7 +6156,7 @@ function calcDamageAgainstBuilding(
   damageMultiplier = 1,
 ) {
   const totalBase = (baseAttack + bonusAttack) * damageMultiplier;
-  if (totalBase <= 0) return 0;
+  if (damageType === "none" || totalBase <= 0) return 0;
 
   let damage = totalBase;
   const resistancePct = getBuildingDamageResistancePct(
@@ -6246,7 +6245,7 @@ function runBuildingBattle() {
     combatRegenRate:
       unitA.name === "Battering Ram" && hasActiveTech("A", "Wandering Town")
         ? 2
-        : 0,
+        : unitA.effects.passiveRegen?.hps || 0,
   };
   teamA.totalHp = teamA.stats.hp * teamA.units;
 
@@ -6374,6 +6373,7 @@ function runBuildingBattle() {
         time,
       );
       const liveTorchProfile = getTorchAttackProfile("A", unitA, teamA.stats);
+      const hits = unitA.tags.includes("Ship") ? liveAttackContext.projectileCount : 1;
       const perUnitDamage = liveAttackContext.usesTorch
         ? calcDamageAgainstBuilding(
             liveTorchProfile.damage,
@@ -6382,9 +6382,9 @@ function runBuildingBattle() {
             building,
             teamA.tags,
           )
-        : calcDamageAgainstBuilding(
-            liveAttackContext.totalBaseAttack,
-            liveAttackContext.bonusVsBuilding,
+        : hits * calcDamageAgainstBuilding(
+            liveAttackContext.totalBaseAttack / hits,
+            liveAttackContext.bonusVsBuilding / hits,
             liveAttackContext.damageType,
             building,
             teamA.tags,
@@ -6522,7 +6522,6 @@ function runBuildingBattle() {
   const attackerWins = buildingHp <= 0;
   const winner = attackerWins ? "A" : teamA.units > 0 ? "timeout" : "B";
 
-  const resultsEl = showResultsContainer();
 
   // Winner text
   const winnerTextEl = document.getElementById("winnerText");
@@ -6659,7 +6658,11 @@ function runBuildingBattle() {
   setResLostTooltip("resultCostLostA", {});
   setResLostTooltip("resultCostLostB", {});
 
-  // Battle log
+  setBattleLog(() => renderBuildingBattleLog(battleLog));
+  presentBattleReport();
+}
+
+function renderBuildingBattleLog(battleLog) {
   const logContainer = document.getElementById("battleLogContainer");
   if (battleLog.length > 0) {
     let html = `<table class="battle-log-table">
@@ -6687,11 +6690,6 @@ function runBuildingBattle() {
     logContainer.innerHTML = "<p class='text-muted'>No events recorded.</p>";
   }
 
-  const logCollapse = document.getElementById("battleLogCollapse");
-  if (logCollapse.classList.contains("show"))
-    logCollapse.classList.remove("show");
-
-  resultsEl.scrollIntoView({ behavior: "smooth" });
 }
 
 // ========================================
@@ -7112,24 +7110,14 @@ function getMultiField(card, name) {
 }
 
 function getTotalCostForUnitData(unitData) {
-  const unit = units[unitData.name];
-  if (!unit || !unit.costs) return 0;
-  if (unit.civCosts && unitData.civGroup && unit.civCosts[unitData.civGroup]) {
-    return Object.values(unit.civCosts[unitData.civGroup]).reduce(
-      (sum, val) => sum + val,
-      0,
-    );
-  }
-  return Object.values(unit.costs).reduce((sum, val) => sum + val, 0);
+  return Object.values(getCostBreakdownForUnitData(unitData)).reduce((sum, val) => sum + val, 0);
 }
 
 function getCostBreakdownForUnitData(unitData) {
   const unit = units[unitData.name];
   if (!unit) return {};
-  if (unit.civCosts && unitData.civGroup && unit.civCosts[unitData.civGroup]) {
-    return unit.civCosts[unitData.civGroup];
-  }
-  return unit.costs || {};
+  return effectiveUnitCost(unit.civCosts?.[unitData.civGroup] || unit.costs || {},
+    (unitData.activeTechs || []).some(([key]) => key === "Khan and Torguuds|hitpoints"));
 }
 
 function updateMultiTotals() {
@@ -7284,13 +7272,12 @@ function renderTagCheckboxesMulti(container, selectedTags, groupId) {
 }
 
 function renderBonusInputsMulti(container, bonuses, groupId) {
-  container.innerHTML = "";
-  const sortedTags = Array.from(allAvailableTags).sort();
-  sortedTags.forEach((tag) => {
+  const sortedTags = [...new Set([...allAvailableTags, ...Object.keys(bonuses)])].sort();
+  container.innerHTML = sortedTags.map((tag) => {
     const bonusValue = bonuses[tag] || 0;
     const inputId = `${groupId}_bonus_${tag.replace(/\s+/g, "_")}`;
-    container.innerHTML += renderBattlerBonusRow(inputId, tag, bonusValue, tag);
-  });
+    return renderBattlerBonusRow(inputId, tag, bonusValue, tag);
+  }).join("");
 }
 
 function collectTagsFromCard(card) {
@@ -7352,7 +7339,7 @@ function renderEffectsMulti(card, effects, groupId, selectedCiv) {
     } else {
       container.innerHTML += `
         <div class="mb-2 effect-row">
-          <div class="form-check">
+          <div class="form-check battle-check">
             <input class="form-check-input effect-checkbox" type="checkbox" id="${checkId}" data-effect="${effectId}" checked>
             <label class="form-check-label" for="${checkId}" style="font-size:0.85rem;">
               <strong>${effect.name}</strong>
@@ -7507,7 +7494,7 @@ function collectEffectsFromCard(card) {
     } else if (effectId === "aoeSplash") {
       effects.aoeSplash = { unitsHit: getVal("unitsHit") };
     } else if (effectId === "aoeFalloff") {
-      effects.aoeFalloff = { unitsHit: getVal("unitsHit") };
+      effects.aoeFalloff = { ...unit.effects.aoeFalloff, unitsHit: getVal("unitsHit") };
     } else if (effectId === "armorPenetration") {
       effects.armorPenetration = { penetration: getVal("penetration") };
     } else if (effectId === "dmgDebuffOnHit") {
@@ -7558,13 +7545,14 @@ function collectEffectsFromCard(card) {
   if (isKnightsTemplarCiv(civ) && unitName && activeEntries.length > 0) {
     Object.assign(effects, getKtDerivedEffectsFromEntries(activeEntries));
   }
+  for (const [key] of activeEntries) applyRosterTech(effects, key, getMultiField(card, "age").value);
   return effects;
 }
 
 function populateAgeDropdownMulti(card, unitName) {
   const ageSelect = getMultiField(card, "age");
   const currentAge = ageSelect.value;
-  const availableAges = getAvailableAges(unitName);
+  const availableAges = getAvailableAges(unitName, getMultiField(card, "civSelect")?.dataset.value);
   ageSelect.innerHTML = "";
   availableAges.forEach((age) => {
     ageSelect.innerHTML += `<option value="${age}">Age ${age}</option>`;
@@ -8558,8 +8546,8 @@ function runMultiBattle() {
       ? "B"
       : "Draw";
 
+  setBattleLog(() => renderMultiBattleLog(battleLog));
   renderMultiResults(teamsA, teamsB, time, winner);
-  renderMultiBattleLog(battleLog);
 }
 
 function renderMultiBattleLog(battleLog) {
@@ -8607,7 +8595,6 @@ function renderMultiBattleLog(battleLog) {
 }
 
 function renderMultiResults(teamsA, teamsB, time, winner) {
-  const resultsEl = showResultsContainer();
   const multiResults = document.getElementById("multiResultsContainer");
   if (multiResults) multiResults.style.display = "none";
   document.getElementById("resultPanelA").style.display = "";
@@ -8668,50 +8655,43 @@ function renderMultiResults(teamsA, teamsB, time, winner) {
     "B",
   );
 
-  const logCollapse = document.getElementById("battleLogCollapse");
-  if (logCollapse.classList.contains("show"))
-    logCollapse.classList.remove("show");
-  resultsEl.scrollIntoView({ behavior: "smooth" });
+  presentBattleReport();
 }
 
 // ========================================
 // PAGE NAVIGATION
 // ========================================
 
-function showResultsContainer() {
-  const resultsEl = document.getElementById("results");
-  if (!resultsEl) return null;
-  resultsEl.dataset.lastVisible = "true";
-  delete resultsEl.dataset.hiddenForPage;
-  resultsEl.style.display = "block";
-  resultsEl.style.animation = "none";
-  resultsEl.offsetHeight;
-  resultsEl.style.animation = "";
-  return resultsEl;
+let pendingBattleLog;
+function setBattleLog(render) {
+  pendingBattleLog = render;
+  document.getElementById("battleLogCollapse").open = false;
+  document.getElementById("battleLogContainer").replaceChildren();
+}
+
+function presentBattleReport() {
+  const report = document.getElementById("results");
+  report.dataset.page = currentPage;
+  report.hidden = false;
+  report.focus({ preventScroll: true });
+  report.scrollIntoView({
+    block: "start",
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+  });
+}
+
+function activeBattleButton() {
+  if (currentPage === "multiBattle") return document.getElementById("battleBtnMulti");
+  if (currentPage === "vsBuilding" || currentPage === "unitBattler") return document.getElementById("battleBtn");
+  return null;
 }
 
 function syncResultsVisibilityForPage(pageName) {
-  const resultsEl = document.getElementById("results");
-  if (!resultsEl) return;
-
-  const isBattlePage =
-    pageName === "unitBattler" ||
-    pageName === "vsBuilding" ||
-    pageName === "multiBattle";
-
-  if (isBattlePage) {
-    if (resultsEl.dataset.hiddenForPage === "1") {
-      resultsEl.style.display =
-        resultsEl.dataset.lastVisible === "true" ? "block" : "none";
-      delete resultsEl.dataset.hiddenForPage;
-    }
-    return;
-  }
-
-  resultsEl.dataset.lastVisible =
-    resultsEl.style.display !== "none" ? "true" : "false";
-  resultsEl.dataset.hiddenForPage = "1";
-  resultsEl.style.display = "none";
+  const report = document.getElementById("results");
+  if (report.dataset.page === pageName) return;
+  report.hidden = true;
+  delete report.dataset.page;
+  setBattleLog(null);
 }
 
 function switchPage(pageName) {
@@ -8723,14 +8703,9 @@ function switchPage(pageName) {
     if (isActive) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   });
-  const autoBalanceToggle = document.getElementById("autoBalanceToggleItem");
-  const rangedspeedToggle = document.getElementById("rangeSpeedToggleItem");
-  if (autoBalanceToggle)
-    autoBalanceToggle.style.display =
-      pageName === "vsBuilding" ? "none" : "block";
-  if (rangedspeedToggle)
-    rangedspeedToggle.style.display =
-      pageName === "vsBuilding" ? "none" : "block";
+  for (const id of ["autoBalanceToggleItem", "rangeSpeedToggleItem"]) {
+    document.getElementById(id).hidden = pageName === "vsBuilding";
+  }
   syncResultsVisibilityForPage(pageName);
 
   const rankingEls = document.querySelectorAll(".rankings-only");
@@ -9640,6 +9615,17 @@ function hydrateUnitBattlerUi() {
 }
 
 export async function initUnitBattlerApp() {
+  document.getElementById("battleLogCollapse").addEventListener("toggle", event => {
+    if (!event.currentTarget.open || !pendingBattleLog) return;
+    pendingBattleLog();
+    pendingBattleLog = null;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || !(event.ctrlKey || event.metaKey) || event.repeat ||
+        document.querySelector(".modal.show") || !activeBattleButton()) return;
+    event.preventDefault();
+    activeBattleButton().click();
+  });
   updateMultiTotals();
   updateMultiBattleReadyState();
   await loadUnitData();

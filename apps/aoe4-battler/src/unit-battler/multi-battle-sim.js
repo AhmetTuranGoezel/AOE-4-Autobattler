@@ -309,7 +309,7 @@ export function computeTeamAttack(attacker, target, time, config) {
       mAoeTargets = Math.min(unitA.effects.aoeSplash.unitsHit, target.units);
     } else if (unitA.effects.aoeFalloff) {
       mAoeTargets = Math.min(unitA.effects.aoeFalloff.unitsHit, target.units);
-      mAoeFalloff = true;
+      mAoeFalloff = unitA.effects.aoeFalloff.farMultiplier ?? true;
     }
     let primaryDamage =
       dmg * attacker.units * (unitA.weaponProjectiles || 1);

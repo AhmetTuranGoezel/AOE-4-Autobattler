@@ -25,7 +25,7 @@ const ok = (n, c, d) => {
 const info = (n, d) => lines.push(["INFO", n, String(d)]);
 
 (async function main() {
-  if (!CHROME) { console.log("No Chrome/Edge found; skipping two-client test."); return; }
+  require('./browser-discovery').requireBrowser();
   const { child: server, port } = await startServer();
   const url = `http://127.0.0.1:${port}/`;
   let host = null, guest = null;

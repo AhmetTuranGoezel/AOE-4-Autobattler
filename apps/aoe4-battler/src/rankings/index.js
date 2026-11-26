@@ -1,12 +1,15 @@
 import { units, unitIndex, getTypeOrder, getUnitMeta } from "../shared/data.js";
 import {
   applyBuffs,
+  applyRosterTech,
+  effectiveUnitCost,
   getWeaponDisplayName,
   getWeaponProjectiles,
   unitSupportsBothWeapons,
 } from "../shared/combat.js";
 import {
   applyBundledDamageToTeam,
+  healTrackedTeam,
   applyKipchakBleed,
   applyPoison,
   collectBleedTickEvents,
@@ -696,6 +699,7 @@ function buildRankingUnitData(unitName, age, activeTechMap, options = {}) {
 
   const unitData = {
     name: unitName,
+    age,
     count: 1,
     civGroup: getNaturalCiv(unitName),
     weaponMode: weaponSelection.mode,
@@ -777,11 +781,15 @@ function simulateOneWay(attackerData, defenderData, options = {}) {
       time = MAX_SIM_TIME;
       break;
     }
-    time = Math.max(time, nextTime);
+    const elapsed = Math.max(0, nextTime - time);
+    time += elapsed;
     attacker.stats = applyBuffs(attacker.unitData, time);
     defender.stats = applyBuffs(defender.unitData, time);
     syncTrackedTeamState(attacker);
     syncTrackedTeamState(defender);
+    if (defender.unitData.effects.passiveRegen) {
+      healTrackedTeam(defender, defender.unitData.effects.passiveRegen.hps * defender.units * elapsed);
+    }
 
     collectBleedTickEvents(defender, time, EPSILON);
     collectPoisonTickEvents(defender, time, EPSILON);
@@ -937,6 +945,7 @@ function applyTechItem(unitData, sourceUnit, item, level = 0) {
     unitData.effects[effectId] = clonePlain(sourceUnit.effects[effectId]);
   }
   applySpecialTechEffect(unitData, item.name);
+  applyRosterTech(unitData.effects, key, unitData.age);
   if (effect) applyStatEffect(unitData, effect, level);
   else if (parsedEffect) applyStatEffect(unitData, parsedEffect, level);
   unitData.appliedTechs.push({
@@ -1007,6 +1016,7 @@ function techAvailableAtAge(item, age) {
 }
 
 function getTechMinAge(item) {
+  if (item.minAge) return item.minAge;
   if (TECH_MIN_AGE[item.name]) return TECH_MIN_AGE[item.name];
   const img = getTechImage(item.name) || "";
   const match = img.match(/-(2|3|4)\.(?:png|webp|jpg|jpeg)$/i);
@@ -1083,6 +1093,12 @@ function getEffectiveCostProfile(unitName, age, activeTechMap) {
   let denominator = 1;
   let adjusted = false;
   const availableItems = getAvailableItemMap(unitName, age);
+  const khanKey = "Khan and Torguuds|hitpoints";
+  if (activeTechMap.has(khanKey) && availableItems.has(khanKey)) {
+    const costs = effectiveUnitCost(units[unitName].costs, true);
+    numerator = Object.values(costs).reduce((total, value) => total + value, 0);
+    adjusted = numerator !== baseCost;
+  }
 
   for (const [key] of activeTechMap) {
     const item = availableItems.get(key);

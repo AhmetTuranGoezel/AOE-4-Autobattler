@@ -6175,21 +6175,14 @@ const Game = (() => {
   }
 
   function advanceTech(st, player, amount) {
-    if (!(amount > 0)) return;
-    const before = player.tech;
-    let after = before + amount;
-
-    // Crossing more than one level space in a single turn grants both (Terra p15).
+    if (!Number.isFinite(amount) || !(amount > 0)) return;
+    let after = player.tech;
+    // FAQ p1: the space after 24 is 15, then movement continues toward 24.
+    // Spend every point, including tabs crossed after wrapping (Terra p15).
     const reached = [];
-    Object.entries(TECH_LEVEL_SPACES).forEach(([space, level]) => {
-      const n = Number(space);
-      if (n > before && n <= after) reached.push(level);
-    });
-
-    if (after > CFG.techWheelSize) {
-      // The arrow does not wrap by the overshoot — it goes directly to 15, so
-      // the 15-24 stretch can be run again for further level IV cards.
-      after = CFG.techResetAt;
+    for (let step = 0; step < Math.floor(amount); step++) {
+      after = after >= CFG.techWheelSize ? CFG.techResetAt : after + 1;
+      if (TECH_LEVEL_SPACES[after]) reached.push(TECH_LEVEL_SPACES[after]);
     }
     player.tech = after;
 

@@ -466,8 +466,10 @@ export function applyBundledDamageToTeam(
           if (aoeIdx >= team.frontUnits.length && team.frontUnits.length > 0) {
             aoeIdx = aoeIdx % team.frontUnits.length;
           }
-          // For falloff: linearly decrease damage per additional target
-          const falloffMult = aoeFalloff
+          // With no tile positions, spread additional targets out to the edge of the splash.
+          const falloffMult = typeof aoeFalloff === "number"
+            ? 1 - (1 - aoeFalloff) * (a + 1) / (aoeCount - 1)
+            : aoeFalloff
             ? Math.max(0, 1 - (a + 1) / aoeCount)
             : 1;
           let aoeDmg = bundleDamage * falloffMult;

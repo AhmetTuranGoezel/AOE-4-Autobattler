@@ -40,8 +40,11 @@ class EvidenceTests(unittest.TestCase):
     def test_weapon_ammo_and_penetration_labels_against_level_one_ui_exports(self):
         for weapon in read(APP / 'data/weapons.json'):
             evidence = weapon['displayEvidence']
+            if not evidence.get('arcPenetration'):
+                self.assertIsNone(weapon['arcPenetration'])
+                continue
             source = APP / 'data/evidence' / evidence['arcPenetration']['file']
-            record = next(r for r in read(source) if r.get('Properties', {}).get('UpgradeLevel') == 1)
+            record = next(r for r in read(source) if r['Name'] == weapon['displayRecord'])
             props = record['Properties']
             self.assertEqual(props['ItemName']['SourceString'], weapon['name'])
             trait = next(t for t in props['Traits'] if t['HeaderText']['Key'] == 'ID_ITEMSTATS_STATIC_ARCARMOREFFICIENCY')
@@ -127,9 +130,16 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(next(w for w in weapons if w["name"] == "Kettle")["baseDamage"], 8.5)
         self.assertEqual(next(w for w in weapons if w["name"] == "Il Toro")["projectiles"], 9)
         for weapon in weapons:
-            for evidence in weapon["evidence"].values():
-                if evidence:
-                    self.assertTrue((APP / "data/evidence" / evidence["file"]).exists(), evidence)
+            def check_sources(value):
+                if isinstance(value, dict):
+                    if value.get('file'):
+                        self.assertTrue((APP / 'data/evidence' / value['file']).exists(), value)
+                    for child in value.values():
+                        check_sources(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        check_sources(child)
+            check_sources(weapon['evidence'])
 
     def test_conditional_group_events_preserve_confirmed_zero(self):
         wasp = read(APP / "data/wasp.json")

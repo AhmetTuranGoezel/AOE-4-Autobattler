@@ -33,9 +33,11 @@ export function calculateDamage(part, weapon, damageModel, { mode = 'baseline', 
   const factor = damageFactor(part.resistanceGroup, weapon, damageModel.groups, explosiveFlag);
   const falloff = mode === 'baseline' ? 1 : weapon.channel === 'explosive' ? null : curveValue(weapon.curve, distance * 100);
   const hits = Number.isInteger(pellets) && pellets >= 1 && pellets <= weapon.projectiles ? pellets : null;
-  const valid = [factor, falloff, hits, weapon.baseDamage, exposure].every(Number.isFinite) && exposure >= 0 && exposure <= 1;
+  const supported = weapon.damagePath !== 'hit-normalized-unresolved';
+  const valid = supported && [factor, falloff, hits, weapon.baseDamage, exposure].every(Number.isFinite) && exposure >= 0 && exposure <= 1;
   const damage = valid ? weapon.baseDamage * factor * falloff * hits * exposure : null;
   const reasons = [];
+  if (!supported) reasons.push('HitsForFullDamage normalization consumer is absent; multiplying damage by pellet count is not supported.');
   if (factor === null) reasons.push(weapon.channel === 'explosive' && explosiveFlag === null ? 'The live explosive setting is unknown. Compare the two labeled scenarios.' : 'Resistance group or required weapon modifier is unavailable.');
   if (falloff === null) reasons.push(weapon.channel === 'explosive' ? 'Blast exposure and radial falloff are not determined by shooter distance. Use the full-exposure reference scenarios.' : 'Distance is outside the exported curve or interpolation is unsupported. Extrapolation defaults are unavailable.');
   if (hits === null) reasons.push('The number of projectiles hitting this part is invalid.');
@@ -47,7 +49,7 @@ export function calculateDamage(part, weapon, damageModel, { mode = 'baseline', 
 }
 
 export function visiblePart(part, state) {
-  if (!part.geometry) return false;
+  if (!part.geometry || state.removed?.has(part.id)) return false;
   if (state.isolated) return part.id === state.selected;
   if (state.hidden.has(part.id) || state.previewHidden?.has(part.id)) return false;
   if (state.reveal && part.resistanceGroup === 'Armor') return false;

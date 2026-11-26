@@ -178,4 +178,4 @@ if(require.main===module)(async()=>{
   finally{table?.close();}
   console.log("production-browser-test:");R.print();if(R.fail)process.exitCode=1;
 })();
-module.exports={fullSetup,R};
+module.exports={fullSetup,reloadSeat,R};

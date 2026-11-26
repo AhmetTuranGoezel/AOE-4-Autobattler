@@ -5,7 +5,7 @@ const { CHROME, startServer, Tab, waitUntil, reporter } = require("./browser-har
 const R = reporter();
 
 (async function main() {
-  if (!CHROME) { console.log("No Chrome/Edge found; skipping actor-colour browser test."); return; }
+  require('./browser-discovery').requireBrowser();
   const { child: server, port } = await startServer();
   let tab = null;
   try {

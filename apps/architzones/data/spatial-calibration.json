@@ -1,0 +1,68 @@
+{
+  "bastion": {
+    "source": {
+      "file": "Stats/ARC/Models/Bastion.blend",
+      "commit": "21d92d55cba888658b4751547029cc4947f60733",
+      "modelVersion": "Unpack_2.2.0"
+    },
+    "sceneUnitSystem": "METRIC",
+    "sceneScaleLength": 1.0,
+    "rigs": [
+      {
+        "name": "Bastion | Default",
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      }
+    ],
+    "modelUnitsPerMeter": null,
+    "status": "unresolved",
+    "reason": "Export reference preserves rig scale, but the published Blender assembly has no authoritative Unreal-to-world calibration. User calibration is an explicit estimate, not a verified meter conversion."
+  },
+  "rocketeer": {
+    "source": {
+      "file": "Stats/ARC/Models/Rocketeer.blend",
+      "commit": "21d92d55cba888658b4751547029cc4947f60733",
+      "modelVersion": "Unpack_2.2.0"
+    },
+    "sceneUnitSystem": "METRIC",
+    "sceneScaleLength": 1.0,
+    "rigs": [
+      {
+        "name": "Rocketeer | Default",
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      }
+    ],
+    "modelUnitsPerMeter": null,
+    "status": "unresolved",
+    "reason": "Export reference preserves rig scale, but the published Blender assembly has no authoritative Unreal-to-world calibration. User calibration is an explicit estimate, not a verified meter conversion."
+  },
+  "leaper": {
+    "source": {
+      "file": "Stats/ARC/Models/Leaper.blend",
+      "commit": "21d92d55cba888658b4751547029cc4947f60733",
+      "modelVersion": "Unpack_2.2.0"
+    },
+    "sceneUnitSystem": "METRIC",
+    "sceneScaleLength": 1.0,
+    "rigs": [
+      {
+        "name": "Leaper | Default",
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      }
+    ],
+    "modelUnitsPerMeter": null,
+    "status": "unresolved",
+    "reason": "Export reference preserves rig scale, but the published Blender assembly has no authoritative Unreal-to-world calibration. User calibration is an explicit estimate, not a verified meter conversion."
+  }
+}

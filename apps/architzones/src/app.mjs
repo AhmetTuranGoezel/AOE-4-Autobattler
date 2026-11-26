@@ -1,8 +1,9 @@
 import { GROUP_COLORS, calculateDamage, visiblePart } from './combat.mjs';
-import { shotTooltipHtml, tooltipPosition } from './shot-tooltip.mjs';
 import { analyzeMultiplier, DAMAGE_TYPES, MULTIPLIER_COLORS, formatMultiplier, destructionPreview, groupParts, displayPartName } from './damage-guide.mjs';
 import { guideSteps } from './machine-guides.mjs';
-import { partCardHtml, percentageChange } from './part-card.mjs';
+import { percentageChange } from './part-card.mjs';
+import { createDashboard } from './dashboard.mjs';
+import { technicalPart } from './spatial-combat.mjs';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,18 +12,20 @@ const json = value => escape(JSON.stringify(value, null, 2));
 const badge = (label, type = '') => `<span class="badge ${type}">${escape(label)}</span>`;
 const stat = (value, label) => `<div class="stat"><strong>${escape(value)}</strong><small>${escape(label)}</small></div>`;
 const fact = (label, value) => `<div class="fact"><span>${escape(label)}</span>${value}</div>`;
-let catalog, data, observations, review, weapons, viewer, loadSequence = 0, modelReady = false;
-const defaults = () => ({ selected: null, mode: 'damage', damageType: 'physical', explosiveFlag: null, highlighted: new Set(), hidden: new Set(), previewHidden: new Set(), isolated: false, reveal: false, cutaway: false, cutPosition: 0, explode: 0 });
+let catalog, data, observations, review, weapons, weaponEvidence, viewer, dashboard, loadSequence = 0, modelReady = false;
+const defaults = () => ({ selected: null, mode: 'damage', damageType: 'physical', explosiveFlag: null, highlighted: new Set(), affected: new Set(), hidden: new Set(), removed: new Set(), previewHidden: new Set(), isolated: false, reveal: false, cutaway: false, cutPosition: 0, explode: 0 });
 let state = defaults();
 let hovered = null, tooltipTarget = null;
 const cameraViews = new Map(), disclosure = new Map();
-const selectedWeapon = () => weapons?.find(w => w.id === $('weapon').value);
+const selectedWeapon = () => weapons?.find(w => w.id === $('configuration').value);
 
 function shotOptions() {
   return { mode: $('damage-mode').value, distance: $('distance').value === '' ? NaN : Number($('distance').value), pellets: Number($('pellets').value) };
 }
 
 function hideShotTooltip() {
+  if ($('hover-preview')) $('hover-preview').hidden = true;
+  if (state.hovered) { state.hovered = null; viewer?.update(state, selectedWeapon()); }
   hovered = null;
   $('shot-tooltip').hidden = true;
   tooltipTarget?.removeAttribute('aria-describedby');
@@ -31,20 +34,20 @@ function hideShotTooltip() {
 
 function showShotTooltip(id, point, target = $('model-canvas'), refresh = false) {
   const part = modelReady && data?.parts.find(p => p.id === id);
-  const weapon = weapons?.find(w => w.id === $('weapon').value);
-  if (!part || !weapon || !point || id === state.selected) { hideShotTooltip(); return; }
-  const box = $('shot-tooltip');
+  const weapon = selectedWeapon();
+  if (!part || !weapon || !point || state.removed.has(id) || id === state.selected) { hideShotTooltip(); return; }
+  const box = $('hover-preview');
   if (refresh || hovered?.id !== id) {
-    box.innerHTML = shotTooltipHtml({ part, weapon, arc: data, type: state.damageType, explosiveFlag: state.explosiveFlag });
+    const result = calculateDamage(part, weapon, data.damageModel.data, { ...shotOptions(), explosiveFlag: state.explosiveFlag });
+    box.innerHTML = `<strong>Hover: ${escape(displayPartName(part, data.id))}</strong><br>${number(result.damage)} part damage &middot; ${part.indestructibleTag ? 'Indestructible' : `${number(part.partHp)} HP`} &middot; ${escape(part.resistanceGroup || 'Unassigned')}`;
     box.dataset.part = id;
+    state.hovered = id; viewer?.update(state, weapon);
   }
   if (tooltipTarget !== target) tooltipTarget?.removeAttribute('aria-describedby');
   tooltipTarget = target;
-  target?.setAttribute('aria-describedby', 'shot-tooltip');
+  target?.setAttribute('aria-describedby', 'hover-preview');
   hovered = { id, point, target };
   box.hidden = false;
-  const position = tooltipPosition(point, box.getBoundingClientRect(), { width: innerWidth, height: innerHeight });
-  box.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
 }
 
 async function fetchJSON(path) {
@@ -59,14 +62,16 @@ function sourceLink(source, label) {
   return `<a href="https://github.com/Teralix42/ArcRaidersAssets/blob/${catalog.commit}/${path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${escape(label || path)}</a>`;
 }
 
-function selectPart(id, fromModel = false) {
+function selectPart(id, fromModel = false, hit = null) {
   if (!data?.parts.some(p => p.id === id)) return;
   state.selected = id;
+  if (!fromModel) dashboard?.clearAim();
+  if (hit) dashboard?.setAim(hit);
   state.previewHidden.clear();
   history.replaceState(null, '', `#${data.id}/${encodeURIComponent(id)}`);
   const panel = document.querySelector('.details-panel');
   panel.scrollTop = 0;
-  renderParts(); renderDetails(); renderDamage(); updateView();
+  renderParts(); renderDetails(); renderDamage(); dashboard?.render(); updateView();
   if (fromModel) {
     $('part-search').value = '';
     const filter = $('part-filter').value;
@@ -85,13 +90,13 @@ function renderParts() {
   if (!data) return;
   const search = $('part-search').value.toLowerCase().trim(), filter = $('part-filter').value;
   const parts = data.parts.filter(p => `${displayPartName(p, data.id)} ${p.name} ${p.id} ${p.resistanceGroup || ''} ${p.tags.join(' ')}`.toLowerCase().includes(search) &&
-    ($('include-technical').checked || p.geometry) &&
+    ($('include-technical').checked || !technicalPart(p)) &&
     (filter === 'visible' || filter === 'all' || filter === 'unknown' && !p.resistanceGroup || p.resistanceGroup === filter));
   $('part-count').textContent = `${parts.length} parts`;
   const activeId = document.activeElement?.dataset?.part;
   $('part-list').querySelectorAll('details[data-group]').forEach(d => disclosure.set(d.dataset.group, d.open));
   const partButton = p => {
-    const shown = visiblePart(p, state), status = !p.geometry ? 'Technical record' : shown ? '' : 'Hidden';
+    const shown = visiblePart(p, state), status = state.removed.has(p.id) ? 'Removed' : !p.geometry ? 'Technical record' : shown ? '' : 'Hidden';
     const analysis = analyzeMultiplier(p, selectedWeapon(), data, state.damageType, state.explosiveFlag);
     const color = state.mode === 'hitzones' ? GROUP_COLORS[p.resistanceGroup] || GROUP_COLORS.Unknown : analysis.color;
     return `<button class="part-button${!shown ? ' is-hidden' : ''}" data-part="${escape(p.id)}" aria-pressed="${p.id === state.selected}"><i class="dot" style="background:${color}" aria-hidden="true"></i><span class="part-label">${escape(displayPartName(p, data.id))}${p.indestructibleTag || status ? `<small>${p.indestructibleTag ? 'Indestructible' : escape(status)}</small>` : ''}</span></button>`;
@@ -113,7 +118,7 @@ function selectedPart() { return data?.parts.find(p => p.id === state.selected);
 
 function renderDetails() {
   const part = selectedPart();
-  if (!part) return;
+  if (!part || !$('more-details').open) return;
   const active = $('part-evidence').contains(document.activeElement) || $('type-comparison').contains(document.activeElement) ? document.activeElement : null;
   const focusedType = active?.dataset.compareType, focusedPreview = active?.id === 'preview-break';
   const weapon = selectedWeapon(), result = analyzeMultiplier(part, weapon, data, state.damageType, state.explosiveFlag);
@@ -134,7 +139,6 @@ function renderDetails() {
     : `<span>Part HP:</span> <strong>${number(part.partHp)}</strong>${part.partHp >= data.frameHp ? '<small>Local setting, not an additional machine-health pool.</small>' : ''}`;
   const breakdown = `<p>Part ${escape(part.resistanceGroup || 'unknown')} response: <strong>${formatMultiplier(result.base)}</strong>.</p>${result.modifierApplies ? `<p>${escape(result.modifierLabel)}: <strong>${formatMultiplier(result.modifier)}</strong>.</p><p>${formatMultiplier(result.base)} &times; ${formatMultiplier(result.modifier)} = <strong>${formatMultiplier(result.factor)}</strong>${result.capped ? ' (capped at 1\u00d7)' : ''}.</p>` : '<p>No weapon bullet modifier applies to this response.</p>'}
     <p>Armor-only modifiers do not apply to Sturdy. ARC weak-point modifiers are not Raider headshot multipliers. Ammo type and the displayed penetration rating are not calculation factors.</p>`;
-  $('part-details').innerHTML = partCardHtml({ part, weapon, arc: data, type: state.damageType, explosiveFlag: state.explosiveFlag });
   $('type-comparison').innerHTML = `<table class="comparison-table"><thead><tr><th>Other types</th><th>Multiplier</th><th>Change</th></tr></thead><tbody>${comparison}</tbody></table>`;
   $('part-evidence').innerHTML = `<p>${hp}</p>
     <details data-detail="breakdown" ${keep('breakdown')}><summary>Why this multiplier?</summary><div class="breakdown">${breakdown}</div></details>
@@ -161,6 +165,7 @@ function renderDamage() {
   if (!part || !weapon) return;
   const mode = $('damage-mode').value;
   $('distance').disabled = mode !== 'distance' || weapon.channel === 'explosive';
+  if (!$('more-details').open) return;
   const options = shotOptions();
   const result = calculateDamage(part, weapon, data.damageModel.data, options);
   if (weapon.channel === 'explosive') {
@@ -182,7 +187,7 @@ function updateView() {
   viewer?.update(state, selectedWeapon());
   $('display-mode').value = state.mode;
   document.querySelectorAll('[data-damage-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.damageType === state.damageType));
-  $('explosive-control').hidden = state.damageType !== 'explosive';
+  $('explosive-control').hidden = state.damageType !== 'explosive' && selectedWeapon()?.channel !== 'explosive';
   $('explosive-setting').value = state.explosiveFlag === null ? 'unknown' : state.explosiveFlag ? 'on' : 'off';
   $('channel-note').textContent = state.damageType === 'physical' ? 'Part damage after this weapon\'s ARC modifiers. Range does not change this resistance multiplier.'
     : state.damageType === 'explosive' ? 'Explosive response / the live setting is unknown. Choose a labeled scenario to color the model.'
@@ -193,9 +198,10 @@ function updateView() {
   const weakIds = data.parts.filter(p => p.geometry && ['WeakPoint', 'Critical'].includes(p.resistanceGroup)).map(p => p.id);
   $('show-weak-points').disabled = !modelReady || !weakIds.length;
   $('show-weak-points').setAttribute('aria-pressed', weakIds.length > 0 && weakIds.every(id => state.highlighted.has(id)));
-  const labels = { increased: 'Increased >1\u00d7', normal: 'Normal 1\u00d7', reduced: 'Reduced <1\u00d7 / darker = less', zero: 'Verified zero', unknown: 'Unknown' };
+  const labels = { increased: 'Increased >1\u00d7', normal: 'Normal 1\u00d7', reduced: 'Reduced \u22640.5\u00d7', zero: 'Verified zero', unknown: 'Unknown' };
   $('legend').innerHTML = state.mode === 'original' ? '<span>Original materials / compare damage in the part panel</span>'
     : Object.entries(state.mode === 'hitzones' ? GROUP_COLORS : MULTIPLIER_COLORS).map(([name, color]) => `<span><i class="dot" style="background:${color}"></i>${escape(state.mode === 'hitzones' ? name : labels[name])}</span>`).join('');
+  if (state.mode === 'damage') $('legend').innerHTML = '<span><i class="dot" style="background:#ef8337"></i>\u22640.5\u00d7</span><span><i class="dot" style="background:#5596d6"></i>0.5\u20131\u00d7</span><span><i class="dot" style="background:#b6c7da"></i>1\u00d7</span><span><i class="dot" style="background:#48dfb7"></i>1\u20131.5\u00d7</span><span><i class="dot" style="background:#ed68a8"></i>>1.5\u00d7</span><span><i class="dot" style="background:#777e8c"></i>Unknown</span>';
   for (const name of ['isolate', 'reveal', 'cutaway']) $(name).setAttribute('aria-pressed', name === 'isolate' ? state.isolated : state[name]);
   for (const name of ['isolate', 'hide-part', 'focus-part']) $(name).disabled = !part?.geometry || !modelReady;
   $('hide-part').textContent = state.hidden.has(state.selected) ? 'Show part' : 'Hide part';
@@ -209,15 +215,16 @@ function updateView() {
 
 function restore() {
   const { selected, mode, damageType, explosiveFlag } = state;
-  state = { ...defaults(), selected, mode, damageType, explosiveFlag };
+  state = { ...defaults(), selected, mode, damageType, explosiveFlag, removed: state.removed };
   $('explode').value = 0; $('cut-position').value = 0;
-  renderParts(); renderDetails(); renderGuide(); updateView();
+  renderParts(); renderDetails(); renderGuide(); updateView(); dashboard?.render(); viewer?.update(state, selectedWeapon());
 }
 
 function renderGuide() {
   const focusedStep = document.activeElement?.dataset.guideStep;
   const steps = guideSteps(data);
   $('arc-hint').textContent = steps[0]?.title || '';
+  $('guide-targets').innerHTML = steps.slice(0, 2).map((s, i) => `<button data-guide-short="${i}" title="${escape(s.title)}" ${s.parts.length ? '' : 'disabled'}>Target ${i+1}</button>`).join('');
   $('machine-guide').innerHTML = steps.map((s, i) => `<div class="guide-step"><span class="step-number">${i + 1}</span><div><strong>${escape(s.title)}</strong><p>${escape(s.text)}</p><button data-guide-step="${i}" aria-pressed="${s.parts.length > 0 && s.parts.every(id => state.highlighted.has(id))}" ${!s.parts.length ? 'disabled' : ''}>Highlight targets${s.evidence === 'inspection' ? ' / inspection' : ''}</button></div></div>`).join('');
   $('guide-evidence').innerHTML = steps.map((s, i) => {
     const sources = new Map();
@@ -231,7 +238,24 @@ function renderGuide() {
 }
 
 function refreshAnalysis() {
-  renderParts(); renderDetails(); renderDamage(); updateView();
+  renderParts(); renderDetails(); renderDamage(); dashboard?.render(); updateView();
+  renderWeaponEvidence();
+}
+
+function renderWeaponEvidence() {
+  const element = $('weapon-extraction-evidence');
+  if (element && weaponEvidence) element.innerHTML = `<pre>${json(weaponEvidence.profiles[selectedWeapon().id])}</pre>`;
+}
+
+function equipWeapon(id) {
+  const weapon = weapons.find(w => w.id === id);
+  if (!weapon) return;
+  $('weapon').value = weapon.name;
+  $('configuration').innerHTML = weapons.filter(w => (w.weaponId || w.id) === (weapon.weaponId || weapon.id)).map(w => `<option value="${escape(w.id)}">${escape(w.configuration)}</option>`).join('');
+  $('configuration').value = id;
+  $('pellets').max = weapon.projectiles; $('pellets').value = weapon.projectiles;
+  state.damageType = weapon.channel;
+  refreshAnalysis();
 }
 
 function setDamageType(type) {
@@ -252,6 +276,7 @@ function renderEvidence() {
     ${coverage.warnings.map(w => `<p class="notice">Source warning: ${escape(w.warning)} <code>${escape(w.source_path)}</code></p>`).join('')}
     ${data.gaps.map(g => `<p class="muted">${escape(g)}</p>`).join('')}
     <details><summary>Nonvisual records, exclusions &amp; rule details</summary><pre>${json({ coverage, healthRules: data.healthRules, components: data.components, damageModelEvidence: data.damageModel.status })}</pre></details>`;
+  $('combat-evidence').innerHTML = '<p><a href="data/weapon-coverage.json">Weapon configuration coverage</a> &middot; <a href="data/transfer-audit.json">Health transfer / missing base-asset audit</a> &middot; <a href="data/spatial-calibration.json">Blender unit audit</a></p><p>Shot lines intersect rendered geometry, not exact game collision. Jupiter attenuation is optional and applies once per distinct recipient only in the labeled eligibility scenario. Blast uses 24 area-weighted triangle samples per material primitive, render-mesh occlusion, estimated 1 unit/m calibration and constant inner-curve extrapolation. Samples are not exact collision tests. Hide, cutaway, isolation and separated views do not alter the combat assembly.</p><p>Burn charts assume continuous contact, one ARC recipient, first application at 0 s and an exclusive expiry boundary. Duration refresh can be toggled. Launcher fire lasts 4 s; applications occur every 0.5 s; burning ticks every 0.1 s. Native target identity, omitted duration-refresh defaults and ground-fire overlap are unavailable. Hit effects with bIgnoreHitDamageMultipliers=true bypass class multipliers. No burn is multiplied by magazine size. Firing DPS is provided only for an established ordinary single-projectile cadence; exact reload-cycle consumers, charge and burst scheduling remain unavailable.</p>';
 }
 
 function renderObservations() {
@@ -295,14 +320,14 @@ async function switchArc(id, desiredPart = null) {
     if (!viewer) {
       const { ArcViewer } = await import('./viewer.mjs');
       if (sequence !== loadSequence) return;
-      viewer = new ArcViewer($('stage'), id => selectPart(id, true), (id, point) => showShotTooltip(id, point));
+      viewer = new ArcViewer($('stage'), (id, hit) => selectPart(id, true, hit), (id, point) => showShotTooltip(id, point));
     }
     const loaded = await viewer.load(data, percent => { if (sequence === loadSequence) $('loading').textContent = `Loading ${entry.name}${percent === null ? '...' : ` / ${percent}%`}`; });
     if (sequence !== loadSequence || !loaded) return;
-    viewer.restoreCameraView(cameraViews.get(id) || previousView, !cameraViews.has(id));
+    if (cameraViews.has(id)) viewer.restoreCameraView(cameraViews.get(id));
     modelReady = true; $('loading').hidden = true;
     $('app-status').textContent = `${data.name} / ${data.coverage.partsWithGeometry} model parts / click a surface to pin analysis`;
-    renderParts(); renderDetails(); renderDamage(); updateView();
+    dashboard?.reset(true); renderParts(); renderDetails(); renderDamage(); updateView(); dashboard?.render();
   } catch (error) {
     if (sequence !== loadSequence) return;
     $('loading').textContent = `Model unavailable: ${error.message}. The part list and field notes remain usable. Reload to retry.`;
@@ -327,6 +352,7 @@ function openPicker() {
 }
 
 function wireControls() {
+  document.querySelector('.mobile-comparisons').addEventListener('click', event => { event.preventDefault(); $('weapon-comparison').scrollIntoView(); $('expand-weapons').focus({preventScroll:true}); });
   $('arc-picker-button').addEventListener('click', () => $('arc-picker-menu').hidden ? openPicker() : closePicker(true));
   $('arc-selector').addEventListener('click', e => { const b = e.target.closest('[data-arc]'); if (b) { closePicker(true); switchArc(b.dataset.arc); } });
   $('arc-picker').addEventListener('keydown', event => {
@@ -348,7 +374,7 @@ function wireControls() {
   });
   $('arc-picker').addEventListener('focusout', event => { if (!$('arc-picker').contains(event.relatedTarget)) closePicker(); });
   document.addEventListener('pointerdown', e => { if (!$('arc-picker').contains(e.target)) closePicker(); });
-  $('part-list').addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b) selectPart(b.dataset.part); });
+  $('part-list').addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b) { selectPart(b.dataset.part); $('parts-drawer').open = false; $('parts-drawer').querySelector('summary').focus(); } });
   $('type-comparison').addEventListener('click', e => { const b = e.target.closest('[data-compare-type]'); if (b) setDamageType(b.dataset.compareType); });
   $('show-weak-points').addEventListener('click', () => {
     const ids = data.parts.filter(p => p.geometry && ['WeakPoint', 'Critical'].includes(p.resistanceGroup)).map(p => p.id);
@@ -386,7 +412,17 @@ function wireControls() {
     renderGuide(); updateView();
   });
   $('part-search').addEventListener('input', renderParts); $('part-filter').addEventListener('change', renderParts);
-  $('include-technical').addEventListener('change', renderParts);
+  $('include-technical').addEventListener('change', () => { state.technical = $('include-technical').checked; renderParts(); updateView(); dashboard?.render(); });
+  $('guide-targets').addEventListener('click', e => { const b = e.target.closest('[data-guide-short]'); if (!b) return; const step = guideSteps(data)[Number(b.dataset.guideShort)]; state.highlighted = new Set(step.parts); if (step.parts[0]) selectPart(step.parts[0]); });
+  const chooseWeapon = () => {
+    const typed = $('weapon').value.trim().toLowerCase();
+    const weapon = weapons.find(w => !w.id.includes(':') && w.name.toLowerCase() === typed);
+    if (weapon && selectedWeapon()?.weaponId !== weapon.id) equipWeapon(weapon.id);
+  };
+  $('weapon').addEventListener('focus', () => $('weapon').select());
+  $('weapon').addEventListener('input', chooseWeapon);
+  $('weapon').addEventListener('change', chooseWeapon);
+  $('weapon').addEventListener('blur', () => { $('weapon').value = selectedWeapon().name; });
   $('arc-search').addEventListener('input', () => {
     const search = $('arc-search').value.trim().toLowerCase();
     document.querySelectorAll('[data-arc]').forEach(button => { button.hidden = !button.textContent.toLowerCase().includes(search); });
@@ -418,15 +454,17 @@ function wireControls() {
   $('explode').addEventListener('input', () => { state.explode = Number($('explode').value); updateView(); });
   $('reset-camera').addEventListener('click', () => viewer?.resetCamera());
   $('zoom-in').addEventListener('click', () => viewer?.zoom(0.8)); $('zoom-out').addEventListener('click', () => viewer?.zoom(1.25));
-  for (const id of ['weapon', 'damage-mode', 'distance', 'pellets']) $(id).addEventListener(id === 'distance' || id === 'pellets' ? 'input' : 'change', () => {
-    if (id === 'weapon') {
-      const w = selectedWeapon(); $('pellets').max = w.projectiles; $('pellets').value = 1;
-      if (w.channel === 'explosive') state.damageType = 'explosive';
-      else if (state.damageType === 'explosive') state.damageType = 'physical';
-      refreshAnalysis();
-    } else renderDamage();
+  for (const id of ['damage-mode', 'distance', 'pellets']) $(id).addEventListener(id === 'distance' || id === 'pellets' ? 'input' : 'change', () => {
+    renderDamage(); dashboard?.render();
   });
   $('observation-arc').addEventListener('change', renderObservations);
+  $('more-details').addEventListener('toggle', async () => {
+    if (!$('more-details').open) return;
+    renderDetails(); renderDamage();
+    if (weaponEvidence) { renderWeaponEvidence(); return; }
+    try { weaponEvidence = await fetchJSON('data/weapon-evidence.json'); renderWeaponEvidence(); }
+    catch (error) { $('weapon-extraction-evidence').textContent = `Extraction evidence could not load: ${error.message}`; }
+  });
   $('stage').addEventListener('viewererror', e => { $('loading').textContent = e.detail; $('loading').hidden = false; $('loading').classList.add('error'); });
 }
 
@@ -435,7 +473,12 @@ async function init() {
   catalog.arcs.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   $('arc-selector').innerHTML = catalog.arcs.map(a => `<button class="arc-choice" data-arc="${a.id}" aria-pressed="false"><strong>${escape(a.name)}</strong><small>${a.coverage.partsWithGeometry} parts</small></button>`).join('');
   $('catalog-summary').textContent = `${catalog.arcs.length} models / ${catalog.withoutModels?.map(a => `${a.name}: no supplied model`).join(', ') || 'pinned source snapshot'}`;
-  $('weapon').innerHTML = weapons.map(w => `<option value="${w.id}">${escape(w.name)}</option>`).join('');
+  $('weapon-list').innerHTML = weapons.filter(w => !w.id.includes(':')).map(w => `<option value="${escape(w.name)}">${escape(w.ammoType)}</option>`).join('');
+  const initial = weapons[0];
+  $('weapon').value = initial.name;
+  $('configuration').innerHTML = weapons.filter(w => w.weaponId === initial.weaponId).map(w => `<option value="${w.id}">${escape(w.configuration)}</option>`).join('');
+  dashboard = createDashboard({ context: () => ({ data, part: selectedPart(), weapon: selectedWeapon(), weapons, state, viewer, ready: modelReady }), equip: equipWeapon, select: selectPart, switchArc,
+    refresh: full => { if (full !== false) refreshAnalysis(); else { viewer?.update(state, selectedWeapon()); } } });
   $('observation-arc').innerHTML = Object.keys(observations.arcs).map(name => `<option>${escape(name)}</option>`).join('');
   renderObservations(); wireControls();
   const [arc, part] = location.hash.slice(1).split('/');
@@ -443,6 +486,6 @@ async function init() {
 }
 
 if (new URLSearchParams(location.search).has('test')) {
-  window.arcTest = { get viewer() { return viewer; }, get state() { return state; }, get data() { return data; }, get ready() { return modelReady; }, switchArc, selectPart, setDamageType };
+  window.arcTest = { get viewer() { return viewer; }, get dashboard() { return dashboard; }, get state() { return state; }, get data() { return data; }, get weapon() { return selectedWeapon(); }, get ready() { return modelReady; }, switchArc, selectPart, setDamageType, equipWeapon };
 }
 init().catch(error => { $('app-status').textContent = `Unable to load field guide: ${error.message}. Serve this folder through HTTP and reload.`; $('loading').textContent = 'Field guide data unavailable.'; });
