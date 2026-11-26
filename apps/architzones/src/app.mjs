@@ -1,6 +1,5 @@
 import { GROUP_COLORS, calculateDamage, visiblePart } from './combat.mjs';
 import { analyzeMultiplier, DAMAGE_TYPES, MULTIPLIER_COLORS, formatMultiplier, destructionPreview, groupParts, displayPartName } from './damage-guide.mjs';
-import { guideSteps } from './machine-guides.mjs';
 import { percentageChange } from './part-card.mjs';
 import { createDashboard } from './dashboard.mjs';
 import { technicalPart } from './spatial-combat.mjs';
@@ -208,8 +207,8 @@ function updateView() {
   $('cutaway-control').hidden = !state.cutaway;
   $('explode-value').textContent = `${Math.round(state.explode * 100)}%`;
   $('selection-label').textContent = part ? `${displayPartName(part, data.id)}${!part.geometry ? ' / no visible geometry' : !visiblePart(part, state) ? ' / hidden' : ''}` : 'Choose a part';
-  const statuses = [state.reveal ? 'Armor hidden for inspection only; underlying parts are not destroyed.' : '',
-    state.isolated ? 'Part isolated.' : '', state.hidden.size ? `${state.hidden.size} manually hidden.` : '', state.previewHidden.size ? `Rule preview: ${state.previewHidden.size} targets hidden at the stated trigger.` : '', state.cutaway ? 'Visual cutaway.' : '', state.explode ? 'Illustrative offsets.' : '', state.highlighted.size ? `${state.highlighted.size} guide targets outlined through covers.` : ''];
+  const statuses = [state.reveal ? 'Armor hidden for inspection only; no damage or destruction is applied.' : '',
+    state.isolated ? 'Part isolated.' : '', state.hidden.size ? `${state.hidden.size} manually hidden.` : '', state.previewHidden.size ? `Rule preview: ${state.previewHidden.size} targets hidden at the stated trigger.` : '', state.cutaway ? 'Visual cutaway.' : '', state.explode ? 'Illustrative offsets.' : '', state.highlighted.size ? `${state.highlighted.size} weak-point or critical parts highlighted where visible.` : ''];
   $('view-status').textContent = statuses.filter(Boolean).join(' ') || 'No inspection changes.';
 }
 
@@ -217,24 +216,7 @@ function restore() {
   const { selected, mode, damageType, explosiveFlag } = state;
   state = { ...defaults(), selected, mode, damageType, explosiveFlag, removed: state.removed };
   $('explode').value = 0; $('cut-position').value = 0;
-  renderParts(); renderDetails(); renderGuide(); updateView(); dashboard?.render(); viewer?.update(state, selectedWeapon());
-}
-
-function renderGuide() {
-  const focusedStep = document.activeElement?.dataset.guideStep;
-  const steps = guideSteps(data);
-  $('arc-hint').textContent = steps[0]?.title || '';
-  $('guide-targets').innerHTML = steps.slice(0, 2).map((s, i) => `<button data-guide-short="${i}" title="${escape(s.title)}" ${s.parts.length ? '' : 'disabled'}>Target ${i+1}</button>`).join('');
-  $('machine-guide').innerHTML = steps.map((s, i) => `<div class="guide-step"><span class="step-number">${i + 1}</span><div><strong>${escape(s.title)}</strong><p>${escape(s.text)}</p><button data-guide-step="${i}" aria-pressed="${s.parts.length > 0 && s.parts.every(id => state.highlighted.has(id))}" ${!s.parts.length ? 'disabled' : ''}>Highlight targets${s.evidence === 'inspection' ? ' / inspection' : ''}</button></div></div>`).join('');
-  $('guide-evidence').innerHTML = steps.map((s, i) => {
-    const sources = new Map();
-    for (const id of s.parts) {
-      const p = data.parts.find(p => p.id === id);
-      for (const source of [p.tagSource, p.resistanceSource, ...p.hpRules.map(r => r.source), ...p.chainDestruction.map(r => r.source), ...p.stunPropagation.map(r => r.source), ...p.otherConsequences.events.map(r => r.source)].filter(Boolean)) sources.set(`${source.file}/${source.property}`, source);
-    }
-    return `<details><summary>${i + 1}. ${escape(s.title)} / ${s.evidence === 'inspection' ? 'visual inspection + extracted assignments' : 'extracted assignments / rules'}</summary><p>Target order is editorial advice; multipliers use recovered rules, not a verified kill simulation. No model-parent relationship is treated as exposure, health sharing or destruction.</p>${[...sources.values()].map(source => `<p>${sourceLink(source, source.property)}</p>`).join('')}</details>`;
-  }).join('');
-  if (focusedStep !== undefined) $('machine-guide').querySelector(`[data-guide-step="${focusedStep}"]`)?.focus({ preventScroll: true });
+  renderParts(); renderDetails(); updateView(); dashboard?.render(); viewer?.update(state, selectedWeapon());
 }
 
 function refreshAnalysis() {
@@ -316,7 +298,7 @@ async function switchArc(id, desiredPart = null) {
     $('machine-name').textContent = data.name; $('frame-hp').textContent = number(data.frameHp);
     if (observations.arcs[data.name]) { $('observation-arc').value = data.name; renderObservations(); }
     const first = data.parts.find(p => p.id === desiredPart) || data.parts.find(p => p.geometry && p.resistanceGroup === 'WeakPoint') || data.parts.find(p => p.geometry) || data.parts[0];
-    selectPart(first.id); renderEvidence(); renderGuide();
+    selectPart(first.id); renderEvidence(); 
     if (!viewer) {
       const { ArcViewer } = await import('./viewer.mjs');
       if (sequence !== loadSequence) return;
@@ -381,7 +363,7 @@ function wireControls() {
     state.highlighted = ids.every(id => state.highlighted.has(id)) ? new Set() : new Set(ids);
     state.isolated = false; state.previewHidden.clear();
     ids.forEach(id => state.hidden.delete(id));
-    renderGuide(); renderParts(); updateView();
+    renderParts(); updateView();
   });
   const positionMenu = menu => {
     const bounds = menu.querySelector('summary').getBoundingClientRect();
@@ -400,20 +382,8 @@ function wireControls() {
     document.querySelectorAll('.overlay-menu[open]').forEach(menu => { menu.open = false; menu.querySelector('summary').focus({ preventScroll: true }); });
   });
   window.addEventListener('resize', () => document.querySelectorAll('.overlay-menu[open]').forEach(positionMenu));
-  $('machine-guide').addEventListener('click', e => {
-    const b = e.target.closest('[data-guide-step]');
-    if (!b) return;
-    const ids = guideSteps(data)[Number(b.dataset.guideStep)].parts;
-    state.highlighted = ids.every(id => state.highlighted.has(id)) ? new Set() : new Set(ids);
-    state.isolated = false;
-    state.previewHidden.clear();
-    if (ids.some(id => data.parts.find(p => p.id === id).resistanceGroup === 'Armor')) state.reveal = false;
-    ids.forEach(id => state.hidden.delete(id));
-    renderGuide(); updateView();
-  });
   $('part-search').addEventListener('input', renderParts); $('part-filter').addEventListener('change', renderParts);
   $('include-technical').addEventListener('change', () => { state.technical = $('include-technical').checked; renderParts(); updateView(); dashboard?.render(); });
-  $('guide-targets').addEventListener('click', e => { const b = e.target.closest('[data-guide-short]'); if (!b) return; const step = guideSteps(data)[Number(b.dataset.guideShort)]; state.highlighted = new Set(step.parts); if (step.parts[0]) selectPart(step.parts[0]); });
   const chooseWeapon = () => {
     const typed = $('weapon').value.trim().toLowerCase();
     const weapon = weapons.find(w => !w.id.includes(':') && w.name.toLowerCase() === typed);
