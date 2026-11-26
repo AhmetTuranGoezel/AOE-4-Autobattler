@@ -14,7 +14,7 @@ const metric = (n, reason) => Number.isFinite(n) ? num(n) : unresolved(reason);
 
 export function createDashboard({ context, equip, select, refresh, switchArc }) {
   const storeKey = 'owl.arc.target-setups.v1';
-  let placement = null, history = [], noTarget = false, saved = [], expanded = false, order = 'desc', spatial = [], events = [], overlayKey = '';
+  let placement = null, history = [], saved = [], expanded = false, order = 'desc', spatial = [], events = [], overlayKey = '';
   try {
     const stored = JSON.parse(localStorage.getItem(storeKey));
     if (Array.isArray(stored)) saved = stored.filter(s => s?.version === 1 && Array.isArray(s.history) && s.settings && s.weapon && s.part).slice(0, 4);
@@ -22,7 +22,7 @@ export function createDashboard({ context, equip, select, refresh, switchArc }) 
   const persist = () => { try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch { /* Keep session saves. */ } };
   const options = () => ({ mode: $('damage-mode').value, distance: $('distance').value === '' ? NaN : Number($('distance').value), explosiveFlag: context().state.explosiveFlag });
   const partName = p => displayPartName(p, context().data.id);
-  const unavailable = () => noTarget || context().state.removed.has(context().part.id);
+  const unavailable = () => context().state.removed.has(context().part.id);
   const enabled = () => {
     const { weapon } = context();
     return { path: weapon.channel !== 'explosive' && $('analysis-path').checked, blast: weapon.channel === 'explosive' && $('analysis-blast').checked, burn: !!weapon.burn && $('analysis-burn').checked };
@@ -35,7 +35,7 @@ export function createDashboard({ context, equip, select, refresh, switchArc }) 
     $('armor-count').textContent = removed.size + (removed.size === 1 ? ' plate removed' : ' plates removed');
     $('remove-plate').hidden = unavailable() || !removablePlate(part) || !ready;
     if (unavailable()) {
-      $('part-details').innerHTML = '<h2>' + (noTarget ? 'No target behind plate' : esc(partName(part)) + ' · Removed') + '</h2><p>Choose another surface or undo removal.</p>';
+      $('part-details').innerHTML = '<h2>' + (esc(partName(part)) + ' · Removed') + '</h2><p>Choose another surface or undo removal.</p>';
       return;
     }
     const o = { ...options(), pellets: Number($('pellets').value) };
@@ -147,7 +147,6 @@ export function createDashboard({ context, equip, select, refresh, switchArc }) 
     $('damage-chart').innerHTML = '<svg class="chart" viewBox="0 0 400 85" role="img" aria-label="Cumulative damage over six seconds"><path d="M20 5V65H390" fill="none" stroke="#526477"/>'+Object.entries(colors).filter(([k])=>Number.isFinite(end[k]) && (k!=='burn'||hasBurn)).map(([k,c])=>'<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+Array.from({length:61},(_,i)=>(20+i*6)+','+(65-cumulative(events,i/10)[k]/max*55)).join(' ')+'"/>').join('')+'<path d="M'+(20+time*60)+' 5V65" stroke="white"/><text x="20" y="82">0 s</text><text x="365" y="82">6 s</text></svg>';
   }
   function setAim(hit) {
-    noTarget=false;
     placement = structuredClone(hit);
     const [x,y,z] = placement.direction;
     $('shot-azimuth').value = Math.atan2(x,z) * 180 / Math.PI;
@@ -220,21 +219,20 @@ export function createDashboard({ context, equip, select, refresh, switchArc }) 
     select(s.part,true);
   });
 
-  function clearAim() { placement=null; noTarget=false; }
+  function clearAim() { placement=null; }
   function reset(arcSwitch=false) {
     clearAim();
     if (arcSwitch) { history=[]; overlayKey=''; for (const id of ['analysis-path','analysis-blast','analysis-burn','burn-contact','assume-penetration']) $(id).checked=false; $('analysis-options').open=false; }
     renderSaved(); render();
   }
   $('remove-plate').addEventListener('click', () => {
-    const {part,state,viewer,ready} = context();
+    const {part,state,ready} = context();
     if (!ready || unavailable() || !removablePlate(part)) return;
     history.push({id:part.id, aim:structuredClone(placement)});
     state.removed.add(part.id);
-    const next = placement && viewer.surfaceBehind(placement,state.removed);
-    noTarget=!!placement && !next;
-    if (next) setAim({...placement,point:next.point,blastPoint:null});
-    select(next?.id ?? part.id,true);
+    // Geometry overlap is not a verified underlying-part assignment.
+    clearAim();
+    select(part.id,true);
     ($('remove-plate').hidden ? $('undo-plate') : $('remove-plate')).focus({preventScroll:true});
   });
   function restorePlate(all) {
