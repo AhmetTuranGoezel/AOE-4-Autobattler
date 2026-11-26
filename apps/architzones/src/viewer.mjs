@@ -43,9 +43,48 @@ export class ArcViewer {
     this.shotOverlay = new THREE.Group();
     this.scene.add(this.shotOverlay);
     this.clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
-    this.selectionEdges = new THREE.Group();
-    this.edgeGeometry = new Map();
-    this.scene.add(this.selectionEdges);
+    // Render a depth-tested selection ID mask, not the mesh's tessellation edges.
+    this.highlightTarget = new THREE.WebGLRenderTarget(1, 1, {
+      minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true
+    });
+    this.highlightTarget.texture.generateMipmaps = false;
+    this.highlightMaterials = [0x000000, 0xff0000, 0x00ff00, 0x0000ff].map(color =>
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, toneMapped: false }));
+    this.highlightMaterial = new THREE.ShaderMaterial({
+      transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+      uniforms: { mask: { value: this.highlightTarget.texture }, texel: { value: new THREE.Vector2(1, 1) } },
+      vertexShader: `
+        varying vec2 uvMask;
+        void main() { uvMask = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+      `,
+      fragmentShader: `
+        uniform sampler2D mask;
+        uniform vec2 texel;
+        varying vec2 uvMask;
+        float marked(vec3 m) { return max(m.r, max(m.g, m.b)); }
+        void main() {
+          vec3 center = texture2D(mask, uvMask).rgb;
+          bool inside = marked(center) > 0.5;
+          vec3 ids = center;
+          if (!inside) {
+            ids = max(ids, texture2D(mask, uvMask + vec2(texel.x, 0.0)).rgb);
+            ids = max(ids, texture2D(mask, uvMask - vec2(texel.x, 0.0)).rgb);
+            ids = max(ids, texture2D(mask, uvMask + vec2(0.0, texel.y)).rgb);
+            ids = max(ids, texture2D(mask, uvMask - vec2(0.0, texel.y)).rgb);
+          }
+          if (marked(ids) < 0.5) discard;
+          vec3 color = ids.r > 0.5 ? vec3(0.94, 0.98, 1.0) :
+                       ids.g > 0.5 ? vec3(1.0, 0.79, 0.36) : vec3(0.35, 0.96, 0.77);
+          float alpha = inside ? 0.045 : (ids.r > 0.5 ? 0.57 : ids.g > 0.5 ? 0.47 : 0.40);
+          gl_FragColor = vec4(color, alpha);
+        }
+      `
+    });
+    this.highlightScene = new THREE.Scene();
+    const highlightQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.highlightMaterial);
+    highlightQuad.frustumCulled = false;
+    this.highlightScene.add(highlightQuad);
+    this.highlightCamera = new THREE.Camera();
     this.pointers = new Set();
     canvas.addEventListener('pointerdown', e => {
       this.clearHover();
@@ -92,8 +131,6 @@ export class ArcViewer {
 
   disposeModel() {
     this.clearHover();
-    this.edgeGeometry.forEach(g => g.dispose());
-    this.edgeGeometry.clear();
     this.drawPlacement(null);
     this.simulationMeshes.forEach(m => m.material.dispose());
     this.simulationMeshes = [];
@@ -112,7 +149,6 @@ export class ArcViewer {
     geometries.forEach(x => x.dispose()); materials.forEach(x => x.dispose());
     textures.forEach(x => { x.source?.data?.close?.(); x.dispose(); });
     this.root = null; this.nodes.clear(); this.meshes = [];
-    this.clearEdges();
   }
 
   async load(data, onProgress = () => {}) {
@@ -178,10 +214,6 @@ export class ArcViewer {
     return true;
   }
 
-  clearEdges() {
-    for (const child of [...this.selectionEdges.children]) { child.material.dispose(); this.selectionEdges.remove(child); }
-  }
-
   clearHover() {
     if (this.hoverFrame) cancelAnimationFrame(this.hoverFrame);
     this.hoverFrame = null;
@@ -211,24 +243,10 @@ export class ArcViewer {
         if (mat.emissive) {
           mat.emissive.copy(mat.userData.baseEmissive || new THREE.Color(0));
           mat.emissiveIntensity = mat.userData.baseIntensity ?? 0.28;
-          if (mesh.userData.partId === state.selected) { mat.emissive.add(new THREE.Color(0x135c64)); mat.emissiveIntensity = Math.max(0.28, mat.emissiveIntensity); }
         }
       }
     });
-    this.clearEdges();
     this.root.updateMatrixWorld(true);
-    const outlined = new Set([state.selected, state.hovered, ...(state.highlighted || []), ...(state.affected || [])]);
-    for (const id of outlined) {
-      const selected = this.nodes.get(id);
-      if (selected?.visible) selected.traverse(mesh => {
-      if (!mesh.isMesh) return;
-      if (!this.edgeGeometry.has(mesh.geometry)) this.edgeGeometry.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 32));
-      const lines = new THREE.LineSegments(this.edgeGeometry.get(mesh.geometry), new THREE.LineBasicMaterial({ color: id === state.hovered ? 0xffd15c : id === state.selected ? 0xffffff : 0x5af5c5, transparent: true, opacity: 0.9, depthTest: false, clippingPlanes: state.cutaway ? [this.clip] : [] }));
-      lines.applyMatrix4(mesh.matrixWorld);
-      lines.renderOrder = 10;
-      this.selectionEdges.add(lines);
-      });
-    }
     this.render();
   }
 
@@ -362,5 +380,44 @@ export class ArcViewer {
   }
 
   zoom(factor) { this.camera.position.sub(this.controls.target).multiplyScalar(factor).add(this.controls.target); this.controls.update(); this.render(); }
-  render() { this.renderer.render(this.scene, this.camera); }
+  render() {
+    const renderer = this.renderer;
+    renderer.render(this.scene, this.camera);
+    const state = this.state;
+    if (!this.root || !state) return;
+    const highlighted = new Set([...(state.highlighted || []), ...(state.affected || [])]);
+    if (![state.selected, state.hovered, ...highlighted].some(id => this.nodes.get(id)?.visible)) return;
+
+    const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+    if (size.x < 1 || size.y < 1) return;
+    if (this.highlightTarget.width !== size.x || this.highlightTarget.height !== size.y)
+      this.highlightTarget.setSize(size.x, size.y);
+    const pixel = renderer.getPixelRatio();
+    this.highlightMaterial.uniforms.texel.value.set(pixel / size.x, pixel / size.y);
+    const previousTarget = renderer.getRenderTarget(), autoClear = renderer.autoClear;
+    const overlayVisible = this.shotOverlay.visible;
+    const originalMaterials = new Map();
+    try {
+      for (const material of this.highlightMaterials) material.clippingPlanes = state.cutaway ? [this.clip] : [];
+      for (const mesh of new Set(this.meshes)) {
+        originalMaterials.set(mesh, mesh.material);
+        const id = mesh.userData.partId;
+        mesh.material = this.highlightMaterials[id === state.selected ? 1 : id === state.hovered ? 2 : highlighted.has(id) ? 3 : 0];
+      }
+      // Unselected geometry writes depth too, so hidden cores cannot show through intact covers.
+      this.shotOverlay.visible = false;
+      renderer.autoClear = true;
+      renderer.setRenderTarget(this.highlightTarget);
+      renderer.render(this.scene, this.camera);
+    } finally {
+      for (const [mesh, material] of originalMaterials) mesh.material = material;
+      this.shotOverlay.visible = overlayVisible;
+      renderer.setRenderTarget(previousTarget);
+      renderer.autoClear = autoClear;
+    }
+    try {
+      renderer.autoClear = false;
+      renderer.render(this.highlightScene, this.highlightCamera);
+    } finally { renderer.autoClear = autoClear; }
+  }
 }
