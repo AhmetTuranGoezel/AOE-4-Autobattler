@@ -53,6 +53,7 @@ def run():
                 page.evaluate('scrollTo(0,0)')
                 layout = 'mobile' if mobile else 'desktop'
                 page.screenshot(path=str(staging/f'default-{layout}.png'))
+                assert page.locator('#how-it-works, #machine-guide, #guide-targets, #guide-evidence, .hint-bar').count()==0
                 assert not page.locator('#analysis-options').evaluate('e=>e.open')
                 assert not page.locator('#more-details').evaluate('e=>e.open')
                 assert page.locator('#weapon-table th').count()==3
@@ -90,15 +91,20 @@ def run():
                     else: page.mouse.click(pos['x'],pos['y'])
                     assert page.evaluate('arcTest.state.selected')==plate
                     assert page.locator('#remove-plate').is_visible()
-                    expected = page.evaluate('id=>arcTest.viewer.surfaceBehind(arcTest.dashboard.placement,new Set([id]))?.id ?? null',plate)
+                    # The selected surface writes a depth-tested red ID into the mask.
+                    assert page.evaluate("""pos => {
+                      const v=arcTest.viewer, target=v.highlightTarget;
+                      const r=v.renderer.domElement.getBoundingClientRect(), pixel=new Uint8Array(4);
+                      const x=Math.min(target.width-1,Math.max(0,Math.floor((pos.x-r.left)*target.width/r.width)));
+                      const y=Math.min(target.height-1,Math.max(0,Math.floor((r.bottom-pos.y)*target.height/r.height)));
+                      v.renderer.readRenderTargetPixels(target,x,y,1,1,pixel);
+                      return pixel[0]>200 && pixel[1]<20 && pixel[2]<20;
+                    }""",pos)
                     page.locator('#remove-plate').click()
                     assert page.evaluate('id=>arcTest.state.removed.has(id) && !arcTest.viewer.nodes.get(id).visible',plate)
-                    if expected:
-                        assert page.evaluate('arcTest.state.selected')==expected
-                        assert page.locator('#part-details h2').inner_text() in page.locator('#ranking-context').inner_text()
-                    else:
-                        assert 'No target behind plate' in page.locator('#part-details').inner_text()
-                        assert page.locator('#weapon-table tbody tr').count()==0
+                    assert page.evaluate('id=>arcTest.state.selected===id && arcTest.dashboard.placement===null',plate)
+                    assert 'Removed' in page.locator('#part-details h2').inner_text()
+                    assert page.locator('#weapon-table tbody tr').count()==0
                     page.mouse.move(0,0)
                     page.evaluate('scrollTo(0,0)')
                     page.screenshot(path=str(staging/f'{arc}-stripped-{layout}.png'))
@@ -108,7 +114,7 @@ def run():
                     assert page.evaluate('arcTest.state.removed.size===1')
                     page.locator('#undo-plate').click()
                     assert page.evaluate('arcTest.state.selected')==plate and page.evaluate('arcTest.state.removed.size')==0
-                    results.append({'arc':arc,'viewport':layout,'plate':plate,'behind':expected})
+                    results.append({'arc':arc,'viewport':layout,'plate':plate,'automaticSuccessor':False})
                 assert page.evaluate('calls')=={'traceShot':0,'blastSamples':0}
                 if mobile:
                     ctx.close()
