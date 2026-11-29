@@ -287,30 +287,6 @@ main {
   padding:5px 8px;
   font-size:.85rem
 }
-.hint-bar {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 12px;
-  margin-top:auto;
-  border-top:1px solid var(--line);
-  flex-wrap:wrap
-}
-.hint-bar p {
-  font-size:.87rem;
-  max-width:65%
-}
-.guide-targets {
-  display:flex;
-  gap:4px
-}
-.guide-targets button {
-  padding:4px 7px;
-  font-size:.8rem
-}
-.hint-bar summary {
-  font-size:.85rem
-}
 .details-panel {
   padding:14px;
   min-width:0
@@ -750,19 +726,6 @@ td button {
 .is-hidden {
   opacity:.6
 }
-.guide-step {
-  display:flex;
-  gap:10px;
-  margin-bottom:15px
-}
-.step-number {
-  color:var(--accent)
-}
-.guide-step p {
-  font-size:.88rem;
-  line-height:1.6;
-  margin:6px 0
-}
 .more-details {
   margin-top:12px
 }
@@ -865,9 +828,6 @@ footer {
   .analysis-grid {
     grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr)
   }
-  .hint-bar p {
-    max-width:100%
-  }
   .viewer-actions {
     gap:4px
   }
@@ -948,13 +908,6 @@ footer {
   }
   .damage-types button {
     font-size:.82rem
-  }
-  .hint-bar {
-    padding:8px 10px;
-    gap:7px
-  }
-  .hint-bar p {
-    font-size:.83rem
   }
   .section-title {
     margin-top:10px
@@ -1078,17 +1031,6 @@ footer {
     height:270px;
     min-height:250px
   }
-  .hint-bar p {
-    max-width:100%;
-    flex:1;
-    font-size:.8rem
-  }
-  .hint-bar {
-    gap:5px
-  }
-  .hint-bar .guide-targets {
-    display:none
-  }
   .legend {
     padding:6px 10px
   }
@@ -1191,3 +1133,61 @@ footer {
   .response-controls .damage-types { flex-wrap:wrap }
   #analysis-options { margin-top:10px }
 }
+
+/* Desktop workbench: keep the target sheet and the comparison within sight of the model. */
+.analysis-grid {
+  height:auto; align-items:start; align-content:start;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr; gap:10px;
+}
+.model-panel { grid-column:1; grid-row:1 / 3; height:clamp(520px,calc(100svh - 126px),850px) }
+.details-panel { grid-column:2; grid-row:1; padding:16px 18px; overflow:visible; min-width:0 }
+#part-details h2 { font-size:clamp(1.2rem,1.8vw,1.65rem) }
+.target-meta { margin:4px 0 }
+.shot-readout { margin:10px 0; padding:2px 0 2px 10px; gap:12px }
+.shot-readout>strong { font-size:clamp(1.55rem,2.4vw,2.25rem) }
+.combat-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 }
+.combat-facts div { border-top:1px solid var(--line); padding-top:5px }
+.combat-facts dt { color:var(--muted); font-size:.85rem }
+.combat-facts dd { margin:3px 0 0; font-weight:bold; font-variant-numeric:tabular-nums }
+.reference-line { font-size:.95rem; margin:8px 0 }
+.reference-line small { display:inline-block; margin-left:4px }
+#analysis-options { margin-top:9px; padding-top:7px }
+.plate-action { margin:6px 0 0; padding:6px 10px }
+.weapon-comparison { grid-column:2; grid-row:2; margin:0; min-width:0; align-self:start }
+.comparison-toolbar { gap:6px; padding:10px 12px }
+#ranking-context { font-size:.85rem }
+#weapon-table { max-height:52svh; scrollbar-color:#6b8395 #192332 }
+#weapon-table table { width:max-content; min-width:100% }
+#weapon-table th,#weapon-table td { padding:6px 10px; width:auto; white-space:nowrap; font-size:.9rem }
+#weapon-table th { position:sticky; top:0; z-index:1 }
+#weapon-table :is(th,td):first-child { width:auto; position:sticky; left:0; background:#192634; z-index:1; border-right:1px solid var(--line) }
+#weapon-table th:first-child { z-index:2 }
+#weapon-table td small { display:block; font-size:.76rem; margin:0 }
+#weapon-table .weapon-bar { display:none }
+#weapon-table .equipped-row td:first-child { background:#1e3736 }
+@media(max-width:820px) {
+  .analysis-grid { display:flex; flex-direction:column; align-items:stretch }
+  .model-panel { height:auto }
+  .model-surface { flex:none }
+  .stage { height:clamp(315px,44svh,520px); min-height:0 }
+  .details-panel { padding:12px 14px }
+  .weapon-comparison { align-self:stretch }
+  .mobile-comparisons { display:block }
+  #weapon-table { max-height:56svh }
+}
+#metric-views { display:flex; gap:4px; padding:0 12px 8px }
+#metric-views button { font-size:.86rem; padding:5px 8px }
+#weapon-table table { width:100% }
+#weapon-table th:first-child { min-width:82px }
+#weapon-table td:first-child { white-space:normal }
+#weapon-table th button { white-space:nowrap; font-size:.84rem }
+@media(max-width:820px) {
+  .stage { height:clamp(295px,39svh,460px) }
+  #weapon-table th,#weapon-table td { padding:5px 7px }
+  #metric-views { padding-left:9px }
+}
+#timing-controls:not([hidden]) { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center; gap:.45rem .85rem; padding:.4rem .75rem .65rem; }
+#timing-controls label { display:inline-flex; flex-direction:row; align-items:center; gap:.45rem; }
+#missing-rounds { width:3.6rem; }
+#reload-preview { font-variant-numeric:tabular-nums; }

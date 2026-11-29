@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { analyzeMultiplier, multiplierCategory, multiplierExplanation, groupParts, destructionPreview } from '../src/damage-guide.mjs';
-import { MACHINE_GUIDES, guideSteps } from '../src/machine-guides.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
 const weapons = read('data/weapons.json'), catalog = read('data/catalog.json');
@@ -62,17 +61,6 @@ test('Explosives have explicit alternative scenarios, never a confirmed live def
   close(a.scenarios[0].factor, .8); close(a.scenarios[1].factor, 1.216);
   close(analyzeMultiplier(armor, weapon('Hullcracker'), arc, 'explosive', true).factor, 1.216);
   assert.equal(analyzeMultiplier(armor, weapon('Hullcracker'), arc, 'physical').factor, null);
-});
-test('Every supported ARC has distinct, grounded, geometry-resolved guide steps', () => {
-  assert.equal(Object.keys(MACHINE_GUIDES).length, catalog.arcs.length);
-  const text = new Set();
-  for (const entry of catalog.arcs) {
-    const a = read(entry.data), steps = guideSteps(a);
-    assert.ok(steps.length >= 2, entry.id);
-    assert.ok(!text.has(steps.map(s => s.text).join('')), entry.id);
-    text.add(steps.map(s => s.text).join(''));
-    for (const step of steps) assert.ok(step.parts.length, `${entry.id}: ${step.title}`);
-  }
 });
 test('Region and equivalent-component grouping retains every record exactly once', () => {
   for (const entry of catalog.arcs) {

@@ -81,13 +81,16 @@ test('blast uses exposed surface samples and deduplicates known pools', () => {
   assert.equal(rows.length,2);assert.equal(rows[0].damage,40);assert.equal(rows[0].exposedFraction,.5);assert.equal(rows[1].damage,200);
   assert.ok(!rows.some(row=>row.part.id==='b'));
 });
-test('burst, charge, one-round and incomplete reload consumers never become raw-RPM sustained DPS', () => {
+test('sustained output includes reloads and uses the selected component damage', () => {
   for (const name of ['Jupiter','Aphelion','Hullcracker','Ferro']) {
     const m=weaponMetrics(p('x'),weapon(name),model,{explosiveFlag:false});
-    assert.equal(m.firingDps,null);assert.equal(m.sustainedDps,null);
+    assert.ok(m.sustainedDps > 0);
+    assert.ok(m.sustainedDps < m.shot*weapon(name).performance.rpm/60);
   }
   const m=weaponMetrics(p('x'),weapon('Anvil'),model);
   assert.ok(Math.abs(m.firingDps-16)<1e-8);assert.ok(Math.abs(m.magazineDamage-144)<1e-8);assert.equal(m.frameDamage,null);
+  assert.ok(Math.abs(m.sustainedDps-144/(5*1.5+5.55))<1e-8);
+  assert.ok(Math.abs(weaponMetrics(p('w','WeakPoint'),weapon('Anvil'),model).sustainedDps/m.sustainedDps-60/24)<1e-8);
   assert.equal(weaponMetrics(p('x'),weapon('Dolabra'),model).shot,null);
 });
 test('ranked zeros remain numeric and unknowns sort last in either direction', () => {
@@ -112,4 +115,14 @@ test('unverified mixed modifier order keeps both source candidates, not a chosen
     assert.equal(w.performance.rpm,null);assert.deepEqual(w.performance.evidence.rpm.candidates,candidates);
     assert.equal(weaponMetrics(p('x'),w,model).firingDps,null);
   }
+});
+test('reference columns report configured HP arithmetic and sort ammo names with unknowns last', () => {
+  const part = {...p('plate'),partHp:96};
+  const m = weaponMetrics(part,weapon('Anvil'),model);
+  assert.equal(m.referenceHits,4);
+  assert.equal(m.ammoType,weapon('Anvil').ammoType);
+  assert.equal(weaponMetrics({...part,indestructibleTag:true},weapon('Anvil'),model).referenceHits,null);
+  const rows = ['Medium',null,'Heavy','Light'].map((ammoType,i)=>({weapon:{name:String(i)},metrics:{ammoType}}));
+  assert.deepEqual(rankWeapons(rows,'ammoType','asc').map(r=>r.metrics.ammoType),['Heavy','Light','Medium',null]);
+  assert.deepEqual(rankWeapons(rows,'ammoType','desc').map(r=>r.metrics.ammoType),['Medium','Light','Heavy',null]);
 });

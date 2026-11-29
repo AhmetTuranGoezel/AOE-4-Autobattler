@@ -4,6 +4,7 @@ import re
 import copy
 import json
 from build_data import APP, CACHE, SOURCES, DATA, COMMIT, read, write, primary
+from weapon_timing import import_timing
 
 
 def source_path(reference):
@@ -86,8 +87,7 @@ def build_catalog():
     labels = {'baseDamage': 'Body damage / projectile', 'armorMultiplier': 'ARC armor multiplier',
         'weakpointMultiplier': 'ARC weak-point multiplier', 'armorPropagationMultiplier': 'ARC armor propagation multiplier',
         'rpm': 'Fire rate (RPM)', 'magazine': 'Magazine', 'reloadTimeStat': 'Reload stat (s)', 'cooldown': 'Cooldown (s)'}
-    quality_fields = {'rpm': ('Fire Rate Modifier Set', 'add'), 'magazine': ('Clip Size Modifier Set', 'add'),
-        'reloadTimeStat': ('Reload Time Modifier Set', 'add'), 'cooldown': ('Cooldown Modifier Set', 'add')}
+    timing_fields = {'rpm', 'magazine', 'reloadTimeStat', 'cooldown'}
     for name, ident, doc in documented_weapons():
         path = next(SOURCES.rglob(f'BP_Item_{ident}.json'), None)
         if not path:
@@ -95,29 +95,13 @@ def build_catalog():
             continue
         props, sources, missing = resolve(path.relative_to(SOURCES).as_posix())
         quality = next((source_path(v) for k, v in props.items() if k.startswith('FixedWeaponQu') and source_path(v)), None)
-        qprops, qevidence, _ = resolve(quality) if quality else ({}, {}, [])
         assumptions, evidence, values, conflicts = [], {}, {}, []
         levelled = '### Level I' in doc
-        level_rules = {}
         for field, aliases in fields.items():
             key = next((k for k in aliases if k in props), None)
             value = props.get(key) if key else None
             ev = sources.get(key)
-            raw_value = value
-            if field in quality_fields and quality and levelled:
-                modifier_name, operation = quality_fields[field]
-                if modifier_name not in qprops and field == 'reloadTimeStat':
-                    modifier_name = 'Reload Speed Modifier Set'
-                if field == 'rpm' and name in ['Il Toro', 'Vulcano', 'Hullcracker']:
-                    operation = 'fraction'
-                modifiers = qprops.get(modifier_name)
-                if modifiers and value is not None:
-                    delta = modifiers[0]
-                    value = value * (1 + delta) if operation == 'fraction' else value + delta
-                    ev = {'status': 'calculated level-I', 'base': ev, 'quality': qevidence.get(modifier_name),
-                        'rule': f'Level I uses array index 0; {operation} modifier; operation interpreted from ModifyAttributes metadata and maintainer tables (bytecode absent)', 'delta': delta}
-                    level_rules[field] = {'base': raw_value, 'modifiers': modifiers, 'operation': operation, 'source': ev}
-            reported = doc_stat(doc, labels[field])
+            reported = None if field in timing_fields else doc_stat(doc, labels[field])
             if value is None and reported is not None:
                 value = reported
                 assumptions.append({'field': field, 'value': value, 'status': 'maintainer-reported inherited script default',
@@ -147,21 +131,9 @@ def build_catalog():
         if burst is None:
             burst = int(doc_stat(doc, 'Shots per burst') or 1)
         charge = {k: v for k, v in props.items() if re.search(r'FirstChargeDelay|ChargeTimerDuration|Windup', k)}
-        timing_status = 'configured-cadence'
-        if burst > 1:
-            timing_status = 'burst-cycle-unresolved'
-        elif charge or values['cooldown'] is not None and values['cooldown'] > 0:
-            timing_status = 'charge-or-cooldown-cycle-unresolved'
-        elif values['magazine'] is not None and values['magazine'] <= 1:
-            timing_status = 'single-round-reload-cycle-unresolved'
-        if any(c['field'] in ['rpm', 'magazine'] for c in conflicts):
-            timing_status = 'level-I-conflict'
-        reload_style = 'loop' if props.get('bLoopingReloads') else 'partial/animation' if props.get('bPartialReload') else 'native defaults unresolved'
         reload_config = {k: v for k, v in props.items() if re.search(r'LoopingReload|PartialReload|bPartialReload|bLoopingReloads|BaseReloadTime|OneAmmoReloads', k)}
         performance = {'rpm': values.pop('rpm'), 'magazine': values.pop('magazine'), 'reloadTimeStat': values.pop('reloadTimeStat'),
-            'cooldown': values.pop('cooldown'), 'burstSize': burst, 'charge': charge, 'firingStatus': timing_status,
-            'reloadStyle': reload_style, 'reloadConfig': reload_config, 'reloadCycleSeconds': None,
-            'sustainedStatus': 'Exact end-to-end reload cycle is not established; BaseReloadTime is not a verified cycle.',
+            'cooldown': values.pop('cooldown'), 'burstSize': burst, 'charge': charge, 'reloadConfig': reload_config,
             'evidence': {k: evidence.pop(k) for k in ['rpm', 'magazine', 'reloadTimeStat', 'cooldown']}}
         weapon = {'id': ident, 'name': name, 'configuration': 'Standard level I; no attachments or skills',
             'levelLabel': 'I' if '### Level I' in doc else 'Standard', **values, **display_info(ident, name),
@@ -181,7 +153,6 @@ def build_catalog():
         weapon['weaponId'] = ident
         weapon['configId'] = 'standard-I' if levelled else 'standard'
         weapon['configuration'] = 'Level I' if levelled else 'Standard'
-        weapon['qualityRules'] = level_rules
         weapon['rawProperties'] = props
         weapon['penetration'] = {'perHitMultiplier': props.get('DamageMultiplierPerPenetratedHit'),
             'eligibility': None, 'reason': 'Native penetration hit eligibility / collision recipient resolution is not published.',
@@ -196,12 +167,6 @@ def build_catalog():
         for i in range(1, 4) if levelled else []:
             upgraded = copy.deepcopy(weapon)
             upgraded.update(id=f'{ident}:level-{i+1}', configId=f'level-{i+1}', configuration=f'Level {["I", "II", "III", "IV"][i]}', levelLabel=['I', 'II', 'III', 'IV'][i])
-            for field, rule in level_rules.items():
-                delta = rule['modifiers'][i]
-                val = rule['base'] * (1 + delta) if rule['operation'] == 'fraction' else rule['base'] + delta
-                (upgraded['performance'] if field in performance else upgraded)[field] = val
-                destination_evidence = upgraded['performance']['evidence'] if field in performance else upgraded['evidence']
-                destination_evidence[field] = {**rule['source'], 'delta': delta, 'qualityIndex': i, 'status': 'calculated quality level', 'rule': f'Quality array index {i}; {rule["operation"]} operation, maintainer-recovered interpretation'}
             output.append(upgraded)
         # Only referenced, exported configurations are imported, not synthetic upgrade combinations.
         for config_path in sorted(path.parent.glob('Ascended/**/BP_Item_*.json')):
@@ -232,7 +197,7 @@ def build_catalog():
                 if key:
                     (upgraded['performance'] if field in performance else upgraded)[field] = config_props[key]
                     upgraded['evidence'][field] = config_evidence[key]
-            baked_alias = {'PhysicalDamage': 'baseDamage', 'ClipSize': 'magazine', 'FireRate': 'rpm', 'ReloadTime': 'reloadTimeStat', 'AiArmorDamageMultiplier': 'armorMultiplier', 'AIWeakSpotDamageMultiplier': 'weakpointMultiplier'}
+            baked_alias = {'PhysicalDamage': 'baseDamage', 'AiArmorDamageMultiplier': 'armorMultiplier', 'AIWeakSpotDamageMultiplier': 'weakpointMultiplier'}
             for upgrade in upgrades:
                 mod = upgrade['modifier'].get('ModData', {})
                 for key, delta in mod.get('BakedModifiersDelta', {}).items():
@@ -295,8 +260,7 @@ def build_catalog():
             doc_rows = [line for line in doc.splitlines() if line.startswith('| ') and f'/{config_path.stem}.json)' in line]
             if not doc_rows:
                 doc_rows = [line for label in labels_config for line in doc.splitlines() if line.startswith('| '+label+' |')]
-            reported_fields = {'baseDamage': 'Body damage / projectile', 'magazine': 'Magazine', 'rpm': 'Fire rate (RPM)',
-                'reloadTimeStat': 'Reload stat (s)', 'armorMultiplier': 'ARC armor multiplier',
+            reported_fields = {'baseDamage': 'Body damage / projectile', 'armorMultiplier': 'ARC armor multiplier',
                 'weakpointMultiplier': 'ARC weak-point multiplier', 'armorPropagationMultiplier': 'ARC armor propagation multiplier'}
             baseline = next(w for w in output if w['id'] == f'{ident}:level-4') if levelled else weapon
             for line in doc_rows:
@@ -322,11 +286,10 @@ def build_catalog():
             timing['burstSize'] = config_props.get('BurstSize', timing['burstSize'])
             timing['charge'] = {k: v for k, v in config_props.items() if re.search(r'FirstChargeDelay|ChargeTimerDuration|Windup', k)}
             timing['reloadConfig'] = {k: v for k, v in config_props.items() if re.search(r'Reload|OneAmmo', k)}
-            timing['firingStatus'] = 'configured-cadence' if (timing.get('rpm') or 0) > 0 and timing['burstSize'] == 1 and not timing['charge'] and not (timing.get('cooldown') or 0) and (timing.get('magazine') or 0) > 1 else 'native-cycle-unresolved'
             if config_props.get('HitsForFullDamage'):
                 upgraded['damagePath'] = 'hit-normalized-unresolved'
             output.append(upgraded)
-        coverage.append({'name': name, 'status': 'imported', 'damagePath': damage_path, 'timing': timing_status, 'reload': 'unavailable', 'conflicts': conflicts})
+        coverage.append({'name': name, 'status': 'imported', 'damagePath': damage_path})
     for weapon in output:
         weapon['sourceSnapshot'] = {'commit': COMMIT, 'gameVersion': '2.4.0 Steam / CL1438640 (archive label)'}
         weapon['componentTemplates'] = {k: resolve_component(v) for k, v in weapon['rawProperties'].items() if isinstance(v, dict) and v.get('ObjectPath') and any(t in k for t in ['ProjectileMovement', 'Mesh', 'RootComponent'])}
@@ -343,18 +306,21 @@ def build_catalog():
             tprops, tsources, tmissing = resolve(tpath) if tpath else ({}, {}, [target])
             weapon['targetingDefinitions'].append({'reference': target, 'properties': tprops,
                 'source': primary(tpath, 'Default properties / native sphere defaults omitted') if tpath else None, 'evidence': tsources, 'missing': tmissing})
-        # Config overrides may have changed firing/reload behavior; retain its actual inputs.
-        if any(weapon['evidence'].get(field, {}).get('status', '').startswith('unresolved') for field in ['rpm', 'magazine', 'baseDamage'] if weapon['evidence'].get(field)):
-            weapon['performance']['firingStatus'] = 'modifier-graph-unresolved'
-    technical_fields = ['rawProperties', 'componentTemplates', 'projectileMechanics', 'targetingDefinitions', 'upgrades', 'qualityRules']
+        import_timing(weapon)
+    for row in coverage:
+        base = next((w for w in output if w['name'] == row['name']), None)
+        if base:
+            row.update(timing=base['performance']['firingStatus'], reload=base['performance']['reloadStyle'], conflicts=base['conflicts'])
+    technical_fields = ['rawProperties', 'componentTemplates', 'projectileMechanics', 'targetingDefinitions', 'upgrades', 'timingSources']
     write(DATA / 'weapon-evidence.json', {'commit': COMMIT, 'profiles': {w['id']: {key: w[key] for key in technical_fields if key in w} for w in output}})
     runtime = [{**{k:v for k,v in w.items() if k not in technical_fields}, 'technicalEvidence': 'data/weapon-evidence.json#'+w['id']} for w in output]
     (DATA / 'weapons.json').write_text(json.dumps(runtime, separators=(',', ':'), ensure_ascii=True)+'\n', encoding='utf-8', newline='\n')
     write(DATA / 'weapon-coverage.json', {'configurationCount': len(output),
         'configurationEvidence': [{'id': w['id'], 'configuration': w['configuration'], 'sources': w['blueprintSource'],
             'unresolvedModifiers': [u['modifierSource'] for u in w.get('upgrades', []) if u.get('ignoredInactiveBakedFields')],
-            'firingStatus': w['performance']['firingStatus'], 'reloadStatus': w['performance']['sustainedStatus']} for w in output],
-        'scope': '26 documented weapons; quality levels and exported Amplified permutations. Unpublished modifier bytecode and native timing consumers remain unresolved.', 'weapons': coverage})
+            'firingStatus': w['performance']['firingStatus'], 'reloadStatus': 'estimated ' + w['performance']['reloadStyle'],
+            'sustainedStatus': w['performance']['sustainedStatus']} for w in output],
+        'scope': 'Quality levels and exported Amplified permutations. Reload durations and fire-to-fire scheduling are estimates; see WEAPON-TIMING.md.', 'weapons': coverage})
     return output
 
 
@@ -370,7 +336,7 @@ def main():
             print(name, fields)
     else:
         result = build_catalog()
-        print(f'Imported {len(result)} standard/level-I weapons')
+        print(f'Imported {len(result)} weapon configurations')
         for weapon in result:
             print(weapon['name'], weapon['baseDamage'], weapon['projectiles'], weapon['performance']['rpm'], weapon['performance']['magazine'], weapon['conflicts'])
 

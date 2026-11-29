@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 import unittest
 from build_data import APP, query_matches, read
@@ -37,6 +38,31 @@ class TagQueryTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_timing_against_published_weapon_level_tables(self):
+        from weapon_catalog import documented_weapons, doc_stat
+        profiles = {w['id']: w['performance'] for w in read(APP / 'data/weapons.json')}
+        labels = {'rpm': 'Fire rate (RPM)', 'magazine': 'Magazine',
+                  'reloadTimeStat': 'Reload stat (s)', 'cooldown': 'Cooldown (s)'}
+        docs = list(documented_weapons())
+        if not docs:
+            self.skipTest('Upstream weapon Markdown cache is not installed')
+        for name, ident, doc in docs:
+            base = {f: doc_stat(doc, label) for f, label in labels.items()}
+            rows = [line.strip('|').strip().split(' | ') for line in doc.splitlines() if line.startswith('| ')]
+            header = next((r for r in rows if r[0] == 'Level'), [])
+            for tier, roman in enumerate(('I', 'II', 'III', 'IV'), start=1):
+                key = ident if tier == 1 else f'{ident}:level-{tier}'
+                if key not in profiles:
+                    continue
+                changes = dict(zip(header, next((r for r in rows if r[0] == roman), [])))
+                for field, expected in base.items():
+                    if expected is None:
+                        continue
+                    delta = changes.get(labels[field], '0').replace('\u2212', '-')
+                    delta = float(delta) if re.fullmatch(r'[+-]?[0-9.]+', delta) else 0
+                    with self.subTest(weapon=name, level=roman, field=field):
+                        self.assertAlmostEqual(profiles[key][field], expected + delta, places=4)
+
     def test_weapon_ammo_and_penetration_labels_against_level_one_ui_exports(self):
         for weapon in read(APP / 'data/weapons.json'):
             evidence = weapon['displayEvidence']

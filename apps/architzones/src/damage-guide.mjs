@@ -58,8 +58,7 @@ export function displayPartName(part, arcId) {
   const side = value => value === 'L' ? 'Left' : value === 'R' ? 'Right' : 'Center';
   let match = /^ThrusterArmor_(\d+)$/.exec(part.id);
   if (arcId === 'rocketeer' && match) {
-    const parent = /^Thruster_([LR])_(\d+)$/.exec(part.parent || '');
-    return parent ? `${side(parent[1])} thruster ${Number(parent[2])} / cover ${(Number(match[1]) - 1) % 4 + 1}` : part.name;
+    return `Thruster armor plate ${Number(match[1])}`;
   }
   match = /^Thruster_([LR])_(\d+)$/.exec(part.id);
   if (match) return `${side(match[1])} thruster ${Number(match[2])}`;

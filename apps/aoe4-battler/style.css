@@ -1039,18 +1039,42 @@ small.text-muted,
   color: #c0b89d;
 }
 
-.battle-toggle-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #d9cfbb;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.2;
+.battle-check {
+  display: inline-grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  column-gap: .45rem;
+  min-height: 1.875rem;
+  max-width: 100%;
+  padding-inline-start: 0;
+  line-height: 1.35rem;
 }
 
-.battle-toggle-item input {
-  margin: 0;
+.battle-check[hidden] { display: none; }
+
+.battle-check > input[type="checkbox"] {
+  float: none;
+  width: 1rem;
+  height: 1rem;
+  margin: .175rem 0 0;
+  cursor: pointer;
+}
+
+.battle-check > :is(.form-check-label, span) {
+  min-width: 0;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.battle-check > input:focus-visible {
+  outline: 2px solid var(--ui-gold);
+  outline-offset: 2px;
+}
+
+.battle-toggle-item {
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .card-team-a > .card-body,
@@ -5369,21 +5393,12 @@ body {
   -webkit-line-clamp: 1;
 }
 
-.battle-btn-wrapper { flex-direction: column; gap: .45rem; }
 .balance-version { color: #eed094; font-size: .78rem; white-space: nowrap; }
-.battle-verdict:not(:empty) {
-  max-width: 100%;
-  padding: .45rem .65rem;
-  background: #111d30;
-  border: 1px solid #645439;
-  border-radius: 6px;
-  color: #faf2df;
-  text-align: center;
-  font-size: .85rem;
-  font-variant-numeric: tabular-nums;
-}
-.battle-verdict:empty, [data-show-report][hidden], #results[hidden] { display: none; }
-.report-link {
+#results[hidden] { display: none; }
+#battleLogCollapse > summary {
+  width: fit-content;
+  margin: auto;
+  cursor: pointer;
   background: #142036;
   color: #f3d48d;
   border: 1px solid #796641;
@@ -5391,9 +5406,10 @@ body {
   padding: .35rem .7rem;
   font-size: .85rem;
 }
-.report-link:focus-visible, #results:focus-visible { outline: 2px solid #f4ce76; outline-offset: 3px; }
-.results-intro .report-link { display: block; margin: .35rem auto .7rem; }
-#battleLogCollapse > summary { width: fit-content; margin: auto; cursor: pointer; }
+#battleLogCollapse > summary:focus-visible, #results:focus-visible {
+  outline: 2px solid #f4ce76;
+  outline-offset: 3px;
+}
 @media (max-width: 991px) {
   .battle-btn-wrapper {
     position: sticky;
@@ -5405,7 +5421,6 @@ body {
     background: #101b2b;
   }
   .battle-btn-wrapper .battle-btn { width: auto; height: 44px; padding-inline: 1rem; }
-  .battle-verdict:not(:empty) { flex: 1; font-size: .78rem; }
 }
 
 @media (max-width: 575px) {

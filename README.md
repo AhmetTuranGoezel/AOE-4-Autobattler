@@ -6,6 +6,7 @@ This repo now groups the tools into separate app folders so work can stay scoped
 - `apps/aoe4-battler/`
 - `apps/civ-new-dawn/`
 - `apps/architzones/`
+- `apps/tyr-loadout-lab/` — Tyr tank and component loadout analyzer
 - `apps/lohnrechner/`
 - `apps/pokemon-champions/` — Pokémon Champions stat filter/sort tool (see its README)
 

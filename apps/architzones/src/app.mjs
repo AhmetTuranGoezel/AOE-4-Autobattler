@@ -1,6 +1,5 @@
 import { GROUP_COLORS, calculateDamage, visiblePart } from './combat.mjs';
 import { analyzeMultiplier, DAMAGE_TYPES, MULTIPLIER_COLORS, formatMultiplier, destructionPreview, groupParts, displayPartName } from './damage-guide.mjs';
-import { guideSteps } from './machine-guides.mjs';
 import { percentageChange } from './part-card.mjs';
 import { createDashboard } from './dashboard.mjs';
 import { technicalPart } from './spatial-combat.mjs';
@@ -96,7 +95,7 @@ function renderParts() {
   const activeId = document.activeElement?.dataset?.part;
   $('part-list').querySelectorAll('details[data-group]').forEach(d => disclosure.set(d.dataset.group, d.open));
   const partButton = p => {
-    const shown = visiblePart(p, state), status = state.removed.has(p.id) ? 'Removed' : !p.geometry ? 'Technical record' : shown ? '' : 'Hidden';
+    const shown = visiblePart(p, state), status = !p.geometry ? 'Technical record' : shown ? '' : 'Hidden';
     const analysis = analyzeMultiplier(p, selectedWeapon(), data, state.damageType, state.explosiveFlag);
     const color = state.mode === 'hitzones' ? GROUP_COLORS[p.resistanceGroup] || GROUP_COLORS.Unknown : analysis.color;
     return `<button class="part-button${!shown ? ' is-hidden' : ''}" data-part="${escape(p.id)}" aria-pressed="${p.id === state.selected}"><i class="dot" style="background:${color}" aria-hidden="true"></i><span class="part-label">${escape(displayPartName(p, data.id))}${p.indestructibleTag || status ? `<small>${p.indestructibleTag ? 'Indestructible' : escape(status)}</small>` : ''}</span></button>`;
@@ -207,34 +206,18 @@ function updateView() {
   $('hide-part').textContent = state.hidden.has(state.selected) ? 'Show part' : 'Hide part';
   $('cutaway-control').hidden = !state.cutaway;
   $('explode-value').textContent = `${Math.round(state.explode * 100)}%`;
-  $('selection-label').textContent = part ? `${displayPartName(part, data.id)}${!part.geometry ? ' / no visible geometry' : !visiblePart(part, state) ? ' / hidden' : ''}` : 'Choose a part';
+  $('selection-label').textContent = part ? `${displayPartName(part, data.id)}${!part.geometry ? ' / no model geometry' : !visiblePart(part, state) ? ' / hidden' : ''}` : 'Choose a part';
   const statuses = [state.reveal ? 'Armor hidden for inspection only; underlying parts are not destroyed.' : '',
-    state.isolated ? 'Part isolated.' : '', state.hidden.size ? `${state.hidden.size} manually hidden.` : '', state.previewHidden.size ? `Rule preview: ${state.previewHidden.size} targets hidden at the stated trigger.` : '', state.cutaway ? 'Visual cutaway.' : '', state.explode ? 'Illustrative offsets.' : '', state.highlighted.size ? `${state.highlighted.size} guide targets outlined through covers.` : ''];
+    state.isolated ? 'Part isolated.' : '', state.hidden.size ? `${state.hidden.size} manually hidden.` : '', state.previewHidden.size ? `Rule preview: ${state.previewHidden.size} targets hidden at the stated trigger.` : '', state.cutaway ? 'Visual cutaway.' : '', state.explode ? 'Illustrative offsets.' : '', state.highlighted.size ? `${state.highlighted.size} visible weak points marked.` : ''];
   $('view-status').textContent = statuses.filter(Boolean).join(' ') || 'No inspection changes.';
 }
 
 function restore() {
+  if (state.isolated && state.beforeIsolation) viewer?.restoreCameraView(state.beforeIsolation);
   const { selected, mode, damageType, explosiveFlag } = state;
   state = { ...defaults(), selected, mode, damageType, explosiveFlag, removed: state.removed };
   $('explode').value = 0; $('cut-position').value = 0;
-  renderParts(); renderDetails(); renderGuide(); updateView(); dashboard?.render(); viewer?.update(state, selectedWeapon());
-}
-
-function renderGuide() {
-  const focusedStep = document.activeElement?.dataset.guideStep;
-  const steps = guideSteps(data);
-  $('arc-hint').textContent = steps[0]?.title || '';
-  $('guide-targets').innerHTML = steps.slice(0, 2).map((s, i) => `<button data-guide-short="${i}" title="${escape(s.title)}" ${s.parts.length ? '' : 'disabled'}>Target ${i+1}</button>`).join('');
-  $('machine-guide').innerHTML = steps.map((s, i) => `<div class="guide-step"><span class="step-number">${i + 1}</span><div><strong>${escape(s.title)}</strong><p>${escape(s.text)}</p><button data-guide-step="${i}" aria-pressed="${s.parts.length > 0 && s.parts.every(id => state.highlighted.has(id))}" ${!s.parts.length ? 'disabled' : ''}>Highlight targets${s.evidence === 'inspection' ? ' / inspection' : ''}</button></div></div>`).join('');
-  $('guide-evidence').innerHTML = steps.map((s, i) => {
-    const sources = new Map();
-    for (const id of s.parts) {
-      const p = data.parts.find(p => p.id === id);
-      for (const source of [p.tagSource, p.resistanceSource, ...p.hpRules.map(r => r.source), ...p.chainDestruction.map(r => r.source), ...p.stunPropagation.map(r => r.source), ...p.otherConsequences.events.map(r => r.source)].filter(Boolean)) sources.set(`${source.file}/${source.property}`, source);
-    }
-    return `<details><summary>${i + 1}. ${escape(s.title)} / ${s.evidence === 'inspection' ? 'visual inspection + extracted assignments' : 'extracted assignments / rules'}</summary><p>Target order is editorial advice; multipliers use recovered rules, not a verified kill simulation. No model-parent relationship is treated as exposure, health sharing or destruction.</p>${[...sources.values()].map(source => `<p>${sourceLink(source, source.property)}</p>`).join('')}</details>`;
-  }).join('');
-  if (focusedStep !== undefined) $('machine-guide').querySelector(`[data-guide-step="${focusedStep}"]`)?.focus({ preventScroll: true });
+  renderParts(); renderDetails(); updateView(); dashboard?.render(); viewer?.update(state, selectedWeapon());
 }
 
 function refreshAnalysis() {
@@ -276,7 +259,7 @@ function renderEvidence() {
     ${coverage.warnings.map(w => `<p class="notice">Source warning: ${escape(w.warning)} <code>${escape(w.source_path)}</code></p>`).join('')}
     ${data.gaps.map(g => `<p class="muted">${escape(g)}</p>`).join('')}
     <details><summary>Nonvisual records, exclusions &amp; rule details</summary><pre>${json({ coverage, healthRules: data.healthRules, components: data.components, damageModelEvidence: data.damageModel.status })}</pre></details>`;
-  $('combat-evidence').innerHTML = '<p><a href="data/weapon-coverage.json">Weapon configuration coverage</a> &middot; <a href="data/transfer-audit.json">Health transfer / missing base-asset audit</a> &middot; <a href="data/spatial-calibration.json">Blender unit audit</a></p><p>Shot lines intersect rendered geometry, not exact game collision. Jupiter attenuation is optional and applies once per distinct recipient only in the labeled eligibility scenario. Blast uses 24 area-weighted triangle samples per material primitive, render-mesh occlusion, estimated 1 unit/m calibration and constant inner-curve extrapolation. Samples are not exact collision tests. Hide, cutaway, isolation and separated views do not alter the combat assembly.</p><p>Burn charts assume continuous contact, one ARC recipient, first application at 0 s and an exclusive expiry boundary. Duration refresh can be toggled. Launcher fire lasts 4 s; applications occur every 0.5 s; burning ticks every 0.1 s. Native target identity, omitted duration-refresh defaults and ground-fire overlap are unavailable. Hit effects with bIgnoreHitDamageMultipliers=true bypass class multipliers. No burn is multiplied by magazine size. Firing DPS is provided only for an established ordinary single-projectile cadence; exact reload-cycle consumers, charge and burst scheduling remain unavailable.</p>';
+  $('combat-evidence').innerHTML = '<p><a href="data/weapon-coverage.json">Weapon configuration coverage</a> &middot; <a href="data/transfer-audit.json">Health transfer / missing base-asset audit</a> &middot; <a href="data/spatial-calibration.json">Blender unit audit</a></p><p>Shot lines intersect rendered geometry, not exact game collision. Jupiter attenuation is optional and applies once per distinct recipient only in the labeled eligibility scenario. Blast uses 24 area-weighted triangle samples per material primitive, render-mesh occlusion, estimated 1 unit/m calibration and constant inner-curve extrapolation. Samples are not exact collision tests. Hide, cutaway, isolation and separated views do not alter the combat assembly.</p><p>Burn charts assume continuous contact, one ARC recipient, first application at 0 s and an exclusive expiry boundary. Duration refresh can be toggled. Launcher fire lasts 4 s; applications occur every 0.5 s; burning ticks every 0.1 s. Native target identity, omitted duration-refresh defaults and ground-fire overlap are unavailable. Hit effects with bIgnoreHitDamageMultipliers=true bypass class multipliers. No burn is multiplied by magazine size. Rate &amp; magazine estimates uninterrupted fire and fresh reloads; timing assumptions are shown with the comparison.</p>';
 }
 
 function renderObservations() {
@@ -316,7 +299,7 @@ async function switchArc(id, desiredPart = null) {
     $('machine-name').textContent = data.name; $('frame-hp').textContent = number(data.frameHp);
     if (observations.arcs[data.name]) { $('observation-arc').value = data.name; renderObservations(); }
     const first = data.parts.find(p => p.id === desiredPart) || data.parts.find(p => p.geometry && p.resistanceGroup === 'WeakPoint') || data.parts.find(p => p.geometry) || data.parts[0];
-    selectPart(first.id); renderEvidence(); renderGuide();
+    selectPart(first.id); renderEvidence();
     if (!viewer) {
       const { ArcViewer } = await import('./viewer.mjs');
       if (sequence !== loadSequence) return;
@@ -381,7 +364,7 @@ function wireControls() {
     state.highlighted = ids.every(id => state.highlighted.has(id)) ? new Set() : new Set(ids);
     state.isolated = false; state.previewHidden.clear();
     ids.forEach(id => state.hidden.delete(id));
-    renderGuide(); renderParts(); updateView();
+    renderParts(); updateView();
   });
   const positionMenu = menu => {
     const bounds = menu.querySelector('summary').getBoundingClientRect();
@@ -400,20 +383,8 @@ function wireControls() {
     document.querySelectorAll('.overlay-menu[open]').forEach(menu => { menu.open = false; menu.querySelector('summary').focus({ preventScroll: true }); });
   });
   window.addEventListener('resize', () => document.querySelectorAll('.overlay-menu[open]').forEach(positionMenu));
-  $('machine-guide').addEventListener('click', e => {
-    const b = e.target.closest('[data-guide-step]');
-    if (!b) return;
-    const ids = guideSteps(data)[Number(b.dataset.guideStep)].parts;
-    state.highlighted = ids.every(id => state.highlighted.has(id)) ? new Set() : new Set(ids);
-    state.isolated = false;
-    state.previewHidden.clear();
-    if (ids.some(id => data.parts.find(p => p.id === id).resistanceGroup === 'Armor')) state.reveal = false;
-    ids.forEach(id => state.hidden.delete(id));
-    renderGuide(); updateView();
-  });
   $('part-search').addEventListener('input', renderParts); $('part-filter').addEventListener('change', renderParts);
   $('include-technical').addEventListener('change', () => { state.technical = $('include-technical').checked; renderParts(); updateView(); dashboard?.render(); });
-  $('guide-targets').addEventListener('click', e => { const b = e.target.closest('[data-guide-short]'); if (!b) return; const step = guideSteps(data)[Number(b.dataset.guideShort)]; state.highlighted = new Set(step.parts); if (step.parts[0]) selectPart(step.parts[0]); });
   const chooseWeapon = () => {
     const typed = $('weapon').value.trim().toLowerCase();
     const weapon = weapons.find(w => !w.id.includes(':') && w.name.toLowerCase() === typed);
@@ -444,7 +415,13 @@ function wireControls() {
   $('display-mode').addEventListener('change', () => { state.mode = $('display-mode').value; renderParts(); updateView(); });
   $('damage-types').addEventListener('click', e => { const b = e.target.closest('[data-damage-type]'); if (b) setDamageType(b.dataset.damageType); });
   $('explosive-setting').addEventListener('change', () => { state.explosiveFlag = $('explosive-setting').value === 'unknown' ? null : $('explosive-setting').value === 'on'; refreshAnalysis(); });
-  $('isolate').addEventListener('click', () => { state.isolated = !state.isolated; renderParts(); updateView(); });
+  $('isolate').addEventListener('click', () => {
+    if (!state.isolated) state.beforeIsolation = viewer.cameraView();
+    state.isolated = !state.isolated;
+    renderParts(); updateView();
+    if (state.isolated) viewer.focusPart(state.selected);
+    else if (state.beforeIsolation) viewer.restoreCameraView(state.beforeIsolation);
+  });
   $('hide-part').addEventListener('click', () => { state.isolated = false; state.hidden.has(state.selected) ? state.hidden.delete(state.selected) : state.hidden.add(state.selected); renderParts(); updateView(); });
   $('focus-part').addEventListener('click', () => viewer?.focusPart(state.selected));
   $('restore').addEventListener('click', restore);
@@ -488,4 +465,4 @@ async function init() {
 if (new URLSearchParams(location.search).has('test')) {
   window.arcTest = { get viewer() { return viewer; }, get dashboard() { return dashboard; }, get state() { return state; }, get data() { return data; }, get weapon() { return selectedWeapon(); }, get ready() { return modelReady; }, switchArc, selectPart, setDamageType, equipWeapon };
 }
-init().catch(error => { $('app-status').textContent = `Unable to load field guide: ${error.message}. Serve this folder through HTTP and reload.`; $('loading').textContent = 'Field guide data unavailable.'; });
+init().catch(error => { $('app-status').textContent = `Unable to load combat analysis: ${error.message}. Serve this folder through HTTP and reload.`; $('loading').textContent = 'Combat analysis data unavailable.'; });

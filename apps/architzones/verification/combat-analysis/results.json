@@ -1,0 +1,69 @@
+{
+  "surfaces": [
+    {
+      "arc": "bastion",
+      "viewport": "desktop",
+      "plate": "Head_01_Armor_01_L_01",
+      "core": "Core",
+      "intactPixels": 0,
+      "isolatedPixels": 10371
+    },
+    {
+      "arc": "hornet",
+      "viewport": "desktop",
+      "plate": "HornetHatch_R_01",
+      "core": "Core_01",
+      "intactPixels": 849,
+      "isolatedPixels": 8232
+    },
+    {
+      "arc": "rocketeer",
+      "viewport": "desktop",
+      "plate": "HeavyDrone_01_Missile_Armor_C_01",
+      "core": "Core_01",
+      "intactPixels": 0,
+      "isolatedPixels": 932
+    },
+    {
+      "arc": "leaper",
+      "viewport": "desktop",
+      "plate": "Armor_01_C_03",
+      "core": "Core",
+      "intactPixels": 0,
+      "isolatedPixels": 1885
+    },
+    {
+      "arc": "bastion",
+      "viewport": "mobile",
+      "plate": "Head_01_Armor_01_L_01",
+      "core": "Core",
+      "intactPixels": 0,
+      "isolatedPixels": 4257
+    },
+    {
+      "arc": "hornet",
+      "viewport": "mobile",
+      "plate": "HornetHatch_R_01",
+      "core": "Core_01",
+      "intactPixels": 237,
+      "isolatedPixels": 2019
+    },
+    {
+      "arc": "rocketeer",
+      "viewport": "mobile",
+      "plate": "HeavyDrone_01_Missile_Armor_C_01",
+      "core": "Core_01",
+      "intactPixels": 0,
+      "isolatedPixels": 249
+    },
+    {
+      "arc": "leaper",
+      "viewport": "mobile",
+      "plate": "Armor_01_C_03",
+      "core": "Core",
+      "intactPixels": 0,
+      "isolatedPixels": 772
+    }
+  ],
+  "errors": []
+}

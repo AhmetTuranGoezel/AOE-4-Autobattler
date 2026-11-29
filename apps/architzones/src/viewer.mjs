@@ -1,4 +1,4 @@
-import { remainingMeshes, nextSurface } from './target-setup.mjs';
+import { Contours } from './contour.mjs';
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/three/OrbitControls.js';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
@@ -43,9 +43,7 @@ export class ArcViewer {
     this.shotOverlay = new THREE.Group();
     this.scene.add(this.shotOverlay);
     this.clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
-    this.selectionEdges = new THREE.Group();
-    this.edgeGeometry = new Map();
-    this.scene.add(this.selectionEdges);
+    this.contours = new Contours();
     this.pointers = new Set();
     canvas.addEventListener('pointerdown', e => {
       this.clearHover();
@@ -92,9 +90,8 @@ export class ArcViewer {
 
   disposeModel() {
     this.clearHover();
-    this.edgeGeometry.forEach(g => g.dispose());
-    this.edgeGeometry.clear();
     this.drawPlacement(null);
+    this.contours.releaseModel();
     this.simulationMeshes.forEach(m => m.material.dispose());
     this.simulationMeshes = [];
     this.loadToken = Symbol();
@@ -112,7 +109,6 @@ export class ArcViewer {
     geometries.forEach(x => x.dispose()); materials.forEach(x => x.dispose());
     textures.forEach(x => { x.source?.data?.close?.(); x.dispose(); });
     this.root = null; this.nodes.clear(); this.meshes = [];
-    this.clearEdges();
   }
 
   async load(data, onProgress = () => {}) {
@@ -178,10 +174,6 @@ export class ArcViewer {
     return true;
   }
 
-  clearEdges() {
-    for (const child of [...this.selectionEdges.children]) { child.material.dispose(); this.selectionEdges.remove(child); }
-  }
-
   clearHover() {
     if (this.hoverFrame) cancelAnimationFrame(this.hoverFrame);
     this.hoverFrame = null;
@@ -208,27 +200,9 @@ export class ArcViewer {
       mesh.material = state.mode === 'damage' ? mesh.userData.responseMaterial : state.mode === 'hitzones' ? mesh.userData.colorMaterial : mesh.userData.original;
       for (const mat of [mesh.material].flat()) {
         mat.clippingPlanes = state.cutaway ? [this.clip] : [];
-        if (mat.emissive) {
-          mat.emissive.copy(mat.userData.baseEmissive || new THREE.Color(0));
-          mat.emissiveIntensity = mat.userData.baseIntensity ?? 0.28;
-          if (mesh.userData.partId === state.selected) { mat.emissive.add(new THREE.Color(0x135c64)); mat.emissiveIntensity = Math.max(0.28, mat.emissiveIntensity); }
-        }
+
       }
     });
-    this.clearEdges();
-    this.root.updateMatrixWorld(true);
-    const outlined = new Set([state.selected, state.hovered, ...(state.highlighted || []), ...(state.affected || [])]);
-    for (const id of outlined) {
-      const selected = this.nodes.get(id);
-      if (selected?.visible) selected.traverse(mesh => {
-      if (!mesh.isMesh) return;
-      if (!this.edgeGeometry.has(mesh.geometry)) this.edgeGeometry.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 32));
-      const lines = new THREE.LineSegments(this.edgeGeometry.get(mesh.geometry), new THREE.LineBasicMaterial({ color: id === state.hovered ? 0xffd15c : id === state.selected ? 0xffffff : 0x5af5c5, transparent: true, opacity: 0.9, depthTest: false, clippingPlanes: state.cutaway ? [this.clip] : [] }));
-      lines.applyMatrix4(mesh.matrixWorld);
-      lines.renderOrder = 10;
-      this.selectionEdges.add(lines);
-      });
-    }
     this.render();
   }
 
@@ -265,23 +239,15 @@ export class ArcViewer {
     return hits[0]?.object.userData.partId || null;
   }
 
-  surfaceBehind(aim, removed) {
-    const d = new THREE.Vector3().fromArray(aim.direction).normalize();
-    const origin = new THREE.Vector3().fromArray(aim.point).addScaledVector(d, -this.radius * 1e-6);
-    const hits = new THREE.Raycaster(origin, d).intersectObjects(remainingMeshes(this.simulationMeshes, removed), false);
-    const hit = nextSurface(hits, new Map(this.data.parts.map(p => [p.id, p])));
-    return hit && { id: hit.object.userData.partId, point: hit.point.toArray() };
-  }
-
-  traceShot(point, direction, removed) {
+  traceShot(point, direction) {
     const d = new THREE.Vector3().fromArray(direction).normalize();
     const origin = new THREE.Vector3().fromArray(point).addScaledVector(d, -(this.radius * 3));
     const ray = new THREE.Raycaster(origin, d);
-    return ray.intersectObjects(remainingMeshes(this.simulationMeshes, removed), false).map(h => ({ id: h.object.userData.partId, distance: h.distance, point: h.point.toArray() }));
+    return ray.intersectObjects(this.simulationMeshes, false).map(h => ({ id: h.object.userData.partId, distance: h.distance, point: h.point.toArray() }));
   }
 
-  blastSamples(point, radius, removed) {
-    const assembly = remainingMeshes(this.simulationMeshes, removed);
+  blastSamples(point, radius) {
+    const assembly = this.simulationMeshes;
     const origin = new THREE.Vector3().fromArray(point), samples = [], ray = new THREE.Raycaster();
     const sphere = new THREE.Sphere(origin, radius);
     const candidates = assembly.filter(m => {
@@ -362,5 +328,5 @@ export class ArcViewer {
   }
 
   zoom(factor) { this.camera.position.sub(this.controls.target).multiplyScalar(factor).add(this.controls.target); this.controls.update(); this.render(); }
-  render() { this.renderer.render(this.scene, this.camera); }
+  render() { this.renderer.render(this.scene, this.camera); this.contours.render(this, this.state); }
 }

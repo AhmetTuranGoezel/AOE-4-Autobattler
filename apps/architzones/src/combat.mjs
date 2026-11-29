@@ -29,6 +29,11 @@ export function damageFactor(group, weapon, channels, flag = null) {
   return baseline;
 }
 
+export function hitsToConfiguredHp(part, damage) {
+  return damage > 0 && Number.isFinite(part.partHp) && !part.indestructibleTag
+    ? Math.ceil(part.partHp / damage - 1e-10) : null;
+}
+
 export function calculateDamage(part, weapon, damageModel, { mode = 'baseline', distance = 5, pellets = 1, explosiveFlag = null, exposure = 1 } = {}) {
   const factor = damageFactor(part.resistanceGroup, weapon, damageModel.groups, explosiveFlag);
   const falloff = mode === 'baseline' ? 1 : weapon.channel === 'explosive' ? null : curveValue(weapon.curve, distance * 100);
@@ -42,7 +47,7 @@ export function calculateDamage(part, weapon, damageModel, { mode = 'baseline', 
   if (falloff === null) reasons.push(weapon.channel === 'explosive' ? 'Blast exposure and radial falloff are not determined by shooter distance. Use the full-exposure reference scenarios.' : 'Distance is outside the exported curve or interpolation is unsupported. Extrapolation defaults are unavailable.');
   if (hits === null) reasons.push('The number of projectiles hitting this part is invalid.');
   const frameDamage = damage !== null && part.frameTransfer.factor !== null ? damage * part.frameTransfer.factor : null;
-  const referenceHits = damage > 0 && part.partHp !== null && !part.indestructibleTag ? Math.ceil(part.partHp / damage - 1e-10) : null;
+  const referenceHits = hitsToConfiguredHp(part, damage);
   return { damage, frameDamage, referenceHits, shotsToBreak: null, breakDamage: part.breakDamage,
     factor, falloff, reasons, status: 'calculated',
     caveat: 'Direct stage before health propagation. Reference hits assume a full independent pool, identical hits and unchanged resistance. Actual break timing is unavailable until pool and runtime rules are resolved.' };

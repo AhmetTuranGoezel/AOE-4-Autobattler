@@ -1,4 +1,4 @@
-# ARC Field Guide
+# ARC Combat Analysis
 
 Static Owl Tools app at `apps/architzones/index.html`. No build step or server
 API is needed in production. Three.js and its license are vendored locally;
@@ -13,7 +13,7 @@ places the model beside pinned target/results, with sortable weapon comparisons
 directly underneath. Mobile retains the model and selected result and provides
 a one-tap comparison link. Hover previews a different target with a gold outline;
 the pinned target has a white outline. Analysis colors are lighting-independent,
-with directional shading for shape. Cards do not have a word-count limit.
+with directional shading for shape. Contours are drawn inside the visible ownership mask; the entire visible model writes depth, so covered surfaces have no outline.
 
 Parts is a closed searchable drawer. It lists model parts unless Include
 technical parts is checked. Grouped components remain individually selectable;
@@ -22,17 +22,17 @@ WeakPoint/Critical assignments without removing armor.
 
 One channel selector changes the color map, not the weapon's ammunition.
 Model tools contains visual-only isolation, hiding, peek under armor, cutaway,
-separated view and materials. On a selected armor plate, **Remove plate**
-changes the target setup instead. With an aim line it selects the next mapped
-surface; directory selection never invents an aim line. Undo and Restore armor
-reverse setup edits without applying damage or triggering destruction rules.
+separated view and materials. On a selected armor plate, **Hide plate for inspection**
+only changes visibility and picking. It never selects another component, awards
+damage, or removes a blocker from the shot/blast assembly. Undo and Show all
+plates restore geometry without changing the pinned part.
 Basic camera controls stay visible. Camera state is remembered per ARC and reset
 fits the complete model to the viewport.
 
-Guide opens the existing machine-specific guide. Details is the
+Details is the
 single entry for formulas, technical records, source provenance, calculator and
 field notes. All these disclosures start closed; selection never opens them.
-`src/machine-guides.mjs` owns the source-grounded advice; `src/dashboard.mjs`
+`src/dashboard.mjs`
 owns results, placement controls, rankings, burn charts and saved setups.
 Analysis options gates passthrough, sampled blast coverage and burn independently.
 With all three off, selecting a part only needs a normal pick and direct damage.
@@ -96,9 +96,6 @@ The source must include an inspection `.blend` and its game
 exports. Run the pipeline and review its generated coverage report, unknowns,
 source warnings and source-version differences before considering it supported.
 Extend `part_name()` for any gameplay labels that need hand interpretation.
-Add a source-grounded entry to `MACHINE_GUIDES` in `src/machine-guides.mjs`.
-Review each highlight pattern against actual geometry and distinguish unknown
-exposure/takedown conditions. The guide coverage test rejects empty targets.
 The UI builds its alphabetical picker from `data/catalog.json`; no rendering
 changes are needed for another compatible rigid-part model.
 
@@ -197,10 +194,10 @@ the omitted native defaults/recipient consumer are unavailable. Hit effects
 with bIgnoreHitDamageMultipliers=true bypass the part multiplier for that effect,
 not the ordinary bullet. The UI allows a refresh/no-refresh comparison.
 
-Weapon rankings are selected-target, not universal tiers. Firing DPS is provided
-only for ordinary established cadence; charge, burst and one-round scheduling
-are not inferred from raw RPM. Exact reload-cycle consumers remain unresolved,
-so sustained DPS is unavailable. Magazine potential assumes unchanged surfaces
+Weapon rankings are selected-target, not universal tiers. Rate & magazine
+compares loaded firing DPS, estimated sustained DPS/RPM, reload and magazine
+damage. See [timing assumptions and cross-checks](WEAPON-TIMING.md), including
+why interrupted reloads and some final firing rates are unknown. Magazine potential assumes unchanged surfaces
 and all configured pellets hitting; incendiary rows contain blast/impact only,
 not a full burn multiplied by magazine capacity. Up to four placements can be
 saved locally with weapon, pellets, aim, plate removals and analysis settings.
@@ -244,11 +241,11 @@ The Python tests exercise query semantics, lossless migration, primary health
 rules, conditional zero-valued events, and full record coverage. Node checks all
 GLB nodes/primitives, direct damage against independent source examples, falloff,
 pellets, unknown-vs-zero, frame separation, explosive scenarios and pointer guards.
-The browser harness exercises real WebGL on Bastion, Rocketeer and Leaper at
+The browser harness exercises real WebGL on Bastion, Hornet, Rocketeer and Leaper at
 desktop and touch-phone sizes. It checks picking, armor removal and undo,
 inspection independence, analysis call counts, burn assumptions, comparison
 sorting and cross-ARC saved setups. Set ARC_TEST_URL to reuse a running site.
-Current results and screenshots: `verification/target-setup/`. Older captures
+Current results and screenshots: `verification/combat-analysis/`. Older captures
 in `verification/combat-dashboard/`, `simplification/` and `guide/` describe
 prior layouts. Reports cover published named records and
 render surfaces; they do not establish unexported runtime behavior or collision.

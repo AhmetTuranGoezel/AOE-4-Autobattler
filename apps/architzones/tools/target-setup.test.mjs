@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { remainingMeshes, removablePlate, nextSurface, memoizedAnalysis } from '../src/target-setup.mjs';
+import { removablePlate, memoizedAnalysis } from '../src/target-setup.mjs';
 import { visiblePart } from '../src/combat.mjs';
 import { sampleBlast } from '../src/spatial-combat.mjs';
 
@@ -13,14 +13,8 @@ test('only mapped destructible-tag-compatible armor is removable', () => {
     assert.equal(removablePlate({...part,...changes}),false);
   }
 });
-test('all plate primitives leave the assembly without removing unrelated parts', () => {
-  const meshes=['Plate','Core','Plate','Socket'].map(partId=>({userData:{partId}}));
-  const removed=new Set(['Plate']);
-  assert.deepEqual(remainingMeshes(meshes,removed),[meshes[1],meshes[3]]);
-  assert.equal(visiblePart(part,{removed,isolated:true,selected:'Plate'}),false);
-  const byId=new Map([['Core',{...part,id:'Core'}],['Socket',{...part,id:'Socket',geometry:false}]]);
-  assert.equal(nextSurface([{object:meshes[3]},{object:meshes[1]}],byId).object,meshes[1]);
-  assert.equal(nextSurface([{object:meshes[3]}],byId),null);
+test('a manually hidden plate stays hidden even in isolated inspection', () => {
+  assert.equal(visiblePart(part,{removed:new Set([part.id]),isolated:true,selected:part.id}),false);
 });
 test('optional analysis runs only on demand, caches inputs and discards disabled results', () => {
   let calls=0;
