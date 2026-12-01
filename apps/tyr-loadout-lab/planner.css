@@ -1,0 +1,37 @@
+:root{--ink:#1a2825;--m:#53645e;--line:#ccd6cf;--accent:#225846;--bg:#f4f6f3}
+[hidden]{display:none!important}
+.bar,main{max-width:1520px;padding-left:clamp(12px,3vw,48px);padding-right:clamp(12px,3vw,48px)}
+.bar{height:52px}.brand{letter-spacing:.025em}.brand a{color:#cce3c1;text-decoration:none}.topactions #status{color:#c9d8cf;font-size:12px}
+#planner{padding:20px 0 48px}.picker-head,.tank-head,.view-head,.stepper,.equipment,.part,.order,.segments,.settings-actions{display:flex;align-items:center;gap:10px}
+.picker-head,.view-head{justify-content:space-between}.picker-head h1,.tank-head h1{font-size:36px}.picker-head{margin-bottom:20px}.segments,.order,.equipment,.settings-actions{flex-wrap:wrap;margin:12px 0}
+.segments button,.stepper button,.part-actions button,.equipment button{font-size:12px}
+.segments [aria-pressed=true],#planner nav [aria-current]{color:var(--accent);border-color:var(--accent);background:#e3ede2}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:18px}
+.roster button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:baseline;background:#fff;border:1px solid var(--line);padding:10px 12px}
+.roster img{grid-column:1/-1;width:100%;height:76px;object-fit:contain}.roster b{font:700 23px var(--display)}.roster small{font-weight:400}
+.tank-head{gap:16px}.tank-head img{width:100px;height:64px;object-fit:contain}.tank-head div{margin-right:auto}.tank-head small{font-size:12px}
+#planner nav{gap:2px;margin:16px 0 18px;overflow:visible}.work-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:clamp(12px,2.2vw,32px);align-items:start}
+#planner nav button{border-radius:4px 4px 0 0;padding:9px 14px;border-bottom:2px solid transparent}
+.workspace{grid-column:1;grid-row:1;min-width:0}.summary-panel{grid-column:2;grid-row:1;position:sticky;top:10px;z-index:4;min-width:0;background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.summary-panel>details>summary{padding:12px 14px;background:#203f34;color:white}.summary-panel summary small{color:#cce2cc;margin-left:8px;font-weight:400}
+.summary-body{padding:8px 10px;max-height:80vh;overflow:auto}.summary-body>small{display:block;margin-bottom:8px}
+.stats td,.stats th,.components td,.components th{font-variant-numeric:tabular-nums}.stats th,.components th{text-transform:none;letter-spacing:0;font:600 12px Inter,sans-serif;white-space:normal}
+.stats td,.stats th{padding:7px 5px}.stats td{font-size:13px}.stats td small{display:block;font-size:10px}.stats td:nth-child(3){font-weight:650}
+.stats thead th,.components thead th{position:sticky;top:0;z-index:1;background:#e6ece6}.stats tbody th,.components tbody th{background:transparent}
+.stat-tip{border:0;padding:1px 0;background:transparent;font:inherit;text-align:left;text-decoration:underline dotted #93a399;text-underline-offset:3px}
+#tip{position:fixed;z-index:15;width:max-content;max-width:min(320px,94vw);background:#192e26;color:white;padding:10px 12px;border-radius:5px;font-size:12px;pointer-events:none}
+.view-head{padding:3px 0 10px}.view-head h2{font-size:30px}.view-head>span{font-variant-numeric:tabular-nums;color:var(--m)}
+.talent-tier{margin:6px 0 18px}.talent-tier h3{padding:7px 10px;background:#e5ebe4;color:#354e40;font-size:20px}
+.talent{padding:9px 10px;border-bottom:1px solid var(--line);background:#fff}.talent-name{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stepper{gap:6px}.stepper b{font:500 12px var(--mono);min-width:38px;text-align:center}.stepper button{font-size:15px;width:31px;height:30px;padding:0}
+.point-line,.effect{font-variant-numeric:tabular-nums}.point-line{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:3px 0}.effect{display:inline-block;margin-right:8px;font-size:12px}
+.workspace [data-fold]{margin:5px 0}.workspace [data-fold]>summary{color:var(--accent);font-size:12px}.workspace [data-fold][open]{padding-bottom:5px}
+.workspace [data-fold] p,.ammo p{margin:6px 0;font-size:13px;color:var(--m)}.workspace h4{font-size:12px;margin:8px 0 4px}
+.components{background:white}.components td,.components th{padding:8px;text-align:left}.components td .effect{display:block}.components thead button{background:transparent;border:0;padding:0;text-align:left}
+.part img{width:28px;height:28px;object-fit:contain;background:#244534;border-radius:4px}.part small{display:block;font-weight:400}.part-actions>td{border-bottom:1px solid var(--line);padding-top:0}
+.part-actions>td>div,.triggers{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.triggers{font-size:12px}.triggers input[type=number]{width:64px;padding:4px}.triggers select{font-size:12px}
+.equipment,.ammo{padding:10px 0;border-block:1px solid var(--line)}.equipment strong{font-size:13px}.order label{font-size:12px}.order select{max-width:100%}
+.scrollstats{max-height:74vh;overflow:auto}.summary-body .scrollstats{max-height:none}.workspace>.field{max-width:320px;margin:10px 0}
+@media(max-width:850px){.work-layout{display:flex;flex-direction:column;gap:14px}.work-layout>*{width:100%}.summary-panel{top:0}.summary-body{max-height:45vh}.tank-head{gap:7px}.tank-head img{width:63px}.tank-head button{font-size:12px}.roster{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}}
+@media(max-width:560px){#planner{padding-top:12px}.bar{height:auto;min-height:48px;gap:6px}.bar .brand{font-size:17px;gap:6px}.topactions{flex-direction:column-reverse;gap:0;padding-block:4px}.topactions #status{font-size:9px}.topactions button{padding:4px 8px}.tank-head{flex-wrap:wrap}.tank-head h1{font-size:27px}.tank-head img{width:46px;height:40px}.tank-head button{padding:6px}.tank-head small{font-size:10px}#planner nav{margin:10px 0}#planner nav button{flex:1;padding:8px 2px;font-size:12px}.view-head h2{font-size:26px}.components{table-layout:fixed}.components th,.components td{padding:6px 4px}.components .part{display:block}.components .part img{width:22px;height:22px}.components .effect{font-size:11px;overflow-wrap:anywhere}.roster{gap:6px}.segments{gap:4px}.segments button{padding:6px 8px}.stat-tip{font-size:11px}}
+

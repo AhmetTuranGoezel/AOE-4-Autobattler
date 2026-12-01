@@ -1,0 +1,1450 @@
+{
+  "components": {
+    "adaptivehardening": {
+      "signature": "d5334152ef53d23c29d0160548a98fe969f58b3cc6a58e7778eb8b74548af256",
+      "rules": [
+        {
+          "stat": "AdaptiveDR",
+          "op": "add",
+          "driver": "spottedSeconds"
+        }
+      ]
+    },
+    "repairmechanism": {
+      "signature": "550d7ac3538e7b6e489a8faa9b379d377b2a267903e315524cb571b977606036",
+      "rules": [
+        {
+          "stat": "RepairTime",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "EnergyPerRepair",
+          "op": "add",
+          "driver": "always",
+          "scalar": [
+            "ge-components-advancedrepairgearenergygain-ge-components-advancedrepairgearenergygain",
+            0
+          ]
+        }
+      ]
+    },
+    "bulkheads": {
+      "signature": "51be08554c31541c6b820416b26044c99e0f66285c4f58ea7fb869dc685f081b",
+      "rules": [
+        {
+          "stat": "MaxHealth",
+          "op": "factor",
+          "driver": "always"
+        }
+      ]
+    },
+    "agitator": {
+      "signature": "ed1f57364af83f4b5bfa7be5432cce7e301bef1c21a3cb62dde487beb3cf69be",
+      "rules": [
+        {
+          "stat": "DispersionReductionSpeed",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "BaseDispersionPenalty",
+          "op": "factor",
+          "driver": "always",
+          "scalar": [
+            "ge-components-calibrationagitatorpassivebuff-ge-components-calibrationagitatorpassivebuff",
+            0
+          ]
+        },
+        {
+          "stat": "DispersionReductionSpeed",
+          "op": "factor",
+          "driver": "bounced",
+          "scalar": [
+            "ge-components-calibrationagitatoractivebuff-ge-components-calibrationagitatoractivebuff",
+            1
+          ]
+        },
+        {
+          "stat": "BaseDispersionPenalty",
+          "op": "factor",
+          "driver": "bounced",
+          "scalar": [
+            "ge-components-calibrationagitatoractivebuff-ge-components-calibrationagitatoractivebuff",
+            0
+          ]
+        }
+      ]
+    },
+    "camoweb": {
+      "signature": "d7b65da80aed3eef6acbd226261f80e7e778297e3ed0093eb294e01e7a2c922f",
+      "rules": [
+        {
+          "stat": "CamoPercentage",
+          "op": "factor",
+          "driver": "still"
+        }
+      ]
+    },
+    "cascadegate": {
+      "signature": "9f186d0358ebabf39660b516150f67c66e7087c937b13ba3a6680e7137af23af",
+      "rules": [
+        {
+          "stat": "EnergyGainFactor",
+          "op": "factor",
+          "driver": "cascade",
+          "scale": 1,
+          "offset": 1
+        }
+      ]
+    },
+    "catalyticreservoir": {
+      "signature": "43aadc7b7ac16f3a164f9be52f9a848d46fe8cd53325a2360f16303a4561535b",
+      "rules": [
+        {
+          "stat": "EnergyPerPen",
+          "op": "add",
+          "driver": "highEnergy"
+        }
+      ]
+    },
+    "coreamp": {
+      "signature": "981f54853621c0803eb7aa781dfd41b625b65a19b36e50250763b13152cf921a",
+      "rules": [
+        {
+          "stat": "EnergyPerEmpoweredPen",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "corebooster": {
+      "signature": "571106fc8b309713638870974f7e5418bfa9f20b08986bc9a7f997fac490ccb3",
+      "rules": [
+        {
+          "stat": "EnergyPerGain",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "coreinjector": {
+      "signature": "8397765b8756ac98a2b43329a7f8795daf1dea2c15d68c43b8c078927dc4610a",
+      "rules": [
+        {
+          "stat": "AbilityCost",
+          "op": "factor",
+          "driver": "always"
+        }
+      ]
+    },
+    "densifier": {
+      "signature": "c80c3ba9702f620895310116252f6946b644608a9bacbe38d643cc3ba1d8f759",
+      "rules": [
+        {
+          "stat": "MaxHealth",
+          "op": "add",
+          "driver": "pastBounces"
+        },
+        {
+          "stat": "MaxHealth",
+          "op": "add",
+          "driver": "pastHits",
+          "scalar": [
+            "ge-components-densifiermaxhp-half-ge-components-densifiermaxhp-half",
+            0
+          ]
+        },
+        {
+          "stat": "HealPerBounce",
+          "op": "add",
+          "driver": "always"
+        },
+        {
+          "stat": "HealPerHit",
+          "op": "add",
+          "driver": "always",
+          "scalar": [
+            "ge-components-densifiermaxhp-half-ge-components-densifiermaxhp-half",
+            0
+          ]
+        }
+      ]
+    },
+    "driftsparker": {
+      "signature": "9555173c664fff851bcaec4e9b88fbf60b9e12745af6e2c80007dd47b04ef92b",
+      "rules": [
+        {
+          "stat": "MaxSpeed",
+          "op": "factor",
+          "driver": "drift"
+        }
+      ]
+    },
+    "duplicator": {
+      "signature": "b4ed79da6201cdff28517c7c197ee8f9a19bf9d2d688a11607761382307c9984",
+      "rules": [
+        {
+          "stat": "ShellDamage",
+          "op": "add",
+          "driver": "always",
+          "scalar": [
+            "ge-components-duplicatorshelldamage-ge-components-duplicatorshelldamage",
+            0
+          ]
+        },
+        {
+          "stat": "StartingSecondaryShellsCount",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "SecondaryShellsGainedMultiplier",
+          "op": "factor",
+          "driver": "always"
+        }
+      ]
+    },
+    "energyexpander": {
+      "signature": "7f5d817cd49292fbd8c3ecbcab3c7ddbbff6a3132a9c6797fb752bce754bafa8",
+      "rules": [
+        {
+          "stat": "InitialAbilityResource",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "MaxAbilityResource",
+          "op": "factor",
+          "driver": "always"
+        }
+      ]
+    },
+    "energyvent": {
+      "signature": "6b2a2892cee3bca57043187d33ad44d09f0afd7f0abbb735ba4ee3688eac9643",
+      "rules": [
+        {
+          "stat": "MaxSpeed",
+          "op": "factor",
+          "driver": "vent"
+        },
+        {
+          "stat": "MaxReverseSpeed",
+          "op": "factor",
+          "driver": "vent"
+        },
+        {
+          "stat": "HullTraverseSpeed",
+          "op": "factor",
+          "driver": "vent"
+        }
+      ]
+    },
+    "extendedgearing": {
+      "signature": "1761e6e002c57a0b28d052ae33a830ae1ce75dee386748a1507126b5648aa845",
+      "rules": [
+        {
+          "stat": "MaxSpeed",
+          "op": "factor",
+          "driver": "throttle"
+        }
+      ]
+    },
+    "fabricator": {
+      "signature": "42766072ed80e478bca9729a46007e6ddd4d330469b4386779bea021b20d0d41",
+      "rules": [
+        {
+          "stat": "TertiaryPerMin",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "frictioncapacitor": {
+      "signature": "5b1bd512c71b82be2a48117c7b7c1cf5243355719ccc4dc65635a8984f0724e8",
+      "rules": [
+        {
+          "stat": "MaxSpeed",
+          "op": "add",
+          "driver": "always"
+        },
+        {
+          "stat": "MaxSpeed",
+          "op": "add",
+          "driver": "landed",
+          "scale": 4,
+          "offset": 0
+        }
+      ]
+    },
+    "hotchamber": {
+      "signature": "99357c1988dc7651f283a730e5ca4ac5a0aed570d225eff9458afbf0426e1eba",
+      "rules": [
+        {
+          "stat": "HotFactor",
+          "op": "factor",
+          "driver": "hot"
+        }
+      ]
+    },
+    "hullbellows": {
+      "signature": "7400a04b56a19e05acd3c62bb59fb9ceb9928dd7e9cdb297fb2a4e57c678a79d",
+      "rules": [
+        {
+          "stat": "HealPerPrimedRam",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "kineticabsorber": {
+      "signature": "a41f0eee2193511600886480ca34b468eec65040d0cd5ce4f36f07a136b4861b",
+      "rules": [
+        {
+          "stat": "ReloadRefund",
+          "op": "add",
+          "driver": "bounceReload",
+          "scale": -1
+        }
+      ]
+    },
+    "microplating": {
+      "signature": "ec57160fea2a49e363454e92a205fb83171b788144a8313558512133b48b1f78",
+      "rules": [
+        {
+          "stat": "FlatDR",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "modulesurger": {
+      "signature": "bf312c468c43c06eda30241d3bcc1f2fc6bb636a075f94f983f1f7fd3a044fb1",
+      "rules": [
+        {
+          "stat": "MaxHealth",
+          "op": "add",
+          "driver": "always"
+        },
+        {
+          "stat": "InstantTrackEngineRepair",
+          "op": "add",
+          "driver": "always",
+          "constant": 1
+        }
+      ]
+    },
+    "momentumimparter": {
+      "signature": "4fcb114d3e2d67004878adfd9ade039c7de8e5216f3b44d5b4802184a4f181a5",
+      "rules": [
+        {
+          "stat": "ShellDamage",
+          "op": "add",
+          "driver": "fast"
+        }
+      ]
+    },
+    "overflowshunt": {
+      "signature": "8bc6afa499c4341e1bf6dfb1fc4e37b2ea351625ccda6ae04b8e3162c166a63b",
+      "rules": [
+        {
+          "stat": "OutgoingBonus",
+          "op": "add",
+          "driver": "energyTens"
+        }
+      ]
+    },
+    "phasemodule": {
+      "signature": "d93b46ebab2d54bc132b6aa58c5a828645c05aedf5c8533a6aeab65a13e6c219",
+      "rules": [
+        {
+          "stat": "ReloadProgress",
+          "op": "add",
+          "driver": "fastReload",
+          "scale": -1
+        }
+      ]
+    },
+    "powerconverter": {
+      "signature": "4d427dc49759d605cf3fd4fe526b935382fb1146b7e3ce8fb6943ba87771613f",
+      "rules": [
+        {
+          "stat": "AbilityCooldown",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "HealCostFraction",
+          "op": "add",
+          "driver": "always",
+          "constant": 1
+        }
+      ]
+    },
+    "propagationdrive": {
+      "signature": "626cbb5c5427e9f8254ee2d8685a82e641dbf49f62d00f92412c02cc6a962180",
+      "rules": [
+        {
+          "stat": "ShellDamage",
+          "op": "add",
+          "driver": "uses",
+          "scalar": [
+            "ge-components-propagationdrive-ge-components-propagationdrive",
+            1
+          ]
+        },
+        {
+          "stat": "MaxHealth",
+          "op": "add",
+          "driver": "uses"
+        }
+      ]
+    },
+    "quickslot": {
+      "signature": "0db8448ae930b6d19da5fb64ba7039a92ed62589f22679cbdf325ecc14ef3e23",
+      "rules": [
+        {
+          "stat": "ReloadTime",
+          "op": "factor",
+          "driver": "alt"
+        }
+      ]
+    },
+    "reactivemodules": {
+      "signature": "fdb8d314a19b2cf1703596722311678ec048fa271e5d43f76ca8b5487dfa4b43",
+      "rules": [
+        {
+          "stat": "ReactiveDR",
+          "op": "add",
+          "driver": "broken"
+        }
+      ]
+    },
+    "redirectorgear": {
+      "signature": "76e9412703bdd42287aca6e62d1f9082f9f0062e38dee5efe0896db5dd0755d2",
+      "rules": [
+        {
+          "stat": "HullTraverseSpeed",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "HullTraverseSpeed",
+          "op": "factor",
+          "driver": "reloading"
+        }
+      ]
+    },
+    "relentlessadapter": {
+      "signature": "ff60360141a85930b6d13033d4642ffc62ddf0583b40a7bece270ddeb673649e",
+      "rules": [
+        {
+          "stat": "MaxHealth",
+          "op": "add",
+          "driver": "damagedModules"
+        },
+        {
+          "stat": "HealPerDamagedModule",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "senseoverdrive": {
+      "signature": "7949267dd0bcadf4187484090cb609da43b14cf7996ef774cbe5fed1f5fdbcdc",
+      "rules": [
+        {
+          "stat": "MaxSpeed",
+          "op": "add",
+          "driver": "spotted"
+        },
+        {
+          "stat": "MaxReverseSpeed",
+          "op": "add",
+          "driver": "spotted"
+        }
+      ]
+    },
+    "sensitivesights": {
+      "signature": "676498315a2c0d07c30def26d20ca4b036e96f24c0aee8bc23e1063a64b100a8",
+      "rules": [
+        {
+          "stat": "DispersionReductionSpeed",
+          "op": "factor",
+          "driver": "hidden"
+        },
+        {
+          "stat": "ReloadTime",
+          "op": "factor",
+          "driver": "hidden",
+          "scalar": [
+            "ge-components-sensitivesights-ge-components-sensitivesights",
+            1
+          ]
+        }
+      ]
+    },
+    "shellcharger": {
+      "signature": "18a430de6f1bc49f8a5904a29cb8e1ad4f9ee6c85224f2bf395f58e4e5ef6b9d",
+      "rules": [
+        {
+          "stat": "ChargerStep",
+          "op": "add",
+          "driver": "always"
+        }
+      ]
+    },
+    "shellstabilizer": {
+      "signature": "51f9cdc038ff723667772e4613b95d237fae4e8beddbb9856bb78542a31f3ac6",
+      "rules": [
+        {
+          "stat": "ShellDamage",
+          "op": "add",
+          "driver": "still"
+        }
+      ]
+    },
+    "shiftcloak": {
+      "signature": "a8783269d62a48d40c462d33db3390aa6d5ccc5c4a16504a2148fd306193dc25",
+      "rules": [
+        {
+          "stat": "CamoPercentage",
+          "op": "add",
+          "driver": "hidden"
+        }
+      ]
+    },
+    "sidescrapegear": {
+      "signature": "042ab659825465ece0ae3537b74bd36f9d668cd747b3fb0a7c4e2ecb35eace05",
+      "rules": [
+        {
+          "stat": "HullTraverseSpeed",
+          "op": "factor",
+          "driver": "coast"
+        }
+      ]
+    },
+    "signatureobscurer": {
+      "signature": "4dedc65afab14cb84e5739eb64668f0f02c8c2be1570cd69c2ff10baf125e8fc",
+      "rules": [
+        {
+          "stat": "SpottedTime",
+          "op": "add",
+          "driver": "always"
+        },
+        {
+          "stat": "ReloadRefund",
+          "op": "add",
+          "driver": "unspotReload",
+          "scale": -1
+        }
+      ]
+    },
+    "stablerangefinder": {
+      "signature": "74f82fc745a992b1ce4a5ef3dcef05d8d0b0f88c8e9d6d97dd3e653c6cb8df31",
+      "rules": [
+        {
+          "stat": "PreciseDispersionTime",
+          "op": "factor",
+          "driver": "lateAim"
+        }
+      ]
+    },
+    "synchronizer": {
+      "signature": "ef0fa1a791794937d271cd95aef207d5fe6dda879a01a4751702143afe0290fb",
+      "rules": [
+        {
+          "stat": "InitialAbilityResource",
+          "op": "add",
+          "driver": "always",
+          "scalar": [
+            "ge-components-synchronizerstartingenergy-ge-components-synchronizerstartingenergy",
+            0
+          ]
+        },
+        {
+          "stat": "SpottingAssistModifier",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "TrackModuleDamagedAssistModifier",
+          "op": "factor",
+          "driver": "always"
+        },
+        {
+          "stat": "DamageBlockedAssistModifier",
+          "op": "factor",
+          "driver": "always"
+        }
+      ]
+    },
+    "vulnbreaker": {
+      "signature": "e57884f10d5d24ba8299df980fb7e82de73053a401c47f731146bb968f991cab",
+      "rules": [
+        {
+          "stat": "ModuleBonus",
+          "op": "add",
+          "driver": "always"
+        },
+        {
+          "stat": "ModuleBonus",
+          "op": "add",
+          "driver": "vulnStacks",
+          "scalar": [
+            "ge-components-vulnbreakerrampingbuff-ge-components-vulnbreakerrampingbuff",
+            0
+          ]
+        }
+      ]
+    },
+    "weaknessanalyzer": {
+      "signature": "f6ca30bab1fd759fb0dad3594a1d9f12096cde44369a500c60647a2a2f7345bd",
+      "rules": [
+        {
+          "stat": "ReloadRefund",
+          "op": "add",
+          "driver": "moduleReload"
+        }
+      ]
+    }
+  },
+  "talents": {
+    "c99c164148fcd179f57dc95a332fada4da43894df37f19744d13de228dfee4a9": [
+      {
+        "stat": "MaxHealth",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "ad075bb6f9185407fc4fa96b54416a7c6e56f7609a5911c7836019bf61b05d44": [
+      {
+        "stat": "ShellSwapTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "a4b18fb9c7956fdead5a0afe4e69f1436f87f804cff108480bbb6ba26886b12e": [
+      {
+        "stat": "CamoPercentage",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "183913cf9a6fd3927bb76c855065a886b285c3e2b64621d6efadf97d3716d58d": [
+      {
+        "stat": "MaxSpeed",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "f66a39a4cdd985f7316e6dae34f6fa81396a9961375271c60439fd8b827050b4": [
+      {
+        "stat": "InitialAbilityResource",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "f56c7ec342a2f248be7599a0adfb5c43dc3ac2fb8a5a7c4571fbbf3103085355": [
+      {
+        "stat": "HullTraverseSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "65f579ca89f7164ded35b88a7c5a72889aa79c449d3a3cb622bc3e6abbac23da": [
+      {
+        "stat": "StartingSecondaryShellsCount",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "7a108fe22f0f3dae74a4c8ae091470535b37ab6e3d1a4b7626b7e5ea364fe02e": [
+      {
+        "stat": "SpottingModifier",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "91142326a1848dd264015183ae97abe194163a2f92ecd52f25f55516c2c92f50": [
+      {
+        "stat": "EnergyPerModuleHit",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "56446c454dd1200a8a7b40470e7806291211ac47d386b0d995144a97c836832a": [
+      {
+        "stat": "MaxStrafingSpeed",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "e0f0a83d9e45495998a8deb935e523dd645636749bce2a3b69457dcd9e1b2775": [
+      {
+        "stat": "StartingTertiaryShellsCount",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "216718b025ff6de62a9674e2eb95c89192ae14f90e5151abecccdfcfe0217c7a": [
+      {
+        "stat": "SpottingAssistModifier",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "db9fff7b973c5422e4e4f9c42d3a6bb64067f6b18068936e510d93bdf0d34c9b": [
+      {
+        "stat": "TrackModuleDamagedAssistModifier",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "55afa0e24a6c82606e265bdb75bd6c65f2a194cebed8cc1a7cf9b97da197e157": [
+      {
+        "stat": "AccelerationTime",
+        "op": "compound",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "a0a05e13917a4ea3fdc1cbb6f770f0319d3b36f60f5d53f00b6951a8e9bb381b": [
+      {
+        "stat": "MovementDispersionPenalty",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "7626026de56a2065f09e86aadac36c799090afa91dde9af3f9dd04d1a670bda8": [
+      {
+        "stat": "ShellDamage",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "4e14b838bd3ab2a9ce786e31e8e7be93f6ec9ef3e6b9e91dddc4a874d0135aa5": [
+      {
+        "stat": "ReloadTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "507f63ea37c2baf65b69819a8c47b3231d47e054b208195da1a40f75486f6281": [
+      {
+        "stat": "DispersionReductionSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "49edf7b77af35fa00c7e5574d2c21d716944dd17d45f540f2e5e34cbb60175a0": [
+      {
+        "stat": "ReverseBlink",
+        "op": "add",
+        "driver": "always",
+        "constant": 1
+      }
+    ],
+    "fc37df15b166dfced7147319a406e1d8b85be85183af69bdba5e8bb05288bbda": [
+      {
+        "stat": "BlinkRangeBonus",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "0c33b781629a8951587231f4596506b17c7cde9d0245a1f2f3c9bdf8a468d281": [
+      {
+        "stat": "TurretTraverseSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "c6836a09f89dbff35c67fe44588248ae52a59c008f129bcd3d9100f5d7fe8ffc": [
+      {
+        "stat": "TurretTraverseDispersionPenalty",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "e3b032f6c5660fd1bcaabb096b9514fad8f64540cf9662d87a786a7fe398a81b": [
+      {
+        "stat": "MaxReverseSpeed",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "608c0c5b2d871eb207109f05b0979850931ac16032d7ab6f341043057c704b4d": [
+      {
+        "stat": "ShellVelocity",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "e1b366bbbc586ada92ad1493386d9988ecf6bc9c28e04b91e1363ecf825ed856": [
+      {
+        "stat": "TechReloadTime",
+        "op": "add",
+        "driver": "abilityReload",
+        "rank": true
+      }
+    ],
+    "2f4d66103289df49abee972f49ad817402a1c7a77c79102954be2f5233f8c036": [
+      {
+        "stat": "BaseDispersionPenalty",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "44931914e2ed5f8aa21bac6688af41cb22a29806f59c1ea73fb00bf2a38c6bed": [
+      {
+        "stat": "AbilityCost",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "e0b550a0b13e8bbf1001a1e83b4c1ff3284ae64afe5c31399723797b18835963": [
+      {
+        "stat": "ModuleBonus",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "922b64e1beb1f352effc437291ea3ece3ef215b32a5d0e207d556f7152ff3108": [
+      {
+        "stat": "GunMaxDepression",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "315869f5ecddf8d16a2b8a081ab076d1cfb7e03ef3922ba07afa59219778bc2a": [
+      {
+        "stat": "SiegeBonus",
+        "op": "add",
+        "driver": "siegeStacks",
+        "rank": true
+      }
+    ],
+    "3eeb86f3c5edf03dfeb492349004f38f554454c15ce1ef1d84c7d731f33be051": [
+      {
+        "stat": "EnemyRepairTimeOnSiege",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "4b1f6974ca011a84e1c43d2b1f3a5f8f2bffeaf33cfe1d52ad1e761cef8c5da7": [
+      {
+        "stat": "MaxSpeed",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "4be905bdaece8b6a6520dd294636754a2d773a4a264fd81e81ba0ac7154780f7": [
+      {
+        "stat": "PreciseDispersionTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "7689957240b594c997a61f033768961c2d0fb59f4de0cac652b4f4f742dcb5ee": [
+      {
+        "stat": "TechReloadTime",
+        "op": "add",
+        "driver": "penReload",
+        "rank": true
+      }
+    ],
+    "788f8994e701952fc3a64f3d945b30a545eabf91a53a3df7d99b0b961bd399ec": [
+      {
+        "stat": "MaxReverseSpeed",
+        "op": "factor",
+        "driver": "newSpot",
+        "rank": true
+      },
+      {
+        "stat": "MaxSpeed",
+        "op": "factor",
+        "driver": "newSpot",
+        "rank": true
+      }
+    ],
+    "e24d5ed19b6d0ba69b71888ffc5850c741b12a34ee6db8363b7353408aecc8cd": [
+      {
+        "stat": "ShellDamage",
+        "op": "add",
+        "driver": "growth",
+        "rank": true
+      }
+    ],
+    "84e9ca217f247d68b63ef059d9c17a5401e62280ef660fdf57065ec3b5843103": [
+      {
+        "stat": "HullTraverseSpeed",
+        "op": "factor",
+        "driver": "bush",
+        "rank": true
+      },
+      {
+        "stat": "MaxReverseSpeed",
+        "op": "factor",
+        "driver": "bush",
+        "rank": true
+      },
+      {
+        "stat": "MaxSpeed",
+        "op": "factor",
+        "driver": "bush",
+        "rank": true
+      }
+    ],
+    "5909c34a44bbef17254f1732ea99a2019f76409b3be81c5dfc023869edadf38e": [
+      {
+        "stat": "DamageBlockedModifier",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "96e58fe1c74ef5cdc2bf8143948a7c2903591b4d2fde4d3b4f67963f6b267820": [
+      {
+        "stat": "RepairTime",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "99ac3ded0e8871e9b40c37b8ebdb00120a270f334b3e8cfe2a82c11cad5f3e81": [
+      {
+        "stat": "MaxSpeed",
+        "op": "factor",
+        "driver": "road",
+        "rank": true
+      }
+    ],
+    "a2f9eca3cc6a5051c0038397a0b86ad6ae44f4f0f0720fab01d6ae7a340d237c": [
+      {
+        "stat": "MaxAbilityResource",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "febf0f8d3ac92649f2c64f2bda092c363e92725960d977f39afd6db03cad006f": [
+      {
+        "stat": "MaxHealth",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "9cc9532c37fbf1e731415415c0b9c5703ce3d73eb20859aa2ef7622f4d4cd6ad": [
+      {
+        "stat": "DamageTakenModifier",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "39e4f2db6f5c4b81d8fbc123db755df7275d976736ed0ae7522189ba4de322c9": [
+      {
+        "stat": "DamageDealtModifier",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "8fc17579cc97f0900a2e770358e99e5a4f318afeda37fa95a8ba0bb549aafefc": [
+      {
+        "stat": "AbilityCooldown",
+        "op": "factor",
+        "driver": "spotted",
+        "rank": true
+      },
+      {
+        "stat": "AbilityCost",
+        "op": "factor",
+        "driver": "spotted",
+        "rank": true
+      }
+    ],
+    "7530e19adcf576f1190f10ff9f1516adb09f7d886cb674b3a91c5e58852c655a": [
+      {
+        "stat": "SonarHealFraction",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "533ca1cc3975efd964f0c11595e3ab39c183cb46dbbf4cd8351e0f9f108a26e7": [
+      {
+        "stat": "TurretTraverseSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "59212dcfa8a043e42bb2cca7935ca1048fa5ffd52a1d05da36457fbc8266b1bd": [
+      {
+        "stat": "MineReachFactor",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "3c54b1cab4bd823181a06e658e4b80fc056f7fda8626d732cbe6b12e3ec310f5": [
+      {
+        "stat": "HullTraverseSpeed",
+        "op": "factor",
+        "driver": "ability",
+        "rank": true
+      }
+    ],
+    "7d1f0b7ebaa7cd3fd0b8131cee33c573452b4b371e4e8b4ff266381dbf26143d": [
+      {
+        "stat": "EnergyPerModuleHit",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "da939d07ee2e4fe5de6725e29dc04ab2afe6b7d934f7b72bdfa73ae002f31ff8": [
+      {
+        "stat": "SensorAccuracyBonus",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "426561d1f7f04057f276aea64890357a89592a681e7d1035cfd00cc761d7861e": [
+      {
+        "stat": "EnergyPerMissileHit",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "5174d860f061aebc89d8a27a1527992dbab8a474ea9144b59ced0067ccb770b6": [
+      {
+        "stat": "AbilityCooldown",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "be269c70e50733e49ffef048047e72bc53a6daa8cf9db0ec3adb5317921cf0b5": [
+      {
+        "stat": "SlowZoneDuration",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "05c73624f31df51c99691edb3b04fcddc576e4aac81aef58c39cd7f66dd37b36": [
+      {
+        "stat": "EnergyGainBonus",
+        "op": "add",
+        "driver": "ability",
+        "rank": true
+      }
+    ],
+    "5216e395a92744dccc42faf8d85e83aea3ce431e89bb84118b4acaf681fbbe6b": [
+      {
+        "stat": "SlowZoneAbilitySize",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "6fd1162337deb5d0447d55b0c3c36702ee461893c6ef2995b940d77acaaa46d7": [
+      {
+        "stat": "HealOnLanding",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "e9492ad8470f317f3d123442c0eddaa0621068c36d1ebeb4ec04d0791ef51782": [
+      {
+        "stat": "FiringDispersionPenalty",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "d599481f8731563aa8ba46089965b8f1320e3e3f730f3346aa63d52c094d186b": [
+      {
+        "stat": "SpottedTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "014889fa523f79a02bfcddd3c17353a2d7f4a854d1fa5f832ed47019dd9f3f5c": [
+      {
+        "stat": "SpottedTime",
+        "op": "add",
+        "driver": "ability",
+        "rank": true
+      },
+      {
+        "stat": "FlightDisarmed",
+        "op": "add",
+        "driver": "ability",
+        "constant": 1
+      }
+    ],
+    "95cf411245922ec3f70f1aa6e614602223c540d4e8e80248fc799cf7bcc8d470": [
+      {
+        "stat": "FlightDurationFactor",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "525679a4ffdc17aa255c103a1481aca52578dbb0302b4b48f18135abf2547f19": [
+      {
+        "stat": "SpottingModifier",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "6341f9af1d94d0a882ee0406d94bae340f75c6a540b8439625219449ae5d55e1": [
+      {
+        "stat": "IntraClipReloadTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "be6302e88ea05e7524ab6056b8dbe9044c28e470d783b1f79789e4d42fee2619": [
+      {
+        "stat": "DroneDuration",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "369c19d6642cf91017fbf2be455638917a5cce874d7a5273d0daac94061e253b": [
+      {
+        "stat": "CamoPercentage",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "fbedfba9ae61203c2b4304e729992325b570a246731c000911e7973d59bc0dfb": [
+      {
+        "stat": "TargetBonus",
+        "op": "add",
+        "driver": "marked",
+        "rank": true
+      }
+    ],
+    "ac2b433fda4af1370d81669935bdd26f4ce73f204482cf2f0055b494d6f3dbc9": [
+      {
+        "stat": "DronePlacementRange",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "c165e7945afff96c7a7c209f09aac7dcee0f1bc6eb3fa2f32ce34761ce096032": [
+      {
+        "stat": "HealPerPickup",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "e0bad03b8445f1ff9b3fb1adc39e0f4bf954eb309bed25db58bb26970f0c96de": [
+      {
+        "stat": "RamBonus",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "ef9a6a007faa25e60c2a7752a9229da5252ad7d2ce97c7b32f8a1e732630a706": [
+      {
+        "stat": "RamEnergyFraction",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "706fd4a802211ed9f2ed320a23105902bf7f18accded82d9e80bc091a35efafb": [
+      {
+        "stat": "RamDurationBonus",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "ae2f09c9cd0a0e77acb603ac0d7fc123273e63ee6eeb4c29297e942bb1c6ce88": [
+      {
+        "stat": "ElevationRate",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "6fc38a1c872979b77ea295ff9801d318869fe391d67537d87d0f5f7d63c1ad53": [
+      {
+        "stat": "ShellDamage",
+        "op": "add",
+        "driver": "ability",
+        "rank": true
+      }
+    ],
+    "23433804c6bce27a79626ceaebf4a8db7ab5d05b85a697d5c5114546022802e7": [
+      {
+        "stat": "MovementDispersionPenalty",
+        "op": "factor",
+        "driver": "drift",
+        "rank": true
+      }
+    ],
+    "8387db1405e4dc5685b889606057d3144f694c3103b54338ec6ac56511139dca": [
+      {
+        "stat": "MaxSpeed",
+        "op": "factor",
+        "driver": "ability",
+        "rank": true
+      }
+    ],
+    "be29267f4cc4ac9d44b3b361e0fd5424172a164d205a10b22fdc1117ce789012": [
+      {
+        "stat": "EnergyPerBushExit",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "2c2653a76586ff40825bffb670cabfe599f60f6b609ad1217e3003207c5f0db8": [
+      {
+        "stat": "EnergyPerLanding",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "7ac7d29526571da7bd62a74d45412bbd731fa717a800aff32846b82d68dd7584": [
+      {
+        "stat": "RampTopSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "260fc95ae9453eaad4f1f0d9120f3ac6d477f1ceef6df00560f413088cd01287": [
+      {
+        "stat": "EnergyPerWall",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "727049a3177e471f5fad8e8e6679621aaaf97838d6630f5d652d8b4b1d27d150": [
+      {
+        "stat": "AbilityCooldown",
+        "op": "set",
+        "driver": "always",
+        "scalar": [
+          "ge-wallphaseintime-ge-wallphaseintime",
+          0
+        ]
+      },
+      {
+        "stat": "WallPhaseInTime",
+        "op": "set",
+        "driver": "always",
+        "scalar": [
+          "ge-wallphaseintime-ge-wallphaseintime",
+          1
+        ]
+      }
+    ],
+    "d6b6e89afe2a879f842f2dd8c6e4deb0f4ceff6e6f8b198d379ab40716a750a5": [
+      {
+        "stat": "WallHPFraction",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "61797079bae4042875b231c721cd17c918a334620bec49222ef774970d308152": [
+      {
+        "stat": "PreciseDispersionTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "8601e97642ede42990b6aa96ca572cdaf223203163023fadc81b95330564e6b9": [
+      {
+        "stat": "MaxReverseSpeed",
+        "op": "factor",
+        "driver": "newSpot",
+        "rank": true
+      },
+      {
+        "stat": "MaxSpeed",
+        "op": "factor",
+        "driver": "newSpot",
+        "rank": true
+      }
+    ],
+    "2cc49107572c739343fbd58207ac23b22835e539bfe4ee4925d0a8746fcc15f2": [
+      {
+        "stat": "SpottedTime",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "fc8fbaf0fae870fd5f446f33f85a776f581ec06566f2bec6c08d3d19e44e3447": [
+      {
+        "stat": "EnergyPerAssistedPing",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "a1b17ad291789751935c95d140eda7b8548020243fba0ed58f6769d790eff785": [
+      {
+        "stat": "TargetBonus",
+        "op": "add",
+        "driver": "marked",
+        "rank": true
+      }
+    ],
+    "62b9233a29795d36a6407c47e6b19581f3c9b8a22138617be5c43b5bcdac1158": [
+      {
+        "stat": "TechReloadTime",
+        "op": "add",
+        "driver": "abilityReload",
+        "rank": true
+      }
+    ],
+    "2d8db4cbf69838e8bdafd6c1fa0b2392179679cc0b6ad31f70e4ae0eada72a56": [
+      {
+        "stat": "RecallZoneScale",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "58ca745e790ca4412d8dc57855b7097cb7536ce90c0b2a428b9956dda6cc7279": [
+      {
+        "stat": "MaxSpeed",
+        "op": "factor",
+        "driver": "ability",
+        "rank": true
+      },
+      {
+        "stat": "AccelerationTime",
+        "op": "divide",
+        "driver": "ability",
+        "rank": true
+      },
+      {
+        "stat": "DownforceMultiplier",
+        "op": "factor",
+        "driver": "ability",
+        "scalar": [
+          "ge-recallkeystonespeedboost-ge-recallkeystonespeedboost",
+          1
+        ]
+      }
+    ],
+    "30b24173286c4d27251b4905dffd50a99ee6c5b20840473c9b55febf64dd064a": [
+      {
+        "stat": "ReloadTime",
+        "op": "factor",
+        "driver": "ability",
+        "rank": true
+      }
+    ],
+    "b4268bf225f662d7e810d86dfc4918c2a2e42f360f95d6ef38944b848c8ab176": [
+      {
+        "stat": "EnergyPerShellBreak",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "3c7fe48cbf228726a6bdd4db56652d4d6910d6a72af2d9ff437dc8d86b2c0886": [
+      {
+        "stat": "AllySmokeSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "fdb0a198b51687473f04cf94de50ba395f64f7e10bcd9b137f40db8edd983310": [
+      {
+        "stat": "SpottedTime",
+        "op": "add",
+        "driver": "ability",
+        "rank": true
+      }
+    ],
+    "ed167e4952d063d6298cc15dac0f2e174ece3566dd02dc521746fab74c266234": [
+      {
+        "stat": "HPPerHealShot",
+        "op": "add",
+        "driver": "always",
+        "rank": true
+      }
+    ],
+    "b117c78909e333e6a2938f509893f3540ce41b52940bcacb07397e80b4390cba": [
+      {
+        "stat": "HealTargetSpeed",
+        "op": "factor",
+        "driver": "always",
+        "rank": true
+      }
+    ]
+  },
+  "ammo": {
+    "abilityresource": "Grants # extra energy on successful penetrations.",
+    "gargantuan": "A massive shell that deals #% increased damage but has terrible accuracy.",
+    "highaccuracy": "A shell with greatly improved accuracy and travel speed.",
+    "highexplosive": "Deals #% more damage but has fixed #5mm penetration.",
+    "mobility": "A high velocity light shell with lower penetration and damage but increases max forward and reverse speeds by #% while loaded.",
+    "momentum": "A slow moving shell that deals #% increased damage after traveling # meters (half max vision range). Travels at a fixed # m/s.",
+    "silenced": "Fires silently without increasing visibility, but deals less damage.",
+    "leech": "Penetrating an enemy heals you for #. This effect is tripled when you are below half health.",
+    "spotting": "Spots enemies on hit and also senses enemies near the impact but deals less damage and travels slower.",
+    "standard": "Base firepower.",
+    "unstable": "An unstable shell that increases Accuracy and Shell damage by #% but restricts Max Speed while loaded."
+  }
+}

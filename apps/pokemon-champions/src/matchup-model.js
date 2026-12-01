@@ -157,9 +157,9 @@ const CONDITIONAL = {
   Retaliate: () => ({ note: "×2 if an ally fainted last turn" }),
   "Last Resort": () => ({ note: "needs all other moves used" }),
   // variable-power mechanics we can't track — representative BP + explicit flag
-  "Rage Fist": () => ({ note: "+50 BP per hit taken (not counted)" }),
-  "Last Respects": () => ({ note: "+50 BP per fainted ally (not counted)" }),
-  "Fickle Beam": () => ({ note: "30%: ×2 power (not counted)" }),
+  "Rage Fist": () => ({ note: "+50 BP per hit taken" }),
+  "Last Respects": () => ({ note: "+50 BP per fainted ally" }),
+  "Fickle Beam": () => ({ note: "30%: ×2 power" }),
   "Shell Side Arm": () => ({ note: "picks phys/spec — special assumed" }),
   "Salt Cure": () => ({ note: "+12.5–25%/turn chip (not counted)" }),
 };
