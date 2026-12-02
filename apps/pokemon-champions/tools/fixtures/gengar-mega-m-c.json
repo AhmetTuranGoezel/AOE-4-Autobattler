@@ -2292,7 +2292,7 @@
                     "slug": "triple-axel",
                     "typeName": "Ice",
                     "damageClass": "physical",
-                    "power": 120,
+                    "power": 20,
                     "accuracy": 90,
                     "pp": 12,
                     "description": "A consecutive three-kick attack that becomes more powerful with each successful hit."
