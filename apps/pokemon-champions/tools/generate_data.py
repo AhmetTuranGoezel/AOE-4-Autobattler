@@ -92,6 +92,19 @@ FORM_LABELS = {
 }
 
 
+def champions_form_override(slug):
+    """Return vetted Champions-only form data absent from PokeAPI.
+
+    PokeAPI does not yet publish Mega Tatsugiri. Its released Champions stats
+    and ability remain generator input in roster_overrides.json; PokeAPI still
+    supplies shared species metadata and Serebii supplies the move list.
+    """
+    if not os.path.exists(OVERRIDES_PATH):
+        return {}
+    with open(OVERRIDES_PATH, encoding="utf-8") as f:
+        return json.load(f).get("_champions", {}).get(slug, {})
+
+
 # ----------------------------------------------------------------------------
 # HTTP with on-disk cache
 # ----------------------------------------------------------------------------
@@ -615,6 +628,7 @@ def gen_to_int(gen_name):
 def fetch_pokemon(entry, species_cache):
     slug = entry["slug"]
     api_slug = entry.get("apiSlug", slug)
+    form_override = champions_form_override(slug)
     p = http_json(f"{POKEAPI}/pokemon/{api_slug}", cache_key=f"poke_{api_slug}")
 
     stats = {}
@@ -625,9 +639,11 @@ def fetch_pokemon(entry, species_cache):
         key = name_map.get(s["stat"]["name"])
         if key:
             stats[key] = s["base_stat"]
+    if form_override.get("stats"):
+        stats = form_override["stats"]
     bst = sum(stats.values())
 
-    types = [t["type"]["name"] for t in p["types"]]
+    types = form_override.get("types") or [t["type"]["name"] for t in p["types"]]
 
     # These move candidates are diagnostics only until apply_repo_learnsets runs.
     # PokeAPI supplies stats and the hidden-ability flag, not Champions legality.
@@ -639,7 +655,10 @@ def fetch_pokemon(entry, species_cache):
         move_src = "pokeapi-mainline"
 
     poke_hidden = {a["ability"]["name"]: a["is_hidden"] for a in p["abilities"]}
-    if pb["abilities"]:
+    if form_override.get("abilities"):
+        abilities = form_override["abilities"]
+        abil_src = "champions-override"
+    elif pb["abilities"]:
         abilities = [{"slug": slugify(name),
                       "hidden": poke_hidden.get(slugify(name), False),
                       "_name": name, "_desc": re.sub(r"\s+", " ", desc).strip()}
@@ -672,7 +691,7 @@ def fetch_pokemon(entry, species_cache):
         "isMega": entry["category"] == "mega",
         "available": entry["available"],
         "types": types, "stats": stats, "bst": bst,
-        "weight": round(p.get("weight", 0) / 10, 1),  # hectograms -> kg (Grass Knot etc.)
+        "weight": form_override.get("weight", round(p.get("weight", 0) / 10, 1)),  # hectograms -> kg (Grass Knot etc.)
         "abilities": abilities, "_moves": moves,
         "gen": sp["gen"], "legendary": sp["legendary"],
         "mythical": sp["mythical"],

@@ -1,11 +1,11 @@
 {
-  "regulation": "M-C",
-  "generated": "2026-09-13T01:36:11Z",
+  "regulation": "M-D",
+  "generated": "2026-12-02T09:43:25Z",
   "skippedRosterEntries": [],
   "unverified": [
     "meowstic-mega"
   ],
-  "verifiedCount": 349,
+  "verifiedCount": 378,
   "entries": [
     {
       "slug": "venusaur",
@@ -26,9 +26,7 @@
       "entry": "Charizard",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -50,7 +48,9 @@
       "entry": "Beedrill",
       "moveCount": 54,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "play-rough"
+      ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -90,7 +90,14 @@
       "entry": "Pikachu",
       "moveCount": 60,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "close-combat",
+        "detect",
+        "dual-wingbeat",
+        "grassy-glide",
+        "meteor-assault",
+        "night-slash"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -112,7 +119,12 @@
       "entry": "Alola Form Standard Moves",
       "moveCount": 74,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "accelerock",
+        "acid-spray",
+        "acrobatics",
+        "air-slash"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -135,24 +147,10 @@
       "moveCount": 67,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "aurora-veil",
-        "avalanche",
         "blizzard",
-        "chilling-water",
         "dazzling-gleam",
-        "draining-kiss",
         "freeze-dry",
-        "ice-beam",
-        "ice-shard",
-        "icicle-spear",
-        "icy-wind",
-        "misty-terrain",
-        "moonblast",
-        "play-rough",
-        "rain-dance",
-        "snowscape",
-        "triple-axel",
-        "wonder-room"
+        "snowscape"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -208,10 +206,7 @@
       "entry": "Alola Form Standard Moves",
       "moveCount": 73,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "last-resort",
-        "pain-split"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -223,16 +218,7 @@
       "moveCount": 57,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "head-smash",
-        "power-gem",
-        "rock-blast",
-        "rock-slide",
-        "rock-tomb",
-        "sandstorm",
-        "smack-down",
-        "smart-strike",
-        "stealth-rock",
-        "stone-edge"
+        "head-smash"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -255,7 +241,9 @@
       "entry": "Standard Moves",
       "moveCount": 61,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "shelter"
+      ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -298,23 +286,10 @@
       "moveCount": 78,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "acid-spray",
-        "double-edge",
-        "gunk-shot",
-        "haze",
-        "ice-fang",
-        "poison-jab",
-        "power-gem",
-        "rock-blast",
-        "sandstorm",
-        "scary-face",
-        "shell-side-arm",
-        "sludge-bomb",
-        "sludge-wave",
-        "smack-down",
-        "toxic",
-        "toxic-spikes",
-        "venoshock"
+        "accelerock",
+        "acid-armor",
+        "acrobatics",
+        "aerial-ace"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -406,9 +381,7 @@
       "entry": "Pinsir",
       "moveCount": 53,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -421,20 +394,7 @@
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "aqua-jet",
-        "body-press",
-        "bulk-up",
-        "chilling-water",
-        "drill-run",
-        "fire-spin",
-        "flame-charge",
-        "flare-blitz",
-        "hydro-pump",
-        "liquidation",
-        "overheat",
-        "temper-flare",
-        "water-pulse",
-        "wave-crash",
-        "will-o-wisp"
+        "wave-crash"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -490,9 +450,7 @@
       "withheldCandidates": [
         "fire-fang"
       ],
-      "usageMovesNotConfirmed": [
-        "fire-fang"
-      ]
+      "usageMovesNotConfirmed": []
     },
     {
       "slug": "ditto",
@@ -611,16 +569,7 @@
       "entry": "Standard Moves",
       "moveCount": 63,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "calm-mind",
-        "confuse-ray",
-        "hex",
-        "infernal-parade",
-        "mystical-fire",
-        "night-shade",
-        "poltergeist",
-        "spite"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -650,14 +599,12 @@
     {
       "slug": "ariados",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/ariados/",
-      "entry": "Standard Moves",
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Ariados",
       "moveCount": 64,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "psychic-fangs"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -690,7 +637,9 @@
       "entry": "Standard Moves",
       "moveCount": 56,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "sludge-wave"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -714,10 +663,10 @@
     {
       "slug": "umbreon",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/umbreon/",
-      "entry": "Standard Moves",
-      "moveCount": 69,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Umbreon",
+      "moveCount": 68,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
@@ -739,21 +688,7 @@
       "moveCount": 85,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "acid-spray",
-        "eerie-spell",
-        "gunk-shot",
-        "hex",
-        "low-sweep",
-        "poison-jab",
-        "scary-face",
-        "sludge-bomb",
-        "sludge-wave",
-        "snarl",
-        "stomping-tantrum",
-        "taunt",
-        "toxic",
-        "toxic-spikes",
-        "venoshock"
+        "sludge-bomb"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -809,9 +744,7 @@
       "entry": "Scizor",
       "moveCount": 64,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -833,9 +766,7 @@
       "entry": "Skarmory",
       "moveCount": 51,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -857,7 +788,10 @@
       "entry": "Tyranitar",
       "moveCount": 92,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "grass-knot",
+        "low-sweep"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -907,10 +841,10 @@
     {
       "slug": "gardevoir",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/gardevoir/",
-      "entry": "Standard Moves",
-      "moveCount": 80,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Gardevoir",
+      "moveCount": 79,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -918,12 +852,14 @@
     {
       "slug": "sableye",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/sableye/",
-      "entry": "Standard Moves",
-      "moveCount": 88,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Sableye",
+      "moveCount": 87,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "egg-bomb"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -934,7 +870,9 @@
       "entry": "Standard Moves",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "fire-punch"
+      ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -958,10 +896,10 @@
     {
       "slug": "medicham",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/medicham/",
-      "entry": "Standard Moves",
-      "moveCount": 77,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Medicham",
+      "moveCount": 76,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -996,9 +934,7 @@
       "entry": "Sharpedo",
       "moveCount": 57,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1009,7 +945,9 @@
       "entry": "Camerupt",
       "moveCount": 67,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "power-gem"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1020,7 +958,43 @@
       "entry": "Torkoal",
       "moveCount": 57,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "flame-burst"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "grumpig",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/grumpig/",
+      "entry": "Standard Moves",
+      "moveCount": 83,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "attract",
+        "confide",
+        "confusion",
+        "counter",
+        "covet",
+        "double-team"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "flygon",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/flygon/",
+      "entry": "Standard Moves",
+      "moveCount": 78,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "astonish",
+        "confide",
+        "defog",
+        "double-team"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1040,6 +1014,39 @@
           "Psych Up"
         ]
       }
+    },
+    {
+      "slug": "zangoose",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/zangoose/",
+      "entry": "Standard Moves",
+      "moveCount": 78,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "attract",
+        "confide",
+        "defense-curl",
+        "double-kick"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "seviper",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/seviper/",
+      "entry": "Standard Moves",
+      "moveCount": 76,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "aqua-tail",
+        "attract",
+        "bind",
+        "confide",
+        "double-team"
+      ],
+      "usageMovesNotConfirmed": []
     },
     {
       "slug": "milotic",
@@ -1071,12 +1078,35 @@
       }
     },
     {
-      "slug": "banette",
+      "slug": "kecleon",
       "status": "verified",
       "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/banette/",
+      "url": "https://www.serebii.net/pokedex-champions/kecleon/",
       "entry": "Standard Moves",
-      "moveCount": 67,
+      "moveCount": 58,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "after-you",
+        "aqua-tail",
+        "astonish",
+        "confide",
+        "counter",
+        "cut",
+        "defense-curl",
+        "detect",
+        "disable",
+        "double-edge",
+        "double-team"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "banette",
+      "status": "verified",
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Banette",
+      "moveCount": 65,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1100,9 +1130,7 @@
       "entry": "Absol",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -1142,7 +1170,101 @@
       "entry": "Standard Moves",
       "moveCount": 68,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "high-horsepower"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "regirock",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/regirock/",
+      "entry": "Standard Moves",
+      "moveCount": 59,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "block",
+        "confide",
+        "defense-curl",
+        "double-team",
+        "dynamic-punch"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "regice",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/regice/",
+      "entry": "Standard Moves",
+      "moveCount": 52,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "aurora-veil",
+        "block",
+        "confide",
+        "counter",
+        "defense-curl",
+        "double-edge",
+        "double-team",
+        "dynamic-punch"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "registeel",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/registeel/",
+      "entry": "Standard Moves",
+      "moveCount": 58,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "aerial-ace",
+        "block",
+        "confide",
+        "counter",
+        "defense-curl",
+        "double-team",
+        "dynamic-punch"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "latias",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/latias/",
+      "entry": "Standard Moves",
+      "moveCount": 81,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "ally-switch",
+        "attract",
+        "confide",
+        "confusion",
+        "covet",
+        "cut"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "latios",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/latios/",
+      "entry": "Standard Moves",
+      "moveCount": 80,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "attract",
+        "confide",
+        "confusion",
+        "cut",
+        "defog",
+        "double-team"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1254,10 +1376,10 @@
     {
       "slug": "spiritomb",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/spiritomb/",
-      "entry": "Standard Moves",
-      "moveCount": 54,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Spiritomb",
+      "moveCount": 53,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1270,9 +1392,7 @@
       "entry": "Garchomp",
       "moveCount": 58,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1283,7 +1403,9 @@
       "entry": "Standard Moves",
       "moveCount": 83,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "aura-wheel"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1327,9 +1449,7 @@
       "entry": "Weavile",
       "moveCount": 73,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -1395,7 +1515,7 @@
       "moveCount": 74,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "slash"
+        "ice-ball"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -1413,10 +1533,10 @@
     {
       "slug": "gallade",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/gallade/",
-      "entry": "Standard Moves",
-      "moveCount": 106,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Gallade",
+      "moveCount": 104,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1424,10 +1544,10 @@
     {
       "slug": "froslass",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/froslass/",
-      "entry": "Standard Moves",
-      "moveCount": 68,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Froslass",
+      "moveCount": 67,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1441,15 +1561,9 @@
       "moveCount": 43,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "air-slash",
-        "blizzard",
-        "hydro-pump",
-        "leaf-storm",
         "overheat"
       ],
-      "usageMovesNotConfirmed": [
-        "hydro-pump"
-      ],
+      "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
         "source": "https://champions-news.pokemon-home.com/en/page/877.html",
@@ -1457,6 +1571,41 @@
           "Psych Up"
         ]
       }
+    },
+    {
+      "slug": "heatran",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/heatran/",
+      "entry": "Standard Moves",
+      "moveCount": 58,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "attract",
+        "bug-bite",
+        "confide",
+        "double-team",
+        "ember",
+        "explosion"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "regigigas",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/regigigas/",
+      "entry": "Standard Moves",
+      "moveCount": 55,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "aerial-ace",
+        "ancient-power",
+        "block",
+        "confide",
+        "double-team"
+      ],
+      "usageMovesNotConfirmed": []
     },
     {
       "slug": "serperior",
@@ -1495,14 +1644,7 @@
       "entry": "Standard Moves",
       "moveCount": 62,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "ceaseless-edge",
-        "dark-pulse",
-        "lash-out",
-        "snarl",
-        "sucker-punch",
-        "throat-chop"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1535,9 +1677,7 @@
       "entry": "Liepard",
       "moveCount": 61,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -1607,17 +1747,17 @@
       "moveCount": 53,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "slash"
+        "heavy-slam"
       ],
       "usageMovesNotConfirmed": []
     },
     {
       "slug": "audino",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/audino/",
-      "entry": "Standard Moves",
-      "moveCount": 70,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Audino",
+      "moveCount": 69,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
@@ -1654,10 +1794,10 @@
     {
       "slug": "whimsicott",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/whimsicott/",
-      "entry": "Standard Moves",
-      "moveCount": 50,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Whimsicott",
+      "moveCount": 49,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1705,10 +1845,10 @@
     {
       "slug": "garbodor",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/garbodor/",
-      "entry": "Standard Moves",
-      "moveCount": 53,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Garbodor",
+      "moveCount": 52,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1723,15 +1863,8 @@
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "bitter-malice",
-        "comeuppance",
-        "curse",
-        "focus-punch",
         "icy-wind",
-        "phantom-force",
-        "poltergeist",
-        "shadow-sneak",
-        "snowscape",
-        "will-o-wisp"
+        "shadow-sneak"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -1743,7 +1876,10 @@
       "entry": "Hisuian Form Standard Moves",
       "moveCount": 73,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "bide",
+        "tri-attack"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1805,7 +1941,9 @@
       "entry": "Standard Moves",
       "moveCount": 54,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "flame-burst"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1816,8 +1954,23 @@
       "entry": "Beartic",
       "moveCount": 75,
       "candidateSource": "pokebase",
+      "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "cryogonal",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/cryogonal/",
+      "entry": "Standard Moves",
+      "moveCount": 46,
+      "candidateSource": "pokebase",
       "withheldCandidates": [
-        "slash"
+        "attract",
+        "aurora-beam",
+        "confide",
+        "defog",
+        "double-team"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -1829,19 +1982,7 @@
       "entry": "Standard Moves",
       "moveCount": 48,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "bind",
-        "counter",
-        "crunch",
-        "flash-cannon",
-        "ice-fang",
-        "iron-defense",
-        "metal-sound",
-        "screech",
-        "snap-trap",
-        "steel-beam",
-        "terrain-pulse"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1858,10 +1999,10 @@
     {
       "slug": "golurk",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/golurk/",
-      "entry": "Standard Moves",
-      "moveCount": 78,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Golurk",
+      "moveCount": 77,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -1887,12 +2028,66 @@
     {
       "slug": "volcarona",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/volcarona/",
-      "entry": "Standard Moves",
-      "moveCount": 57,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Volcarona",
+      "moveCount": 56,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "cobalion",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/cobalion/",
+      "entry": "Standard Moves",
+      "moveCount": 56,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "block",
+        "confide",
+        "cut",
+        "double-kick",
+        "double-team",
+        "false-swipe"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "terrakion",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/terrakion/",
+      "entry": "Standard Moves",
+      "moveCount": 53,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "block",
+        "confide",
+        "cut",
+        "double-kick",
+        "double-team",
+        "false-swipe"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "virizion",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/virizion/",
+      "entry": "Standard Moves",
+      "moveCount": 56,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "block",
+        "confide",
+        "cut",
+        "double-kick",
+        "double-team",
+        "false-swipe"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -1920,9 +2115,9 @@
     {
       "slug": "greninja",
       "status": "verified",
-      "source": "champions-repo",
-      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
-      "entry": "Greninja",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/greninja/",
+      "entry": "Standard Moves",
       "moveCount": 64,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
@@ -1964,25 +2159,7 @@
         "confide",
         "double-team",
         "echoed-voice",
-        "ember",
-        "frustration",
-        "headbutt",
-        "hidden-power",
-        "incinerate",
-        "leer",
-        "retaliate",
-        "return",
-        "rock-smash",
-        "secret-power",
-        "snatch",
-        "strength",
-        "swagger",
-        "swift",
-        "tackle",
-        "take-down",
-        "tera-blast",
-        "toxic",
-        "work-up"
+        "ember"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -1994,35 +2171,7 @@
       "entry": "Standard Moves - Eternal Floette",
       "moveCount": 41,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "after-you",
-        "ally-switch",
-        "aromatherapy",
-        "attract",
-        "confide",
-        "covet",
-        "double-team",
-        "echoed-voice",
-        "fairy-wind",
-        "flash",
-        "frustration",
-        "heal-bell",
-        "hidden-power",
-        "lucky-chant",
-        "magic-coat",
-        "magical-leaf",
-        "nature-power",
-        "razor-leaf",
-        "return",
-        "round",
-        "secret-power",
-        "snore",
-        "swagger",
-        "tackle",
-        "toxic",
-        "vine-whip",
-        "worry-seed"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2055,9 +2204,7 @@
       "entry": "Pangoro",
       "moveCount": 80,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2091,38 +2238,18 @@
       "moveCount": 45,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "after-you",
-        "autotomize",
-        "confide",
-        "cut",
-        "double-team",
-        "false-swipe",
-        "frustration",
-        "fury-cutter",
-        "hidden-power",
         "kings-shield",
-        "laser-focus",
-        "magnet-rise",
-        "pursuit",
-        "retaliate",
-        "return",
-        "rock-smash",
-        "secret-power",
-        "shock-wave",
-        "spite",
-        "swagger",
-        "tackle",
-        "toxic"
+        "spirit-break"
       ],
       "usageMovesNotConfirmed": []
     },
     {
       "slug": "aromatisse",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/aromatisse/",
-      "entry": "Standard Moves",
-      "moveCount": 48,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Aromatisse",
+      "moveCount": 47,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2186,7 +2313,9 @@
       "entry": "Clawitzer",
       "moveCount": 52,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "water-gun"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2214,10 +2343,10 @@
     {
       "slug": "aurorus",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/aurorus/",
-      "entry": "Standard Moves",
-      "moveCount": 56,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Aurorus",
+      "moveCount": 55,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2225,10 +2354,10 @@
     {
       "slug": "sylveon",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/sylveon/",
-      "entry": "Standard Moves",
-      "moveCount": 55,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Sylveon",
+      "moveCount": 54,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2263,20 +2392,7 @@
       "entry": "Standard Moves",
       "moveCount": 65,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "ancient-power",
-        "flash-cannon",
-        "gyro-ball",
-        "heavy-slam",
-        "ice-spinner",
-        "iron-head",
-        "lash-out",
-        "rock-tomb",
-        "sandstorm",
-        "scary-face",
-        "shelter",
-        "steel-beam"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2293,10 +2409,10 @@
     {
       "slug": "klefki",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/klefki/",
-      "entry": "Standard Moves",
-      "moveCount": 44,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Klefki",
+      "moveCount": 43,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2304,10 +2420,10 @@
     {
       "slug": "trevenant",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/trevenant/",
-      "entry": "Standard Moves",
-      "moveCount": 72,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Trevenant",
+      "moveCount": 71,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "forests-curse"
@@ -2328,23 +2444,7 @@
         "confide",
         "double-team",
         "dream-eater",
-        "flame-charge",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "incinerate",
-        "magic-coat",
-        "nature-power",
-        "razor-leaf",
-        "return",
-        "rock-smash",
-        "role-play",
-        "secret-power",
-        "spite",
-        "swagger",
-        "synthesis",
-        "telekinesis",
-        "toxic"
+        "flame-charge"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -2356,16 +2456,7 @@
       "entry": "Standard Moves",
       "moveCount": 49,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "ancient-power",
-        "dig",
-        "hard-press",
-        "meteor-beam",
-        "mountain-gale",
-        "rock-blast",
-        "sandstorm",
-        "stealth-rock"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2382,10 +2473,10 @@
     {
       "slug": "noivern",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/noivern/",
-      "entry": "Standard Moves",
-      "moveCount": 64,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Noivern",
+      "moveCount": 63,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2398,21 +2489,7 @@
       "entry": "Standard Moves",
       "moveCount": 66,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "aura-sphere",
-        "brick-break",
-        "bulk-up",
-        "close-combat",
-        "coaching",
-        "focus-blast",
-        "focus-punch",
-        "reversal",
-        "rock-tomb",
-        "scary-face",
-        "taunt",
-        "triple-arrows",
-        "upper-hand"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2440,10 +2517,10 @@
     {
       "slug": "primarina",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/primarina/",
-      "entry": "Standard Moves",
-      "moveCount": 63,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Primarina",
+      "moveCount": 62,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2572,10 +2649,10 @@
     {
       "slug": "mimikyu-disguised",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/mimikyu/",
-      "entry": "Standard Moves",
-      "moveCount": 61,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mimikyu",
+      "moveCount": 59,
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "after-you",
@@ -2583,28 +2660,7 @@
         "attract",
         "charge-beam",
         "confide",
-        "covet",
-        "dream-eater",
-        "embargo",
-        "feint-attack",
-        "frustration",
-        "grudge",
-        "hidden-power",
-        "hone-claws",
-        "infestation",
-        "last-resort",
-        "mimic",
-        "nightmare",
-        "return",
-        "scratch",
-        "snatch",
-        "splash",
-        "swagger",
-        "take-down",
-        "telekinesis",
-        "tera-blast",
-        "toxic",
-        "work-up"
+        "covet"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -2788,7 +2844,11 @@
       "entry": "Standard Moves",
       "moveCount": 74,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "accelerock",
+        "acid-spray",
+        "acupressure"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2818,10 +2878,10 @@
     {
       "slug": "runerigus",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/runerigus/",
-      "entry": "Standard Moves",
-      "moveCount": 69,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Runerigus",
+      "moveCount": 68,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -2856,7 +2916,11 @@
       "entry": "Standard Moves",
       "moveCount": 48,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "accelerock",
+        "acid-armor",
+        "acrobatics"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2867,7 +2931,14 @@
       "entry": "Standard Moves - Male",
       "moveCount": 46,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "baton-pass",
+        "follow-me",
+        "heal-pulse",
+        "mystical-power",
+        "reflect",
+        "sing"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2879,15 +2950,7 @@
       "moveCount": 65,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "attract",
-        "leer",
-        "revenge",
-        "spark",
-        "swift",
-        "tail-whip",
-        "take-down",
-        "tera-blast",
-        "thunder-shock"
+        "attract"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -2900,6 +2963,30 @@
       "moveCount": 63,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "regieleki",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/regieleki/",
+      "entry": "Standard Moves",
+      "moveCount": 43,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "regidrago",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/regidrago/",
+      "entry": "Standard Moves",
+      "moveCount": 37,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "dragon-breath"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2921,9 +3008,7 @@
       "entry": "Kleavor",
       "moveCount": 56,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2935,7 +3020,12 @@
       "moveCount": 49,
       "candidateSource": "pokeapi-mainline",
       "withheldCandidates": [
+        "aqua-tail",
+        "calm-mind",
         "headbutt",
+        "ominous-wind",
+        "psychic",
+        "swift",
         "tackle",
         "tail-whip",
         "take-down",
@@ -2952,9 +3042,7 @@
       "entry": "Sneasler",
       "moveCount": 61,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -2977,7 +3065,7 @@
       "moveCount": 65,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "slash"
+        "hone-claws"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -3011,19 +3099,7 @@
       "entry": "Standard Moves",
       "moveCount": 64,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "arm-thrust",
-        "growl",
-        "metal-claw",
-        "metronome",
-        "scratch",
-        "slam",
-        "spark",
-        "swift",
-        "take-down",
-        "tera-blast",
-        "thunder-shock"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3034,13 +3110,7 @@
       "entry": "Maushold",
       "moveCount": 50,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "echoed-voice",
-        "pound",
-        "swift",
-        "take-down",
-        "tera-blast"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3051,7 +3121,12 @@
       "entry": "Standard Moves",
       "moveCount": 44,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "accelerock",
+        "acid-armor",
+        "acrobatics",
+        "after-you"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3064,11 +3139,7 @@
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "fury-attack",
-        "growl",
-        "mimic",
-        "peck",
-        "take-down",
-        "tera-blast"
+        "growl"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -3086,10 +3157,10 @@
     {
       "slug": "armarouge",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/armarouge/",
-      "entry": "Standard Moves",
-      "moveCount": 55,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Armarouge",
+      "moveCount": 54,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -3128,6 +3199,20 @@
       "usageMovesNotConfirmed": []
     },
     {
+      "slug": "grafaiai",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/grafaiai/",
+      "entry": "Standard Moves",
+      "moveCount": 55,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "fury-swipes",
+        "leer"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
       "slug": "scovillain",
       "status": "verified",
       "source": "champions-repo",
@@ -3135,7 +3220,9 @@
       "entry": "Scovillain",
       "moveCount": 48,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "rage"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3168,16 +3255,7 @@
       "entry": "Standard Moves",
       "moveCount": 58,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "astonish",
-        "disarming-voice",
-        "mist",
-        "supersonic",
-        "swift",
-        "take-down",
-        "tera-blast",
-        "water-gun"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3211,6 +3289,45 @@
       "moveCount": 52,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "flamigo",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/flamigo/",
+      "entry": "Standard Moves",
+      "moveCount": 49,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "double-kick"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "dondozo",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/dondozo/",
+      "entry": "Standard Moves",
+      "moveCount": 40,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "fissure"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "tatsugiri-curly",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/tatsugiri/",
+      "entry": "Standard Moves",
+      "moveCount": 32,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "harden"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3250,9 +3367,7 @@
       "entry": "Kingambit",
       "moveCount": 52,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3285,7 +3400,12 @@
       "entry": "Sinistcha",
       "moveCount": 35,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "follow-me",
+        "power-whip",
+        "rage-fist",
+        "strange-steam"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3296,9 +3416,7 @@
       "entry": "Archaludon",
       "moveCount": 51,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3320,7 +3438,9 @@
       "entry": "Mega Venusaur",
       "moveCount": 57,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "spore"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3331,9 +3451,7 @@
       "entry": "Mega Charizard X",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3344,9 +3462,7 @@
       "entry": "Mega Charizard Y",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3368,7 +3484,9 @@
       "entry": "Mega Beedrill",
       "moveCount": 54,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "play-rough"
+      ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -3414,10 +3532,10 @@
     {
       "slug": "clefable-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/clefable/",
-      "entry": "Standard Moves",
-      "moveCount": 91,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Clefable",
+      "moveCount": 90,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -3430,7 +3548,9 @@
       "entry": "Standard Moves",
       "moveCount": 61,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "shelter"
+      ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -3448,7 +3568,9 @@
       "entry": "Mega Victreebel",
       "moveCount": 58,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "grassy-terrain"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3459,25 +3581,7 @@
       "entry": "Standard Moves",
       "moveCount": 78,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "acid-spray",
-        "double-edge",
-        "gunk-shot",
-        "haze",
-        "ice-fang",
-        "poison-jab",
-        "power-gem",
-        "rock-blast",
-        "sandstorm",
-        "scary-face",
-        "shell-side-arm",
-        "sludge-bomb",
-        "sludge-wave",
-        "smack-down",
-        "toxic",
-        "toxic-spikes",
-        "venoshock"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3505,10 +3609,10 @@
     {
       "slug": "starmie-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/starmie/",
-      "entry": "Standard Moves",
-      "moveCount": 63,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Starmie",
+      "moveCount": 62,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
@@ -3528,9 +3632,7 @@
       "entry": "Mega Pinsir",
       "moveCount": 53,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3620,9 +3722,7 @@
       "entry": "Mega Scizor",
       "moveCount": 64,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3644,9 +3744,7 @@
       "entry": "Mega Skarmory",
       "moveCount": 51,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3668,7 +3766,9 @@
       "entry": "Mega Tyranitar",
       "moveCount": 92,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "low-sweep"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3707,10 +3807,10 @@
     {
       "slug": "gardevoir-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/gardevoir/",
-      "entry": "Standard Moves",
-      "moveCount": 80,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Gardevoir",
+      "moveCount": 79,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -3718,10 +3818,10 @@
     {
       "slug": "sableye-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/sableye/",
-      "entry": "Standard Moves",
-      "moveCount": 88,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Sableye",
+      "moveCount": 87,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -3734,7 +3834,9 @@
       "entry": "Standard Moves",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "fire-punch"
+      ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -3758,10 +3860,10 @@
     {
       "slug": "medicham-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/medicham/",
-      "entry": "Standard Moves",
-      "moveCount": 77,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Medicham",
+      "moveCount": 76,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -3785,9 +3887,7 @@
       "entry": "Mega Sharpedo",
       "moveCount": 57,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3798,7 +3898,9 @@
       "entry": "Mega Camerupt",
       "moveCount": 67,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "power-gem"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3822,10 +3924,10 @@
     {
       "slug": "banette-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/banette/",
-      "entry": "Standard Moves",
-      "moveCount": 67,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Banette",
+      "moveCount": 65,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -3849,9 +3951,7 @@
       "entry": "Mega Absol",
       "moveCount": 72,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -3909,7 +4009,49 @@
       "entry": "Standard Moves",
       "moveCount": 68,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "high-horsepower"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "latias-mega",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/latias/",
+      "entry": "Standard Moves",
+      "moveCount": 81,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "ally-switch",
+        "attract",
+        "confide",
+        "covet",
+        "cut",
+        "defog",
+        "double-team",
+        "dragon-breath",
+        "dream-eater"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "latios-mega",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/latios/",
+      "entry": "Standard Moves",
+      "moveCount": 80,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "attract",
+        "confide",
+        "cut",
+        "defog",
+        "double-team",
+        "dragon-breath",
+        "dream-eater"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3942,9 +4084,7 @@
       "entry": "Mega Garchomp",
       "moveCount": 58,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3977,7 +4117,9 @@
       "entry": "Standard Moves",
       "moveCount": 83,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "aura-wheel"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -3994,10 +4136,10 @@
     {
       "slug": "gallade-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/gallade/",
-      "entry": "Standard Moves",
-      "moveCount": 106,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Gallade",
+      "moveCount": 104,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -4005,12 +4147,30 @@
     {
       "slug": "froslass-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/froslass/",
-      "entry": "Standard Moves",
-      "moveCount": 68,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Froslass",
+      "moveCount": 67,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "heatran-mega",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/heatran/",
+      "entry": "Standard Moves",
+      "moveCount": 58,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "attract",
+        "bug-bite",
+        "confide",
+        "double-team",
+        "ember",
+        "explosion"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -4039,18 +4199,16 @@
       "entry": "Mega Excadrill",
       "moveCount": 53,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "slash"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
       "slug": "audino-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/audino/",
-      "entry": "Standard Moves",
-      "moveCount": 70,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Audino",
+      "moveCount": 69,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
@@ -4103,16 +4261,18 @@
       "entry": "Standard Moves",
       "moveCount": 54,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "flame-burst"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
       "slug": "golurk-mega",
       "status": "verified",
-      "source": "serebii-champions",
-      "url": "https://www.serebii.net/pokedex-champions/golurk/",
-      "entry": "Standard Moves",
-      "moveCount": 78,
+      "source": "champions-repo",
+      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
+      "entry": "Mega Golurk",
+      "moveCount": 77,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
       "usageMovesNotConfirmed": []
@@ -4142,9 +4302,9 @@
     {
       "slug": "greninja-mega",
       "status": "verified",
-      "source": "champions-repo",
-      "url": "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/main/learnsets/learnsets.json",
-      "entry": "Mega Greninja",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/greninja/",
+      "entry": "Standard Moves",
       "moveCount": 64,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
@@ -4169,9 +4329,7 @@
       "entry": "Mega Floette",
       "moveCount": 40,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "psychic"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": []
     },
     {
@@ -4202,54 +4360,19 @@
         "gravity",
         "helping-hand",
         "hyper-beam",
-        "imprison",
-        "iron-tail",
         "light-screen",
-        "magic-room",
-        "mean-look",
-        "misty-terrain",
         "nasty-plot",
-        "payback",
-        "play-rough",
         "protect",
-        "psych-up",
         "psychic",
-        "psychic-noise",
         "psychic-terrain",
-        "psyshock",
-        "quick-guard",
-        "rain-dance",
         "reflect",
-        "rest",
-        "role-play",
-        "round",
-        "safeguard",
         "shadow-ball",
         "skill-swap",
-        "sleep-talk",
-        "snore",
-        "stored-power",
-        "substitute",
-        "sucker-punch",
-        "sunny-day",
-        "tail-slap",
-        "thunder-wave",
         "thunderbolt",
         "tickle",
-        "trailblaze",
-        "trick",
-        "trick-room",
-        "wish",
-        "wonder-room",
-        "yawn",
-        "zen-headbutt"
+        "yawn"
       ],
-      "usageMovesNotConfirmed": [
-        "alluring-voice",
-        "expanding-force",
-        "nasty-plot",
-        "protect"
-      ]
+      "usageMovesNotConfirmed": []
     },
     {
       "slug": "malamar-mega",
@@ -4354,7 +4477,9 @@
       "entry": "Mega Scovillain",
       "moveCount": 48,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "rage"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -4366,6 +4491,34 @@
       "moveCount": 46,
       "candidateSource": "pokebase",
       "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "tatsugiri-mega",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/tatsugiri/",
+      "entry": "Standard Moves",
+      "moveCount": 32,
+      "candidateSource": "pokeapi-mainline",
+      "withheldCandidates": [
+        "ancient-power",
+        "calm-mind",
+        "dark-pulse",
+        "dragon-rush",
+        "flip-turn",
+        "harden",
+        "ice-beam",
+        "mimic",
+        "mud-shot",
+        "razor-wind",
+        "scald",
+        "splash",
+        "take-down",
+        "tera-blast",
+        "water-gun",
+        "waterfall"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -4388,7 +4541,6 @@
       "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "captivate",
         "clear-smog",
         "confide",
         "defense-curl",
@@ -4396,32 +4548,7 @@
         "disable",
         "double-edge",
         "double-team",
-        "ember",
-        "flash",
-        "frustration",
-        "hail",
-        "headbutt",
-        "hidden-power",
-        "incinerate",
-        "last-resort",
-        "lucky-chant",
-        "mimic",
-        "natural-gift",
-        "ominous-wind",
-        "powder-snow",
-        "reflect-type",
-        "retaliate",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "swagger",
-        "swift",
-        "tackle",
-        "tailwind",
-        "toxic",
-        "water-gun",
-        "water-pulse",
-        "work-up"
+        "ember"
       ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
@@ -4441,7 +4568,6 @@
       "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "captivate",
         "clear-smog",
         "confide",
         "defense-curl",
@@ -4449,32 +4575,7 @@
         "disable",
         "double-edge",
         "double-team",
-        "ember",
-        "flash",
-        "frustration",
-        "hail",
-        "headbutt",
-        "hidden-power",
-        "incinerate",
-        "last-resort",
-        "lucky-chant",
-        "mimic",
-        "natural-gift",
-        "ominous-wind",
-        "powder-snow",
-        "reflect-type",
-        "retaliate",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "swagger",
-        "swift",
-        "tackle",
-        "tailwind",
-        "toxic",
-        "water-gun",
-        "water-pulse",
-        "work-up"
+        "ember"
       ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
@@ -4494,7 +4595,6 @@
       "moveCount": 38,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "captivate",
         "clear-smog",
         "confide",
         "defense-curl",
@@ -4502,32 +4602,7 @@
         "disable",
         "double-edge",
         "double-team",
-        "ember",
-        "flash",
-        "frustration",
-        "hail",
-        "headbutt",
-        "hidden-power",
-        "incinerate",
-        "last-resort",
-        "lucky-chant",
-        "mimic",
-        "natural-gift",
-        "ominous-wind",
-        "powder-snow",
-        "reflect-type",
-        "retaliate",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "swagger",
-        "swift",
-        "tackle",
-        "tailwind",
-        "toxic",
-        "water-gun",
-        "water-pulse",
-        "work-up"
+        "ember"
       ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
@@ -4547,28 +4622,7 @@
       "moveCount": 44,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "astonish",
-        "confide",
-        "defog",
-        "dream-eater",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "mud-slap",
-        "natural-gift",
-        "ominous-wind",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "signal-beam",
-        "snatch",
-        "sucker-punch",
-        "swagger",
-        "swift",
-        "telekinesis",
-        "tera-blast",
-        "thunder-shock",
-        "toxic"
+        "air-slash"
       ],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
@@ -4587,30 +4641,7 @@
       "entry": "Standard Moves",
       "moveCount": 44,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "astonish",
-        "confide",
-        "defog",
-        "dream-eater",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "mud-slap",
-        "natural-gift",
-        "ominous-wind",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "signal-beam",
-        "snatch",
-        "sucker-punch",
-        "swagger",
-        "swift",
-        "telekinesis",
-        "tera-blast",
-        "thunder-shock",
-        "toxic"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -4628,30 +4659,7 @@
       "entry": "Standard Moves",
       "moveCount": 44,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "astonish",
-        "confide",
-        "defog",
-        "dream-eater",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "mud-slap",
-        "natural-gift",
-        "ominous-wind",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "signal-beam",
-        "snatch",
-        "sucker-punch",
-        "swagger",
-        "swift",
-        "telekinesis",
-        "tera-blast",
-        "thunder-shock",
-        "toxic"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -4669,30 +4677,7 @@
       "entry": "Standard Moves",
       "moveCount": 44,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "astonish",
-        "confide",
-        "defog",
-        "dream-eater",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "mud-slap",
-        "natural-gift",
-        "ominous-wind",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "signal-beam",
-        "snatch",
-        "sucker-punch",
-        "swagger",
-        "swift",
-        "telekinesis",
-        "tera-blast",
-        "thunder-shock",
-        "toxic"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -4710,29 +4695,7 @@
       "entry": "Standard Moves",
       "moveCount": 44,
       "candidateSource": "pokebase",
-      "withheldCandidates": [
-        "astonish",
-        "confide",
-        "defog",
-        "dream-eater",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "mud-slap",
-        "natural-gift",
-        "ominous-wind",
-        "return",
-        "secret-power",
-        "shock-wave",
-        "signal-beam",
-        "snatch",
-        "sucker-punch",
-        "swagger",
-        "swift",
-        "telekinesis",
-        "tera-blast",
-        "thunder-shock"
-      ],
+      "withheldCandidates": [],
       "usageMovesNotConfirmed": [],
       "balancePatch": {
         "date": "2026-12-02",
@@ -4743,6 +4706,17 @@
       }
     },
     {
+      "slug": "greninja-battle-bond",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/greninja/",
+      "entry": "Standard Moves",
+      "moveCount": 64,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
       "slug": "vivillon",
       "status": "verified",
       "source": "serebii-champions",
@@ -4750,7 +4724,9 @@
       "entry": "Standard Moves",
       "moveCount": 43,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "rage"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -4773,32 +4749,10 @@
       "moveCount": 45,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "after-you",
-        "autotomize",
-        "confide",
-        "cut",
-        "double-team",
-        "false-swipe",
-        "frustration",
-        "fury-cutter",
-        "hidden-power",
         "kings-shield",
-        "laser-focus",
-        "magnet-rise",
-        "pursuit",
-        "retaliate",
-        "return",
-        "rock-smash",
-        "secret-power",
-        "shock-wave",
-        "spite",
-        "swagger",
-        "tackle",
-        "toxic"
+        "spirit-break"
       ],
-      "usageMovesNotConfirmed": [
-        "kings-shield"
-      ]
+      "usageMovesNotConfirmed": []
     },
     {
       "slug": "gourgeist-small",
@@ -4814,23 +4768,7 @@
         "confide",
         "double-team",
         "dream-eater",
-        "flame-charge",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "incinerate",
-        "magic-coat",
-        "nature-power",
-        "razor-leaf",
-        "return",
-        "rock-smash",
-        "role-play",
-        "secret-power",
-        "spite",
-        "swagger",
-        "synthesis",
-        "telekinesis",
-        "toxic"
+        "flame-charge"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -4848,23 +4786,7 @@
         "confide",
         "double-team",
         "dream-eater",
-        "flame-charge",
-        "flash",
-        "frustration",
-        "hidden-power",
-        "incinerate",
-        "magic-coat",
-        "nature-power",
-        "razor-leaf",
-        "return",
-        "rock-smash",
-        "role-play",
-        "secret-power",
-        "spite",
-        "swagger",
-        "synthesis",
-        "telekinesis",
-        "toxic"
+        "flame-charge"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -4898,7 +4820,10 @@
       "entry": "Standard Moves",
       "moveCount": 68,
       "candidateSource": "pokebase",
-      "withheldCandidates": [],
+      "withheldCandidates": [
+        "overheat",
+        "parabolic-charge"
+      ],
       "usageMovesNotConfirmed": []
     },
     {
@@ -4921,15 +4846,7 @@
       "moveCount": 65,
       "candidateSource": "pokebase",
       "withheldCandidates": [
-        "attract",
-        "leer",
-        "revenge",
-        "spark",
-        "swift",
-        "tail-whip",
-        "take-down",
-        "tera-blast",
-        "thunder-shock"
+        "attract"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -4954,11 +4871,7 @@
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "fury-attack",
-        "growl",
-        "mimic",
-        "peck",
-        "take-down",
-        "tera-blast"
+        "growl"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -4972,11 +4885,7 @@
       "candidateSource": "pokebase",
       "withheldCandidates": [
         "fury-attack",
-        "growl",
-        "mimic",
-        "peck",
-        "take-down",
-        "tera-blast"
+        "growl"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -4989,12 +4898,12 @@
       "moveCount": 43,
       "candidateSource": "pokebase",
       "withheldCandidates": [
+        "accelerock",
+        "acid-armor",
+        "acrobatics",
+        "acupressure",
         "fury-attack",
-        "growl",
-        "mimic",
-        "peck",
-        "take-down",
-        "tera-blast"
+        "growl"
       ],
       "usageMovesNotConfirmed": []
     },
@@ -5006,15 +4915,32 @@
       "entry": "Standard Moves",
       "moveCount": 58,
       "candidateSource": "pokebase",
+      "withheldCandidates": [],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "tatsugiri-droopy",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/tatsugiri/",
+      "entry": "Standard Moves",
+      "moveCount": 32,
+      "candidateSource": "pokebase",
       "withheldCandidates": [
-        "astonish",
-        "disarming-voice",
-        "mist",
-        "supersonic",
-        "swift",
-        "take-down",
-        "tera-blast",
-        "water-gun"
+        "harden"
+      ],
+      "usageMovesNotConfirmed": []
+    },
+    {
+      "slug": "tatsugiri-stretchy",
+      "status": "verified",
+      "source": "serebii-champions",
+      "url": "https://www.serebii.net/pokedex-champions/tatsugiri/",
+      "entry": "Standard Moves",
+      "moveCount": 32,
+      "candidateSource": "pokebase",
+      "withheldCandidates": [
+        "harden"
       ],
       "usageMovesNotConfirmed": []
     }

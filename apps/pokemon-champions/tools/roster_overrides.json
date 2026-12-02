@@ -31,10 +31,42 @@
     "morpeko-full-belly-mode": "morpeko-full-belly",
     "palafin-zero-form": "palafin-zero",
     "sinistcha-unremarkable-form": "sinistcha",
-    "sinistcha-masterpiece-form": "sinistcha"
+    "sinistcha-masterpiece-form": "sinistcha",
+    "castform-normal": "castform",
+    "rotom-rotom": "rotom",
+    "tatsugiri": "tatsugiri-curly",
+    "tatsugiri-curly-form": "tatsugiri-curly"
   },
   "_api": {
-    "meowstic-mega": "meowstic-male-mega"
+    "meowstic-mega": "meowstic-male-mega",
+    "tatsugiri-mega": "tatsugiri-curly"
+  },
+  "_champions": {
+    "heatran-mega": {
+      "source": "https://www.serebii.net/pokemonchampions/megaabilities.shtml",
+      "abilities": [
+        {
+          "slug": "water-compaction",
+          "hidden": false,
+          "_name": "Water Compaction",
+          "_desc": "When the Pokémon is hit by a Water-type move, its Defense is raised by 2 stages."
+        }
+      ]
+    },
+    "tatsugiri-mega": {
+      "source": "https://www.serebii.net/pokemonchampions/megaabilities.shtml",
+      "stats": {"hp": 68, "atk": 65, "def": 90, "spa": 135, "spd": 125, "spe": 92},
+      "types": ["dragon", "water"],
+      "weight": 24.0,
+      "abilities": [
+        {
+          "slug": "special-order",
+          "hidden": false,
+          "_name": "Special Order",
+          "_desc": "When the Pokémon enters battle, its Sp. Atk is raised by 1 stage."
+        }
+      ]
+    }
   },
   "_skip": [
     "vivillon-high-plains", "vivillon-icy-snow", "vivillon-polar", "vivillon-tundra",

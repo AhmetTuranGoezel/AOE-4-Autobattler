@@ -53,5 +53,12 @@ assert.ok(!names("slowbro").includes("Shell Side Arm"), "no Galarian move union 
 assert.ok(names("slowbro-galar").includes("Shell Side Arm"));
 assert.ok(names("rotom-wash").includes("Hydro Pump"));
 assert.ok(!names("rotom-wash").includes("Overheat"));
-assert.ok(mon("pawmot").available, "nested version note must not hide the M-C Pawmot entry");
+assert.ok(mon("pawmot").available, "nested version note must not hide the available Pawmot entry");
+for (const slug of ["heatran", "heatran-mega", "dondozo", "tatsugiri-curly", "tatsugiri-droopy", "tatsugiri-stretchy", "tatsugiri-mega"]) {
+  assert.ok(mon(slug)?.available, `${slug}: missing from the M-D roster`);
+  assert.ok(names(slug).length > 0, `${slug}: missing verified M-D move list`);
+}
+assert.deepEqual(mon("tatsugiri-mega").stats, { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 });
+assert.equal(mon("tatsugiri-mega").abilities[0]?.slug, "special-order");
+assert.equal(mon("heatran-mega").abilities[0]?.slug, "water-compaction");
 console.log(`snapshot validated: ${data.pokemon.length} forms, ${unresolved.length} visibly unverified learnset(s)`);

@@ -125,6 +125,19 @@ class LearnsetTests(unittest.TestCase):
         rows = gen.parse_section('{{gdex/Champs|0923|Pawmot|2|Electric|Fighting|Yes|1.0.2{{tt|*|Available now}}}}', "base")
         self.assertEqual([m["slug"] for m in rows], ["pawmot"])
 
+    def test_champions_only_m_d_form_override_has_released_mega_tatsugiri_data(self):
+        override = gen.champions_form_override("tatsugiri-mega")
+        self.assertEqual(override["stats"], {"hp": 68, "atk": 65, "def": 90,
+                                               "spa": 135, "spd": 125, "spe": 92})
+        self.assertEqual(override["types"], ["dragon", "water"])
+        self.assertEqual(override["abilities"][0]["slug"], "special-order")
+        self.assertIn("enters battle", override["abilities"][0]["_desc"])
+
+    def test_champions_only_m_d_mega_heatran_has_its_released_ability(self):
+        override = gen.champions_form_override("heatran-mega")
+        self.assertEqual(override["abilities"][0]["slug"], "water-compaction")
+        self.assertIn("Defense is raised by 2 stages", override["abilities"][0]["_desc"])
+
 
 class UsageTests(unittest.TestCase):
     @staticmethod
