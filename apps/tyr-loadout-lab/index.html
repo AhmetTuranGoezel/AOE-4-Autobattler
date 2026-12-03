@@ -1562,6 +1562,8 @@ const nameOf=k=>statTitles[k] || statName(k);
 const control=(action,label,attributes='')=>'<button type="button" data-work="'+action+'" '+attributes+'>'+label+'</button>';
 const numberText=(key,n)=>{
   if(!Number.isFinite(n))return '—';
+  if(pctStats.has(key))return fmt(n*100)+'%';
+  if(permanentOne.has(key))return fmt(n,3)+'×';
   const digits=key==='dpm'?0:['reload','gap','cycle'].includes(key)?2:['MaxSpeed','MaxReverseSpeed','MaxStrafingSpeed'].includes(key)?1:2;
   return n.toLocaleString('en-US',{maximumFractionDigits:digits,minimumFractionDigits:['reload','gap'].includes(key)?2:0});
 };
@@ -1589,8 +1591,9 @@ function gain(k,a,b,percentages=false) {
   if(amount===null)return '—';
   if(Math.abs(amount)<1e-8)return '<span class="muted">—</span>';
   const ratio=percent(b,a),good=direction(k)*amount;
-  const sign=n=>(n>0?'+':'')+numberText(k,n);
-  return '<span class="'+(good>0?'positive':good<0?'negative':'neutral')+'">'+sign(amount)+(unit[k]?' '+unit[k]:'')+'</span>'+
+  const sign=n=>(n>0?'+':'')+(pctStats.has(k)?fmt(n*100)+' pp':numberText(k,n));
+  const suffix=k==='CamoPercentage'?'pp':unit[k];
+  return '<span class="'+(good>0?'positive':good<0?'negative':'neutral')+'">'+sign(amount)+(suffix?' '+suffix:'')+'</span>'+
     (percentages && ratio!==null?' <small>('+signed(ratio)+'%)</small>':'');
 }
 function metricTip(k,s,baseline) {
@@ -1741,11 +1744,17 @@ function ammoView(t) {
   const stock=buildResult(t,{},[]),tech=buildResult(t,tree(t),[]),built=buildResult(t);
   const countKey=slot===1?'StartingSecondaryShellsCount':'StartingTertiaryShellsCount';
   const options=D.ammo.filter(a=>a.id==='standard'||slot===2||(slot===1&&a.secondary));
+  const ammoParts=gear.ids.filter(Boolean).map(C).filter(c=>c.rules.some(r=>r.driver==='alt'||/Shells|Tertiary/.test(r.stat)));
+  const contributions=ammoParts.map(c=>{
+    const without=buildResult(t,tree(t),gear.ids.filter(id=>id!==c.id));
+    return '<h4>'+esc(c.name)+'</h4>'+effectLines(ruleFields(c.rules,without,built),true);
+  }).join('');
   return '<section class="ammo"><h3>Ammunition</h3><div class="order">'+tagged('work-slot',[['0','Primary'],['1','Secondary'],['2','Tertiary']],slot,'Firing slot')+(slot?tagged('work-shell',itemOpts(options),ammo.id,'Shell'):'<b>Standard shell</b>')+'</div><p>'+esc(ammo.description)+'</p>'+
     (slot?'<p>Starting shells · '+numberText(countKey,stock[countKey])+' stock · '+gain(countKey,stock[countKey],tech[countKey])+' from tech · '+numberText(countKey,built[countKey])+' equipped</p>':'')+
     (ammo.id!=='standard'?'<p>Limited ammunition. DPM assumes a continuous supply of this shell.</p>':'')+
-    fold('ammo-effects','Shell and component effects',statTable(['first','ShellPenetration','reload','ShellVelocity','BaseDispersionPenalty','MaxSpeed'],buildResult(t,tree(t),gear.ids,state.scene,A('standard'),slot),built,'Standard',ammo.name,'Both columns use the same ranks, firing slot and components.')+
-    '<p>'+esc(gear.ids.filter(Boolean).map(C).filter(c=>c.rules.some(r=>r.driver==='alt'||/Shells|Tertiary/.test(r.stat))).map(c=>c.name).join(', ')||'No equipped component has a slot-specific ammunition bonus.')+'</p>')+'</section>';
+    fold('ammo-effects','Shell and component effects','<p>Shell multipliers · damage '+fmt(ammo.mod.damage)+'× · penetration '+fmt(ammo.mod.penetration)+'× · reload '+fmt(ammo.mod.reload)+'×</p>'+
+    statTable(['first','ShellPenetration','reload','ShellVelocity','BaseDispersionPenalty','MaxSpeed'],buildResult(t,tree(t),gear.ids,state.scene,A('standard'),slot),built,'Standard',ammo.name,'Both columns use the same ranks, firing slot and components.')+
+    (contributions||'<p>No equipped component has a slot-specific ammunition bonus.</p>'))+'</section>';
 }
 function statsView(t,base,built) {
   const keys=[...new Set([...vehicleSections.flatMap(([,keys])=>keys),'AbilityCost','AbilityCooldown','StartingSecondaryShellsCount','StartingTertiaryShellsCount'])];
@@ -1838,7 +1847,7 @@ function actions(button) {
 }
 document.addEventListener('click',e=>{
   const summary=e.target.closest('#live-summary > summary');
-  if(summary)queueMicrotask(()=>{U.summaryOpen=summary.parentElement.open;save();});
+  if(summary)setTimeout(()=>{if(summary.isConnected){U.summaryOpen=summary.parentElement.open;save();}},0);
   const b=e.target.closest('[data-work]');if(b)actions(b);
 });
 document.addEventListener('change',e=>{
