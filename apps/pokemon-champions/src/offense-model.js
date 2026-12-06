@@ -11,11 +11,33 @@ export const stageMult = (n) => (n >= 0 ? (2 + n) / 2 : 2 / (2 - n));
 // Compatibility name for label consumers. Numerical effects live in item-model.js.
 export { ITEMS as OFF_ITEMS } from "./item-model.js";
 
-// Population Bomb rerolls accuracy for every strike and ends on its first miss.
-export function expectedHitsForAccuracy(mv, hits, accuracy) {
+// Multi-hit moves whose power escalates per strike and whose accuracy rolls per strike
+// (ending on the first miss): Triple Axel = 20+40+60 (120 max), Triple Kick = 10+20+30 (60 max).
+export const ESCALATING_HIT_POWERS = {
+  "Triple Axel": [20, 40, 60],
+  "Triple Kick": [10, 20, 30],
+};
+
+// Population Bomb and escalating multi-hit moves (without Skill Link) reroll accuracy
+// for every strike and end on the first miss.
+export function expectedHitsForAccuracy(mv, hits, accuracy, skillLink = false) {
   const p = Math.max(0, Math.min(1, accuracy));
-  if (mv?.name !== "Population Bomb" || hits <= 1 || p >= 1) return hits * p;
+  if (hits <= 1 || p >= 1) return hits * p;
+  const perHitRoll = mv?.name === "Population Bomb" || (!!ESCALATING_HIT_POWERS[mv?.name] && !skillLink);
+  if (!perHitRoll) return hits * p;
   return p * (1 - p ** hits) / (1 - p);
+}
+
+// Expected total base power across hits, folding in per-hit accuracy checks.
+export function expectedPowerForAccuracy(mv, bp, hits, accuracy, skillLink = false) {
+  const p = Math.max(0, Math.min(1, accuracy));
+  const hitPowers = ESCALATING_HIT_POWERS[mv?.name];
+  if (hitPowers) {
+    if (p >= 1) return hitPowers.reduce((s, x) => s + x, 0);
+    if (skillLink) return hitPowers.reduce((s, x) => s + x, 0) * p;
+    return hitPowers.reduce((s, x, i) => s + x * p ** (i + 1), 0);
+  }
+  return bp * expectedHitsForAccuracy(mv, hits, accuracy, skillLink);
 }
 
 export const OFF_ABIL = {
@@ -81,8 +103,29 @@ export function abilityMods(ability, ctx) {
 export const hiStatOf = (mon) => { const s = mon.stats; return ["atk", "def", "spa", "spd", "spe"].reduce((m, k) => (s[k] > s[m] ? k : m), "atk"); };
 
 // -ate abilities retype Normal moves (and ×1.2); Protean/Libero give STAB to every move.
-export const ATE_ABIL = { aerilate: "flying", pixilate: "fairy", refrigerate: "ice", galvanize: "electric", dragonize: "dragon" };   // dragonize = Mega Feraligatr (Champions)
+const ATE_ABIL = { aerilate: "flying", pixilate: "fairy", refrigerate: "ice", galvanize: "electric", dragonize: "dragon" };
+const ATE_EXEMPT_MOVES = new Set(["Judgment", "Multi-Attack", "Natural Gift", "Revelation Dance", "Techno Blast"]);
 export const PROTEAN = new Set(["protean", "libero"]);
+export const WEATHER_BALL_TYPE = { rain: "water", sun: "fire", sand: "rock", snow: "ice" };
+export const TERRAIN_PULSE_TYPE = { electric: "electric", grassy: "grass", psychic: "psychic", misty: "fairy" };
+
+// Attack typing for a single active ability, without changing the catalog move.
+// Weather Ball and Terrain Pulse keep their own rules even in a neutral field.
+// Status moves keep their listed type in build previews and are not attacks.
+export function attackTyping(move, ability, { weather, terrain, grounded = false } = {}) {
+  const baseType = move?.type ?? null;
+  const result = { baseType, type: baseType, ability: null, powerMult: 1 };
+  if (!baseType || move.class === "status") return result;
+  if (move.name === "Weather Ball") return { ...result, type: WEATHER_BALL_TYPE[weather] ?? baseType };
+  if (move.name === "Terrain Pulse") return { ...result, type: (grounded && TERRAIN_PULSE_TYPE[terrain]) || baseType };
+  if (ability === "liquid-voice" && baseType !== "water" && hasFlag(move, "Sound")) {
+    return { ...result, type: "water", ability };
+  }
+  if (baseType === "normal" && Object.hasOwn(ATE_ABIL, ability) && !ATE_EXEMPT_MOVES.has(move.name)) {
+    return { ...result, type: ATE_ABIL[ability], ability, powerMult: 1.2 };
+  }
+  return result;
+}
 
 // The attacker's default active ability: its most-used from usage, else its first.
 export function offDefaultAbility(mon) {
@@ -106,7 +149,7 @@ export function offDefaultAbility(mon) {
 export const ACC_ABIL = new Set(["no-guard", "compound-eyes"]);
 export function damageAbilities(mon) {
   return (mon.abilities || []).map((a) => a.slug)
-    .filter((s) => s in OFF_ABIL || s in ATE_ABIL || PROTEAN.has(s) || ACC_ABIL.has(s)
+    .filter((s) => s in OFF_ABIL || Object.hasOwn(ATE_ABIL, s) || s === "liquid-voice" || PROTEAN.has(s) || ACC_ABIL.has(s)
       || ["klutz", "unburden", "super-luck", "sniper", "simple", "contrary", "levitate", "eelevate"].includes(s));
 }
 
@@ -114,16 +157,13 @@ export function damageAbilities(mon) {
 // bestCase, conditional abilities (weather / terrain / status / pinch) count at their
 // most favorable state. Target-dependent abilities (Tinted Lens, Neuroforce, Analytic)
 // never fire here — they need a real matchup.
-// Returns { mult, stab, acc, retype, note }.
+// Returns { mult, stab, acc, type, note }.
 export function offenseMult(ability, mon, mv, bp, bestCase, field = {}) {
-  const out = { mult: 1, stab: null, acc: 1, alwaysHits: false, retype: null, note: "" };
+  const typing = attackTyping(mv, ability, field);
+  const out = { mult: typing.powerMult, stab: null, acc: 1, alwaysHits: false, type: typing.type,
+    note: typing.ability ? `→ ${typing.type}${typing.ability === "liquid-voice" ? " (Liquid Voice)" : ""}` : "" };
   if (!ability) return out;
   const cat = mv.class;
-  if (ATE_ABIL[ability] && mv.type === "normal") {   // -ate: retype Normal + ×1.2
-    out.retype = ATE_ABIL[ability];
-    out.mult *= 1.2;
-    out.note = "→ " + out.retype;
-  }
   if (PROTEAN.has(ability)) { out.stab = 1.5; out.note = "Protean"; }
   const hiStat = hiStatOf(mon);
   // A field the caller has actually pinned (Rain, Electric Terrain …) is REAL: best-case must not
@@ -145,7 +185,7 @@ export function offenseMult(ability, mon, mv, bp, bestCase, field = {}) {
   out.mult *= best.mult;
   // a stab-modifying ability (Adaptability) only upgrades REAL STAB — the mon must have the
   // move's (post--ate) type, exactly like the calc's matchup math gates it
-  const stabOk = best.stab && mon.types.includes(out.retype || mv.type);
+  const stabOk = best.stab && mon.types.includes(out.type);
   if (stabOk) out.stab = best.stab;
   // drop the ability's note when its only contribution was a stab boost that didn't apply
   if (best.notes.length && (best.mult !== 1 || stabOk)) out.note = out.note ? `${out.note} · ${best.notes[0]}` : best.notes[0];

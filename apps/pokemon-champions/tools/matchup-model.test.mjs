@@ -114,4 +114,30 @@ const direct = evaluateMove({ mon: aMon, lv: aLv }, target, data.moves[mid("Heav
 const adapted = evaluateBuildMatchup(steelix, floette, data).best;
 for (const key of ["minPct", "maxPct", "nMin", "nBest", "acc", "prio", "pw", "typeEff", "expected"]) assert.equal(adapted[key], direct[key], key);
 
+// Triple Axel: 20+40+60 escalating 3-hit move (per-hit accuracy, breaks Sash/Sturdy/Disguise,
+// triggers Technician, and 1st-hit shields only halve the 20 BP strike).
+const tripleAxel = data.moves[mid("Triple Axel")];
+const taEp = effectivePower(tripleAxel, context);
+assert.equal(taEp.bp, 40);
+assert.equal(taEp.hits, 3);
+assert.deepEqual(taEp.hitBPs, [20, 40, 60]);
+const weavile = data.pokemon.find(mon => mon.slug === "weavile");
+const weavileLv = statsFor(weavile, "lv50");
+const sashTarget = { ...target, item: "focus-sash" };
+const garchompMon = data.pokemon.find(mon => mon.slug === "garchomp"), garchompLv = statsFor(garchompMon, "lv50");
+const garchompTarget = { mon: garchompMon, hp: garchompLv.hp, lv: garchompLv, def: garchompLv.def, spd: garchompLv.spd, spe: garchompLv.spe,
+  defRaw: garchompLv.def, spdRaw: garchompLv.spd, item: "none", ability: null, threat: { atk: garchompLv.atk } };
+const taBase = evaluateMove({ mon: weavile, lv: weavileLv }, target, tripleAxel, { ...st, ability: "pressure" }, context, true, data, field);
+const taSash = evaluateMove({ mon: weavile, lv: weavileLv }, sashTarget, tripleAxel, { ...st, ability: "pressure" }, context, true, data, field);
+const taTech = evaluateMove({ mon: weavile, lv: weavileLv }, target, tripleAxel, { ...st, ability: "technician" }, context, true, data, field);
+const taGarchomp = evaluateMove({ mon: weavile, lv: weavileLv }, garchompTarget, tripleAxel, { ...st, ability: "pressure" }, context, true, data, field);
+const taYache = evaluateMove({ mon: weavile, lv: weavileLv }, { ...garchompTarget, item: "yache-berry" }, tripleAxel, { ...st, ability: "pressure" }, context, true, data, field);
+assert.equal(taSash.sash, false);
+assert.equal(taSash.guard, null);
+assert.ok(taTech.notes.includes("Technician"));
+assert.ok(taTech.maxPct > taBase.maxPct * 1.45);
+assert.ok(taYache.maxPct > taGarchomp.maxPct * 0.88 && taYache.maxPct < taGarchomp.maxPct * 0.95);
+const taNoAcc = evaluateMove({ mon: weavile, lv: weavileLv }, target, tripleAxel, { ...st, ability: "pressure" }, context, true, data, { ...field, useAccuracy: false });
+assert.ok(Math.abs((taBase.expected / taNoAcc.expected) - (20 * 0.9 + 40 * 0.81 + 60 * 0.729) / 120) < 1e-12);
+
 console.log("Shared Damage/recommendation mechanics: golden ranges, direct-path parity, guards, stats, Speed, fields and legal selected moves passed");

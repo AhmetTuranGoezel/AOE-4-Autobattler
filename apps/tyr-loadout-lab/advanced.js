@@ -130,6 +130,10 @@ let fullComponentTable=false;
 const T=(id=U.tank)=>D.tanks.find(t=>t.id===id),C=(id=U.mod)=>D.components.find(c=>c.id===id),A=id=>D.ammo.find(x=>x.id===id);
 const kit=t=>state.kits[t.id]??=( {ids:['','',''],ammo:['standard','standard','standard'],slot:0} );
 const tree=t=>state.ranks[t.id]||{},esc=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+function setRanks(tankID,ranks){
+  if(state.resetUndo)delete state.resetUndo[tankID];
+  state.ranks[tankID]=ranks;
+}
 const fmt=(n,d=2)=>n===null||!Number.isFinite(n)?'—':n.toLocaleString('en-US',{maximumFractionDigits:d});
 const signed=(n,d=2)=>n===null||!Number.isFinite(n)?'—':(n>1e-8?'+':'')+fmt(Math.abs(n)<1e-8?0:n,d);
 const value=(k,n)=>n===null||!Number.isFinite(n)?'—':pctStats.has(k)?fmt(n*100)+'%':fmt(n,k==='dpm'||k==='ehp'?1:3);
@@ -537,8 +541,8 @@ function processAction(b){
  }
  case 'close':return close();
  case 'editTree':return setPage('tree');
- case 'clearRanks':state.ranks[T().id]={};return redraw();
- case 'example':state.ranks[T().id]=exampleRanks(T());return redraw();
+ case 'clearRanks':setRanks(T().id,{});return redraw();
+ case 'example':setRanks(T().id,exampleRanks(T()));return redraw();
  case 'editnodes':U.editTab='nodes';openPanels.add('data-editor');return setPage('data');
  case 'csv':return csv();
  case 'portable':return portable();
@@ -552,7 +556,7 @@ function processAction(b){
  state.savedBuilds.push(item);U.savedChoice=item.id;redraw();return toast('Saved '+name+'.');
  }
  case 'loadbuild':{const item=state.savedBuilds.find(x=>x.id===el('savedChoice').value);if(!item)return;if(!T(item.tank))return toast('This saved build uses a retired tank.');
- U.tank=item.tank;U.techMask=clone(item.techMask||{});U.savedChoice=item.id;state.kits[item.tank]=clone(item.kit);state.ranks[item.tank]=clone(item.ranks);state.scene=clone(item.scene);U.mode=item.rankingMode||'scenario';if(item.alternateScene)state.alternateScene=clone(item.alternateScene);if(item.alternatePercent!=null)state.alternatePercent=item.alternatePercent;return redraw();}
+ U.tank=item.tank;U.techMask=clone(item.techMask||{});U.savedChoice=item.id;state.kits[item.tank]=clone(item.kit);setRanks(item.tank,clone(item.ranks));state.scene=clone(item.scene);U.mode=item.rankingMode||'scenario';if(item.alternateScene)state.alternateScene=clone(item.alternateScene);if(item.alternatePercent!=null)state.alternatePercent=item.alternatePercent;return redraw();}
  case 'editTab':U.editTab=b.dataset.id;return redraw();
  case 'cloneTank':{
  const t=clone(T());t.id='custom-'+uid();t.name+=' (custom)';D.tanks.push(t);state.ranks[t.id]={};U.tank=t.id;redraw();el('tankName').focus();el('tankName').select();return toast('Created an independent tank with its own base stats and tree.');
@@ -578,7 +582,8 @@ function processAction(b){
  const proposed=t.tree.map(p=>p.id===id?n:p);if(!prev)proposed.push(n);
  function cyclic(key,path){if(path.has(key))return true;const next=proposed.find(p=>p.id===key);return next?.requires.some(dep=>cyclic(dep,new Set([...path,key])));}
  if(cyclic(id,new Set()))throw Error('Prerequisites cannot form a cycle.');
- t.tree=proposed;const rs=tree(t);if(rs[id]>ranks.length)rs[id]=ranks.length;for(const s of state.savedBuilds)if(s.tank===t.id&&s.ranks[id]>ranks.length)s.ranks[id]=ranks.length;
+ t.tree=proposed;const rs=tree(t);if(rs[id]>ranks.length)setRanks(t.id,{...rs,[id]:ranks.length});for(const s of state.savedBuilds)if(s.tank===t.id&&s.ranks[id]>ranks.length)s.ranks[id]=ranks.length;
+ if(state.resetUndo?.[t.id])state.resetUndo[t.id]=repairAllocation(t,state.resetUndo[t.id]);
  close();redraw();return toast('Saved tech node.');
  }
  case 'applyammo':{const am=A(U.editAmmo||'standard'),m={...am.mod};for(const k of Object.keys(m))m[k]=inp('am_'+k);am.mod=m;redraw();return toast('Saved shell multipliers.');}
@@ -597,7 +602,7 @@ document.addEventListener('change',async e=>{
  if(n.dataset.rank){
   const t=T(),node=t.tree.find(x=>x.id===n.dataset.rank),r=n.valueAsNumber;if(!assertInt(r,0,node.ranks.length))throw Error('Rank must be an integer from 0 to '+node.ranks.length+'.');
   const rs={...tree(t),[node.id]:r},issues=rankIssues(t,rs);if(U.treeMode==='legal'&&issues.length)throw Error(issues[0]+'.');
-  state.ranks[t.id]=rs;return redraw();
+  setRanks(t.id,rs);return redraw();
  }
  if(id==='focusSelect'){if(U.axis==='tanks')U.mod=n.value;else U.tank=n.value;}
  else if(id==='focusComp')U.mod=n.value;else if(id==='tank')U.tank=n.value;

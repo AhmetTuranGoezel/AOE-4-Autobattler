@@ -11564,5 +11564,12 @@
       }
     }
   ],
-  "cl": 40062
+  "cl": 40062,
+  "energyRates": {
+    "blocked": 0.005,
+    "dealt": 0.035,
+    "taken": 0.005,
+    "spotAssist": 0.03,
+    "trackAssist": 0.02
+  }
 }

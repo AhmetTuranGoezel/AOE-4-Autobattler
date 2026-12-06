@@ -170,11 +170,11 @@ filtered result, including matching pins, not unrelated pinned comparisons.
 
 ### Pokémon detail presentation
 
-The detail sheet has five keyboard-accessible sections: Overview (mechanics,
-abilities and similar Pokémon), Builds (observed builds plus the existing Stat
-Lab), Meta (usage dashboard), Teams (published-team browser) and Moves. Only the
-active section is rendered; full team sets are rendered only after **Open**.
-The existing lazy team loader starts when Teams is opened and still supports
+The detail sheet has three keyboard-accessible tabs: Overview (mechanics, Stat
+Lab, abilities and similar Pokémon), Meta (observed builds, usage and the
+published-team browser) and Moves. Only the active tab is rendered; full team
+sets are rendered only after **Open**.
+The existing lazy team loader starts when the team browser is opened and supports
 same-session retries. Escape returns from a focused team to its card; arrow
 keys move between detail tabs. Stat Lab edits survive tab changes.
 
@@ -193,11 +193,20 @@ get a labeled image placeholder rather than another form's image or data.
 Snapshot/source explanations live behind the small **i** buttons. No scraping,
 aggregation, mechanics, mapping, saved-team or source semantics were changed.
 
+**Speed at Lv50** in Overview shows four neutral-field benchmarks alongside the
+current Stat Lab build. **Compare to roster** compares that build (or a member
+of the active Team scope) to a labeled opponent preset. Counts come from the
+shipped available forms, not tournament usage. Team Speed includes the selected
+held item; the Overview values do not. In Team Builder, attack chips, move
+choices, and offensive coverage use the selected ability’s conversion without
+changing the listed move or the stored moveset.
+
 Presentation checks and real-sprite visual captures:
 
 ```
 node apps/pokemon-champions/tools/meta-presentation.test.mjs
 python -X utf8 apps/pokemon-champions/tools/browser-meta-presentation.py --live-images
+python -X utf8 apps/pokemon-champions/tools/browser-speed-typing.py --live-images
 ```
 
 The browser check covers Hydreigon and Florges at 1440px and 390px. It writes

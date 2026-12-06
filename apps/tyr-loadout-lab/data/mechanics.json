@@ -698,7 +698,7 @@
         "rank": true
       }
     ],
-    "216718b025ff6de62a9674e2eb95c89192ae14f90e5151abecccdfcfe0217c7a": [
+    "9e3fc3bcce68087cfd7cff7664a5fc1c1bc032658f30ba34f4f2af7a5a5aea00": [
       {
         "stat": "SpottingAssistModifier",
         "op": "factor",
@@ -706,7 +706,7 @@
         "rank": true
       }
     ],
-    "db9fff7b973c5422e4e4f9c42d3a6bb64067f6b18068936e510d93bdf0d34c9b": [
+    "917a117d81808d3c068d9171ebfbe600b104697548005fbd42f13afb58f1a189": [
       {
         "stat": "TrackModuleDamagedAssistModifier",
         "op": "factor",
@@ -924,7 +924,7 @@
         "rank": true
       }
     ],
-    "5909c34a44bbef17254f1732ea99a2019f76409b3be81c5dfc023869edadf38e": [
+    "a170992280db6a03c8f5c36c0feca5c48d459a6aec113f4f2d082c7a0edfeed3": [
       {
         "stat": "DamageBlockedModifier",
         "op": "factor",
@@ -964,7 +964,7 @@
         "rank": true
       }
     ],
-    "9cc9532c37fbf1e731415415c0b9c5703ce3d73eb20859aa2ef7622f4d4cd6ad": [
+    "fd604b52b273d34895c129b4376874118bbd6f267e153bd6a6e58278a8f3d5d2": [
       {
         "stat": "DamageTakenModifier",
         "op": "factor",
@@ -972,7 +972,7 @@
         "rank": true
       }
     ],
-    "39e4f2db6f5c4b81d8fbc123db755df7275d976736ed0ae7522189ba4de322c9": [
+    "305647668d8351e614d5d63c2af2a86a64f797cb0532fd82c21129895281df98": [
       {
         "stat": "DamageDealtModifier",
         "op": "factor",

@@ -4,7 +4,7 @@
 import { grassKnotBP, confirmedMoveIds } from "./data.js";
 import { statsFor } from "./effective-stats.js";
 import { applyAbility } from "./type-defense.js";
-import { hasFlag, abilityMods, hiStatOf, ATE_ABIL, PROTEAN, stageMult, expectedHitsForAccuracy } from "./offense-model.js";
+import { hasFlag, abilityMods, hiStatOf, attackTyping, PROTEAN, stageMult, WEATHER_BALL_TYPE, TERRAIN_PULSE_TYPE, ESCALATING_HIT_POWERS, expectedHitsForAccuracy, expectedPowerForAccuracy } from "./offense-model.js";
 import { normalizeItem, itemLabel, itemActive, itemDamage, itemAccuracy, itemSpeed, seedEffect, itemAtHit, isGrounded, resistBerry, critChance } from "./item-model.js";
 import { natureMultiplier as natureMult } from "./set-model.js";
 
@@ -30,6 +30,20 @@ function computeDamage(p) {
     rolls.push(Math.max(1, d));
   }
   return { base, rolls, min: Math.min(...rolls), max: Math.max(...rolls) };
+}
+
+function sumHitDamage(baseParams, hitBPs, bpMul, firstOther, laterOther) {
+  let min = 0, max = 0;
+  for (let i = 0; i < hitBPs.length; i++) {
+    const r = computeDamage({
+      ...baseParams,
+      power: Math.max(1, Math.round(hitBPs[i] * bpMul)),
+      other: i === 0 ? firstOther : laterOther,
+    });
+    min += r.min;
+    max += r.max;
+  }
+  return { min, max };
 }
 
 // --- eHP breaker helpers --------------------------------------------------
@@ -80,8 +94,12 @@ function effectivePower(mv, ctx) {
   if (LOWHP_BP.has(name)) return { kind: "normal", bp: 20, hits: 1, notes: ["low-HP move (assumes full HP)"] };   // Flail/Reversal weakest at full
 
   const done = (bp, hits = 1) => ({ kind: "normal", bp, hits, notes });
-  if (name === "Triple Axel") { notes.push("3 hits"); return done(120); }   // 20+40+60
-  if (name === "Triple Kick") { notes.push("3 hits"); return done(60); }    // 10+20+30
+  const esc = ESCALATING_HIT_POWERS[name];
+  if (esc) {
+    const avgBp = esc.reduce((s, x) => s + x, 0) / esc.length;
+    notes.push(`${esc.join("+")} (${esc.length} hits)`);
+    return { kind: "normal", bp: avgBp, hits: esc.length, hitBPs: esc, notes };
+  }
   if (name === "Grass Knot" || name === "Low Kick") { notes.push("weight"); return done(grassKnotBP(ctx.targetWeight || 0)); }
   if (name === "Heavy Slam" || name === "Heat Crash") {
     const r = ctx.targetWeight ? Math.floor((ctx.userWeight || 0) / ctx.targetWeight) : 0;
@@ -218,9 +236,6 @@ const TARGET_DMG = {
 
 const WEATHERS = { none: "No weather", sand: "Sandstorm", snow: "Snow", rain: "Rain", sun: "Sun" };
 const TERRAINS = { none: "No terrain", grassy: "Grassy", electric: "Electric", psychic: "Psychic", misty: "Misty" };
-// Weather Ball / Terrain Pulse become the field's type (drives effectiveness + STAB, not just power).
-const WEATHER_BALL_TYPE = { rain: "water", sun: "fire", sand: "rock", snow: "ice" };
-const TERRAIN_PULSE_TYPE = { electric: "electric", grassy: "grass", psychic: "psychic", misty: "fairy" };
 // Moves whose ACCURACY the weather decides: Thunder/Hurricane never miss in rain (shaky in sun), Blizzard never misses in snow.
 const WEATHER_ACC = { Thunder: { rain: 100, sun: 50 }, Hurricane: { rain: 100, sun: 50 }, Blizzard: { snow: 100 } };
 const SCREENS = { none: "No screen", reflect: "Reflect", "light-screen": "Light Screen", both: "Both screens" };
@@ -252,7 +267,7 @@ function fieldOffenseMult(mv, cat, eb, infiltrator = false, applyScreens = true,
 
 const NO_STAGES = { atk: 0, spa: 0, def: 0, spd: 0, spe: 0 };
 
-export { pokeRound, computeDamage, NUMWORD, FIXED_DMG, FRAC_HP, FIXED_BP, LOWHP_BP, SE_BOOST_MOVES, COUNTER_MOVES, UNMODELED, isOHKO, RISKY_MOVES, isDrawback, CHARGE_MOVES, effectivePower, CONDITIONAL, conditionalMods, attackStat, PSY_DEF, defendStat, defendStatRaw, SPEED_ABIL, MOLD_BREAKER, PRIO_BLOCK, DAMP_BLOCKED, abilWeight, grounded, STAT_IGNORE, INTIM_IMMUNE, TARGET_DMG, WEATHERS, TERRAINS, WEATHER_BALL_TYPE, TERRAIN_PULSE_TYPE, WEATHER_ACC, SCREENS, EQ_MOVES, isSpread, fieldOffenseMult };
+export { pokeRound, computeDamage, sumHitDamage, NUMWORD, FIXED_DMG, FRAC_HP, FIXED_BP, LOWHP_BP, SE_BOOST_MOVES, COUNTER_MOVES, UNMODELED, isOHKO, RISKY_MOVES, isDrawback, CHARGE_MOVES, effectivePower, CONDITIONAL, conditionalMods, attackStat, PSY_DEF, defendStat, defendStatRaw, SPEED_ABIL, MOLD_BREAKER, PRIO_BLOCK, DAMP_BLOCKED, abilWeight, grounded, STAT_IGNORE, INTIM_IMMUNE, TARGET_DMG, WEATHERS, TERRAINS, WEATHER_BALL_TYPE, TERRAIN_PULSE_TYPE, WEATHER_ACC, SCREENS, EQ_MOVES, isSpread, fieldOffenseMult };
 
 export function moveEffectiveness(data, mvType, mvName, defTypes, defAbility, moldBreaker, scrappy = false, item = "none") {
   const iron = item === "iron-ball" && itemActive(item, defAbility);
@@ -274,12 +289,12 @@ export function moveEffectiveness(data, mvType, mvName, defTypes, defAbility, mo
 export function evaluateMove(entry, target, mv, st, ctx, speFirst, data, eb) {
   const typeEffOf = (...args) => moveEffectiveness(data, ...args);
   if (!mv || mv.class === "status" || !mv.type) return null;
-  // -ate abilities retype Normal moves (Aerilate/Pixilate/…); Liquid Voice retypes Sound
-  // moves to Water (no ×1.2). The effective type drives eff/STAB.
-  const fieldType = mv.name === "Weather Ball" ? WEATHER_BALL_TYPE[eb.weather] : mv.name === "Terrain Pulse" && grounded(entry.mon.types, st.ability, normalizeItem(st.item, entry.mon)) ? TERRAIN_PULSE_TYPE[eb.terrain] : null;
-  const ate = !fieldType && ATE_ABIL[st.ability] && mv.type === "normal" ? ATE_ABIL[st.ability] : null;   // field type wins over ‑ate (move isn't Normal in weather/terrain)
-  const liquid = st.ability === "liquid-voice" && (mv.flags || []).includes("Sound") && mv.type !== "water" ? "water" : null;
-  const mvType = fieldType || liquid || ate || mv.type;
+  // Mega Sol: the HOLDER's own moves behave as if it were sunny (offense-side only).
+  const ebW = st.ability === "mega-sol" && eb.weather !== "sun" ? { ...eb, weather: "sun" } : eb;
+  st = { ...st, item: normalizeItem(st.item, entry.mon) };
+  const uGrd = grounded(entry.mon.types, st.ability, st.item);
+  const typing = attackTyping(mv, st.ability, { weather: ebW.weather, terrain: eb.terrain, grounded: uGrd });
+  const mvType = typing.type;
   if (eb.moveTypesOff.has(mvType)) return null;   // move-type filter: don't use moves of dropped types
   const cat = mv.class;
   const ep = effectivePower(mv, ctx);
@@ -292,10 +307,7 @@ export function evaluateMove(entry, target, mv, st, ctx, speFirst, data, eb) {
   }
   const typeEff = typeEffOf(mvType, mv.name, target.mon.types, target.ability, moldBreaker, st.ability === "scrappy", target.item);
   if (typeEff === 0) return null;
-  // Mega Sol: the HOLDER's own moves behave as if it were sunny (offense-side only)
-  const ebW = st.ability === "mega-sol" && eb.weather !== "sun" ? { ...eb, weather: "sun" } : eb;
-  st = { ...st, item: normalizeItem(st.item, entry.mon) };
-  const uGrd = grounded(entry.mon.types, st.ability, st.item), tGrd = grounded(target.mon.types, target.ability, target.item);
+  const tGrd = grounded(target.mon.types, target.ability, target.item);
   const se = typeEff > 1;
   const cond = conditionalMods(mv, { eb: ebW, first: speFirst, st, target, grounded: { user: uGrd, target: tGrd } });
   if (cond.blocked) return null;
@@ -356,13 +368,12 @@ export function evaluateMove(entry, target, mv, st, ctx, speFirst, data, eb) {
         notes.push("+1 SpA (charge)");
       }
     }
-    let other = am.mult * cond.mult;
+    let other = am.mult * cond.mult * typing.powerMult;
     am.notes.forEach((n) => notes.push(n));
     if (st.ability === "download" && ((cat === "physical" && target.def <= target.spd) || (cat === "special" && target.spd < target.def))) { other *= 1.5; notes.push("Download"); }
     if (SE_BOOST_MOVES.has(mv.name) && se) { other *= 4 / 3; notes.push("×1.33 SE"); }
     if (UNMODELED.has(mv.name)) notes.push("~approx");
-    if (ate) { other *= 1.2; notes.push(`→ ${mvType}`); }   // -ate retype + ×1.2
-    if (liquid) notes.push("→ water (Liquid Voice)");
+    if (typing.ability) notes.push(`→ ${mvType}${typing.ability === "liquid-voice" ? " (Liquid Voice)" : ""}`);
     if (protean && !entry.mon.types.includes(mvType)) notes.push("Protean");
     const itemM = itemDamage(st.item, { type: mvType, cat, se, ability: st.ability, mon: entry.mon, moveName: mv.name });
     other *= itemM;
@@ -389,15 +400,26 @@ export function evaluateMove(entry, target, mv, st, ctx, speFirst, data, eb) {
     if (burn < 1) notes.push("burn ½");
     // one-time shields (Multiscale/berry) only cover the FIRST strike of a multi-hit move
     const hits = ep.hits || 1;
-    const shieldMult = hits > 1 ? (oneTime + (hits - 1)) / hits : oneTime;
-    const r = computeDamage({ level: 50, power: pw, atk, def, type: typeEff, stab, crit: critical ? critMult : 1, weather: 1, burn, other: other * shieldMult });
-    if (!r.max) return null;
-    minPct = (r.min * hits / realHP) * 100; maxPct = (r.max * hits / realHP) * 100;
+    const baseParams = { level: 50, atk, def, type: typeEff, stab, crit: critical ? critMult : 1, weather: 1, burn };
     const knockRemoved = mv.name === "Knock Off" && cond.mult === 1.5 && (target.ability !== "sticky-hold" || moldBreaker);
-    if (shieldMult !== 1 || (st.item === "normal-gem" && itemM !== 1) || knockRemoved) {
-      const laterOther = other / (st.item === "normal-gem" ? itemM : 1) / (knockRemoved ? 1.5 : 1);
-      const rl = computeDamage({ level: 50, power: pw, atk, def, type: typeEff, stab, crit: critical ? critMult : 1, weather: 1, burn, other: laterOther });
-      laterMin = (rl.min * hits / realHP) * 100; laterMax = (rl.max * hits / realHP) * 100;
+    const laterOther = other / (st.item === "normal-gem" ? itemM : 1) / (knockRemoved ? 1.5 : 1);
+    if (ep.hitBPs) {
+      const r = sumHitDamage(baseParams, ep.hitBPs, cond.bpMul, other * oneTime, laterOther);
+      if (!r.max) return null;
+      minPct = (r.min / realHP) * 100; maxPct = (r.max / realHP) * 100;
+      if (oneTime !== 1 || (st.item === "normal-gem" && itemM !== 1) || knockRemoved) {
+        const rl = sumHitDamage(baseParams, ep.hitBPs, cond.bpMul, laterOther, laterOther);
+        laterMin = (rl.min / realHP) * 100; laterMax = (rl.max / realHP) * 100;
+      }
+    } else {
+      const shieldMult = hits > 1 ? (oneTime + (hits - 1)) / hits : oneTime;
+      const r = computeDamage({ ...baseParams, power: pw, other: other * shieldMult });
+      if (!r.max) return null;
+      minPct = (r.min * hits / realHP) * 100; maxPct = (r.max * hits / realHP) * 100;
+      if (shieldMult !== 1 || (st.item === "normal-gem" && itemM !== 1) || knockRemoved) {
+        const rl = computeDamage({ ...baseParams, power: pw, other: laterOther });
+        laterMin = (rl.min * hits / realHP) * 100; laterMax = (rl.max * hits / realHP) * 100;
+      }
     }
     const invested = st.spread?.[as.key] ?? st.invest;
     noInvMax = as.invest && invested ? maxPct * (as.base / (as.base + invested)) : maxPct;
@@ -432,8 +454,11 @@ export function evaluateMove(entry, target, mv, st, ctx, speFirst, data, eb) {
     + (st.ability === "gale-wings" && mvType === "flying" ? 1 : 0)                       // Gale Wings
     + (mv.name === "Grassy Glide" && eb.terrain === "grassy" && uGrd ? 1 : 0);           // Grassy Glide in terrain
   if (prio > 0 && PRIO_BLOCK.has(target.ability) && !moldBreaker) return null;   // Dazzling & co: priority moves fail
-  const expectedHits = eb.useAccuracy ? expectedHitsForAccuracy(mv, ep.hits || 1, acc / 100) : (ep.hits || 1);
-  const accW = expectedHits / (ep.hits || 1);
+  const skillLink = st.ability === "skill-link";
+  const expectedHits = eb.useAccuracy ? expectedHitsForAccuracy(mv, ep.hits || 1, acc / 100, skillLink) : (ep.hits || 1);
+  const accW = eb.useAccuracy && ep.hitBPs
+    ? expectedPowerForAccuracy(mv, ep.bp, ep.hits || 1, acc / 100, skillLink) / ep.hitBPs.reduce((s, x) => s + x, 0)
+    : expectedHits / (ep.hits || 1);
   if (eb.useAccuracy && mv.name === "Population Bomb" && acc < 100) notes.push(`expected ${expectedHits.toFixed(2)} hits`);
   // Random crits are a neutral-stage expectation, not a guaranteed KO. Stage/screen
   // bypass is exact for guaranteed crits; probabilistic expectation stays approximate.

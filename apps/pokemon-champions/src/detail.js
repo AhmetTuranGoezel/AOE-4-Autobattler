@@ -8,6 +8,7 @@ import { typeBadges, ROLE_META } from "./table.js";
 import { renderEhpCards, renderStatRows, renderStatSummary, pointsUsed, emptySpread } from "./stat-lab.js";
 import { renderMetaUsage } from "./meta-view.js";
 import { NATURES, escapeHtml } from "./set-model.js";
+import { renderBaseStatContext, renderOverviewSpeed } from "./speed-view.js";
 
 function rarityBadge(count, total) {
   const r = rarityTier(count, total);
@@ -43,7 +44,7 @@ function shinyUrl(url) {
 
 export const DETAIL_TABS = ["overview", "meta", "moves"];
 
-export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadNature, detailShiny, pinned, metaLimits = {}, detailTab = "overview", detailMetaView = "dashboard", statEditorOpen = false, metaTeamKind = null, metaTeamId = null }) {
+export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadNature, detailShiny, pinned, metaLimits = {}, detailTab = "overview", detailMetaView = "dashboard", statEditorOpen = false, metaTeamKind = null, metaTeamId = null, detailSpeed }) {
   const tab = DETAIL_TABS.includes(detailTab) ? detailTab : "overview";
   const e = mon._eff;
   const role = ROLE_META[e.role];
@@ -157,7 +158,8 @@ export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadN
       ${renderStatRows(mon, sp, spreadNature)}
       <button class="btn-sm" data-lab-to-team>Apply these points and Nature to Team Builder</button>
     </section>
-    <details class="detail-visualization"><summary>Radar &amp; cleaned-ranking visualization</summary><div class="detail-radar">${renderRadar(e.disp, e.eff, { max })}<div class="radar-legend"><span><i class="lg-raw"></i> Uninvested ${statMode === "base" ? "base" : "Lv50"}</span><span><i class="lg-eff"></i> Cleaned ranking</span></div></div></details>
+    ${renderOverviewSpeed(mon, data, sp, spreadNature, detailSpeed)}
+    <details class="detail-visualization"><summary>Radar &amp; stat context</summary><div class="detail-radar">${renderRadar(e.disp, e.eff, { max })}<div class="radar-legend"><span><i class="lg-raw"></i> Uninvested ${statMode === "base" ? "base" : "Lv50"}</span><span><i class="lg-eff"></i> Cleaned ranking</span></div></div>${renderBaseStatContext(mon, data)}</details>
 
     <section class="detail-ab">
       <h4>Abilities</h4>

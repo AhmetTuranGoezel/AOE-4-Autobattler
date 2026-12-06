@@ -27,6 +27,9 @@ import { retainRenderFocus } from "./render-focus.js";
 import { migrateSavedTeams, saveTeamRecord, emptyTeamContext } from "./team-store.js";
 import { selectMetaDataset, mapTournamentTeam } from "./meta-model.js";
 import { NATURES, SET_STATS, validSpread } from "./set-model.js";
+import { attackTyping } from "./offense-model.js";
+import { speedPreset, teamMemberSpeed, unmodifiedSpeed } from "./speed-model.js";
+import { speedComparisonState, updateOverviewSpeed, updateSpeedResults } from "./speed-view.js";
 import { recommendationMember } from "./recommendation-engine.js";
 import { createRecommendationClient } from "./recommendation-client.js";
 import { renderBuildRecommendations } from "./recommendation-view.js";
@@ -55,6 +58,7 @@ const state = {
   savedTeams: [],        // [{ id, name, members: [{slug,moves,ability,picked}] }] (persisted)
   teamContext: emptyTeamContext(),
   teamScope: "full",     // "full" | "battle" (view preference; picks themselves persist)
+  teamSpeed: speedComparisonState(),   // presentation only, never part of a saved team
   selected: null,
   spread: emptySpread(), // eHP stat-point lab allocation for the open detail panel
   spreadNature: null,
@@ -62,6 +66,7 @@ const state = {
   detailTab: "overview",
   detailMetaView: "dashboard",
   statEditorOpen: false,
+  detailSpeed: speedComparisonState(),
   metaTeamKind: null,
   metaTeamId: null,
   moveByName: new Map(),   // move name → id, used to parse shared-team codes
@@ -501,6 +506,7 @@ function openDetail(slug, { requestTeams = true, preserveTab = false } = {}) {
   if (!wasOpen) detailReturnFocus = document.activeElement;
   if ((!wasOpen || slug !== state.selected) && !preserveTab) {
     state.detailTab = "overview"; state.detailMetaView = "dashboard"; state.statEditorOpen = false;
+    state.detailSpeed = speedComparisonState();
   }
   if (requestTeams && state.detailTab === "meta" && state.detailMetaView === "teams" && state.data.tournamentMeta && !state.metaTeamsRequested && !state.data.tournamentTeams) {
     state.metaTeamsRequested = true;
@@ -548,7 +554,35 @@ const clampPts = (k, v) => Math.max(0, Math.min(v, CAP, POOL - (pointsUsed(state
 // from state.spread without rebuilding the DOM (inputs keep focus).
 function tickLab() {
   const mon = state.bySlug.get(state.selected);
-  if (mon) tickStatLab($("#detail"), mon, state.spread, state.spreadNature);
+  if (!mon) return;
+  const root = $("#detail");
+  tickStatLab(root, mon, state.spread, state.spreadNature);
+  updateOverviewSpeed(root, mon, state.data, state.spread, state.spreadNature, state.detailSpeed);
+}
+
+function bindSpeedComparison(root, uiOf, subjectOf) {
+  const paint = () => updateSpeedResults(root, state.data, subjectOf(), uiOf());
+  root.addEventListener("toggle", (e) => {
+    if (!e.target.matches("[data-speed-compare]")) return;
+    const ui = uiOf();
+    if (ui.open === e.target.open) return;
+    ui.open = e.target.open;
+    if (ui.open) paint();
+  }, true);
+  root.addEventListener("change", (e) => {
+    const ui = uiOf();
+    if (e.target.matches("[data-speed-preset]")) ui.preset = speedPreset(e.target.value).id;
+    else if (e.target.matches("[data-speed-member]")) ui.member = e.target.value;
+    else return;
+    ui.showTies = false;
+    paint();
+  });
+  root.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-speed-ties]")) return;
+    const ui = uiOf();
+    ui.showTies = !ui.showTies;
+    paint();
+  });
 }
 
 function closeDetail() {
@@ -613,9 +647,13 @@ function detailSort(th) {
 function moveLearners(id) { return state.all.filter((m) => m.moves.includes(id)); }
 function abilityLearners(slug) { return state.all.filter((m) => m.abilities.some((a) => a.slug === slug)); }
 
-function openMovePopup(id) {
-  const mv = { id, ...state.data.moves[id] };
-  $("#popup-body").innerHTML = renderMovePopup(mv, moveLearners(id), state.data.total);
+function openMovePopup(id, teamAbility = null) {
+  const move = state.data.moves[id];
+  if (!move) return;
+  const mv = { id, ...move };
+  const typing = attackTyping(mv, teamAbility);
+  const context = typing.ability ? { ...typing, abilityName: state.data.abilities[typing.ability]?.name || typing.ability } : null;
+  $("#popup-body").innerHTML = renderMovePopup(mv, moveLearners(id), state.data.total, context);
   showPopup();
 }
 function openAbilityPopup(slug) {
@@ -994,7 +1032,8 @@ function applyRecommendation(id) {
   applied?.querySelector("[data-team-nature]")?.focus({ preventScroll: true });
 }
 function renderTeam(recommendationsOnly = false) {
-  const restoreFocus = retainRenderFocus($("#team-results"));
+  const root = $("#team-results");
+  const restoreFocus = retainRenderFocus(root);
   const team = state.team
     .map((t) => ({
       mon: state.bySlug.get(t.slug), moveIds: t.moves, ability: t.ability, picked: t.picked, item: t.item, nature: t.nature, spread: t.spread,
@@ -1023,10 +1062,28 @@ function renderTeam(recommendationsOnly = false) {
     if (panel) panel.outerHTML = renderBuildRecommendations(recommendationResult, state.data, recommendationUI);
     return;
   }
-  renderTeamView($("#team-results"), { data: state.data, team, savedTeams: state.savedTeams,
-    notice: state.teamNotice, share: state.sharePanel, analysisScope: state.teamScope, teamContext: state.teamContext, recommendationResult, recommendationUI });
+  renderTeamView(root, { data: state.data, team, savedTeams: state.savedTeams,
+    notice: state.teamNotice, share: state.sharePanel, analysisScope: state.teamScope, teamContext: state.teamContext,
+    recommendationResult, recommendationUI, teamSpeed: state.teamSpeed });
+  // The rendered options contain only the active scope. Keep a previously
+  // selected member if present, otherwise the view defaults to its fastest.
+  const selectedSpeedMember = $("[data-speed-member]", root)?.value || null;
+  if (selectedSpeedMember !== state.teamSpeed.member) {
+    state.teamSpeed.member = selectedSpeedMember;
+    if (state.teamSpeed.showTies) {
+      state.teamSpeed.showTies = false;
+      updateSpeedResults(root, state.data, teamSpeedSubject(), state.teamSpeed);
+    }
+  }
   attachTeamAutocompletes();
   restoreFocus();
+}
+
+function teamSpeedSubject() {
+  const member = state.team.find((entry) => entry.slug === state.teamSpeed.member);
+  if (!member) return null;
+  const mon = state.bySlug.get(member.slug);
+  return { mon, speed: teamMemberSpeed({ ...member, mon }, state.data) };
 }
 function syncTeamButtons() {
   document.querySelectorAll("[data-team]").forEach((b) => {
@@ -1056,13 +1113,17 @@ function attachTeamAutocompletes() {
     const slug = inp.dataset.slug;
     const mon = state.bySlug.get(slug);
     if (!mon) return;
-    const chosen = new Set(state.team.find((t) => t.slug === slug)?.moves || []);
+    const member = state.team.find((t) => t.slug === slug);
+    const chosen = new Set(member?.moves || []);
     teamDetachers.push(attachAutocomplete(inp, {
       items: () => mon.moves
         .map((id) => ({ id, mv: state.data.moves[id] }))
         .filter((x) => x.mv && !chosen.has(x.id))
-        .map((x) => ({ value: x.id, name: x.mv.name,
-          icon: x.mv.type ? `<span class="type tiny" style="background:${TYPE_COLORS[x.mv.type]}">${x.mv.type}</span>` : "" })),
+        .map(({ id, mv }) => {
+          const { type } = attackTyping(mv, member?.ability);
+          return { value: id, name: mv.name,
+            icon: type ? `<span class="type tiny" style="background:${TYPE_COLORS[type]}">${type}</span>` : "" };
+        }),
       onPick: (id) => addMove(slug, Number(id)),
     }));
   });
@@ -1070,6 +1131,10 @@ function attachTeamAutocompletes() {
 
 // ---------------------------------------------------------------- global events
 function bindGlobal() {
+  bindSpeedComparison($("#detail"), () => state.detailSpeed, () => {
+    const mon = state.bySlug.get(state.selected);
+    return { mon, speed: unmodifiedSpeed(mon, state.spread, state.spreadNature) };
+  });
   $("#detail").addEventListener("change", (e) => {
     if (e.target.matches("[data-meta-regulation]")) {
       selectMetaDataset(state.data, e.target.value); state.metaLimits = {}; state.metaTeamId = null; state.metaTeamKind = null; openDetail(state.selected); render(); if (teamInited) renderTeam();
@@ -1353,6 +1418,7 @@ function switchTab(tab) {
   if (tab === "team" && !teamInited) {
     teamInited = true;
     const tc = $("#team-results");
+    bindSpeedComparison(tc, () => state.teamSpeed, teamSpeedSubject);
     tc.addEventListener("change", (e) => {
       const build = e.target.closest("[data-team-nature],[data-team-stat]");
       if (build) {
@@ -1416,7 +1482,10 @@ function switchTab(tab) {
       const mr = e.target.closest("[data-move-remove]");
       if (mr) { removeMove(mr.dataset.slug, Number(mr.dataset.moveRemove)); return; }
       const mi = e.target.closest("[data-move-info]");
-      if (mi) { openMovePopup(Number(mi.dataset.moveInfo)); return; }
+      if (mi) {
+        const member = state.team.find((entry) => entry.slug === mi.dataset.teamMoveMember);
+        openMovePopup(Number(mi.dataset.moveInfo), member?.ability); return;
+      }
       const sa = e.target.closest("[data-set-ability]");
       if (sa) { setMemberAbility(sa.dataset.slug, sa.dataset.setAbility); return; }
       const lt = e.target.closest("[data-load-team]");
@@ -1445,8 +1514,6 @@ function switchTab(tab) {
       }
       const open = e.target.closest("[data-open]");
       if (open) { openDetail(open.dataset.open); return; }
-      const row = e.target.closest(".spd-row[data-slug]");
-      if (row) openDetail(row.dataset.slug);
     });
     tc.addEventListener("input", (e) => {
       if (e.target.matches(".team-name")) {

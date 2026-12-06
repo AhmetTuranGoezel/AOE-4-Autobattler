@@ -21,7 +21,12 @@ import {
   offDefaultAbility,
   stageMult,
   OFF_ITEMS,
+  attackTyping,
+  WEATHER_BALL_TYPE as WEATHER_TYPE,
+  TERRAIN_PULSE_TYPE as TERRAIN_TYPE,
+  ESCALATING_HIT_POWERS,
   expectedHitsForAccuracy,
+  expectedPowerForAccuracy,
 } from "./offense-model.js";
 import {
   analysisItemChoices,
@@ -286,46 +291,35 @@ export const DYNAMIC_BP = new Set([
   "Frustration",
   "Terrain Pulse",
 ]);
-// Weather Ball's type follows the weather (Normal otherwise); the same weathers halve Solar Beam / Solar Blade.
-export const WEATHER_TYPE = {
-  rain: "water",
-  sun: "fire",
-  sand: "rock",
-  snow: "ice",
-};
-// Terrain Pulse's type follows the terrain (Normal otherwise).
-export const TERRAIN_TYPE = {
-  electric: "electric",
-  grassy: "grass",
-  psychic: "psychic",
-  misty: "fairy",
-};
 // Deterministic special damage: fixed (= the user's Lv50) and one-hit KO — knowable without a live battle.
 const FIXED_DMG_MV = { "Seismic Toss": 50, "Night Shade": 50 };
 const OHKO_MV = new Set(["Fissure", "Guillotine", "Horn Drill", "Sheer Cold"]);
 // Precompute a move's expected-power modifiers (null = no BP-based expected: status / variable power).
-function expData(m) {
+export function expData(m) {
   if (m.class === "status" || (m.power == null && !DYNAMIC_BP.has(m.name)))
     return null;
+  const esc = ESCALATING_HIT_POWERS[m.name] || null;
   const eff = m.effect || "";
   // Later sentences can describe conditional items such as Loaded Dice.
   const hitEffect = eff.split(/[.!]/, 1)[0];
-  let hits = 1,
-    hitNote = "";
-  const range = hitEffect.match(/hits (\w+) to (\w+) times/i);
-  const fixed = hitEffect.match(/hits (\w+) times/i);
-  if (
-    range &&
-    NUMWORD[range[1].toLowerCase()] &&
-    NUMWORD[range[2].toLowerCase()]
-  ) {
-    const lo = NUMWORD[range[1].toLowerCase()],
-      hi = NUMWORD[range[2].toLowerCase()];
-    hits = lo === 2 && hi === 5 ? 3.1 : (lo + hi) / 2; // 2–5 uses the Gen-5+ weighting
-  } else if (fixed && NUMWORD[fixed[1].toLowerCase()])
-    hits = NUMWORD[fixed[1].toLowerCase()];
-  else if (/hits twice/i.test(hitEffect)) hits = 2;
-  if (hits !== 1) hitNote = `×${hits % 1 ? hits.toFixed(1) : hits} hits`;
+  let hits = esc ? esc.length : 1,
+    hitNote = esc ? esc.join("+") : "";
+  if (!esc) {
+    const range = hitEffect.match(/hits (\w+) to (\w+) times/i);
+    const fixed = hitEffect.match(/hits (\w+) times/i);
+    if (
+      range &&
+      NUMWORD[range[1].toLowerCase()] &&
+      NUMWORD[range[2].toLowerCase()]
+    ) {
+      const lo = NUMWORD[range[1].toLowerCase()],
+        hi = NUMWORD[range[2].toLowerCase()];
+      hits = lo === 2 && hi === 5 ? 3.1 : (lo + hi) / 2; // 2–5 uses the Gen-5+ weighting
+    } else if (fixed && NUMWORD[fixed[1].toLowerCase()])
+      hits = NUMWORD[fixed[1].toLowerCase()];
+    else if (/hits twice/i.test(hitEffect)) hits = 2;
+    if (hits !== 1) hitNote = `×${hits % 1 ? hits.toFixed(1) : hits} hits`;
+  }
   const chance = critChance(m, "none", null, null);
   const crit = 1 + chance * 0.5,
     critNote =
@@ -517,16 +511,15 @@ export function initMovesView({
 
   // Move-intrinsic power: BP × accuracy(×accMult) × crit × multi-hit × spread(0.75) × best-case cond.
   // `bpOverride` feeds weight/speed moves their computed BP.
-  function intrinsicPower(m, accMult = 1, bpOverride) {
+  function intrinsicPower(m, accMult = 1, bpOverride, skillLink = false) {
     const ep = m._ep;
     const bp = bpOverride != null ? bpOverride : m.power;
     if (!ep || bp == null) return null;
     // "× accuracy" toggle off → potential damage: every move counted as if it always hits
     const acc = state.useAcc ? accMult : 1; // accMult already folds in weather / No Guard / ability accuracy
     let v =
-      bp *
       (state.useCrit ? ep.crit : 1) *
-      expectedHitsForAccuracy(m, ep.hits, acc);
+      expectedPowerForAccuracy(m, bp, ep.hits, acc, skillLink);
     if (isSpread(m.target)) v *= 0.75; // Champions is doubles (Reg M-B)
     if (state.expBest && ep.cond) v *= ep.cond.mult; // conditional signature effects
     return v;
@@ -657,11 +650,6 @@ export function initMovesView({
     sun: { fire: 1.5, water: 0.5 },
   };
   const weatherMult = (type) => (WEATHER_OFF[state.weather] || {})[type] || 1;
-  // Weather Ball becomes the weather's type (Normal in clear weather) — used for STAB, the weather boost, and the type pill.
-  const weatherTypeOf = (m) =>
-    m.name === "Weather Ball" && WEATHER_TYPE[state.weather]
-      ? WEATHER_TYPE[state.weather]
-      : null;
   // Electric/Grassy/Psychic terrain boost the matching move type ×1.3 (assumes a grounded user). Terrain Pulse retypes to it.
   const TERRAIN_OFF = {
     electric: "electric",
@@ -669,10 +657,6 @@ export function initMovesView({
     psychic: "psychic",
   };
   const terrainMult = (type) => (TERRAIN_OFF[state.terrain] === type ? 1.3 : 1);
-  const terrainTypeOf = (m) =>
-    m.name === "Terrain Pulse" && TERRAIN_TYPE[state.terrain]
-      ? TERRAIN_TYPE[state.terrain]
-      : null;
   // Effective accuracy 0..1: the weather decides some moves outright, No Guard overrides everything,
   // then ability multipliers (Hustle ×0.8 / Compound Eyes ×1.3). Never above 100%.
   function accuracyOf(m, o, item = "none", mon = null) {
@@ -705,29 +689,15 @@ export function initMovesView({
       if (!dyn) return null;
     }
     const bp = dyn ? dyn.bp : m.power;
-    const o = mon
-      ? offenseMult(mon.ability, mon, m, bp, state.expBest, {
-          weather: state.weather,
-          terrain: state.terrain,
-        })
-      : {
-          mult: 1,
-          stab: null,
-          acc: 1,
-          alwaysHits: false,
-          retype: null,
-          note: "",
-        };
+    const grounded = !mon ||
+      isGrounded(mon.types, mon.ability, normalizeItem(mon.cfg.item, mon));
+    const o = offenseMult(mon?.ability, mon, m, bp, state.expBest, {
+      weather: state.weather, terrain: state.terrain, grounded,
+    });
     const accuracy = accuracyOf(m, o, mon?.cfg.item, mon);
-    let ip = intrinsicPower(m, accuracy, bp);
+    let ip = intrinsicPower(m, accuracy, bp, mon?.ability === "skill-link");
     if (ip == null) return null;
-    const et =
-      weatherTypeOf(m) ||
-      ((!mon ||
-        isGrounded(mon.types, mon.ability, normalizeItem(mon.cfg.item, mon))) &&
-        terrainTypeOf(m)) ||
-      o.retype ||
-      m.type;
+    const et = o.type;
     const stab = o.stab || (mon && mon.types.includes(et) ? 1.5 : 1);
     let itemM = 1,
       itemNote = "";
@@ -747,9 +717,6 @@ export function initMovesView({
           ip *= 2;
       }
     }
-    const grounded =
-      !mon ||
-      isGrounded(mon.types, mon.ability, normalizeItem(mon.cfg.item, mon));
     const wM = weatherMult(et),
       tM = grounded ? terrainMult(et) : 1;
     const fc = FIELD_COND[m.name],
@@ -2454,8 +2421,12 @@ export function initMovesView({
         ${nameCell}
         ${ownerCells}
         <td class="mv-ty">${(() => {
-          const ft = weatherTypeOf(m) || terrainTypeOf(m),
-            t = ft || m.type;
+          // This is the catalog column; a particular user's ability is shown
+          // with that user's Expected Power/Damage, not applied to every learner.
+          const { type: t, baseType } = attackTyping(m, null, {
+            weather: state.weather, terrain: state.terrain, grounded: true,
+          });
+          const ft = t !== baseType;
           return t
             ? `<span class="type" style="background:${TYPE_COLORS[t]}"${ft ? ` title="${m.name} becomes ${t} on the field"` : ""}>${t}${ft ? " *" : ""}</span>`
             : "—";

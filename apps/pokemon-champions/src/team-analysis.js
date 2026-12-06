@@ -2,6 +2,7 @@ import { TYPES, displayName } from "./data.js";
 import { normalizeItem, itemActive } from "./item-model.js";
 import { roleOf } from "./effective-stats.js";
 import { applyAbility, defaultRosterAbility, rosterAbilities } from "./type-defense.js";
+import { attackTyping } from "./offense-model.js";
 
 const TYPE_INDEX = new Map(TYPES.map((type, index) => [type, index]));
 
@@ -145,26 +146,28 @@ export function buildOffensiveProfile(team, chart, moves) {
       mon: entry.mon,
       damagingMoves: selected
         .map((value) => unwrapMove(value, moves))
-        .filter((move) => move && move.class !== "status" && move.type),
+        .filter((move) => move && move.class !== "status" && move.type)
+        .map((move) => ({ move, type: attackTyping(move, entry.ability).type })),
     };
   });
 
   const rows = TYPES.map((defendingType) => {
     const cells = contributors.map(({ mon, damagingMoves }) => {
       if (!damagingMoves.length) return { category: "none", mult: 0, mon };
-      const options = damagingMoves.map((move) => ({
-        move,
-        mult: chart[move.type]?.[defendingType] ?? 1,
+      const options = damagingMoves.map(({ move, type }) => ({
+        move, type,
+        mult: chart[type]?.[defendingType] ?? 1,
       }));
       const best = Math.max(...options.map((option) => option.mult));
       const tied = options.filter((option) => option.mult === best);
-      const stab = tied.find((option) => mon?.types?.includes(option.move.type));
+      const stab = tied.find((option) => mon?.types?.includes(option.type));
       const chosen = stab || tied[0];
       return {
         category: best >= 2 ? "se" : best >= 1 ? "neutral" : best > 0 ? "resisted" : "immune",
         mult: best,
         stab: Boolean(stab),
         move: chosen.move,
+        type: chosen.type,
         mon,
       };
     });

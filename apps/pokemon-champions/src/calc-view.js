@@ -7,13 +7,13 @@ import { statsFor, roleOf } from "./effective-stats.js";
 import { attachAutocomplete } from "./autocomplete.js";
 import { defaultAbility, applyAbility } from "./type-defense.js";
 import { POOL, CAP, pointsUsed, optimizeSpread, emptySpread } from "./stat-lab.js";
-import { hasFlag, OFF_ABIL, abilityMods, hiStatOf, ATE_ABIL, PROTEAN, offDefaultAbility, stageMult, expectedHitsForAccuracy } from "./offense-model.js";
+import { hasFlag, OFF_ABIL, abilityMods, hiStatOf, attackTyping, offDefaultAbility, stageMult, expectedHitsForAccuracy } from "./offense-model.js";
 import { normalizeItem, itemLabel, itemSelect, itemActive, itemDamage, itemAccuracy, itemSpeed, seedEffect, itemAtHit, isGrounded, resistBerry, critChance, usageItem } from "./item-model.js";
 import { NATURES, natureMultiplier as natureMult } from "./set-model.js";
 import { setupEffect, formatStatChanges } from "./move-effects.js";
 import { presentImportNotes } from "./meta-view.js";
 import { retainRenderFocus } from "./render-focus.js";
-import { pokeRound, computeDamage, NUMWORD, FIXED_DMG, FRAC_HP, FIXED_BP, LOWHP_BP, SE_BOOST_MOVES, COUNTER_MOVES, UNMODELED, isOHKO, RISKY_MOVES, isDrawback, CHARGE_MOVES, effectivePower, CONDITIONAL, conditionalMods, attackStat, PSY_DEF, defendStat, defendStatRaw, SPEED_ABIL, MOLD_BREAKER, PRIO_BLOCK, DAMP_BLOCKED, abilWeight, grounded, STAT_IGNORE, INTIM_IMMUNE, TARGET_DMG, WEATHERS, TERRAINS, WEATHER_BALL_TYPE, TERRAIN_PULSE_TYPE, WEATHER_ACC, SCREENS, EQ_MOVES, isSpread, fieldOffenseMult, evaluateMove, moveEffectiveness, simKO } from "./matchup-model.js";
+import { pokeRound, computeDamage, sumHitDamage, NUMWORD, FIXED_DMG, FRAC_HP, FIXED_BP, LOWHP_BP, SE_BOOST_MOVES, COUNTER_MOVES, UNMODELED, isOHKO, RISKY_MOVES, isDrawback, CHARGE_MOVES, effectivePower, CONDITIONAL, conditionalMods, attackStat, PSY_DEF, defendStat, defendStatRaw, SPEED_ABIL, MOLD_BREAKER, PRIO_BLOCK, DAMP_BLOCKED, abilWeight, grounded, STAT_IGNORE, INTIM_IMMUNE, TARGET_DMG, WEATHERS, TERRAINS, WEATHER_ACC, SCREENS, EQ_MOVES, isSpread, fieldOffenseMult, evaluateMove, moveEffectiveness, simKO } from "./matchup-model.js";
 
 export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onGotoTeam, onAddTeamMove }) {
   const team = () => (getTeam ? getTeam() : []);   // live Battle Four, or full-team fallback
@@ -705,9 +705,9 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
       if (defAbil === "damp" && DAMP_BLOCKED.has(mv.name)) return null;
     }
     const ebW = th.ability === "mega-sol" && eb.weather !== "sun" ? { ...eb, weather: "sun" } : eb;
-    // Liquid Voice (e.g. target Primarina): its Sound moves hit back as Water
-    const wbType = mv.name === "Weather Ball" ? WEATHER_BALL_TYPE[ebW.weather] : mv.name === "Terrain Pulse" && grounded(th.types, th.ability, th.item) ? TERRAIN_PULSE_TYPE[eb.terrain] : null;
-    const mvType = wbType || (th.ability === "liquid-voice" && (mv.flags || []).includes("Sound") && mv.type !== "water" ? "water" : mv.type);
+    const userGrounded = grounded(th.types, th.ability, th.item);
+    const typing = attackTyping(mv, th.ability, { weather: ebW.weather, terrain: eb.terrain, grounded: userGrounded });
+    const mvType = typing.type;
     const typeEff = typeEffOf(mvType, mv.name, defEntry.mon.types, defAbil, moldBreaker, th.ability === "scrappy", defItem);
     if (typeEff === 0) return null;
     const se = typeEff > 1;
@@ -718,7 +718,7 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
       first: th.spe > defSpeed,
       st: { item: th.item, ability: th.ability, boost: 0 },
       target: { mon: defEntry.mon, item: defItem, ability: defAbil },
-      grounded: { user: grounded(th.types, th.ability, th.item), target: grounded(defEntry.mon.types, defAbil, defItem) },
+      grounded: { user: userGrounded, target: grounded(defEntry.mon.types, defAbil, defItem) },
     });
     if (cond.blocked) return null;
     let minPct, maxPct;
@@ -742,27 +742,32 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
       const def = cat === "physical" || PSY_DEF.has(mv.name)
         ? Math.max(1, Math.floor(Math.floor((defEntry.lv.def + (ds.spread?.def || 0)) * (ds.spread ? natureMult(ds.nature, "def") : 1)) * stageMult(dst.def || 0)))
         : Math.max(1, Math.floor(Math.floor((defEntry.lv.spd + (ds.spread?.spd || 0)) * (ds.spread ? natureMult(ds.nature, "spd") : 1)) * stageMult(dst.spd || 0)));
-      let other = am.mult * cond.mult;
+      let other = am.mult * cond.mult * typing.powerMult;
       // Merciless target: guaranteed crit onto a poisoned candidate (unless crit-proof)
       if (defAbil === "fairy-aura" && mvType === "fairy") other *= 4 / 3;   // the candidate's aura boosts the threat's fairy moves too
       other *= itemDamage(th.item, { type: mvType, cat, se, ability: th.ability, mon: th.mon, moveName: mv.name });
       const berryBase = resistBerry(defItem, mvType, typeEff, defAbil, th.ability);
       const berry = berryBase < 1 && defAbil === "ripen" ? 0.25 : berryBase;
       const hitCount = ep.hits || 1;
-      other *= (berry + hitCount - 1) / hitCount;
-      const field = fieldOffenseMult({ ...mv, type: mvType }, cat, ebW, false, false, grounded(th.types, th.ability, th.item), grounded(defEntry.mon.types, defAbil, defItem)); other *= field.m;
+      const field = fieldOffenseMult({ ...mv, type: mvType }, cat, ebW, false, false, userGrounded, grounded(defEntry.mon.types, defAbil, defItem)); other *= field.m;
       if (eb.doubles && isSpread(mv)) other *= 0.75;
       if (TARGET_DMG[defAbil]) other *= TARGET_DMG[defAbil]({ mv, cat, terrain: eb.terrain, tStatus: "none", atkAbility: th.ability });  // candidate's Multiscale/Fur Coat/…
       const burn = eb.targetStatus === "brn" && cat === "physical" && th.ability !== "guts" && mv.name !== "Facade" ? 0.5 : 1;   // burned target's physical return is halved
-      const r = computeDamage({ level: 50, power: Math.max(1, Math.round(ep.bp * cond.bpMul)), atk, def, type: typeEff, stab, crit: critical ? (th.ability === "sniper" ? 2.25 : 1.5) : 1, weather: 1, burn, other });
-      const hits = ep.hits || 1;
-      minPct = (r.min * hits / defHP) * 100; maxPct = (r.max * hits / defHP) * 100;
+      const baseParams = { level: 50, atk, def, type: typeEff, stab, crit: critical ? (th.ability === "sniper" ? 2.25 : 1.5) : 1, weather: 1, burn };
+      if (ep.hitBPs) {
+        const r = sumHitDamage(baseParams, ep.hitBPs, cond.bpMul, other * berry, other);
+        minPct = (r.min / defHP) * 100; maxPct = (r.max / defHP) * 100;
+      } else {
+        other *= (berry + hitCount - 1) / hitCount;
+        const r = computeDamage({ ...baseParams, power: Math.max(1, Math.round(ep.bp * cond.bpMul)), other });
+        minPct = (r.min * hitCount / defHP) * 100; maxPct = (r.max * hitCount / defHP) * 100;
+      }
     }
     if ((ep.hits || 1) <= 1 && defItem === "focus-sash" && itemActive(defItem, defAbil)) {
       minPct = Math.min(minPct, 100 * (defHP - 1) / defHP);
       maxPct = Math.min(maxPct, 100 * (defHP - 1) / defHP);
     }
-    return { mv, minPct, maxPct, prio: (mv.priority || 0)
+    return { mv, effType: mvType, minPct, maxPct, prio: (mv.priority || 0)
       + (th.ability === "gale-wings" && mvType === "flying" ? 1 : 0)
       + (mv.name === "Grassy Glide" && eb.terrain === "grassy" && grounded(th.types, th.ability, th.item) ? 1 : 0) };
   }
@@ -1086,7 +1091,7 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
       const ko = r.maxPct >= 100 ? "faints you" : `you keep ${Math.round(100 - r.maxPct)}%`;
       const cls = r.maxPct >= 100 ? "ko-o" : 2 * r.minPct >= 100 ? "ko-2" : "ko-n";
       return `<div class="apm-move back" data-move-info="${moveIdByName.get(r.mv.name)}">
-        <span class="apm-mv"><span class="type tiny" style="background:${TYPE_COLORS[r.mv.type]}">${r.mv.type}</span>${r.mv.name}${r.prio ? `<small class="ehp-pw">prio ${r.prio > 0 ? "+" + r.prio : r.prio}</small>` : ""}</span>
+        <span class="apm-mv"><span class="type tiny" style="background:${TYPE_COLORS[r.effType]}">${r.effType}</span>${r.mv.name}${r.prio ? `<small class="ehp-pw">prio ${r.prio > 0 ? "+" + r.prio : r.prio}</small>` : ""}</span>
         <span class="apm-pct">${r.minPct.toFixed(0)}–${r.maxPct.toFixed(0)}%</span>
         <span class="ehp-ko ${cls}">${ko}</span>
       </div>`;
@@ -1772,7 +1777,7 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
       const ko = r.maxPct >= 100 ? "faints you" : `you keep ${Math.round(100 - r.maxPct)}%`;
       const cls = r.maxPct >= 100 ? "ko-o" : 2 * r.minPct >= 100 ? "ko-2" : "ko-n";
       return `<div class="tc-mrow" data-move-info="${moveIdByName.get(r.mv.name)}">
-        <span class="apm-mv"><span class="type tiny" style="background:${TYPE_COLORS[r.mv.type]}">${r.mv.type}</span>${r.mv.name}</span>
+        <span class="apm-mv"><span class="type tiny" style="background:${TYPE_COLORS[r.effType]}">${r.effType}</span>${r.mv.name}</span>
         <span class="apm-pct">${r.minPct.toFixed(0)}–${r.maxPct.toFixed(0)}%</span>
         <span class="ehp-ko ${cls}">${ko}</span></div>`;
     }).join("") || `<p class="ehp-empty">This threat has no damaging move set.</p>`;

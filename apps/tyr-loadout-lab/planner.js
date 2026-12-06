@@ -4,12 +4,17 @@ const tabs={tree:'Tech Tree',components:'Components',stats:'Tank Stats',compare:
 const headline=['MaxHealth','dpm','first','ShellPenetration','reload','burst','gap','MaxSpeed','MaxReverseSpeed','forwardAcceleration','CamoPercentage'];
 const statTitles={MaxHealth:'Health',dpm:'Sustained DPM',first:'Shell damage',burst:'Opening magazine',clip:'Sustained magazine',reload:'Full reload',gap:'Intra-clip reload',MaxSpeed:'Forward speed',MaxReverseSpeed:'Reverse speed',forwardAcceleration:'Acceleration',CamoPercentage:'Camouflage',ShellPenetration:'Penetration',ehp:'Effective health',incomingHit:'Damage received per hit',AccelerationTime:'Acceleration time',AbilityCost:'Ability energy cost',DamageBlockedModifier:'Energy from bouncing shots',DamageDealtModifier:'Energy from dealing damage',DamageTakenModifier:'Energy from taking damage',StartingSecondaryShellsCount:'Starting secondary shells',StartingTertiaryShellsCount:'Starting tertiary shells'};
 const unit={MaxHealth:'HP',ehp:'HP',reload:'s',gap:'s',cycle:'s',AccelerationTime:'s',AbilityCooldown:'s',SpottedTime:'s',PreciseDispersionTime:'s',MaxSpeed:'km/h',MaxReverseSpeed:'km/h',MaxStrafingSpeed:'km/h',forwardAcceleration:'m/s²',reverseAcceleration:'m/s²',CamoPercentage:'%',ShellPenetration:'mm',ShellVelocity:'m/s'};
+Object.assign(unit,{ShellSwapTime:'s',HullTraverseSpeed:'°/s',TurretTraverseSpeed:'°/s',DispersionReductionSpeed:'°/s',BaseDispersionPenalty:'°',VisionRadius:'m',DetectionRadius:'m'});
 const damageStats=new Set(['ShellDamage','dpm','first','alpha','burst','reload','clip','gap','ShellPenetration','HotFactor','ChargerStep','ModuleBonus','OutgoingBonus','ReloadRefund','ReloadProgress','ReloadTime','TechReloadTime','TargetBonus','SiegeBonus']);
 const durabilityStats=new Set(['MaxHealth','ehp','FlatDR','ReactiveDR','AdaptiveDR','RepairTime','InstantTrackEngineRepair','incomingHit']);
 const mobilityStats=new Set(['MaxSpeed','MaxReverseSpeed','MaxStrafingSpeed','AccelerationTime','forwardAcceleration','HullTraverseSpeed','TurretTraverseSpeed']);
 const betterHigh=new Set([...damageStats,...mobilityStats,'MaxHealth','ehp','CamoPercentage','ShellVelocity','VisionRadius','StartingSecondaryShellsCount','StartingTertiaryShellsCount','InitialAbilityResource','MaxAbilityResource','reverseAcceleration','ModuleBonus','FlatDR','AdaptiveDR','ReactiveDR']);
 const descriptors={MaxHealth:'Hit points before incoming damage reduction.',first:'Damage of the first penetrating shell in the opening magazine.',ShellPenetration:'Penetration of the selected shell in millimeters.',MaxSpeed:'Top forward speed with the current shell loaded.',MaxReverseSpeed:'Top reverse speed with the current shell loaded.',CamoPercentage:'The tank’s camouflage rating as a percentage.',gap:'Time between consecutive shots in one magazine.',AbilityCost:'Energy spent for one ability activation.'};
 const nameOf=k=>statTitles[k] || statName(k);
+function labelOf(k) {
+  const name=nameOf(k),suffix=' ('+unit[k]+')';
+  return unit[k]&&name.endsWith(suffix)?name.slice(0,-suffix.length):name;
+}
 const control=(action,label,attributes='')=>'<button type="button" data-work="'+action+'" '+attributes+'>'+label+'</button>';
 const numberText=(key,n)=>{
   if(!Number.isFinite(n))return '—';
@@ -19,8 +24,8 @@ const numberText=(key,n)=>{
   return n.toLocaleString('en-US',{maximumFractionDigits:digits,minimumFractionDigits:['reload','gap'].includes(key)?2:0});
 };
 function direction(k) {
-  if(lowerBetter.has(k))return -1;
-  if(betterHigh.has(k)||/^HealPer|^EnergyPer/.test(k))return 1;
+  if(lowerBetter.has(k)||['TechReloadTime','WallPhaseInTime','MovementDispersionPenalty','TurretTraverseDispersionPenalty','FiringDispersionPenalty'].includes(k))return -1;
+  if(betterHigh.has(k)||['DispersionReductionSpeed','module','SelfHealShot','SonarHeal','WallExtraHP','DamageBlockedModifier','DamageDealtModifier','DamageTakenModifier','SpottingModifier','SpottingAssistModifier','TrackModuleDamagedAssistModifier','DamageBlockedAssistModifier','RamEnergyFraction','SecondaryShellsGainedMultiplier'].includes(k)||/^Heal|^HPPerHeal|^EnergyPer/.test(k))return 1;
   return 0;
 }
 function groupOf(k) {
@@ -59,7 +64,9 @@ function metricTip(k,s,baseline) {
 }
 function statTable(keys,base,build,baseTitle='Stock',buildTitle='Build',baseline='Stock uses standard ammunition, zero ranks, empty slots and default battle conditions.') {
   return '<div class="scrollstats"><table class="stats"><thead><tr><th>Stat</th><th>'+esc(baseTitle)+'</th><th>'+esc(buildTitle)+'</th><th>Gain</th></tr></thead><tbody>'+
-    keys.map(k=>'<tr><th scope="row"><button class="stat-tip" data-tip="'+esc(metricTip(k,build,baseline))+'">'+esc(nameOf(k))+(unit[k]?' <small>'+unit[k]+'</small>':'')+'</button></th><td>'+numberText(k,base[k])+'</td><td>'+numberText(k,build[k])+'</td><td>'+gain(k,base[k],build[k],true)+'</td></tr>').join('')+'</tbody></table></div>';
+    keys.map(k=>{
+      return '<tr><th scope="row"><button class="stat-tip" data-tip="'+esc(metricTip(k,build,baseline))+'">'+esc(labelOf(k))+(unit[k]?' <small>'+unit[k]+'</small>':'')+'</button></th><td>'+numberText(k,base[k])+'</td><td>'+numberText(k,build[k])+'</td><td>'+gain(k,base[k],build[k],true)+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
 }
 const keepOpen=new Set();
 let filterClass='All', showingPicker=false, expert=false;
@@ -70,15 +77,20 @@ function picker() {
     D.tanks.filter(t=>filterClass==='All'||t.group===filterClass).map(t=>control('select',pic(t.image)+'<b>'+esc(t.name)+'</b><small>'+esc(t.group)+'</small>','data-id="'+esc(t.id)+'"')).join('')+'</div>';
 }
 function limited(t) {return kit(t).ammo[kit(t).slot]!=='standard';}
-function sidebar(t,stock,current) {
-  const keys=summaryKeys(t);
-  return '<aside class="summary-panel"><details id="live-summary" '+(U.summaryOpen??!matchMedia('(max-width:850px)').matches?'open':'')+'><summary><span>Build stats</span><small>'+numberText('dpm',current.dpm)+(limited(t)?' theoretical DPM':' DPM')+' · '+numberText('MaxHealth',current.MaxHealth)+' HP</small></summary>'+
-    '<div class="summary-body"><small>'+esc(A(kit(t).ammo[kit(t).slot]).name)+' shell'+(limited(t)?' · limited supply, DPM is theoretical':'')+'</small>'+statTable(keys,stock,current)+'</div></details></aside>';
+function summaryCaption(t,current) {
+  return numberText('dpm',current.dpm)+(limited(t)?' theoretical DPM':' DPM')+' · '+numberText('MaxHealth',current.MaxHealth)+' HP';
 }
-function ruleFields(rules,a,b) {
+function summaryBody(t,stock,current) {
+  return '<small>'+esc(A(kit(t).ammo[kit(t).slot]).name)+' shell'+(limited(t)?' · limited supply, DPM is theoretical':'')+'</small>'+statTable(summaryKeys(t),stock,current);
+}
+function sidebar(t,stock,current) {
+  return '<aside class="summary-panel"><details id="live-summary" '+(U.summaryOpen??!matchMedia('(max-width:850px)').matches?'open':'')+'><summary><span>Build stats</span><small>'+summaryCaption(t,current)+'</small></summary>'+
+    '<div class="summary-body">'+summaryBody(t,stock,current)+'</div></details></aside>';
+}
+function ruleFields(t,rules,a,b) {
   // A rule that introduces an event bonus has a zero contribution before it is present.
   // Do not manufacture a base value for missing vehicle measurements.
-  const keys=[...new Set([...headline,'ehp','incomingHit','module','AbilityCost','AbilityCooldown','AccelerationTime',...rules.map(r=>r.stat),...Object.keys(b)])];
+  const keys=[...new Set([...headline,'ehp','incomingHit','module','AbilityCost','AbilityCooldown','HealPerCast','HealShot','SonarHeal','WallExtraHP','AccelerationTime',...rules.map(r=>r.stat),...Object.keys(b)])];
   const rows=[];
   for(const k of keys){
     if(['opening','steady','hull','alpha','ShellDamage','ReloadTime','IntraClipReloadTime','dps','clip','cycle','shots','ttk','gapCount'].includes(k))continue;
@@ -86,19 +98,87 @@ function ruleFields(rules,a,b) {
     if(k==='ehp' && a.ehp===a.MaxHealth && b.ehp===b.MaxHealth)continue;
     const rule=rules.find(r=>r.stat===k);
     let old=a[k],next=b[k];
-    if(rule?.op==='add' && /^(Heal|EnergyPer|Extra|RamBonus|.*Bonus$|FlatDR$|AdaptiveDR$|ReactiveDR$|ChargerStep$|ReloadRefund$|ReloadProgress$|TechReloadTime$|ReverseBlink$|FlightDisarmed$|InstantTrackEngineRepair$|TertiaryPerMin$)/.test(k)){old??=0;next??=0;}
+    const additiveEvent=rule?.op==='add' && (matchEventStats.has(k)||/^(Heal|EnergyPer|Extra|RamBonus|.*Bonus$|FlatDR$|AdaptiveDR$|ReactiveDR$|ChargerStep$|ReloadRefund$|ReloadProgress$|TechReloadTime$|ReverseBlink$|FlightDisarmed$|InstantTrackEngineRepair$|TertiaryPerMin$)/.test(k));
+    if(additiveEvent){old??=0;next??=0;}
+    else if(rule && !Number.isFinite(t.stats[k]) && !permanentOne.has(k) &&
+        !['StartingSecondaryShellsCount','StartingTertiaryShellsCount'].includes(k) && (Number.isFinite(old)||Number.isFinite(next))){
+      rows.push({k,a:null,b:null});continue;
+    }
     if(Number.isFinite(old)&&Number.isFinite(next)&&Math.abs(next-old)>1e-6)rows.push({k,a:old,b:next});
-    else if(rule && !Number.isFinite(old) && Number.isFinite(next))rows.push({k,a:null,b:next});
+    else if(rule && Number.isFinite(old)!==Number.isFinite(next))rows.push({k,a:null,b:null});
   }
   return rows;
 }
 function effectLines(rows,exact=false) {
   if(!rows.length)return '<small>No change under these conditions</small>';
-  return rows.map(({k,a,b})=>'<span class="effect">'+esc(nameOf(k))+' '+(a===null?numberText(k,b)+' (baseline unknown)':(exact?numberText(k,a)+' → '+numberText(k,b)+' ':'')+gain(k,a,b,exact))+'</span>').join('');
+  return rows.map(({k,a,b})=>'<span class="effect">'+esc(labelOf(k))+' '+(a===null?'Baseline unknown':(exact?numberText(k,a)+' → '+numberText(k,b)+' ':'')+gain(k,a,b,exact))+'</span>').join('');
 }
+function indexAlternatives(choices,fields) {
+  const index=new Map();
+  for(const choice of choices){
+    for(const field of fields(choice)){
+      const change=diff(field.b,field.a), benefit=direction(field.k)*change;
+      if(change===null||benefit<=0)continue;
+      if(!index.has(field.k))index.set(field.k,[]);
+      index.get(field.k).push({source:choice.source,field,benefit});
+    }
+  }
+  for(const list of index.values())list.sort((a,b)=>b.benefit-a.benefit||a.source.name.localeCompare(b.source.name));
+  return index;
+}
+function alternativesFor(source,field,index) {
+  const delta=diff(field.b,field.a);
+  if(delta===null||direction(field.k)*delta<=0)return null;
+  const others=(index.get(field.k)||[]).filter(entry=>entry.source.id!==source.id);
+  const best=others.filter(entry=>Math.abs(entry.benefit-others[0].benefit)<1e-6);
+  return {count:others.length,best,runnersUp:others.slice(best.length),tied:best.length>0&&Math.abs(best[0].benefit-direction(field.k)*delta)<1e-6};
+}
+function upgradeEffects(fields,source,index,kind,exact=false,relative=false) {
+  if(!fields.length)return '<small class="no-effect">No change under these conditions</small>';
+  return fields.map(field=>{
+    const {k,a,b}=field,others=alternativesFor(source,field,index);
+    let comparison='';
+    if(others){
+      if(!others.count)comparison=kind==='component'?'Only component that improves this stat':'No other available talent improves this stat';
+      else {
+        const [best,...ties]=others.best;
+        const names=exact?others.best.map(item=>esc(item.source.name)).join(', '):esc(best.source.name)+(ties.length?' + '+ties.length+' tied':'');
+        const noun=kind==='component'?'component':'talent';
+        comparison=others.count+' other '+noun+(others.count===1?'':'s')+' · '+(others.tied?'ties ':others.count>1?'best ':'')+names+' '+gain(k,best.field.a,best.field.b);
+        if(exact&&others.runnersUp.length)comparison+='<br>Also · '+others.runnersUp.map(entry=>esc(entry.source.name)+' '+gain(k,entry.field.a,entry.field.b)).join(', ');
+      }
+    } else if(a!==null && !direction(k))comparison='Value depends on the situation';
+    const value=a===null?'<small>Baseline unknown</small>':gain(k,a,b,exact||relative);
+    return '<div class="upgrade-effect"><span>'+esc(labelOf(k))+' <b>'+value+'</b></span>'+
+      (exact&&a!==null?'<small>'+numberText(k,a)+' → '+numberText(k,b)+'</small>':'')+
+      (comparison?'<small class="alternative">'+comparison+'</small>':'')+'</div>';
+  }).join('');
+}
+function combatOutcomes(t,before,after,heading=true) {
+  const scene=state.scene,gear=kit(t),shell=A(gear.ammo[gear.slot]);
+  function outgoing(s,time){
+    if(!(scene.hp>0)||!Number.isFinite(s.shots)||s.shots<1)return '—';
+    if(limited(t)){
+      const supply=s[gear.slot===1?'StartingSecondaryShellsCount':'StartingTertiaryShellsCount'];
+      if(!Number.isFinite(supply))return 'Supply unknown';
+      if(s.shots>Math.floor(supply))return time?'Beyond supply':s.shots+' needed / '+Math.floor(supply)+' available';
+    }
+    return time?(Number.isFinite(s.ttk)?fmt(s.ttk)+' s':'—'):fmt(s.shots);
+  }
+  function incoming(s){
+    if(!(s.MaxHealth>0)||!Number.isFinite(s.incomingHit)||s.incomingHit<0)return '—';
+    return s.incomingHit===0?'No damage taken':fmt(Math.ceil(s.MaxHealth/s.incomingHit));
+  }
+  const row=(name,a,b)=>'<tr><th scope="row">'+name+'</th><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>';
+  return '<div class="outcomes">'+(heading?'<h4>Combat outcomes</h4>':'')+'<p>'+fmt(scene.hp)+' HP target · '+fmt(scene.incoming)+' incoming damage per hit · '+esc(shell.name)+' shell'+(limited(t)?' · starting supply':'')+'</p>'+
+    '<table><thead><tr><th>Outcome</th><th>Before</th><th>After</th></tr></thead><tbody>'+
+    row('Shots to destroy target',outgoing(before,false),outgoing(after,false))+row('Time to destroy target',outgoing(before,true),outgoing(after,true))+
+    row('Hits to destroy your tank',incoming(before),incoming(after))+'</tbody></table></div>';
+}
+const sceneValue=k=>state.scene[k]??(k==='chargeCap'?3:baselineScene[k]);
 function conditionInputs(rules,context) {
   const drivers=new Set(rules.map(r=>r.driver).filter(d=>d!=='always'));
-  if(rules.some(r=>r.stat==='ChargerStep'))drivers.add('chargeCap');
+  if(rules.some(r=>r.stat==='ChargerStep')){drivers.add('chargeCap');drivers.add('startStacks');}
   if(rules.some(r=>r.stat==='ModuleBonus'))drivers.add('moduleShare');
   if(rules.some(r=>['FlatDR','AdaptiveDR','ReactiveDR'].includes(r.stat)))drivers.add('incoming');
   const inputs=[];
@@ -118,77 +198,14 @@ function conditionInputs(rules,context) {
       inputs.push('<label>Visibility <select data-scene="visibility" data-focus="'+esc(context+'-visibility')+'">'+[['spotted','Spotted'],['hidden','Unspotted']].map(([v,l])=>option(v,l,state.scene.visibility)).join('')+'</select></label>');
       if(driver!=='spottedSeconds')continue;
     }
-    if(typeof state.scene[id]==='boolean')inputs.push('<label><input type="checkbox"'+attrs+(state.scene[id]?' checked':'')+'> '+esc(label)+'</label>');
-    else if(typeof state.scene[id]==='number') {
-      const [min,max,step]=limits[id]||[0,3,1];
-      inputs.push('<label>'+esc(label)+' <input type="number"'+attrs+' min="'+min+'" max="'+max+'" step="'+(step||'any')+'" value="'+state.scene[id]+'"></label>');
+    const value=sceneValue(id);
+    if(typeof value==='boolean')inputs.push('<label><input type="checkbox"'+attrs+(value?' checked':'')+'> '+esc(label)+'</label>');
+    else if(typeof value==='number') {
+      const [min,limit,step]=limits[id]||[0,3,1],max=id==='startStacks'?sceneValue('chargeCap'):limit;
+      inputs.push('<label>'+esc(label)+' <input type="number"'+attrs+' min="'+min+'" max="'+max+'" step="'+(step||'any')+'" value="'+value+'"></label>');
     }
   }
   return inputs.length?'<div class="triggers">'+[...new Set(inputs)].join('')+'</div>':'';
-}
-function talentsView(t,current) {
-  const ranks=tree(t), points=Object.values(ranks).reduce((a,b)=>a+b,0);
-  const sections=[...new Set(t.tree.map(n=>n.tier))].sort((a,b)=>a-b);
-  const rows=sections.map(tier=>'<section class="talent-tier"><h3>'+(tier===6?'Keystones':'Tier '+(tier+1))+(tier?' <small>'+tier*5+' points in earlier tiers</small>':'')+'</h3>'+t.tree.filter(n=>n.tier===tier).sort((a,b)=>a.row-b.row).map(n=>{
-    const r=ranks[n.id]||0, max=n.ranks.length, next={...ranks,[n.id]:r+1}, prev={...ranks,[n.id]:Math.max(0,r-1)};
-    const blocked=rankIssues(t,next)[0], lower=rankIssues(t,prev)[0];
-    const preview=r<max?ruleFields(n.rules,current,buildResult(t,next)):[];
-    const invested=r?ruleFields(n.rules,buildResult(t,{...ranks,[n.id]:0}),current):[];
-    const step=(add,locked)=>control('rank',add?'+':'−','aria-label="'+(add?'Increase ':'Decrease ')+esc(n.name)+'" data-id="'+n.id+'" data-step="'+(add?1:-1)+'" data-focus="'+n.id+(add?'-up':'-down')+'" '+(locked?'disabled':''));
-    const reason=n.requires.map(id=>t.tree.find(x=>x.id===id)?.name).filter(Boolean);
-    return '<article class="talent"><div class="talent-name"><strong>'+esc(n.name)+'</strong><div class="stepper">'+step(false,!r||lower)+'<b>'+r+' / '+max+'</b>'+step(true,r>=max||blocked)+'</div></div>'+
-      '<div class="point-line"><small>'+(r===max?'Invested':blocked?'Next point preview':'Next point')+'</small>'+effectLines((r===max?invested:preview).slice(0,3))+'</div>'+
-      (r>0&&r<max?'<div class="point-line"><small>Invested</small>'+effectLines(invested.slice(0,2))+'</div>':'')+
-      fold('node-'+n.id,'Point details','<p>'+esc(describeSource(n,Math.min(r+1,max)))+'</p>'+(r<max?'<h4>Next point</h4>'+effectLines(preview,true):'')+'<h4>Current investment · '+r+' points</h4>'+(r?effectLines(invested,true):'<small>No points invested</small>')+
-        (r<max&&blocked?'<p>Preview only · '+esc(blocked)+'</p>':'')+(reason.length?'<p>Requires '+esc(reason.join(', '))+'</p>':'')+conditionInputs(n.rules,n.id))+'</article>';
-  }).join('')+'</section>').join('');
-  return '<div class="view-head"><h2>Tech Tree</h2><span>'+points+' / 31 points</span></div>'+rows;
-}
-
-
-function componentData(t,c,base,tech) {
-  const alone=buildResult(t,{},[c.id]),both=buildResult(t,tree(t),[c.id]);
-  return {c,off:ruleFields(c.rules,base,alone),on:ruleFields(c.rules,tech,both)};
-}
-function equipment(t) {
-  const ids=kit(t).ids.filter(Boolean);
-  return '<div class="equipment"><strong>Equipped · '+ids.length+' / 3</strong>'+ids.map(id=>control('equip',esc(C(id).name)+' ×','data-id="'+esc(id)+'" aria-label="Remove '+esc(C(id).name)+'"')).join('')+'</div>';
-}
-function componentsView(t) {
-  const base=buildResult(t,{},[]),tech=buildResult(t,tree(t),[]);
-  const groups=['All','Damage','Durability','Mobility','Utility'];
-  const group=U.effectGroup||'All';
-  const rows=D.components.map(c=>componentData(t,c,base,tech)).filter(({c,off,on})=>{
-    const membership=new Set([...c.rules.map(r=>groupOf(r.stat)),...off.map(x=>groupOf(x.k)),...on.map(x=>groupOf(x.k))]);
-    return group==='All'||membership.has(group);
-  });
-  const sortKey=U.sortStat||'dpm',column=U.gainColumn||'on';
-  function score(row) {
-    const item=row[column].find(x=>x.k===sortKey);
-    if(!item)return 0;
-    if(item.a===null)return null;
-    const raw=U.relative?percent(item.b,item.a):item.b-item.a;
-    return raw===null?null:raw*(direction(sortKey)||1);
-  }
-  rows.sort((a,b)=>{
-    const x=score(a),y=score(b);
-    if(x===null || y===null)return Number(x===null)-Number(y===null);
-    return (U.ascending?x-y:y-x)||a.c.name.localeCompare(b.c.name);
-  });
-  const sortHeader=(col,label)=>'<th aria-sort="'+(col===column?(U.ascending?'ascending':'descending'):'none')+'">'+control('sort',label+(col===column?(U.ascending?' ↑':' ↓'):''),'data-id="'+col+'" data-tip="Gain from equipping this component alone '+(col==='off'?'on a tank with zero ranks.':'on a tank with your selected ranks.')+' Both sides use the same shell and conditions. Select to sort."')+'</th>';
-  const sortStats=[...new Set(['dpm','MaxHealth','MaxSpeed','reload',...rows.flatMap(r=>[...r.off,...r.on].map(x=>x.k))])];
-  if(!sortStats.includes(sortKey))sortStats.push(sortKey);
-  return '<div class="view-head"><h2>Components</h2></div>'+equipment(t)+'<div class="segments">'+groups.map(g=>control('group',g,'data-id="'+g+'" aria-pressed="'+(g===group)+'"')).join('')+'</div><div class="order"><label>Rank by '+pick('sortStat',sortStats.map(k=>[k,nameOf(k)]),sortKey,'Rank by stat')+'</label>'+control('relative',U.relative?'Percentage':'Amount','aria-label="Toggle amount or percentage sorting" aria-pressed="'+!!U.relative+'"')+'</div>'+
-    '<table class="components"><thead><tr><th>Component</th>'+sortHeader('off','Without tech')+sortHeader('on','With your tech')+'</tr></thead><tbody>'+rows.map(({c,off,on})=>{
-      const equipped=kit(t).ids.includes(c.id),full=!kit(t).ids.includes('');
-      const inputs=conditionInputs(c.rules,c.id);
-      const shown=list=>list.filter(x=>group==='All'||groupOf(x.k)===group).sort((a,b)=>Number(b.k===sortKey)-Number(a.k===sortKey));
-      const short=list=>list.length?effectLines(shown(list).slice(0,2)):'<small>—</small>';
-      return '<tr><th scope="row"><div class="part">'+pic(c.id+'-c')+'<span>'+esc(c.name)+'<small>'+(inputs?(c.rules.some(r=>r.driver==='always')?'Conditional effects':'Conditional'):'Passive / per event')+'</small></span></div></th><td>'+short(off)+'</td><td>'+short(on)+'</td></tr>'+
-        '<tr class="part-actions"><td colspan="3"><div>'+control('equip',equipped?'Remove':full?'Slots full':'Equip','data-id="'+esc(c.id)+'" aria-label="'+(equipped?'Remove ':'Equip ')+esc(c.name)+'" '+(!equipped&&full?'disabled':''))+
-        (inputs && c.id!=='propagationdrive'?fold('condition-'+c.id,'Trigger conditions',inputs):inputs)+'</div>'+
-        fold('part-'+c.id,'Effect details','<p>'+esc(componentDescription(c))+'</p><h4>Without tech</h4>'+effectLines(off,true)+'<h4>With your tech</h4>'+effectLines(on,true)+'<p>Each gain compares this component alone against empty slots on the same tank, with the same shell and conditions.</p>')+'</td></tr>';
-    }).join('')+'</tbody></table>';
 }
 function ammoView(t) {
   const gear=kit(t),slot=gear.slot,ammo=A(gear.ammo[slot]);
@@ -198,7 +215,7 @@ function ammoView(t) {
   const ammoParts=gear.ids.filter(Boolean).map(C).filter(c=>c.rules.some(r=>r.driver==='alt'||/Shells|Tertiary/.test(r.stat)));
   const contributions=ammoParts.map(c=>{
     const without=buildResult(t,tree(t),gear.ids.filter(id=>id!==c.id));
-    return '<h4>'+esc(c.name)+'</h4>'+effectLines(ruleFields(c.rules,without,built),true);
+    return '<h4>'+esc(c.name)+'</h4>'+effectLines(ruleFields(t,c.rules,without,built),true);
   }).join('');
   return '<section class="ammo"><h3>Ammunition</h3><div class="order">'+tagged('work-slot',[['0','Primary'],['1','Secondary'],['2','Tertiary']],slot,'Firing slot')+(slot?tagged('work-shell',itemOpts(options),ammo.id,'Shell'):'<b>Standard shell</b>')+'</div><p>'+esc(ammo.description)+'</p>'+
     (slot?'<p>Starting shells · '+numberText(countKey,stock[countKey])+' stock · '+gain(countKey,stock[countKey],tech[countKey])+' from tech · '+numberText(countKey,built[countKey])+' equipped</p>':'')+
@@ -208,7 +225,8 @@ function ammoView(t) {
     (contributions||'<p>No equipped component has a slot-specific ammunition bonus.</p>'))+'</section>';
 }
 function statsView(t,base,built) {
-  const keys=[...new Set([...vehicleSections.flatMap(([,keys])=>keys),'AbilityCost','AbilityCooldown','StartingSecondaryShellsCount','StartingTertiaryShellsCount'])];
+  const keys=[...new Set([...vehicleSections.flatMap(([,keys])=>keys),'AbilityCost','AbilityCooldown','StartingSecondaryShellsCount','StartingTertiaryShellsCount'])]
+    .filter(k=>built.gapCount>1||!['burst','gap','gapCount'].includes(k));
   return '<div class="view-head"><h2>Tank Stats</h2></div>'+equipment(t)+ammoView(t)+statTable(keys,base,built);
 }
 function compareView(t,built) {
@@ -227,8 +245,14 @@ function savedDialog() {
   show('builds','Saved builds','<div class="buttons"><input id="buildName" aria-label="Build name" placeholder="'+esc(T().name)+' build" maxlength="80">'+control('saveNamed','Save current build')+'</div>'+
     (builds.length?'<div class="buttons">'+pick('savedChoice',builds.map(b=>[b.id,b.name+' · '+T(b.tank).name]),U.savedChoice,'Saved build')+control('loadNamed','Load build')+'</div>':''));
 }
-function render() {
-  const planner=el('planner'), active=document.activeElement?.dataset.focus;
+const summarySize=new ResizeObserver(entries=>{
+  for(const {target} of entries)target.closest('.work-layout')?.style.setProperty('--summary-height',target.offsetHeight+'px');
+});
+function render({focus,pin=false,reveal=false}={}) {
+  const planner=el('planner'), previous=document.activeElement;
+  const active=focus||previous?.dataset.focus,activeID=previous?.id;
+  const anchorTop=pin?previous.getBoundingClientRect().top:0;
+  summarySize.disconnect();
   for(const detail of planner.querySelectorAll('[data-panel]')){
     if(detail.open)openPanels.add(detail.dataset.panel);else openPanels.delete(detail.dataset.panel);
   }
@@ -255,40 +279,101 @@ function render() {
   const nav='<nav aria-label="Build views">'+Object.entries(tabs).map(([id,label])=>control('view',label,'data-id="'+id+'" '+(view===id?'aria-current="page"':''))).join('')+'</nav>';
   const body=view==='components'?componentsView(t):view==='stats'?statsView(t,base,built):view==='compare'?compareView(t,built):view==='settings'?settingsView():talentsView(t,built);
   planner.innerHTML=head+nav+'<div class="work-layout">'+sidebar(t,base,built)+'<div class="workspace">'+body+'</div></div>';
-  if(active)planner.querySelector('[data-focus="'+CSS.escape(active)+'"]')?.focus({preventScroll:true});
+  const panel=planner.querySelector('.summary-panel');
+  panel.parentElement.style.setProperty('--summary-height',panel.offsetHeight+'px');
+  summarySize.observe(panel);
+  let target=active?planner.querySelector('[data-focus="'+CSS.escape(active)+'"]'):activeID?el(activeID):null;
+  if(target?.disabled && target.closest('.talent-card'))target=target.closest('.talent-card').querySelector('.talent-select');
+  if(target && !target.disabled && planner.contains(target)){
+    target.focus({preventScroll:true});
+    if(reveal)target.scrollIntoView({block:'center'});
+    else if(pin)window.scrollBy(0,target.getBoundingClientRect().top-anchorTop);
+  }
   if(storageError)el('storage-warning').hidden=false;
   save();
 }
 function actions(button) {
   const {work,id}=button.dataset;
+  const t=T();
   switch(work) {
     case 'picker': showingPicker=true;break;
     case 'class':filterClass=id;break;
-    case 'select':U.tank=id;U.selected=true;U.workspace='tree';showingPicker=false;keepOpen.clear();break;
+    case 'select':U.tank=id;U.selected=true;U.workspace='tree';showingPicker=false;keepOpen.clear();componentOrder=null;break;
     case 'cancelPicker':showingPicker=false;if(!U.selected)U.workspace='tree';break;
-    case 'view':U.workspace=id;break;
+    case 'view':
+      if(id==='components'&&U.workspace!==id){componentOrder=null;editingComponent='';}
+      U.workspace=id;break;
     case 'settings':showingPicker=false;expert=false;U.workspace='settings';break;
     case 'expert':U.page='data';expert=true;break;
     case 'exitExpert':expert=false;break;
     case 'ack':state.notices=[];break;
+    case 'tier':{
+      const tier=Number(button.dataset.tier);
+      expandedTiers.set(t.id+'-'+tier,button.getAttribute('aria-expanded')!=='true');
+      return render({pin:true});
+    }
+    case 'talent':{
+      if(selectedTalents.get(t.id)===id)selectedTalents.delete(t.id);else selectedTalents.set(t.id,id);
+      return render({focus:'talent-'+id,pin:button.classList.contains('talent-select')});
+    }
+    case 'prerequisite':{
+      const node=t.tree.find(n=>n.id===id);
+      if(!node)return;
+      selectedTalents.set(t.id,id);expandedTiers.set(t.id+'-'+node.tier,true);
+      return render({focus:'talent-'+id,reveal:true});
+    }
     case 'rank':{
-      const t=T(),n=t.tree.find(x=>x.id===id),rs={...tree(t)},next=(rs[id]||0)+Number(button.dataset.step);
+      const n=t.tree.find(x=>x.id===id),rs={...tree(t)},next=(rs[id]||0)+Number(button.dataset.step);
       if(next<0||next>n.ranks.length)return;
       rs[id]=next;
       const issue=rankIssues(t,rs)[0];if(issue){toast(issue);return;}
-      state.ranks[t.id]=rs;break;
+      setRanks(t.id,rs);selectedTalents.set(t.id,id);return render({pin:true});
+    }
+    case 'resetRanks':{
+      const previous={...tree(t)};
+      if(!totalRanks(previous))return;
+      setRanks(t.id,{});(state.resetUndo??={})[t.id]=previous;
+      toast('Reset '+t.name+' tech points.');return render({pin:true});
+    }
+    case 'undoRanks':{
+      const ranks=state.resetUndo?.[t.id];
+      if(!ranks||totalRanks(tree(t)))return;
+      setRanks(t.id,ranks);toast('Restored '+t.name+' tech points.');return render({pin:true});
     }
     case 'group':U.effectGroup=id;U.sortStat=({Damage:'dpm',Durability:'MaxHealth',Mobility:'MaxSpeed',Utility:'AbilityCost'})[id]||'dpm';break;
     case 'relative':U.relative=!U.relative;break;
-    case 'sort':U.ascending=U.gainColumn===id?!U.ascending:false;U.gainColumn=id;break;
+    case 'matchTrigger':{
+      const input=el('planner').querySelector('[data-match="'+CSS.escape(button.dataset.field)+'"]');
+      if(input){
+        input.closest('details').open=true;input.focus({preventScroll:true});input.scrollIntoView({block:'center'});
+      }
+      return;
+    }
+    case 'sort':U.ascending=componentModel.column===id?!U.ascending:false;U.gainColumn=id;break;
+    case 'reorder':{
+      componentOrder=null;
+      const row=button.dataset.orderFor;
+      const inList=row&&componentModel.sorted.includes(row);
+      return render({focus:inList?'equip-'+row:'sort-'+componentModel.column,pin:!!inList});
+    }
     case 'equip':{
-      const ids=kit(T()).ids, occupied=ids.indexOf(id),free=ids.indexOf('');
-      if(occupied>=0)ids[occupied]='';else if(free>=0)ids[free]=id;
-      toast(occupied>=0?'Removed '+C(id).name:'Equipped '+C(id).name);break;
+      const ids=kit(t).ids,occupied=ids.indexOf(id),free=ids.indexOf('');
+      if(occupied<0&&free<0)return replaceDialog(t,C(id));
+      if(occupied>=0)ids[occupied]='';else ids[free]=id;
+      toast(occupied>=0?'Removed '+C(id).name:'Equipped '+C(id).name);
+      const fromChip=button.classList.contains('equipped-chip');
+      return render({focus:fromChip?'equipment':'equip-'+id,pin:true});
+    }
+    case 'confirmReplace':{
+      const choice=swapChoice();
+      if(!choice)return;
+      kit(t).ids=choice.ids;replacement=null;close();
+      toast('Replaced '+choice.removed.name+' with '+choice.added.name+'.');
+      return render({focus:'equip-'+choice.added.id,pin:true});
     }
     case 'builds':return savedDialog();
     case 'saveNamed':processAction({dataset:{act:'savebuild'}});close();break;
-    case 'loadNamed':U.savedChoice=el('savedChoice').value;close();processAction({dataset:{act:'loadbuild'}});break;
+    case 'loadNamed':componentOrder=null;U.savedChoice=el('savedChoice').value;close();return processAction({dataset:{act:'loadbuild'}});
     case 'resetOfficial':
       if(!confirm('Reset custom game-data edits? Saved builds will be checked against official values.'))return;
       {const profile=packPlanner(state,original);profile.overrides=[];profile.sourceCL=null;state=hydratePlanner(profile,original,read('legacy'));D=state.db;U=state.ui;}break;
@@ -301,14 +386,58 @@ document.addEventListener('click',e=>{
   if(summary)setTimeout(()=>{if(summary.isConnected){U.summaryOpen=summary.parentElement.open;save();}},0);
   const b=e.target.closest('[data-work]');if(b)actions(b);
 });
+el('modal').addEventListener('close',()=>{replacement=null;});
+document.addEventListener('toggle',e=>{
+  const detail=e.target;
+  if(detail.open&&detail.hasAttribute?.('data-match-panel')&&detail.isConnected){
+    const body=detail.querySelector('[data-match-content]');
+    if(!body.children.length)body.innerHTML=matchForm(T());else refreshMatchReport(T());
+  }
+  if(detail.open&&detail.dataset?.componentDetail&&detail.isConnected){
+    const c=componentModel?.byID.get(detail.dataset.componentDetail);
+    if(c)detail.querySelector('[data-analysis]').innerHTML=componentAnalysis(c,componentModel);
+  }
+},true);
+function changeAssumption(input) {
+  if(!input.checkValidity()||(input.type==='number'&&!Number.isFinite(input.valueAsNumber)))return;
+  const key=input.dataset.scene,value=input.type==='checkbox'?input.checked:input.type==='number'?input.valueAsNumber:input.value;
+  if(state.scene[key]===value)return;
+  const top=input.getBoundingClientRect().top,t=T();
+  state.scene[key]=value;
+  if(key==='chargeCap')state.scene.startStacks=Math.min(state.scene.startStacks,value);
+  const built=buildResult(t);
+  if(U.workspace==='components')updateComponentGains(t,input);
+  else updateTalentGains(t,built);
+  for(const other of el('planner').querySelectorAll('[data-scene]')){
+    if(other.dataset.scene==='startStacks')other.max=sceneValue('chargeCap');
+    if(other===input)continue;
+    const current=sceneValue(other.dataset.scene);
+    if(other.type==='checkbox')other.checked=current;else if(other.value!==String(current))other.value=current;
+  }
+  const summary=el('live-summary');
+  summary.querySelector('summary small').textContent=summaryCaption(t,built);
+  summary.querySelector('.summary-body').innerHTML=summaryBody(t,stockResult(t),built);
+  window.scrollBy(0,input.getBoundingClientRect().top-top);
+  save();
+}
+document.addEventListener('input',e=>{
+  if(e.target.dataset.match)changeMatchInput(e.target);
+  else if(e.target.dataset.scene && e.target.type==='number')changeAssumption(e.target);
+});
+document.addEventListener('focusout',e=>{
+  const input=e.target;
+  if(input.dataset.match&&!input.checkValidity())input.value=state.matchProfiles?.[T().id]?.[input.dataset.match]??'';
+  if(input.dataset.scene && input.type==='number' && (!input.checkValidity()||!Number.isFinite(input.valueAsNumber)))input.value=sceneValue(input.dataset.scene);
+});
 document.addEventListener('change',e=>{
   const input=e.target;
-  if(input.dataset.scene){
-    const k=input.dataset.scene;
-    if(!input.checkValidity()||(input.type==='number'&&!Number.isFinite(input.valueAsNumber))){input.reportValidity();return;}
-    state.scene[k]=input.type==='checkbox'?input.checked:input.type==='number'?input.valueAsNumber:input.value;
-    if(k==='chargeCap')state.scene.startStacks=Math.min(state.scene.startStacks,state.scene.chargeCap);
-  } else if(input.id==='sortStat')U.sortStat=input.value;
+  if(input.hasAttribute('data-match-slot')){
+    ((state.matchProfiles??={})[T().id]??={}).replaceSlot=Number(input.value);
+    refreshMatchReport(T());save();return;
+  }
+  if(input.dataset.scene)return changeAssumption(input);
+  if(input.name==='replace-slot')return previewSwap();
+  if(input.id==='sortStat')U.sortStat=input.value;
   else if(input.id==='work-compare')U.compareTank=input.value;
   else if(input.id==='work-slot')kit(T()).slot=Number(input.value);
   else if(input.id==='work-shell')kit(T()).ammo[kit(T()).slot]=input.value;

@@ -3,15 +3,17 @@
 // moves), speed tiers and role balance. Pure render — app owns state + persistence
 // and attaches the add/move autocompletes after each render.
 import { TYPES, TYPE_COLORS, displayName, learnsetNotice, confirmedMoveIds } from "./data.js";
-import { statsFor, roleOf, speedTier } from "./effective-stats.js";
+import { roleOf } from "./effective-stats.js";
 import { rosterAbilities } from "./type-defense.js";
-import { itemSelect, itemSpeed, itemLabel } from "./item-model.js";
-import { SET_STATS, NATURES, natureMultiplier } from "./set-model.js";
+import { itemSelect, itemLabel } from "./item-model.js";
+import { SET_STATS, NATURES } from "./set-model.js";
 import { statValues } from "./stat-lab.js";
 import {
   buildDefensiveProfile, buildOffensiveProfile,
 } from "./team-analysis.js";
 import { renderBuildRecommendations } from "./recommendation-view.js";
+import { attackTyping } from "./offense-model.js";
+import { renderTeamSpeed } from "./speed-view.js";
 
 export const TEAM_MAX = 6;
 const ROLE_LABELS = { physical: "Physical", special: "Special", mixed: "Mixed", defensive: "Defensive" };
@@ -27,6 +29,7 @@ function effInfo(mult) {
 const typePill = (t) => `<span class="type" style="background:${TYPE_COLORS[t]}">${t}</span>`;
 const nameOf = (m) => m._display || displayName(m);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cap = (s = "") => s.charAt(0).toUpperCase() + s.slice(1);
 const STAT_LABELS = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", spe: "Spe" };
 
 // Ordinary Lv50 build values; battle-dependent item/ability modifiers are shown
@@ -34,7 +37,7 @@ const STAT_LABELS = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", 
 export const teamBuildStats = (mon, spread = null, nature = null) => statValues(mon, spread, nature);
 
 export function renderTeamView(container, {
-  data, team, savedTeams = [], notice = "", share = null, analysisScope = "full", teamContext = {}, recommendationResult = null, recommendationUI = {},
+  data, team, savedTeams = [], notice = "", share = null, analysisScope = "full", teamContext = {}, recommendationResult = null, recommendationUI = {}, teamSpeed,
 }) {
   const chart = data.typeChart;
   const bySlug = new Map(data.pokemon.map((m) => [m.slug, m]));
@@ -104,20 +107,24 @@ export function renderTeamView(container, {
     const chips = moveIds.map((id) => {
       const mv = data.moves[id];
       if (!mv) return "";
+      const { type, baseType, ability: conversion } = attackTyping(mv, ability);
+      const typing = conversion ? `${cap(baseType)} → ${cap(type)} via ${data.abilities[conversion]?.name || conversion}` : cap(type || "");
       const pow = mv.power != null ? mv.power : (mv.class === "status" ? "" : "~");
-      return `<span class="tm-move" data-move-info="${id}" style="--tc:${TYPE_COLORS[mv.type] || "#555"}" title="${mv.name} · ${mv.type || ""} · ${mv.class} · view details">
-        <span class="tm-move-name">${mv.name}${unconfirmed.includes(id) ? ' <small class="learnset-warning">unverified</small>' : ''}</span>${pow !== "" ? `<small class="tm-move-pow">${pow}</small>` : ""}
-        <button class="tm-move-x" data-move-remove="${id}" data-slug="${mon.slug}" aria-label="Remove move">✕</button></span>`;
+      return `<span class="tm-move" data-attack-type="${type || ""}" style="--tc:${TYPE_COLORS[type] || "#555"}">
+        <button type="button" class="tm-move-info" data-move-info="${id}" data-team-move-member="${esc(mon.slug)}" title="${esc(typing)} · ${mv.class}" aria-label="View ${esc(mv.name)} details · ${esc(typing)}${unconfirmed.includes(id) ? " · unverified" : ""}">
+          <span class="tm-move-name">${esc(mv.name)}${unconfirmed.includes(id) ? ' <small class="learnset-warning">unverified</small>' : ''}</span>${conversion ? `<small class="tm-move-type">${cap(type)}</small>` : ""}${pow !== "" ? `<small class="tm-move-pow">${pow}</small>` : ""}
+        </button>
+        <button type="button" class="tm-move-x" data-move-remove="${id}" data-slug="${esc(mon.slug)}" aria-label="Remove ${esc(mv.name)}">✕</button></span>`;
     }).join("");
     const addMove = moveIds.length < 4
       ? `<div class="ac-wrap tm-move-addwrap"><input class="tm-move-add" data-slug="${mon.slug}" placeholder="+ add move…" autocomplete="off"></div>`
       : "";
     // Team fit uses the actual selected ability for immunities, mitigation and support.
     const abilities = rosterAbilities(mon);
-    const abilSel = abilities.length ? `<div class="tm-abil" title="Used by defensive coverage and team-fit recommendations">
+    const abilSel = abilities.length ? `<div class="tm-abil" title="Used by move typing, coverage and team-fit recommendations">
       <span class="tm-abil-label">Ability</span>
-      <button class="tm-abil-chip ${ability == null ? "on" : ""}" data-set-ability="null" data-slug="${mon.slug}">None assumed</button>
-      ${abilities.map((slug) => `<button class="tm-abil-chip ${ability === slug ? "on" : ""}" data-set-ability="${slug}" data-slug="${mon.slug}" title="Use this ability for team analysis">${(data.abilities[slug] || {}).name || slug}</button>`).join("")}
+      <button class="tm-abil-chip ${ability == null ? "on" : ""}" data-set-ability="null" data-slug="${mon.slug}" aria-pressed="${ability == null}">None assumed</button>
+      ${abilities.map((slug) => `<button class="tm-abil-chip ${ability === slug ? "on" : ""}" data-set-ability="${slug}" data-slug="${mon.slug}" aria-pressed="${ability === slug}" title="Use this ability for team analysis">${(data.abilities[slug] || {}).name || slug}</button>`).join("")}
     </div>` : "";
     const pickDisabled = !picked && pickedCount >= 4;
     const stats = teamBuildStats(mon, spread, nature);
@@ -215,7 +222,7 @@ export function renderTeamView(container, {
 
   // --- offensive coverage MATRIX: defending types × members, from SELECTED damaging
   // moves only. Each super-effective cell is marked ★ when it comes from a STAB move
-  // (move type ∈ the member's types) vs a plain coverage move. No STAB fallback.
+  // (effective move type ∈ the member's types) vs a plain coverage move. No STAB fallback.
   const offensiveProfile = buildOffensiveProfile(analysisTeam, chart, data.moves);
   const anyDamaging = offensiveProfile.hasDamagingMoves;
   const offRows = offensiveProfile.rows.map((row) => ({
@@ -226,8 +233,7 @@ export function renderTeamView(container, {
           : cell.category === "immune" ? "zero" : cell.category,
       mult: cell.mult,
       stab: cell.stab,
-      name: cell.move?.name,
-      mon: cell.mon,
+      attack: cell.move ? `${esc(nameOf(cell.mon))} · ${esc(cell.move.name)} (${cap(cell.type)})` : "",
     })),
     tally: row.superEffectiveMembers,
     canNeutral: row.canDealNeutral,
@@ -236,16 +242,16 @@ export function renderTeamView(container, {
   const offMatrix = `<div class="team-matrix-scroll"><table class="team-matrix team-off"><thead><tr><th>Type</th>
     ${mons.map((m) => `<th><img src="${m.sprite || m.artwork || ""}" alt="" title="${nameOf(m)}"></th>`).join("")}
     <th class="tm-tally">SE</th></tr></thead><tbody>
-    ${offRows.map((r) => `<tr>
+    ${offRows.map((r) => `<tr data-defending-type="${r.def}">
       <td class="tm-type ${r.tally ? "" : (r.canNeutral ? "co-gap" : "co-wall")}">${typePill(r.def)}</td>
       ${r.cells.map((c) => {
         if (c.cat === "se") {
           const cls = c.stab ? "co-stab" : "co-cover";
-          return `<td class="tm-cell ${cls}" title="${nameOf(c.mon)} · ${c.name} (${c.stab ? "STAB" : "coverage"}) ×${c.mult}">${(c.stab ? "★" : "") + (c.mult >= 4 ? "4" : "2")}</td>`;
+          return `<td class="tm-cell ${cls}" title="${c.attack} · ${c.stab ? "STAB" : "coverage"} ×${c.mult}">${(c.stab ? "★" : "") + (c.mult >= 4 ? "4" : "2")}</td>`;
         }
-        if (c.cat === "neu") return `<td class="tm-cell co-neu" title="${nameOf(c.mon)} · ${c.name} ×1 — normal damage">1</td>`;
-        if (c.cat === "res") return `<td class="tm-cell co-res" title="${nameOf(c.mon)} · ${c.name} ×${c.mult} — only reduced damage">${c.mult === 0.25 ? "¼" : "½"}</td>`;
-        return `<td class="tm-cell co-none" title="${c.name ? `${nameOf(c.mon)} · ${c.name} ×0 — no effect` : "no damaging move for this type"}">·</td>`;
+        if (c.cat === "neu") return `<td class="tm-cell co-neu" title="${c.attack} ×1 — normal damage">1</td>`;
+        if (c.cat === "res") return `<td class="tm-cell co-res" title="${c.attack} ×${c.mult} — only reduced damage">${c.mult === 0.25 ? "¼" : "½"}</td>`;
+        return `<td class="tm-cell co-none" title="${c.attack ? `${c.attack} ×0 — no effect` : "no damaging move for this type"}">·</td>`;
       }).join("")}
       <td class="tm-tally ${r.tally ? "" : (r.canNeutral ? "hot" : "wall")}">${r.tally || (r.canNeutral ? "⚠" : "⛔")}</td>
     </tr>`).join("")}
@@ -256,7 +262,6 @@ export function renderTeamView(container, {
     <span class="tm-cell co-res">½</span> reduced only
     <span class="co-dim">· = can't</span></div>`;
 
-  const cap = (g) => g[0].toUpperCase() + g.slice(1);
   const teamBest = (r) => Math.max(0, ...r.cells.map((c) => c.mult || 0));            // best multiplier ANY member reaches
   const reducedOnly = offRows.filter((r) => !r.canNeutral && teamBest(r) > 0).map((r) => r.def);  // best case is not-very-effective
   const noDamage = offRows.filter((r) => !r.canNeutral && teamBest(r) === 0).map((r) => r.def);    // nothing on the team even touches it
@@ -271,16 +276,6 @@ export function renderTeamView(container, {
   const offBody = anyDamaging
     ? `${covGap}${offMatrix}`
     : `<p class="cov-help cov-empty">Add damaging moves to your team to see super-effective coverage.</p>`;
-
-  // --- speed tiers ---
-  const speedOf = (entry) => Math.max(1, Math.floor(Math.floor((statsFor(entry.mon, "lv50").spe + (entry.spread?.spe || 0)) * natureMultiplier(entry.nature, "spe")) * itemSpeed(entry.item, entry.ability, "none", entry.mon)));
-  const bySpeed = [...analysisTeam].sort((a, b) => speedOf(b) - speedOf(a));
-  const speedList = bySpeed.map((entry) => {
-    const m = entry.mon, lv = speedOf(entry);
-    return `<div class="spd-row spd-${speedTier(m.stats.spe)}" data-slug="${m.slug}">
-      <span class="spd-name">${nameOf(m)}</span>
-      <span class="spd-val">${lv}<small>Lv50 · ${entry.spread?.spe || 0} Spe points · ${entry.nature || "neutral (assumed)"} · ${itemLabel(entry.item)}</small></span></div>`;
-  }).join("");
 
   // --- role / balance ---
   const roles = mons.map((m) => roleOf(m));
@@ -310,15 +305,12 @@ export function renderTeamView(container, {
           <div class="tm-legend"><span class="tm-cell weak2">×4</span><span class="tm-cell weak">×2</span><span class="tm-cell neu">×1</span><span class="tm-cell res">×½</span><span class="tm-cell res2">×¼</span><span class="tm-cell x0">×0</span></div>
         </section>
         <section class="team-card team-off-card">
-          <h3>Offensive coverage <small>— best hit each member lands on every type (★ = STAB · ½ = only reduced damage)</small></h3>
+          <h3>Offensive coverage <small>— selected attacks and abilities · no field (★ = STAB)</small></h3>
           ${offBody}
         </section>
       </div>
       <div class="team-col">
-        <section class="team-card">
-          <h3>Speed tiers <small>Lv50 · saved points/Nature, otherwise 0/neutral · item-aware · no field</small></h3>
-          <div class="spd-list">${speedList}</div>
-        </section>
+        ${renderTeamSpeed(analysisTeam, data, teamSpeed)}
         <section class="team-card">
           <h3>Roles &amp; balance</h3>
           <div class="role-tallies">${roleChips}</div>

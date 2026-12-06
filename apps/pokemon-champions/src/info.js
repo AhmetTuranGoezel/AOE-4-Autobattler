@@ -11,10 +11,11 @@ function learnerSprites(mons, cap) {
   return shown + more;
 }
 
-export function renderMovePopup(move, learners, total) {
+export function renderMovePopup(move, learners, total, typing = null) {
   const r = rarityTier(move.count, total);
   const type = move.type
-    ? `<span class="type" style="background:${TYPE_COLORS[move.type]}">${move.type}</span>` : "";
+    ? `<span class="type" style="background:${TYPE_COLORS[move.type]}"${typing ? ' title="Listed move type"' : ""}>${move.type}</span>` : "";
+  const typeName = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const flags = (move.flags || []).map((f) => `<span class="mflag">${f}</span>`).join("")
     || "<span class='muted'>none</span>";
   const prio = move.priority > 0 ? "+" + move.priority : move.priority;
@@ -25,6 +26,7 @@ export function renderMovePopup(move, learners, total) {
       <span class="mv-class mv-${move.class}" title="${move.class}">${move.class[0].toUpperCase()}</span>
       <span class="rarity ${r.cls}">${r.label} · ${move.count} learn it</span>
     </div>
+    ${typing ? `<p class="info-build-type">In this build: <b>${typeName(typing.baseType)} → ${typeName(typing.type)}</b> via ${escapeHtml(typing.abilityName)}${typing.powerMult !== 1 ? ` · ×${typing.powerMult} power` : ""}</p>` : ""}
     <div class="info-stats">
       <div><span class="t-lab">Power</span><span class="t-val">${move.power == null ? (move.class === "status" ? "—" : '<span class="mv-varies">varies</span>') : move.power}</span></div>
       <div><span class="t-lab">Accuracy</span><span class="t-val">${move.accuracy ?? "—"}</span></div>

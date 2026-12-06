@@ -8,7 +8,7 @@ const read = filename => fs.readFileSync(filename,'utf8');
 const catalog = JSON.parse(read(process.argv[2] || path.join(app,'data/catalog.json')));
 const legacy = JSON.parse(read(path.join(app,'data/legacy-40062.json')));
 const context = vm.createContext({console, catalog, legacy, assert});
-vm.runInContext(read(path.join(app,'engine.js'))+'\n'+read(path.join(app,'storage.js')),context);
+vm.runInContext(['engine.js','storage.js','match.js'].map(file=>read(path.join(app,file))).join('\n'),context);
 vm.runInContext(`
 const near=(actual,expected)=>assert.ok(Number.isFinite(actual)&&Math.abs(actual-expected)<1e-5*Math.max(1,Math.abs(expected)),actual+' vs '+expected);
 const standard=catalog.ammo.find(x=>x.id==='standard');
@@ -49,8 +49,33 @@ if(catalog.cl===40062){
   }
   const armor=catalog.components.find(x=>x.id==='microplating');
   near(calculate(tank,[armor],{},scene,standard,0).ehp,1050*200/185);
+  const active={...scene,uses:5},bare=calculate(tank,[],{},active,standard,0),withDrive=calculate(tank,[drive],{},active,standard,0);
+  near(withDrive.dpm-bare.dpm,240);near(withDrive.MaxHealth-bare.MaxHealth,100);
+  assert.deepEqual([bare.shots,withDrive.shots,bare.ttk,withDrive.ttk],[11,10,25,22.5]);
+  assert.deepEqual([bare,withDrive].map(s=>Math.ceil(s.MaxHealth/s.incomingHit)),[6,6]);
   const he=catalog.ammo.find(x=>x.id==='highexplosive');
   near(calculate(tank,[],{},scene,he,1).ShellPenetration,45);
+  const averages={dealt:2000,taken:1000,blocked:1000,spotAssist:500,trackAssist:500,uses:4,highPens:6,empoweredPens:3,gainEvents:20,cascadeShare:50};
+  const match=(ids=[],edits={},ranks={})=>matchProjection(tank,ids.map(id=>catalog.components.find(c=>c.id===id)),ranks,scene,standard,0,{...averages,...edits},catalog.energyRates);
+  const plain=match();
+  near(plain.earned,105);near(plain.available,138);near(plain.equivalents,138/22);
+  near(match(['synchronizer']).available-plain.available,20);
+  near(match(['coreamp']).earned-plain.earned,24);
+  near(match(['catalyticreservoir']).earned-plain.earned,18);
+  near(match(['corebooster']).earned-plain.earned,10);
+  near(match(['cascadegate']).earned-plain.earned,105*.35*.5);
+  near(match(['energyexpander']).capacity,130);
+  near(match(['coreamp'],{empoweredPens:20}).earned-plain.earned,32);
+  near(match(['powerconverter']).healing,88);near(match(['powerconverter','coreinjector']).healing,79.2);
+  near(match(['powerconverter','coreinjector']).spent,79.2);
+  near(match(['coreamp','corebooster','cascadegate']).earned,(105+24+10)*(1+.35*.5));
+  near(match(['propagationdrive'],{uses:5}).endShot,120);
+  near(match(['propagationdrive'],{uses:10,starts:2}).endHealth,1150);
+  near(match(['densifier'],{bounces:3,hits:2}).healing,64);
+  near(match(['synchronizer'],{bounceAssistEnergy:10}).channels.bounceAssist,15);
+  const spotTalent=tank.tree.find(n=>n.rules.some(r=>r.stat==='SpottingAssistModifier'));
+  near(match(['synchronizer'],{}, {[spotTalent.id]:1}).channels.spotAssist,15*(spotTalent.ranks[0]+.5));
+  near(match([],{minutes:.01}).ceiling,1);
 }
 // Stable-ID migration: an old full catalog must not mask a newer official field.
 const source=copyData(legacy);
@@ -66,6 +91,13 @@ assert.equal(migrated.savedBuilds[0].ranks['blink-talent022'],undefined);
 const packed=packPlanner(migrated,now);
 assert.equal(packed.version,4);assert.equal(packed.db,undefined);assert.equal(packed.overrides.length,1);
 assert.equal(hydratePlanner(packed,now,legacy).db.tanks[0].stats.MaxSpeed,source.tanks[0].stats.MaxSpeed);
+const cleared=copyData(packed);
+cleared.ranks.blink={};
+cleared.resetUndo={blink:{'blink-talent001':99}};
+cleared.sourceCL=null;
+const restored=hydratePlanner(cleared,legacy,legacy);
+assert.deepEqual(restored.ranks.blink,{});
+assert.equal(restored.resetUndo.blink['blink-talent001'],legacy.tanks.find(t=>t.id==='blink').tree.find(n=>n.id==='blink-talent001').ranks.length);
 `,context);
-console.log('Passed firing cycles, effect isolation, survivability, ammo and migration checks for CL '+catalog.cl);
+console.log('Passed firing cycles, component interactions, match projections, survivability, ammo and migration checks for CL '+catalog.cl);
 

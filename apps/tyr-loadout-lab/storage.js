@@ -112,6 +112,21 @@ function hydratePlanner(input, official, legacy) {
     });
   }
   for (const id of new Set([...Object.keys(data.ranks),...Object.keys(data.kits)])) repair(id,data.ranks[id],data.kits[id],tanks.get(id)?.name || id);
+  if (!data.resetUndo || typeof data.resetUndo!=='object' || Array.isArray(data.resetUndo)) delete data.resetUndo;
+  for (const [id,ranks] of Object.entries(data.resetUndo || {})) {
+    if (!tanks.has(id) || !ranks || typeof ranks!=='object' || Array.isArray(ranks) ||
+        Object.values(ranks).some(r=>!Number.isInteger(r)||r<0) || Object.values(data.ranks[id] || {}).some(Boolean)) delete data.resetUndo[id];
+    else repair(id,ranks,null,tanks.get(id).name+' reset');
+  }
+  if (data.matchProfiles) {
+    if (typeof data.matchProfiles!=='object' || Array.isArray(data.matchProfiles)) delete data.matchProfiles;
+    else for (const [id,profile] of Object.entries(data.matchProfiles)) {
+      if (!profile || typeof profile!=='object' || Array.isArray(profile)) delete data.matchProfiles[id];
+      else for (const [key,value] of Object.entries(profile)) {
+        if (!safePath(key) || !Number.isFinite(value) || value<0 || value>1e8) delete profile[key];
+      }
+    }
+  }
   for (const build of data.savedBuilds) repair(build.tank,build.ranks,build.kit,build.name);
   if (!tanks.has(data.ui.tank)) data.ui.tank=data.db.tanks[0].id;
   if (!components.has(data.ui.mod)) data.ui.mod=data.db.components[0].id;

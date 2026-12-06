@@ -14,6 +14,24 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 DATA = APP / "data"
 
+# These five conversion rates are published in talent notes, independently of rank bonuses.
+ENERGY_NOTES = {
+    "dealt": "Dealing damage generates {}% of the damage value as energy",
+    "taken": "Taking damage generates {}% of the damage taken as Energy",
+    "blocked": "Bouncing shots generates {}% of the blocked value as energy by default",
+    "spotAssist": "Spotting assists happen when an ally damages an enemy you spotted. Spotting assists generate {}% of the assist value as energy by default.",
+    "trackAssist": "Tracking assists happen when an ally damages an enemy whose track you broke. Tracking assists generate {}% of the assist value as energy by default.",
+}
+
+
+def energy_note(note):
+    for channel, template in ENERGY_NOTES.items():
+        prefix, suffix = template.split("{}")
+        match = re.fullmatch(re.escape(prefix) + r"(\d+(?:\.\d+)?)" + re.escape(suffix), note or "")
+        if match:
+            return channel, float(match[1]) / 100, template
+    return None
+
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
@@ -45,7 +63,9 @@ def signature(record, effects, scalar_paths=()):
     template = record["descriptionTemplate"]
     if record["id"] in {"propagationdrive", "duplicator", "repairmechanism", "synchronizer", "vulnbreaker"}:
         template = re.sub(r"<bold>[\d.]+", "<bold>#", template)
-    return digest([record["eventTags"], record["effectBindings"], definitions, template, record.get("supplementalDescription")])
+    supplement = record.get("supplementalDescription")
+    rate = energy_note(supplement)
+    return digest([record["eventTags"], record["effectBindings"], definitions, template, rate[2] if rate else supplement])
 
 
 def magnitude(binding, point, effects):
@@ -73,6 +93,11 @@ def normalize(raw, contracts):
     if raw["metadata"]["schemaVersion"] != 1:
         raise ValueError("Unrecognized runtime schema version")
     effects, talents, trees = (keyed(raw[k]) for k in ("effects", "talents", "talentTrees"))
+    rates = {}
+    for talent in talents.values():
+        rate = energy_note(talent.get("supplementalDescription"))
+        if rate and rates.setdefault(rate[0], rate[1]) != rate[1]:
+            raise ValueError("Conflicting base energy rates for " + rate[0])
     warnings, tanks, components, ammo = [], [], [], []
     for c in raw["components"]:
         spec = contracts["components"].get(c["id"], {})
@@ -136,12 +161,14 @@ def normalize(raw, contracts):
         ammo.append(dict(id=a["id"], name=a["displayName"], description=desc, secondary=a["canLoadSecondary"], mod=mod))
     if warnings:
         raise ValueError("Mechanics need review: " + ", ".join(sorted(set(warnings))))
-    catalog = dict(tanks=tanks, components=components, ammo=ammo, cl=raw["metadata"]["sourceChangelist"])
+    catalog = dict(tanks=tanks, components=components, ammo=ammo, cl=raw["metadata"]["sourceChangelist"], energyRates=rates)
     validate(catalog)
     return catalog
 
 
 def validate(catalog):
+    if set(catalog.get("energyRates", {})) != set(ENERGY_NOTES) or not all(math.isfinite(r) and 0 <= r <= 1 for r in catalog["energyRates"].values()):
+        raise ValueError("Missing or invalid base energy conversions in the game data")
     for group in ("tanks","components","ammo"):
         if not keyed(catalog[group]):
             raise ValueError("Empty " + group)
@@ -170,7 +197,8 @@ def validate(catalog):
 def changes(previous, current):
     def records(db):
         return {**{k:keyed(db.get(k, [])) for k in ("tanks","components","ammo")},
-                "talents":keyed([n for t in db.get("tanks",[]) for n in t["tree"]])}
+                "talents":keyed([n for t in db.get("tanks",[]) for n in t["tree"]]),
+                "energyRates":{k:{"name":k,"rate":v} for k,v in db.get("energyRates",{}).items()}}
     old, new = records(previous), records(current)
     return {k: {action: sorted(ids) for action, ids in [
         ("added", b.keys()-a.keys()), ("removed", a.keys()-b.keys()),

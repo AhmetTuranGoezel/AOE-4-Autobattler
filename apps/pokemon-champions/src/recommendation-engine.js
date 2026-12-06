@@ -6,7 +6,7 @@ import { evaluateBuildMatchup, buildStats, buildSpeed } from "./matchup-model.js
 import { evaluateTeamSynergies, synergyProfile } from "./team-synergy.js";
 import { displayName } from "./data.js";
 import { offenseMult } from "./offense-model.js";
-import { itemDamage } from "./item-model.js";
+import { isGrounded, itemDamage } from "./item-model.js";
 
 const CACHE = new WeakMap();
 const cap = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, Number(n) || 0));
@@ -142,10 +142,10 @@ function bestSelection(roster, scope, options) {
 function preliminary(build, data, trouble, team) {
   const stats = buildStats(build, data), selected = build.moves.map(id => data.moves[id]).filter(Boolean);
   const attacks = selected.filter(move => move.class !== "status" && move.power > 0);
-  const field = recommendationField(team);
+  const field = { ...recommendationField(team), grounded: isGrounded(build.mon.types, build.ability, build.item) };
   const pressure = mean(trouble.map(({ threat }) => Math.max(0, ...attacks.map(move => {
     const ability = ["overgrow", "blaze", "torrent", "swarm"].includes(build.ability) ? null : build.ability;
-    const mods = offenseMult(ability, build.mon, move, move.power, false, field), type = mods.retype || move.type;
+    const mods = offenseMult(ability, build.mon, move, move.power, false, field), type = mods.type;
     const mult = threat.mon.types.reduce((n, t) => n * (data.typeChart[type]?.[t] ?? 1), 1);
     const item = itemDamage(build.item, { type, cat: move.class, se: mult > 1, ability, mon: build.mon, moveName: move.name });
     return stats[move.class === "physical" ? "atk" : "spa"] * Math.min(150, move.power) * ((move.accuracy || 100) / 100)
