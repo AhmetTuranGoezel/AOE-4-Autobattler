@@ -1,14 +1,15 @@
 // Detail panel for a selected Pokemon: radar, cleaned-stat breakdown,
 // abilities + moves with rarity, and "find similar".
-import { statScaleMax } from "./effective-stats.js";
+import { statScaleMax, explainEffective } from "./effective-stats.js";
 import { displayName, rarityTier, TYPE_COLORS, GEN_LABEL, formFamily, learnsetNotice } from "./data.js";
 import { renderRadar } from "./radar.js";
 import { findSimilar } from "./similarity.js";
 import { typeBadges, ROLE_META } from "./table.js";
-import { renderEhpCards, renderStatRows, renderStatSummary, pointsUsed, emptySpread } from "./stat-lab.js";
-import { renderMetaUsage } from "./meta-view.js";
+import { renderEhpCards, renderStatRows, pointsUsed, emptySpread, POOL } from "./stat-lab.js";
+import { presentBuilds, renderMetaUsage } from "./meta-view.js";
 import { NATURES, escapeHtml } from "./set-model.js";
-import { renderBaseStatContext, renderOverviewSpeed } from "./speed-view.js";
+import { renderOverviewSpeed } from "./speed-view.js";
+import { baseStatContext } from "./speed-model.js";
 
 function rarityBadge(count, total) {
   const r = rarityTier(count, total);
@@ -44,7 +45,18 @@ function shinyUrl(url) {
 
 export const DETAIL_TABS = ["overview", "meta", "moves"];
 
-export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadNature, detailShiny, pinned, metaLimits = {}, detailTab = "overview", detailMetaView = "dashboard", statEditorOpen = false, metaTeamKind = null, metaTeamId = null, detailSpeed }) {
+function commonSpreads(mon) {
+  const rows = presentBuilds(mon.metaUsage || {}).filter(row => row.index != null).slice(0, 2);
+  if (!rows.length) return "";
+  const labels = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", spe: "Spe" };
+  return `<div class="ws-spreads"><div class="ws-minor-title">Common spreads <small>${escapeHtml(mon.metaRegulation || "Snapshot")}</small></div>
+    <div class="ws-spread-list">${rows.map(row => {
+      const points = Object.keys(labels).filter(k => row.stats[k] > 0).map(k => `${labels[k]} ${row.stats[k]}`).join(" · ") || "0 points";
+      return `<button class="ws-spread-chip" type="button" data-meta-spread="${row.index}" data-overview-spread title="Apply these points; keep Nature"><span>${points}</span>${row.percent != null ? `<b>${row.percent}%</b>` : ""}</button>`;
+    }).join("")}</div></div>`;
+}
+
+export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadNature, detailShiny, pinned, metaLimits = {}, detailTab = "overview", detailMetaView = "dashboard", metaTeamKind = null, metaTeamId = null, detailSpeed }) {
   const tab = DETAIL_TABS.includes(detailTab) ? detailTab : "overview";
   const e = mon._eff;
   const role = ROLE_META[e.role];
@@ -117,20 +129,15 @@ export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadN
       <div class="detail-artwrap">
         ${shiny ? '<span class="shiny-glitter" aria-hidden="true">✨</span>' : ""}
         <img class="detail-art ${shiny ? "is-shiny" : ""}" alt="" src="${artSrc}" onerror="${artOnErr}" decoding="async" fetchpriority="high">
-        ${formBar}
+        ${tab !== "overview" ? formBar : ""}
       </div>
       <div class="detail-meta">
         <div class="detail-name" id="detail-title">${displayName(mon)} ${mon.isMega ? '<span class="mega-badge">MEGA</span>' : ""}</div>
         <div class="detail-sub">#${mon.dex} · ${GEN_LABEL(mon.gen)} · <span class="role ${role.cls}">${role.label}</span></div>
         <div class="types big">${typeBadges(mon.types)}</div>
-        ${tab === "overview" ? `<div class="detail-totals">
-          <div title="Roster baseline, with zero points and neutral Nature"><span class="t-lab">${statMode === "lv50" ? "Roster total" : "BST"}</span><span class="t-val">${e.bst}</span></div>
-          <div class="hl" title="Roster ranking score, not a current-build battle stat"><span class="t-lab">Cleaned rank</span><span class="t-val">${e.cleaned}</span></div>
-          <div class="wst" title="Stats excluded by roster ranking assumptions"><span class="t-lab">Rank excluded</span><span class="t-val">${e.wasted}</span></div>
-          ${mon.weight != null ? `<div><span class="t-lab">Weight</span><span class="t-val">${mon.weight} kg</span></div>` : ""}
-      ${mon.usagePct != null ? `<div title="PokéBase usage snapshot; format/date may differ from the roster regulation"><span class="t-lab">Usage</span><span class="t-val">${mon.usagePct}%</span></div>` : ""}
-        </div>` : ""}
+        ${tab === "overview" ? `<div class="ws-identity-extras">${mon.weight != null ? `<span>${mon.weight} kg</span>` : ""}${mon.usagePct != null ? `<span title="PokéBase usage snapshot">Usage ${mon.usagePct}%</span>` : ""}</div>` : ""}
         <div class="detail-actions">
+          ${tab === "overview" ? formBar : ""}
           <button class="btn cmp-detail ${pinned && pinned.has(mon.slug) ? "on" : ""}" data-pin="${mon.slug}" data-pin-icon title="Pin — stays on top of the roster through any filters">${pinned && pinned.has(mon.slug) ? "📌 Pinned" : "📌 Pin"}</button>
           <button class="btn cmp-detail" data-cmp="${mon.slug}" data-cmp-icon>＋ Compare</button>
           <button class="btn cmp-detail" data-team="${mon.slug}" data-team-icon>＋ Team</button>
@@ -141,25 +148,34 @@ export function renderDetail(mon, { data, all, simCtx, statMode, spread, spreadN
     <nav class="detail-tabs" role="tablist" aria-label="Pokémon detail sections">${DETAIL_TABS.map(key => `<button id="detail-tab-${key}" role="tab" aria-selected="${tab === key}" ${tab === key ? `aria-controls="detail-panel-${key}"` : ""} tabindex="${tab === key ? "0" : "-1"}" data-detail-tab="${key}">${key[0].toUpperCase() + key.slice(1)}${key === "moves" ? `<small>${moves.length}</small>` : ""}</button>`).join("")}</nav>
     <div class="detail-tab-panel" id="detail-panel-${tab}" role="tabpanel" aria-labelledby="detail-tab-${tab}" tabindex="0">
     ${tab === "overview" ? `
-    <div class="overview-stats">
-      <section class="overview-values">
-        <div class="overview-stat-head"><h4>Stats</h4><button class="btn-sm" id="detail-edit-build" data-lab-toggle aria-expanded="${statEditorOpen}" aria-controls="detail-build-editor">${statEditorOpen ? "Close editing" : "Edit build"}</button></div>
-        <p class="build-assumptions">Lv50 · <span data-build-nature>${spreadNature ? `${escapeHtml(spreadNature[0].toUpperCase() + spreadNature.slice(1))} Nature` : "Neutral Nature"}</span> · <span data-build-points>${pointsUsed(sp)}/66 points</span> · before battle modifiers</p>
-        ${renderStatSummary(mon, sp, spreadNature)}
+    <div class="overview-workspace">
+      <section id="detail-build-editor" class="overview-lab" aria-labelledby="stat-workspace-title">
+        <div class="ws-lab-heading"><h4 id="stat-workspace-title">Stats &amp; build</h4>
+          <button type="button" class="meta-info" aria-label="About stats and roster percentiles" popovertarget="stat-lab-info">i</button>
+          <span class="ws-reg-label">${escapeHtml(data.meta?.regulation || "Roster")} · Lv50</span>
+        </div>
+        <div class="ws-build-controls build-assumptions">
+          <label>Nature <select id="detail-lab-nature" class="cl-sel" data-lab-nature><option value="">Neutral</option>${NATURES.map(n => `<option value="${n}" ${spreadNature === n ? "selected" : ""}>${escapeHtml(n[0].toUpperCase()+n.slice(1))}</option>`).join("")}</select></label>
+          <span class="ws-point-budget">Points <b data-build-points>${POOL-pointsUsed(sp)} left</b></span>
+          <button type="button" class="ws-text-btn" data-pt-reset>Reset all points</button>
+        </div>
+        ${renderStatRows(mon, sp, spreadNature, baseStatContext(mon, all))}
+        ${commonSpreads(mon)}
+        <div class="ws-bulk">
+          ${renderEhpCards(mon, sp, spreadNature)}
+          <div class="ws-opt"><span>Optimize bulk</span><div role="group" aria-label="Optimize effective HP">${[["phys","Physical"],["spec","Special"],["mixed","Mixed"]].map(([key,l]) => `<button type="button" data-pt-opt="${key}">${l}</button>`).join("")}</div></div>
+        </div>
+        <div class="ws-lab-actions"><button type="button" class="ws-action-btn" data-lab-to-team>Apply to team</button><button type="button" class="ws-text-btn" popovertarget="stat-radar">Radar &amp; ranking</button></div>
+        <div id="stat-radar" class="meta-help ws-radar-help" popover role="dialog" aria-labelledby="stat-radar-title">
+          <h3 id="stat-radar-title">Radar &amp; ranking</h3>
+          <div class="detail-radar">${renderRadar(e.disp, e.eff, { max })}<div class="radar-legend"><span><i class="lg-raw"></i> Uninvested ${statMode === "base" ? "base" : "Lv50"}</span><span><i class="lg-eff"></i> Cleaned ranking</span></div></div>
+          <p>Roster total <b>${e.bst}</b> · Cleaned <b>${e.cleaned}</b> · Excluded <b>${e.wasted}</b></p>
+          <ul class="why">${explainEffective(mon, e).map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+          <button type="button" class="btn-sm" popovertarget="stat-radar" popovertargetaction="hide">Done</button>
+        </div>
       </section>
-      <section class="detail-ehp">
-        <h4>Effective HP <span class="muted">Lv 50</span></h4>
-        ${renderEhpCards(mon, sp, spreadNature)}
-      </section>
+      ${renderOverviewSpeed(mon, data, sp, spreadNature, detailSpeed)}
     </div>
-    <section class="stat-lab" id="detail-build-editor" ${statEditorOpen ? "" : "hidden"}>
-      <div class="lab-head"><h4>Edit build</h4><span class="lab-hint">66 points · max 32 per stat · values update live</span></div>
-      <label class="meta-lab-nature">Nature <select class="cl-sel" id="detail-lab-nature" data-lab-nature><option value="">Neutral / not selected</option>${NATURES.map(n => `<option value="${n}" ${spreadNature === n ? "selected" : ""}>${escapeHtml(n)}</option>`).join("")}</select></label>
-      ${renderStatRows(mon, sp, spreadNature)}
-      <button class="btn-sm" data-lab-to-team>Apply these points and Nature to Team Builder</button>
-    </section>
-    ${renderOverviewSpeed(mon, data, sp, spreadNature, detailSpeed)}
-    <details class="detail-visualization"><summary>Radar &amp; stat context</summary><div class="detail-radar">${renderRadar(e.disp, e.eff, { max })}<div class="radar-legend"><span><i class="lg-raw"></i> Uninvested ${statMode === "base" ? "base" : "Lv50"}</span><span><i class="lg-eff"></i> Cleaned ranking</span></div></div>${renderBaseStatContext(mon, data)}</details>
 
     <section class="detail-ab">
       <h4>Abilities</h4>

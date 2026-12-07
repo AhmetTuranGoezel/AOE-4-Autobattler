@@ -28,7 +28,7 @@ def tab(page, name):
 
 
 def component(page, record):
-    return page.locator(f'tbody[data-component="{record}"]')
+    return page.locator(f'[data-component="{record}"]')
 
 
 def rank(page, node, up=True):
@@ -43,14 +43,19 @@ def no_overflow(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+
+def component_stat(card, key):
+    return card.locator(f'[data-component-stat="{key}"]')
+
+
 def check_components(page, width):
     select_tank(page, "blink")
     tab(page, "components")
-    expect(page.locator(".components > thead th")).to_have_count(2)
     drive = component(page, "propagationdrive")
     field = drive.get_by_role("spinbutton", name="Ability activations")
-    detail = drive.locator("[data-component-detail]")
-    detail.locator("summary").click()
+    expect(drive.locator(".part-description")).to_contain_text("on ability use")
+    expect(drive.locator("details")).to_have_count(0)
+    expect(component(page, "bulkheads").locator(".component-stats thead th")).to_have_count(2)
     initial = ids(page)
     field.evaluate("e => { window.editedField=e; e.scrollIntoView({block:'center'}); }")
     y = field.bounding_box()["y"]
@@ -59,71 +64,71 @@ def check_components(page, width):
         assert ids(page) == initial
         assert field.evaluate("e => e===window.editedField && e===document.activeElement")
         assert abs(field.bounding_box()["y"] - y) < 2
-        assert detail.evaluate("e => e.open")
     field.press("Tab")
     assert ids(page) == initial
-    current_revision = page.evaluate("original.cl")
-    if current_revision == 40062:
-        gains = drive.locator("[data-gains=off]")
-        expect(gains).to_contain_text("Sustained DPM +240")
-        expect(gains).to_contain_text("1 other component · Duplicator +120")
-        expect(gains).to_contain_text("2 other components · ties Mobility Surger +100 HP")
-        expect(detail).to_contain_text("Bulkheads +89.25 HP")
-        outcomes = detail.locator(".outcomes tbody tr")
-        assert outcomes.all_inner_texts() == [
-            "Shots to destroy target\t11\t10",
-            "Time to destroy target\t25 s\t22.5 s",
-            "Hits to destroy your tank\t6\t6",
-        ]
+    dpm = component_stat(drive, "dpm")
+    if page.evaluate("original.cl") == 40062:
+        expect(dpm.locator("[data-gains=off]")).to_have_text("+240")
+        expect(dpm).to_contain_text("1 alternative · Duplicator +120")
+        expect(drive.locator(".component-outcome")).to_have_text("1,200 HP target · 11 → 10 shots · 25 s → 22.5 s")
     update = drive.get_by_role("button", name="Update order")
     expect(update).to_be_visible()
     update.click()
     assert ids(page)[0] == "propagationdrive"
     expect(drive.get_by_role("button", name="Equip Propagation Drive")).to_be_focused()
-    assert detail.evaluate("e => e.open")
     expect(update).to_be_hidden()
     action(page, "group", "Damage").click()
-    expect(drive).to_be_visible()
-    expect(drive.locator("[data-gains=off]")).to_contain_text("Duplicator")
+    expect(dpm).to_contain_text("Duplicator")
     expect(component(page, "bulkheads")).to_have_count(0)
     action(page, "group", "Durability").click()
-    expect(drive.locator("[data-analysis]")).to_contain_text("Duplicator")
+    expect(drive).to_be_visible()
+    expect(dpm).to_have_count(0)
     action(page, "group", "All").click()
+    search = page.get_by_role("searchbox", name="Find a component")
+    search.fill("propagation")
+    expect(drive).to_be_visible()
+    expect(component(page, "bulkheads")).to_be_hidden()
+    search.fill("")
+    expect(component(page, "bulkheads")).to_be_visible()
+
+    action(page, "componentSettings").click()
+    action(page, "componentExact").click()
+    expect(component_stat(drive, "MaxHealth")).to_contain_text("ties Mobility Surger +100 HP")
+    expect(component_stat(drive, "MaxHealth")).to_contain_text("1,050 → 1,150")
+    action(page, "componentExact").click()
     action(page, "relative").click()
-    expect(drive.locator("[data-gains=off]")).to_contain_text("%")
-    action(page, "sort", "off").click()
-    expect(page.locator(".components > thead th").nth(1)).to_have_attribute("aria-sort", "ascending")
-    action(page, "sort", "off").click()
+    expect(dpm.locator("[data-gains=off]")).to_contain_text("%")
+    action(page, "sort").click()
+    expect(action(page, "sort")).to_have_text("Lowest first ↑")
+    action(page, "sort").click()
     action(page, "relative").click()
 
-    # Several distinct triggers reduce reload. The best substitute has the largest reduction.
     absorber = component(page, "kineticabsorber")
     analyzer = component(page, "weaknessanalyzer")
     absorber.locator('[data-scene="bounceReload"]').fill("1")
     analyzer.locator('[data-scene="moduleReload"]').fill("1")
     page.locator("#sortStat").select_option("reload")
-    expect(absorber.locator("[data-gains=off] .upgrade-effect").first).to_contain_text("Weakness Analyzer")
-    expect(analyzer.locator("[data-gains=off] .upgrade-effect").first).to_contain_text("Kinetic Absorber")
+    expect(component_stat(absorber, "reload")).to_contain_text("Weakness Analyzer")
+    expect(component_stat(analyzer, "reload")).to_contain_text("Kinetic Absorber")
     absorber.locator('[data-scene="bounceReload"]').fill("0")
     analyzer.locator('[data-scene="moduleReload"]').fill("0")
     page.locator("#sortStat").select_option("dpm")
+    action(page, "componentSettings").click()
 
     armor = component(page, "microplating")
-    armor.locator("details[data-component-detail] summary").click()
     armor.locator('[data-scene="incoming"]').fill("1")
-    expect(armor.locator(".outcomes")).to_contain_text("No damage taken")
+    expect(armor.locator(".component-outcome")).to_contain_text("No damage taken")
     expect(component(page, "reactivemodules").locator('[data-scene="incoming"]')).to_have_value("1")
     armor.locator('[data-scene="incoming"]').fill("200")
     if width <= 390:
         summary = page.locator("#live-summary")
-        for click in [False, True, True]:
-            if click:
+        for should_toggle in [False, True, True]:
+            if should_toggle:
                 summary.locator("summary").click()
-            armor.evaluate("e => e.scrollIntoView({block:'center'})")
-            page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            armor.locator('[data-scene="incoming"]').evaluate("e => e.scrollIntoView({block:'center'})")
             bar = summary.bounding_box()
-            header = page.locator(".components > thead th").first.bounding_box()
-            assert abs(header["y"] - bar["y"] - bar["height"]) < 2
+            assert bar["y"] >= -1
+            assert armor.locator('[data-scene="incoming"]').bounding_box()["y"] > bar["y"] + bar["height"]
     no_overflow(page)
 
 
@@ -205,8 +210,9 @@ def check_loadout(page):
     tab(page, "stats")
     page.locator("#work-slot").select_option("1")
     page.locator("#work-shell").select_option("highexplosive")
-    expect(page.locator(".workspace .stats").last).not_to_contain_text("Intra-clip reload")
-    reverse = page.locator(".workspace .stats").last.get_by_role("button", name=re.compile("Reverse acceleration"))
+    stats = page.locator(".tank-stat-table")
+    expect(stats).not_to_contain_text("Intra-clip reload")
+    reverse = stats.get_by_role("button", name=re.compile("Reverse acceleration"))
     assert reverse.inner_text().count("m/s²") == 1
     tab(page, "tree")
     hp = rank(page, "blink-talent001")
@@ -223,7 +229,7 @@ def check_loadout(page):
     assert page.evaluate("kit(T())") == old_kit
     select_tank(page, "vtol")
     tab(page, "stats")
-    expect(page.locator(".workspace .stats").last).to_contain_text("Intra-clip reload")
+    expect(stats).to_contain_text("Intra-clip reload")
     select_tank(page, "blink")
     page.reload()
     action(page, "undoRanks").click()
@@ -238,14 +244,66 @@ def check_loadout(page):
     assert page.evaluate("kit(T())") == old_kit
     assert page.evaluate("state.resetUndo?.blink || null") is None
     tab(page, "components")
-    expect(page.locator(".components > thead th")).to_have_count(3)
+    expect(drive.locator(".component-stats thead th")).to_have_count(3)
     if page.evaluate("original.cl") == 40062:
         bulk = component(page, "bulkheads")
         expect(bulk.locator("[data-gains=off]")).to_contain_text("+89.25 HP")
         expect(bulk.locator("[data-gains=on]")).to_contain_text("+98.81 HP")
-    if not drive.locator("[data-component-detail]").evaluate("e => e.open"):
-        drive.locator("[data-component-detail] summary").click()
-    expect(drive.locator("[data-analysis]")).to_contain_text("Beyond supply")
+    expect(drive.locator(".component-outcome").first).to_contain_text("shots needed · 2 available")
+    no_overflow(page)
+
+
+def check_compare(page):
+    tab(page, "tree")
+    action(page, "resetRanks").click()
+    tab(page, "stats")
+    page.locator("#work-slot").select_option("0")
+    tab(page, "components")
+    action(component(page, "bulkheads"), "equip", "bulkheads").click()
+    action(page, "builds").click()
+    page.locator("#buildName").fill("Alecto standard")
+    action(page, "saveNamed").click()
+    references = page.evaluate("state.savedBuilds.map(build=>'saved:'+build.id)")
+    draft = page.evaluate("JSON.stringify([state.kits,state.ranks,state.savedBuilds])")
+
+    action(page, "builds").click()
+    page.locator("#savedChoice").select_option(references[0][len("saved:"):])
+    action(page, "compareSaved").click()
+    left = page.get_by_role("combobox", name="Left build")
+    right = page.get_by_role("combobox", name="Right build")
+    expect(left).to_have_value("current")
+    expect(right).to_have_value(references[0])
+    left.select_option(references[1])
+    cards = page.locator(".compare-card")
+    expect(cards.first).to_contain_text("Alecto standard")
+    expect(cards.last).to_contain_text("Alecto test")
+    expect(cards.last).to_contain_text("High Explosive")
+    expect(cards.last).to_contain_text("Bulkheads")
+    hp = page.locator('[data-compare-stat="MaxHealth"] td')
+    dpm = page.locator('[data-compare-stat="dpm"] td')
+    if page.evaluate("original.cl") == 40062:
+        assert hp.all_inner_texts() == ["1,150", "1,369.81", "+219.81 HP"]
+        assert dpm.all_inner_texts() == ["2,880", "3,456", "+576"]
+    expect(page.locator('[data-compare-stat="ttk"]')).to_contain_text("Beyond supply")
+    action(page, "compareSwap").click()
+    expect(left).to_have_value(references[0])
+    expect(right).to_have_value(references[1])
+    assert page.evaluate("JSON.stringify([state.kits,state.ranks,state.savedBuilds])") == draft
+    page.reload()
+    expect(left).to_have_value(references[0])
+    expect(right).to_have_value(references[1])
+    left.select_option("stock:vtol")
+    expect(cards.first).to_contain_text("Ikarus")
+    expect(page.locator('[data-compare-stat="burst"] td').nth(1)).to_have_text("—")
+    left.select_option("draft:blink")
+    expect(cards.first).to_contain_text("Propagation Drive")
+    page.get_by_role("button", name="Battle conditions", exact=True).click()
+    page.locator("#sc_hp").fill("720")
+    page.get_by_role("button", name="Apply settings").click()
+    expect(page.locator(".compare-conditions")).to_contain_text("720 HP target")
+    expect(page.locator('[data-compare-stat="shots"] td').first).to_have_text("6")
+    expect(left).to_have_value("draft:blink")
+    assert page.evaluate("JSON.stringify([state.kits,state.ranks,state.savedBuilds])") == draft
     no_overflow(page)
 
 
@@ -302,6 +360,7 @@ def main():
             check_components(page, width)
             check_match(page)
             check_loadout(page)
+            check_compare(page)
             check_prerequisites(page)
             check_missing_values(page)
             assert not errors, errors

@@ -48,78 +48,137 @@ function compareComponents(t) {
   const stale=sorted.length!==componentOrder.ids.length||sorted.some((id,i)=>componentOrder.ids[i]!==id);
   return {t,base,columns,group,sortStats:[...sortStats],sortKey,column,indexes,byID,sorted,stale};
 }
-function componentGains(c,col,model) {
-  const fields=c[col].fields.filter(f=>model.group==='All'||groupOf(f.k)===model.group);
-  const primary=fields.find(f=>f.k===model.sortKey);
-  const visible=primary?[primary,...fields.filter(f=>f!==primary)]:fields;
-  return upgradeEffects(visible.slice(0,2),c.source,model.indexes[col],'component',false,U.relative);
-}
-function componentAnalysis(c,model) {
-  const t=model.t,ids=kit(t).ids.filter(Boolean),equipped=ids.includes(c.source.id);
-  let combined='';
-  if(ids.length&&(equipped||ids.length<3)){
-    const others=ids.filter(id=>id!==c.source.id),before=buildResult(t,tree(t),others),after=buildResult(t,tree(t),[...others,c.source.id]);
-    combined='<h4>'+(equipped?'Contribution in your equipped kit':'Adding to your equipped kit')+'</h4>'+effectLines(ruleFields(t,c.source.rules,before,after),true);
+
+const componentRawStats={
+  ChargerStep:['dpm','first'],
+  HotFactor:['dpm','first'],
+  OutgoingBonus:['dpm','first'],
+  ReloadRefund:['reload'],
+  ReloadProgress:['reload'],
+  HealCostFraction:['HealPerCast'],
+  FlatDR:['incomingHit'],
+  ReactiveDR:['incomingHit'],
+  AdaptiveDR:['incomingHit']
+};
+function componentEffectRows(choice,model) {
+  const available=new Map();
+  for(const column of model.columns){
+    for(const field of choice[column].fields){
+      if(!available.has(field.k))available.set(field.k,{});
+      available.get(field.k)[column]=field;
+    }
   }
-  return '<p>'+esc(componentDescription(c.source))+'</p>'+combined+model.columns.map(col=>
-    '<section class="effect-breakdown"><h4>'+(model.columns.length===1?'Gain from one slot':col==='off'?'Without tech':'With your tech')+'</h4>'+
-    upgradeEffects(c[col].fields,c.source,model.indexes[col],'component',true)+combatOutcomes(model.t,model.base[col],c[col].result)+'</section>').join('');
+  return [...available.entries()].filter(([key])=>{
+    if(model.group!=='All'&&groupOf(key)!==model.group)return false;
+    if(U.componentExact||key===model.sortKey)return true;
+    if(key==='ehp'&&available.has('MaxHealth')&&!available.has('incomingHit'))return false;
+    if(key==='module'&&!available.has('ModuleBonus')&&available.has('first'))return false;
+    return !componentRawStats[key]?.some(other=>other!==key&&available.has(other));
+  }).sort(([a],[b])=>Number(b===model.sortKey)-Number(a===model.sortKey));
+}
+function componentOutcomeLine(t,before,after) {
+  const {slot,ammo}=kit(t),shell=A(ammo[slot]),scene=state.scene;
+  const a=combatValues(before,shell,slot,scene),b=combatValues(after,shell,slot,scene);
+  const target=[];
+  if(a.shotsText!==b.shotsText&&a.supply===b.supply&&Number.isFinite(a.supply)&&a.needed!==null&&b.needed!==null&&Math.max(a.needed,b.needed)>a.supply){
+    target.push(a.needed+' → '+b.needed+' shots needed',a.supply+' available');
+  }else if(a.shotsText!==b.shotsText)target.push(a.shotsText+' → '+b.shotsText+(a.shots!==null&&b.shots!==null?' shots':''));
+  if(a.timeText!==b.timeText&&a.ttk!==null&&b.ttk!==null)target.push(a.timeText+' → '+b.timeText);
+  const lines=target.length?[fmt(scene.hp)+' HP target · '+target.join(' · ')]:[];
+  if(a.hitsText!==b.hitsText)lines.push(fmt(scene.incoming)+' damage per hit · '+a.hitsText+' → '+b.hitsText+(b.hits!==null?' hits to destroy':''));
+  return lines.map(line=>'<p class="component-outcome">'+esc(line)+'</p>').join('');
+}
+function componentAnalysis(choice,model) {
+  const fields=componentEffectRows(choice,model),column=model.columns.at(-1),exact=!!U.componentExact;
+  const header=model.columns.length===1?['Gain']:['No tech','With tech'];
+  const options=model.indexes[column];
+  const primary=fields.find(([,values])=>values[column]&&alternativesFor(choice.source,values[column],options))?.[0];
+  const values=(key,field)=>{
+    if(!field)return '—';
+    if(field.a===null)return '<small>Baseline unknown</small>';
+    return '<strong>'+gain(key,field.a,field.b,exact||U.relative)+'</strong>'+
+      (exact?'<small>'+numberText(key,field.a)+' → '+numberText(key,field.b)+'</small>':'');
+  };
+  const rows=fields.map(([key,byColumn])=>'<tr data-component-stat="'+esc(key)+'"><th scope="row">'+esc(labelOf(key))+
+    (exact||key===primary?alternativeNote(choice.source,byColumn[column],options,'Only component that improves this stat'):'')+'</th>'+
+    model.columns.map(col=>'<td data-gains="'+col+'">'+values(key,byColumn[col])+'</td>').join('')+'</tr>').join('');
+  const table=rows?'<table class="component-stats" aria-label="'+esc(choice.source.name)+' effects"><thead><tr><th scope="col">Stat</th>'+
+    header.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>':
+    '<p class="no-effect">No '+(model.group==='All'?'stat':model.group.toLowerCase())+' change under these conditions</p>';
+  const outcomes=componentOutcomeLine(model.t,model.base[column],choice[column].result);
+  if(!exact)return table+outcomes;
+  const t=model.t,ids=kit(t).ids.filter(Boolean),equipped=ids.includes(choice.source.id);
+  if(!ids.length||!equipped&&ids.length===3)return table+outcomes;
+  const others=ids.filter(id=>id!==choice.source.id);
+  const before=buildResult(t,tree(t),others),after=buildResult(t,tree(t),equipped?ids:[...ids,choice.source.id]);
+  const solo=new Map(choice[column].fields.map(field=>[field.k,diff(field.b,field.a)]));
+  const combined=ruleFields(t,choice.source.rules,before,after).filter(field=>fields.some(([key])=>key===field.k)&&
+    Math.abs((diff(field.b,field.a)||0)-(solo.get(field.k)||0))>1e-6);
+  return table+outcomes+(combined.length?'<p class="component-outcome"><b>In your kit</b> '+effectLines(combined)+'</p>':'');
 }
 function orderButton(model,id='') {
   return control('reorder','Update order','class="update-order" data-order-for="'+esc(id)+'" data-focus="order-'+esc(id)+'"'+(model.stale&&(!id||editingComponent===id)?'':' hidden'));
 }
-function componentRow(c,model) {
-  const {id,name,rules}=c.source,gear=kit(model.t);
+function componentCard(choice,model) {
+  const {id,name,rules}=choice.source,gear=kit(model.t);
   const equipped=gear.ids.includes(id),full=!gear.ids.includes('');
   const action=equipped?'Remove':full?'Replace…':'Equip';
-  const equip=control('equip',action,'data-id="'+esc(id)+'" data-focus="equip-'+esc(id)+'" aria-label="'+
+  const equip=control('equip',action,'class="equip-button" data-id="'+esc(id)+'" data-focus="equip-'+esc(id)+'" aria-label="'+
     (equipped?'Remove '+esc(name):full?'Replace a component with '+esc(name):'Equip '+esc(name))+'"');
-  const inputs=conditionInputs(rules,'part-'+id);
-  const settings=(inputs.match(/<label>/g)||[]).length>1?fold('condition-'+id,'Assumptions',inputs):inputs;
-  const detailID='part-'+id;
-  return '<tbody data-component="'+esc(id)+'"><tr><th scope="row"><div class="part">'+pic(id+'-c')+'<span>'+esc(name)+'</span></div></th>'+
-    model.columns.map(col=>'<td data-gains="'+col+'">'+componentGains(c,col,model)+'</td>').join('')+'</tr>'+
-    '<tr class="part-actions"><td colspan="'+(model.columns.length+1)+'"><div class="part-tools">'+equip+settings+orderButton(model,id)+'</div>'+
-    '<details data-fold="'+esc(detailID)+'" data-component-detail="'+esc(id)+'"'+(keepOpen.has(detailID)?' open':'')+'><summary>Effects &amp; combat outcomes</summary><div data-analysis>'+
-    (keepOpen.has(detailID)?componentAnalysis(c,model):'')+'</div></details></td></tr></tbody>';
+  const description=componentDescription(choice.source);
+  const search=[name,description,...rules.map(rule=>labelOf(rule.stat))].join(' ').toLowerCase();
+  return '<article class="component-card'+(equipped?' equipped':'')+'" data-component="'+esc(id)+'" data-component-search="'+esc(search)+'">'+
+    '<div class="component-info"><div class="part">'+pic(id+'-c')+'<h3>'+esc(name)+'</h3>'+equip+'</div>'+
+    '<p class="part-description">'+esc(description)+'</p>'+conditionInputs(rules,'part-'+id)+orderButton(model,id)+'</div>'+
+    '<div class="component-analysis" data-analysis>'+componentAnalysis(choice,model)+'</div></article>';
+}
+function filterComponents() {
+  const list=el('component-list'),query=(U.componentSearch||'').trim().toLowerCase().split(/\s+/);
+  let count=0;
+  for(const card of list.children){
+    card.hidden=!query.every(word=>card.dataset.componentSearch.includes(word));
+    if(!card.hidden)count++;
+  }
+  el('component-empty').hidden=!!count;
 }
 function componentsView(t) {
   const model=componentModel=compareComponents(t);
-  function heading(col){
-    const label=model.columns.length===1?'Gain · no tech allocated':col==='off'?'Without tech':'With your tech';
-    const current=col===model.column;
-    return '<th scope="col" aria-sort="'+(current?(U.ascending?'ascending':'descending'):'none')+'">'+
-      control('sort',label+(current?(U.ascending?' ↑':' ↓'):''),'data-id="'+col+'" data-focus="sort-'+col+'" aria-label="Sort '+esc(label)+' by '+esc(nameOf(model.sortKey))+'"')+'</th>';
-  }
-  return '<div class="view-head"><h2>Components</h2></div>'+equipment(t)+matchPanel(t)+
-    '<p class="view-note">Each gain compares one component with empty slots. All rows share the same shell and assumptions.'+(limited(t)?' DPM assumes a continuous supply of this shell.':'')+'</p>'+
+  const basis=model.columns.length===2?'<label>Sort using '+pick('sortColumn',[['on','With tech'],['off','No tech']],model.column,'Sort using')+'</label>':'';
+  const shell=A(kit(t).ammo[kit(t).slot]);
+  return '<div class="view-head"><h2>Components</h2>'+btn('scene','Battle conditions')+'</div>'+equipment(t)+matchPanel(t)+
+    '<div class="component-controls"><div class="component-searchbar"><label class="sr-only" for="component-search">Find a component</label>'+
+    '<input type="search" id="component-search" placeholder="Search components" value="'+esc(U.componentSearch||'')+'">'+
+    control('componentSettings','Sort &amp; display','aria-controls="component-settings" aria-expanded="'+!!U.componentSettings+'" data-focus="component-settings"')+'</div>'+
+    '<div class="order" id="component-settings"'+(U.componentSettings?'':' hidden')+'><label>Rank by '+pick('sortStat',model.sortStats.map(k=>[k,labelOf(k)]),model.sortKey,'Rank by stat')+'</label>'+basis+
+    control('sort',U.ascending?'Lowest first ↑':'Highest first ↓','data-focus="sort-direction"')+
+    control('relative','% gain','aria-label="Sort by percentage" aria-pressed="'+!!U.relative+'" data-focus="sort-mode"')+
+    control('componentExact','Exact values','aria-pressed="'+!!U.componentExact+'" data-focus="component-exact"')+'</div>'+
     '<div class="segments" aria-label="Filter by effect">'+componentGroups.map(g=>control('group',g,'data-id="'+g+'" data-focus="group-'+g+'" aria-pressed="'+(g===model.group)+'"')).join('')+'</div>'+
-    '<div class="order"><label>Rank by '+pick('sortStat',model.sortStats.map(k=>[k,nameOf(k)]),model.sortKey,'Rank by stat')+'</label>'+
-    control('relative',U.relative?'Percentage':'Amount','aria-label="Toggle amount or percentage sorting" aria-pressed="'+!!U.relative+'" data-focus="sort-mode"')+orderButton(model)+'</div>'+
-    '<div class="sr-only" id="gain-announcement" role="status"></div><table class="components '+(model.columns.length===1?'one-gain':'two-gains')+'"><thead><tr><th scope="col">Component</th>'+model.columns.map(heading).join('')+'</tr></thead>'+
-    componentOrder.ids.filter(id=>model.byID.has(id)).map(id=>componentRow(model.byID.get(id),model)).join('')+'</table>';
+    '<div class="component-caption"><p class="view-note">Single-component gains · '+esc(shell.name)+' shell'+(limited(t)?' · Theoretical DPM':'')+'</p>'+orderButton(model)+'</div></div>'+
+    '<div class="sr-only" id="gain-announcement" role="status"></div><div class="component-list" id="component-list">'+
+    componentOrder.ids.filter(id=>model.byID.has(id)).map(id=>componentCard(model.byID.get(id),model)).join('')+'</div>'+
+    '<p class="view-note" id="component-empty" role="status" hidden>No components match these filters.</p>';
 }
 function updateComponentGains(t,input) {
-  const row=input.closest('[data-component]');
-  editingComponent=row?.dataset.component||'';
+  const card=input.closest('[data-component]');
+  editingComponent=card?.dataset.component||'';
   const model=componentModel=compareComponents(t);
-  for(const body of el('planner').querySelectorAll('[data-component]')){
-    const c=model.byID.get(body.dataset.component);
-    for(const cell of body.querySelectorAll('[data-gains]'))cell.innerHTML=componentGains(c,cell.dataset.gains,model);
-    const detail=body.querySelector('[data-component-detail]');
-    if(detail.open)detail.querySelector('[data-analysis]').innerHTML=componentAnalysis(c,model);
+  for(const entry of el('component-list').children){
+    const choice=model.byID.get(entry.dataset.component);
+    entry.querySelector('[data-analysis]').innerHTML=componentAnalysis(choice,model);
   }
   const metric=el('sortStat');
   if(model.sortStats.join('|')!==Array.from(metric.options,o=>o.value).join('|')){
-    metric.innerHTML=model.sortStats.map(k=>option(k,nameOf(k),model.sortKey)).join('');
+    metric.innerHTML=model.sortStats.map(k=>option(k,labelOf(k),model.sortKey)).join('');
   }
   for(const btn of el('planner').querySelectorAll('[data-order-for]')){
     btn.hidden=!model.stale||!!btn.dataset.orderFor&&btn.dataset.orderFor!==editingComponent;
   }
-  const activeCell=row?.querySelector('[data-gains="'+model.columns.at(-1)+'"]');
-  if(activeCell){
-    const gains=[...activeCell.querySelectorAll('.upgrade-effect>span,.no-effect')].map(e=>e.textContent);
-    el('gain-announcement').textContent=model.byID.get(editingComponent).source.name+' · '+gains.join(', ');
+  if(card){
+    const actual=model.columns.at(-1);
+    const rows=[...card.querySelectorAll('[data-component-stat]')].slice(0,3);
+    const gains=rows.map(row=>labelOf(row.dataset.componentStat)+' '+row.querySelector('[data-gains="'+actual+'"]').textContent);
+    el('gain-announcement').textContent=model.byID.get(editingComponent).source.name+' · '+(gains.join(', ')||'No change');
   }
   if(el('planner').querySelector('[data-match-panel]')?.open)refreshMatchReport(t);
 }

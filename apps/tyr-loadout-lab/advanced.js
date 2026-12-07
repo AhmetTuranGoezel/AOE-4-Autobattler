@@ -5,6 +5,7 @@ const vehicleSections = [
   ['Survivability',['MaxHealth','Mass','ehp','incomingHit']],
   ['Vision',['VisionRadius','DetectionRadius','CamoPercentage','SpottedTime']],
   ['Ability',['InitialAbilityResource','MaxAbilityResource','AbilityCost','AbilityCooldown']],
+  ['Shell supply',['StartingSecondaryShellsCount','StartingTertiaryShellsCount']],
   ['Ratings',['FirepowerRating','DurabilityRating','ScoutingRating','AbilityRating','DifficultyRating']]
 ];
 const vehicleSummary=['MaxHealth','alpha','dpm','reload','MaxSpeed','VisionRadius'];

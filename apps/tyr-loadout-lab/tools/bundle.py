@@ -16,7 +16,7 @@ def bundle(data, output):
         blocks.append(f'<script id="{key}" type="application/json">{payload}</script>')
     blocks.append('<script id="saved" type="application/json">{}</script>')
     blocks.append('<script id="notices" type="text/plain">'+(APP/"data/notices.txt").read_text("utf8")+'</script>')
-    for file in ("engine.js","storage.js","advanced.js","tech-tree.js","match.js","components.js","planner.js"):
+    for file in ("engine.js","storage.js","advanced.js","tech-tree.js","match.js","components.js","compare.js","planner.js"):
         blocks.append("<script>\n"+(APP/file).read_text(encoding="utf-8-sig")+"\n</script>")
     output.write_text(template.replace("__CSS__",css).replace("__BLOCKS__","\n".join(blocks)),encoding="utf8",newline="\n")
 

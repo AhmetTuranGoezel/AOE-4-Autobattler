@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { baseStatContext, compareRosterSpeed, rankTeamSpeeds, speedBenchmarks, teamMemberSpeed, unmodifiedSpeed } from "../src/speed-model.js";
+import { baseStatContext, compareRosterSpeed, rankTeamSpeeds, speedBenchmarks, speedDistribution, teamMemberSpeed, unmodifiedSpeed } from "../src/speed-model.js";
 import { renderOverviewSpeed, renderTeamSpeed, speedComparisonState } from "../src/speed-view.js";
 
 const data = JSON.parse(readFileSync(new URL("../champions-data.json", import.meta.url), "utf8"));
@@ -38,17 +38,48 @@ assert.equal(compareRosterSpeed(rows, { slug: heatran.slug, speed: 97 }, "max").
 assert.equal(compareRosterSpeed(rows, { slug: heatran.slug, speed: null }).total, 0);
 
 const context = baseStatContext(heatran, rows);
-assert.deepEqual(context.find(({ key }) => key === "hp"), { key: "hp", range: [166, 198], median: 91, rank: 1, total: 7 });
-assert.deepEqual(context.find(({ key }) => key === "spe"), { key: "spe", range: [87, 141], median: 77, rank: 3, total: 6 });
+assert.deepEqual(context.find(({ key }) => key === "hp"), { key: "hp", range: [166, 198], median: 91, rank: 1, bottomRank: 1, total: 7 });
+assert.deepEqual(context.find(({ key }) => key === "spe"), { key: "spe", range: [87, 141], median: 77, rank: 3, bottomRank: 3, total: 6 });
 assert.equal(context.find(({ key }) => key === "bst").range, null, "Don't imply an independent max spread is legal");
 
 const overview = renderOverviewSpeed(heatran, data, spread, "timid");
 assert.match(overview, /data-current-speed>141/);
-assert.match(overview, /data-speed-compare>/, "The roster comparison starts closed");
-assert.doesNotMatch(overview, /data-speed-count/, "Don't calculate comparison rows just to open Overview");
-const html = renderTeamSpeed([alsoHeatran, active], data, { ...speedComparisonState(), open: true, member: "removed" });
+assert.match(overview, /data-speed-axis="base"/);
+assert.match(overview, /data-speed-mode="base" aria-pressed="true"/);
+assert.match(overview, /data-speed-subject="heatran"/);
+assert.doesNotMatch(overview, /<details/, "No disclosure needed to see the chart or nearby opponents");
+assert.match(overview, /data-speed-marker="77"/, "Base comparison uses Heatran’s actual species Speed");
+const html = renderTeamSpeed([alsoHeatran, active], data, { ...speedComparisonState("build"), member: "removed" });
 assert.match(html, /value="heatran" selected/, "Fallback to fastest remaining in-scope member");
 assert.match(html, /0 SP assumed · Neutral assumed/);
-assert.match(html, /Heatran · 211 Speed/);
-assert.match(renderOverviewSpeed(heatran, { pokemon: [heatran] }, null, null, { ...speedComparisonState(), open: true }), /No other roster forms/);
-console.log("Speed passed: Heatran benchmarks, item rounding, scope fallback, roster counts/ties/order, base ranges/ranks and empty states.");
+assert.match(html, /data-speed-marker="211"/);
+assert.match(html, /data-speed-mode="build" aria-pressed="true"/);
+assert.match(renderOverviewSpeed(heatran, { pokemon: [heatran] }, null, null), /No other roster forms/);
+const baseCmp = compareRosterSpeed(rows, { slug: heatran.slug, speed: 77 }, "base");
+assert.deepEqual(baseCmp.faster.map(r => r.speed), [78, 120]);
+assert.deepEqual(baseCmp.slower.map(r => r.speed), [76, 40]);
+assert.deepEqual(baseCmp.ties.map(r => r.speed), [77]);
+for (const [speed, expected] of [[162, [256, 1, 121, 68]], [213, [369, 1, 8, 98]]]) {
+  const cmp = compareRosterSpeed(data.pokemon, { slug: "dragapult", speed }, "max");
+  const chart = speedDistribution(cmp, speed);
+  assert.deepEqual([cmp.slower.length, cmp.ties.length, cmp.faster.length, chart.outspeedsPercent], expected);
+  const binned = chart.bins.flatMap(bin => bin.rows);
+  assert.equal(new Set(binned.map(row => row.mon.slug)).size, cmp.total);
+  assert.equal(binned.length, cmp.total);
+  assert.ok(chart.bins.every(bin => bin.rows.every(row => row.speed >= bin.lo && row.speed <= bin.hi)));
+  assert.equal(chart.maxCount, Math.max(...chart.bins.map(bin => bin.rows.length)));
+  assert.equal(chart.markerPercent, speed / chart.end * 100);
+  assert.notEqual(chart.bins.find(bin => bin.rows.length === 0), undefined);
+  assert.ok(chart.ticks.at(-1) > Math.max(...binned.map(row => row.speed), speed));
+  const chosen = chart.bins.find(bin => bin.rows.length > 4);
+  const bucketHtml = renderOverviewSpeed(getMon("dragapult"), data, speed === 213 ? spread : null, speed === 213 ? "timid" : null,
+    { ...speedComparisonState("build"), bucket: chosen.lo });
+  assert.match(bucketHtml, /Back to my tier/);
+  assert.equal((bucketHtml.match(/class="speed-ladder-row" data-speed-open=/g) || []).length, chosen.rows.length);
+  assert.match(bucketHtml, /data-speed-percent>\d+%/);
+}
+const top = speedDistribution(compareRosterSpeed(rows, { slug: heatran.slug, speed: 999 }), 999);
+assert.ok(top.end > 999 && top.bins.length <= 21 && top.markerPercent < 100);
+const tiesOnly = speedDistribution({ faster: [], slower: [], ties: [{ mon: heatran, speed: 77 }], total: 1 }, 77);
+assert.equal(tiesOnly.outspeedsPercent, 0, "A tie is not outsped");
+console.log("Speed passed: Lv50 benchmarks, items, base/build/empty/selected tiers, case counts, median ranks, interactive bins, outlier axis and ties.");

@@ -193,13 +193,21 @@ get a labeled image placeholder rather than another form's image or data.
 Snapshot/source explanations live behind the small **i** buttons. No scraping,
 aggregation, mechanics, mapping, saved-team or source semantics were changed.
 
-**Speed at Lv50** in Overview shows four neutral-field benchmarks alongside the
-current Stat Lab build. **Compare to roster** compares that build (or a member
-of the active Team scope) to a labeled opponent preset. Counts come from the
-shipped available forms, not tournament usage. Team Speed includes the selected
-held item; the Overview values do not. In Team Builder, attack chips, move
+Overview puts Nature, points and all six Lv50 stats directly beside the Speed
+chart on desktop. Common spread shortcuts change points, not Nature or a saved
+team. **Base tiers** plots the other available roster forms by base Speed;
+**This build** compares the edited Lv50 Speed to the chosen opponent preset.
+The chart counts forms, not tournament appearances. Select a bar to see its
+Pokémon, or scroll the full ladder in place. It starts centered on the selected
+form; **My tier** recenters it. The arrow keys navigate individual rows, and
+selecting a neighbor opens its Overview. Team Speed starts in build
+mode and includes the selected member’s held item; Overview does not.
+In Team Builder, attack chips, move
 choices, and offensive coverage use the selected ability’s conversion without
-changing the listed move or the stored moveset.
+changing the listed move or the stored moveset. Select any displayed Team stat
+to edit its allocation. Overview, Team, and Damage target point rows offer
+exact entry, **0**, and **Max**; Max uses only the remaining legal budget.
+Moves analysis keeps its independent per-stat sliders.
 
 Presentation checks and real-sprite visual captures:
 
@@ -207,6 +215,7 @@ Presentation checks and real-sprite visual captures:
 node apps/pokemon-champions/tools/meta-presentation.test.mjs
 python -X utf8 apps/pokemon-champions/tools/browser-meta-presentation.py --live-images
 python -X utf8 apps/pokemon-champions/tools/browser-speed-typing.py --live-images
+python -X utf8 apps/pokemon-champions/tools/browser-points.py --live-images
 ```
 
 The browser check covers Hydreigon and Florges at 1440px and 390px. It writes

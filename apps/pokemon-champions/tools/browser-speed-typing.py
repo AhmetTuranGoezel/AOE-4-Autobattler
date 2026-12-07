@@ -84,6 +84,8 @@ def run(live_images=False):
                         page.wait_for_function("""selector => {
                           const visible = [...document.querySelectorAll(selector)].filter(img => {
                             const r = (img.closest('.speed-sprite') || img).getBoundingClientRect();
+                            const list = img.closest('[data-speed-scroll]')?.getBoundingClientRect();
+                            if (list && (r.top >= list.bottom || r.bottom <= list.top)) return false;
                             return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight;
                           });
                           return visible.length > 0 && visible.every(img => img.complete && img.naturalWidth > 0);
@@ -94,32 +96,105 @@ def run(live_images=False):
                 page.goto(url, wait_until="domcontentloaded")
                 page.locator("#results [data-slug]").first.wait_for()
                 page.locator("#view-table").click()
-                page.locator("#search").fill("Heatran")
-                page.locator('#results [data-slug="heatran"] .nm-top').click()
                 detail = page.locator("#detail")
+                def open_mon(query, slug):
+                    if detail.is_visible() and "open" in detail.get_attribute("class").split():
+                        detail.locator("[data-close]").click()
+                    page.locator("#search").fill(query)
+                    page.locator(f'#results [data-slug="{slug}"] .nm-top').click()
+                    expect(detail.locator("[data-speed-subject]")).to_have_attribute("data-speed-subject", slug)
+
                 speed = detail.locator(".overview-speed")
                 comparison = speed.locator("[data-speed-compare]")
+                marker = comparison.locator("[data-speed-marker]")
+                total = sum(mon.get("available") is not False and mon["stats"]["spe"] > 0 for mon in data["pokemon"]) - 1
+                before_team = page.evaluate("localStorage.getItem('pc-team')")
+                def counts():
+                    return {key: int(comparison.locator(f'[data-speed-count="{key}"]').inner_text())
+                            for key in ("slower", "ties", "faster")}
+
+                for query, slug, base in (("Dragapult", "dragapult", 142), ("Palafin", "palafin-zero", 100), ("Heatran", "heatran", 77)):
+                    open_mon(query, slug)
+                    expect(marker).to_have_attribute("data-speed-marker", str(base))
+                    assert marker.evaluate("""el => {
+                      const bar = el.parentElement.querySelector('.speed-bin.is-current .speed-bin-ink');
+                      return Math.abs(el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top) < 3;
+                    }"""), "Sprite must sit above its actual histogram bar"
+                    expect(detail.locator("[data-stat-row] [data-stat-standing]")).to_have_count(6)
+                    expect(detail.locator("[data-base-median]")).to_have_count(6)
+                    assert sum(counts().values()) == total
+                    assert sum(int(x) for x in comparison.locator("[data-bin-count]").evaluate_all(
+                        "nodes => nodes.map(n => n.dataset.binCount)")) == total
+                    last = detail.locator(".stat-summary-row").last.bounding_box()
+                    assert last["y"] + last["height"] <= height
+                    if width > 900:
+                        for element in (marker, comparison.locator("[data-speed-scroll]"), comparison.locator("[data-speed-subject]")):
+                            box = element.bounding_box()
+                            assert box and 0 <= box["y"] < box["y"] + box["height"] <= height, (slug, box)
+                    shot(f"{slug}-overview", sprites="#detail .detail-art")
+                    shot(f"{slug}-tiers", None if width > 900 else comparison, "#detail [data-speed-compare] img")
+                    scroll = comparison.locator("[data-speed-scroll]")
+                    assert scroll.evaluate("el => el.scrollHeight > 3 * el.clientHeight && el.scrollTop > 0")
+                    distribution = counts()
+                    assert scroll.locator("button.speed-ladder-row").count() == distribution["faster"] + distribution["slower"]
+                    # The ladder scrolls independently; chart, sheet and edit remain stationary.
+                    scroll.focus()
+                    origin = detail.evaluate("el => el.scrollTop")
+                    here = scroll.evaluate("el => el.scrollTop")
+                    comparison.locator('[data-speed-page="1"]').click()
+                    assert scroll.evaluate("el => el.scrollTop") > here
+                    comparison.locator('[data-speed-page="-1"]').click()
+                    scroll.focus()
+                    scroll.press("End")
+                    assert scroll.evaluate("el => el.scrollTop + el.clientHeight >= el.scrollHeight - 3")
+                    assert abs(detail.evaluate("el => el.scrollTop") - origin) < 2
+                    scroll.press("Home")
+                    assert scroll.evaluate("el => el.scrollTop < 3")
+                    comparison.locator("[data-speed-center]").click()
+                    assert scroll.evaluate("""el => {
+                      const r = el.querySelector('[data-speed-subject]').getBoundingClientRect(), b = el.getBoundingClientRect();
+                      return r.top >= b.top - 1 && r.bottom <= b.bottom + 1;
+                    }""")
+                    if slug == "palafin-zero":
+                        tied = counts()["ties"]
+                        assert tied >= 10
+                        comparison.locator("[data-speed-ties]").click()
+                        assert comparison.locator(".speed-more-ties [data-speed-open]").count() == tied
+                        shot("palafin-all-ties", comparison if width < 640 else None, "#detail [data-speed-compare] img")
+                    if slug == "dragapult":
+                        comparison.locator('[data-speed-mode="build"]').click()
+                        assert counts() == {"slower": 256, "ties": 1, "faster": 121}
+                        expect(comparison.locator("[data-speed-percent]")).to_contain_text("68%")
+                        expect(marker).to_have_attribute("data-speed-marker", "162")
+                        detail.locator("[data-lab-nature]").select_option("timid")
+                        detail.locator('[data-pt-num="spe"]').fill("32")
+                        expect(marker).to_have_attribute("data-speed-marker", "213")
+                        assert counts() == {"slower": 369, "ties": 1, "faster": 8}
+                        bins = comparison.locator("[data-speed-bin]:not(:disabled)")
+                        selected_bin = bins.nth(1)
+                        bin_key = selected_bin.get_attribute("data-speed-bin")
+                        expected_n = int(selected_bin.get_attribute("data-bin-count"))
+                        selected_bin.focus()
+                        selected_bin.press("Enter")
+                        back = comparison.locator("[data-speed-back]")
+                        expect(back).to_be_focused()
+                        expect(comparison.locator(".speed-bucket-list [data-speed-open]")).to_have_count(expected_n)
+                        expect(marker).to_have_attribute("data-speed-marker", "213")
+                        shot("dragapult-bucket", comparison if width < 640 else None, "#detail [data-speed-compare] img")
+                        back.press("Enter")
+                        expect(comparison.locator(f'[data-speed-bin="{bin_key}"]')).to_be_focused()
+                        neighbor = comparison.locator("[data-speed-open]").first
+                        other = neighbor.get_attribute("data-speed-open")
+                        neighbor.click()
+                        expect(comparison.locator("[data-speed-subject]")).to_have_attribute("data-speed-subject", other)
+                assert page.evaluate("localStorage.getItem('pc-team')") == before_team
                 expect(detail.locator(".stat-summary-row")).to_have_count(6)
                 assert detail.locator(".stat-summary-row").last.bounding_box()["y"] < height - 20
                 assert speed.locator("[data-benchmark-value]").all_text_contents() == ["141", "129", "97", "87"]
                 expect(speed.locator("[data-current-speed]")).to_have_text("97")
-                expect(comparison.locator("[data-speed-count]")).to_have_count(0)
-                columns = speed.locator(".speed-benchmarks").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
-                assert columns == (2 if width < 640 else 4)
-                shot("overview", sprites="#detail .detail-art")
-
-                summary = comparison.locator("summary")
-                summary.focus()
-                summary.press("Enter")
+                comparison.locator('[data-speed-mode="build"]').click()
                 expect(comparison.locator("[data-speed-preset]")).to_have_value("max")
-                expect(comparison.locator(".speed-results-head strong")).to_have_text("Heatran · 97 Speed")
-                expect(comparison.locator("[data-speed-count]")).to_have_count(3)
-                assert sum(map(int, comparison.locator("[data-speed-count]").all_text_contents())) == (
-                    sum(mon.get("available") is not False and mon["stats"]["spe"] > 0 for mon in data["pokemon"]) - 1
-                )
-                shot("overview-nearby", speed, "#detail .speed-neighbor-list img")
-
-                detail.locator("[data-lab-toggle]").click()
+                expect(marker).to_have_attribute("data-speed-marker", "97")
                 expect(comparison.locator("[data-speed-preset]")).to_be_visible()
                 detail.locator("[data-lab-nature]").select_option("timid")
                 expect(speed.locator("[data-current-speed]")).to_have_text("106")
@@ -127,16 +202,12 @@ def run(live_images=False):
                 points.fill("32")
                 expect(points).to_be_focused()
                 expect(speed.locator("[data-current-speed]")).to_have_text("141")
-                expect(comparison.locator(".speed-results-head strong")).to_have_text("Heatran · 141 Speed")
+                expect(marker).to_have_attribute("data-speed-marker", "141")
                 preset = comparison.locator("[data-speed-preset]")
                 preset.focus()
                 preset.select_option("uninvested")
                 expect(preset).to_be_focused()
-                detail.locator("[data-lab-toggle]").click()
                 expect(comparison.locator("[data-speed-preset]")).to_have_value("uninvested")
-                detail.locator(".detail-visualization > summary").click()
-                expect(detail.locator(".stat-context-table")).to_contain_text("166–198")
-                shot("overview-stat-context", detail.locator(".detail-visualization"))
                 detail.locator('[data-form="heatran-mega"]').click()
                 expect(speed.locator("[data-current-speed]")).to_have_text("87")
                 expect(comparison.locator("[data-speed-preset]")).to_have_value("uninvested")
@@ -190,21 +261,20 @@ def run(live_images=False):
                 expect(heatran_speed).to_have_text("211")
                 expect(team_speed.locator("[data-team-speed-row]").first).to_have_attribute("data-team-speed-row", "heatran")
                 shot("team-speed", team_speed, ".team-speed .spd-row img")
-                team_compare.locator("summary").click()
                 selection = team_compare.locator("[data-speed-member]")
                 expect(selection).to_have_value("heatran")
-                expect(team_compare.locator(".speed-results-head strong")).to_have_text("Heatran · 211 Speed")
+                expect(team_compare.locator("[data-speed-marker]")).to_have_attribute("data-speed-marker", "211")
                 selection.select_option("sylveon")
                 team_compare.locator("[data-speed-preset]").select_option("uninvested")
-                expect(team_compare.locator(".speed-results-head strong")).to_have_text("Sylveon · 80 Speed")
+                expect(team_compare.locator("[data-speed-marker]")).to_have_attribute("data-speed-marker", "80")
                 ties = team_compare.locator("[data-speed-ties]")
                 ties.click()
                 expect(ties).to_be_focused()
                 expect(ties).to_have_attribute("aria-expanded", "true")
-                assert team_compare.locator(".speed-more-ties li").count() > 0
+                assert team_compare.locator(".speed-more-ties [data-speed-open]").count() > 4
                 ties.click()
                 expect(ties).to_have_attribute("aria-expanded", "false")
-                shot("team-speed-nearby", team_compare, ".team-speed .speed-neighbor-list img")
+                shot("team-speed-nearby", team_compare, ".team-speed [data-speed-compare] img")
                 selection.select_option("feraligatr-mega")
                 team_root.locator('[data-team-scope="battle"]').click()
                 expect(selection).to_have_value("heatran")
@@ -212,7 +282,7 @@ def run(live_images=False):
                 expect(team_compare.locator("[data-speed-preset]")).to_have_value("uninvested")
                 member("heatran").locator("[data-team-item]").select_option("iron-ball")
                 expect(heatran_speed).to_have_text("70")
-                expect(team_compare.locator(".speed-results-head strong")).to_have_text("Heatran · 70 Speed")
+                expect(team_compare.locator("[data-speed-marker]")).to_have_attribute("data-speed-marker", "70")
                 assert not errors, errors
                 context.close()
             browser.close()

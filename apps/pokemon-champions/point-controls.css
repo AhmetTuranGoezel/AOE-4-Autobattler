@@ -1,0 +1,34 @@
+/* Quiet endpoint buttons; the exact allocation stays at the center of the control. */
+.point-control {
+  display: inline-flex; align-items: stretch; vertical-align: middle;
+  border: 1px solid #485562; border-radius: 4px; background: #17212b; overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.point-control button, .point-control input {
+  box-sizing: border-box; flex: none; width: 25px; height: 29px; min-width: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: #e1e9f1; font: inherit; font-size: 13px; text-align: center;
+}
+.point-control .point-limit { width: auto; min-width: 25px; padding: 0 5px; font-size: 11px; color: #b7cde0; }
+.point-control .point-limit:first-child { border-inline-end: 1px solid #354450; }
+.point-control .point-limit:last-child { border-inline-start: 1px solid #354450; }
+.point-control input { width: 28px; appearance: textfield; -moz-appearance: textfield; font-weight: 700; color:#fff; }
+.point-control input::-webkit-inner-spin-button { appearance: none; }
+.point-control button:hover { color: #fff; background: #354757; }
+.point-control :focus-visible { outline: 2px solid #8ccaf0; outline-offset: -2px; }
+.ws-build-controls [data-pt-reset] { font-size: 11px; }
+.tm-current-stats button.tm-current-stat { border: 1px solid transparent; font: inherit; color: inherit; }
+.tm-current-stats button.tm-current-stat:hover,.tm-current-stats button.tm-current-stat:focus-visible { border-color:#69869e; background:#243440; }
+.tm-build-points { grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 7px; }
+.tm-alloc-row { display: grid; justify-items: start; gap: 3px; }
+.tm-build-points label { font-size:11px; color:#c2ceda; }
+.calc-build-summary .calc-editor[data-calc-editor^="target-"] { min-width:0; max-width:100%; }
+.cl-point-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:8px; width:100%; max-width:540px; }
+.cl-point-grid .cl-point-stat { align-items:flex-start; }
+.cl-point-grid .cl-stat-lab { font-size:11px; }
+.cl-stage-strip { margin-top:9px; padding-top:7px; border-top:1px solid var(--border); }
+@media (max-width:640px) {
+  .point-control button,.point-control input { min-height: 34px; }
+  .point-control .point-limit { min-width: 27px; }
+  .ws-build-controls { gap: 5px; }
+}

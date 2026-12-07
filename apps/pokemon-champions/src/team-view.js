@@ -7,7 +7,7 @@ import { roleOf } from "./effective-stats.js";
 import { rosterAbilities } from "./type-defense.js";
 import { itemSelect, itemLabel } from "./item-model.js";
 import { SET_STATS, NATURES } from "./set-model.js";
-import { statValues } from "./stat-lab.js";
+import { exactPointInput, statValues } from "./stat-lab.js";
 import {
   buildDefensiveProfile, buildOffensiveProfile,
 } from "./team-analysis.js";
@@ -146,7 +146,7 @@ export function renderTeamView(container, {
         <button class="team-remove" data-team-remove="${mon.slug}" aria-label="Remove">✕</button>
       </div>
       <div class="tm-current-stats" aria-label="${esc(nameOf(mon))} calculated level 50 stats" title="Lv50 · Stat Points and Nature included; battle-dependent item and ability effects are separate">
-        ${SET_STATS.map((key) => `<span class="tm-current-stat"><span>${STAT_LABELS[key]}</span><b data-team-stat-value="${key}">${stats[key]}</b></span>`).join("")}
+        ${SET_STATS.map((key) => `<button type="button" class="tm-current-stat" data-team-edit-stat="${key}" data-slug="${esc(mon.slug)}" title="Edit ${STAT_LABELS[key]} points" aria-label="${esc(nameOf(mon))} ${STAT_LABELS[key]} ${stats[key]}; edit Stat Points"><span>${STAT_LABELS[key]}</span><b data-team-stat-value="${key}">${stats[key]}</b></button>`).join("")}
       </div>
       <div class="tm-nature"><label>Nature <select class="cl-sel" data-team-nature data-slug="${mon.slug}" aria-label="${esc(nameOf(mon))} nature"><option value="">Neutral (assumed)</option>${NATURES.map((n) => `<option value="${n}" ${natureKey === n ? "selected" : ""}>${n[0].toUpperCase() + n.slice(1)}</option>`).join("")}</select></label><span class="tm-level">Lv50</span></div>
       <small class="tm-build-assumptions">${spread ? `${usedPoints}/66 points` : "Points unknown · assuming 0"}${nature ? "" : " · Nature unknown"}</small>
@@ -157,7 +157,10 @@ export function renderTeamView(container, {
       ${unconfirmed.length ? `<p class="learnset-note learnset-warning">${unconfirmed.length} saved move(s) not confirmed by this snapshot; excluded from team analysis.</p>` : ""}
       <div class="tm-moves">${chips}${addMove}</div>
       <details class="tm-build" data-team-build="${mon.slug}" ${openBuilds.has(mon.slug) ? "open" : ""}><summary>Edit Stat Points${spread ? ` · ${usedPoints}/66` : " · not set"}</summary>
-        <div class="tm-build-points">${SET_STATS.map((k) => `<label>${STAT_LABELS[k]}<input type="number" min="0" max="32" value="${spread?.[k] ?? ""}" placeholder="—" data-team-stat="${k}" data-slug="${mon.slug}" aria-label="${esc(nameOf(mon))} ${k} points"></label>`).join("")}</div>
+        <div class="tm-build-points">${SET_STATS.map((k) => `<div class="tm-alloc-row"><label for="points-${esc(mon.slug)}-${k}">${STAT_LABELS[k]}</label>
+          <div class="team-point-control point-control"><button type="button" class="point-limit" data-team-point="${k}" data-endpoint="zero" data-slug="${esc(mon.slug)}" aria-label="Clear ${STAT_LABELS[k]} points">0</button>
+          <input id="points-${esc(mon.slug)}-${k}" ${exactPointInput(spread,k)} value="${spread?.[k] ?? ""}" placeholder="—" data-team-stat="${k}" data-slug="${esc(mon.slug)}" aria-label="${esc(nameOf(mon))} ${k} points">
+          <button type="button" class="point-limit" data-team-point="${k}" data-endpoint="max" data-slug="${esc(mon.slug)}" aria-label="Maximize ${STAT_LABELS[k]} points">Max</button></div></div>`).join("")}</div>
         <small class="item-note">${spread ? "Calculated stats update with these points and the selected Nature." : "No exact spread set. Stats above assume 0 points; Damage uses its configured defaults until you enter points."}</small></details>
     </div>`;
   }).join("") || `<p class="team-empty">No Pokémon yet — add up to ${TEAM_MAX} above to analyse the team.</p>`;

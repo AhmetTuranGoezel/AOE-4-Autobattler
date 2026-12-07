@@ -58,13 +58,15 @@ export function compareRosterSpeed(pokemon, { slug, speed }, presetId = DEFAULT_
   const faster = [], ties = [], slower = [];
   if (!validStat(speed)) return { total: 0, faster, ties, slower };
   const ctx = rosterContext(pokemon), preset = speedPreset(presetId);
-  if (!ctx.presets.has(preset.id)) {
-    ctx.presets.set(preset.id, [...ctx.forms.values()].flatMap((mon) => {
-      const speed = unmodifiedSpeed(mon, { spe: preset.points }, preset.nature);
+  const key = presetId === "base" ? "base" : preset.id;
+  if (!ctx.presets.has(key)) {
+    ctx.presets.set(key, [...ctx.forms.values()].flatMap((mon) => {
+      if (!validStat(mon.stats?.spe)) return [];
+      const speed = key === "base" ? mon.stats.spe : unmodifiedSpeed(mon, { spe: preset.points }, preset.nature);
       return speed === null ? [] : [{ mon, speed }];
     }));
   }
-  for (const row of ctx.presets.get(preset.id)) {
+  for (const row of ctx.presets.get(key)) {
     if (row.mon.slug === slug) continue;
     (row.speed > speed ? faster : row.speed < speed ? slower : ties).push(row);
   }
@@ -72,6 +74,25 @@ export function compareRosterSpeed(pokemon, { slug, speed }, presetId = DEFAULT_
   ties.sort(byName);
   slower.sort((a, b) => b.speed - a.speed || byName(a, b));
   return { total: faster.length + ties.length + slower.length, faster, ties, slower };
+}
+
+// Bin the comparison itself, never a second roster or a set of weighted usage
+// records. Nice integer steps keep both the axis and touch targets manageable.
+export function speedDistribution(comparison, current) {
+  const rows = [...comparison.slower, ...comparison.ties, ...comparison.faster];
+  const peak = rows.reduce((max, row) => Math.max(max, row.speed), current || 0);
+  const step = [5, 10, 15, 20, 25, 30, 40, 50, 75, 100].find(n => peak < n * 21)
+    ?? Math.ceil(peak / 20);
+  const count = Math.floor(peak / step) + 1, end = count * step;
+  const bins = Array.from({ length: count }, (_, i) => ({ lo: i * step, hi: (i + 1) * step - 1, rows: [] }));
+  for (const row of rows) bins[Math.floor(row.speed / step)].rows.push(row);
+  const maxCount = Math.max(1, ...bins.map(bin => bin.rows.length));
+  const stride = Math.max(1, Math.ceil(count / 4));
+  const ticks = Array.from({ length: Math.ceil(count / stride) }, (_, i) => i * stride * step)
+    .filter(n => n === 0 || end - n >= stride * step / 2);
+  ticks.push(end);
+  return { bins, end, maxCount, ticks, markerPercent: current / end * 100,
+    outspeedsPercent: comparison.total ? Math.round(comparison.slower.length / comparison.total * 100) : null };
 }
 
 const STAT_MODS = Object.fromEntries(STAT_KEYS.map((key) => {
@@ -99,6 +120,7 @@ export function baseStatContext(mon, pokemon) {
     const mods = STAT_MODS[key];
     const range = mods && validStat(base) ? [Math.floor(lv[key] * mods.min), Math.floor((lv[key] + CAP) * mods.max)] : null;
     const rank = ctx.forms.has(mon.slug) && validStat(base) ? 1 + values.filter((value) => value > base).length : null;
-    return { key, range, median, rank, total: values.length };
+    const bottomRank = rank === null ? null : 1 + values.filter((value) => value < base).length;
+    return { key, range, median, rank, bottomRank, total: values.length };
   });
 }

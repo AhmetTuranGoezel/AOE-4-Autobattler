@@ -1,39 +1,43 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DETAIL_TABS } from "../src/detail.js";
-import { renderStatSummary, statValues, tickStatLab, emptySpread } from "../src/stat-lab.js";
-import { statColor } from "../src/table.js";
+import { renderStatRows, statValues, tickStatLab, emptySpread, maxStatPoints, legalStatPoints } from "../src/stat-lab.js";
+import { baseStatContext } from "../src/speed-model.js";
 
 assert.deepEqual(DETAIL_TABS, ["overview", "meta", "moves"]);
+const nearlyFull = Object.freeze({ ...emptySpread(), hp: 32, spa: 32, spe: 1 });
+assert.equal(maxStatPoints(nearlyFull, "spe"), 2, "Max includes the edited stat's existing points");
+assert.equal(legalStatPoints(nearlyFull, "spe", 32), 2);
+assert.equal(legalStatPoints(nearlyFull, "spe", -1), 0);
+assert.equal(legalStatPoints(null, "spe", 44), 32);
+assert.equal(legalStatPoints(null, "spe", 17.5), 17);
 const data = JSON.parse(readFileSync(new URL("../champions-data.json", import.meta.url)));
 for (const slug of ["hydreigon", "florges"]) {
   const mon = data.pokemon.find(mon => mon.slug === slug);
   const spread = { hp: 2, atk: 0, def: 0, spa: 32, spd: 0, spe: 32 };
   for (const [points, nature] of [[null, null], [spread, "modest"]]) {
-    const html = renderStatSummary(mon, points, nature);
+    const html = renderStatRows(mon, points || emptySpread(), nature, baseStatContext(mon, data.pokemon));
     const values = statValues(mon, points, nature);
     assert.equal((html.match(/data-stat-row=/g) || []).length, 6);
     for (const [stat, value] of Object.entries(values)) {
       assert.ok(html.includes(`data-stat-current="${stat}">${value}</b>`), `${slug} ${stat} must stay readable`);
-      assert.ok(html.includes(`<span class="stat-summary-base">${mon.stats[stat]}</span>`));
+      assert.ok(html.includes(`<td class="ws-base">${mon.stats[stat]}</td>`));
+      assert.ok(html.includes(`data-pt-num="${stat}"`));
     }
-    assert.match(html, />Base<\/span>/);
-    assert.match(html, />Lv50<\/span>/);
+    assert.equal((html.match(/data-base-median=/g) || []).length, 6);
+    assert.match(html, />Base<\/th>/);
+    assert.match(html, />Lv50<\/th>/);
   }
 }
 const hydreigon = data.pokemon.find(mon => mon.slug === "hydreigon");
-const bar = { style: { background: statColor(statValues(hydreigon).spa, 255) } };
-const current = { dataset: { statCurrent: "spa" }, closest: () => ({ querySelector: () => bar }) };
+const current = {}, budget = {};
 const liveRoot = {
-  querySelectorAll: selector => selector === "[data-stat-current]" ? [current] : [],
+  querySelectorAll: selector => selector === '[data-stat-current="spa"]' ? [current] : selector === "[data-build-points]" ? [budget] : [],
   querySelector: () => null,
 };
 const invested = { ...emptySpread(), spa: 32 };
-const beforeColor = bar.style.background;
 tickStatLab(liveRoot, hydreigon, invested, "modest");
 const spa = statValues(hydreigon, invested, "modest").spa;
 assert.equal(current.textContent, spa);
-assert.equal(bar.style.background, statColor(spa, 255), "Live Overview bar color must reflect the current calculated value");
-assert.notEqual(bar.style.background, beforeColor, "Fixture crosses a stat-color band");
-assert.equal(bar.style.width, `${Math.min(100, spa / 255 * 100)}%`);
-console.log("Detail presentation passed: three tabs; six Base/Lv50 values for neutral and edited Hydreigon/Florges; live stat-bar values, width and color");
+assert.equal(budget.textContent, "34 left");
+console.log("Detail presentation passed: visible Base stats, medians, point editing and live Lv50 values for neutral and trained builds");

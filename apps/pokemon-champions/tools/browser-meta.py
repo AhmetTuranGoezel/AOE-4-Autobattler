@@ -132,11 +132,11 @@ def run():
             assert page.locator('[data-build-card]').count() == 2
             page.locator('#detail-tab-overview').click()
             assert page.locator('[data-stat-current]').count() == 6
-            assert not page.locator('#detail-build-editor').is_visible()
-            page.locator('[data-lab-toggle]').click()
+            assert page.locator('#detail-build-editor').is_visible()
             assert page.locator('.pt-meta').count() == 6
-            page.locator('.lab-source-notes > summary').click()
+            page.get_by_role('button', name='About stats and roster percentiles').click()
             assert 'share of all allocated points' in page.locator('.lab-meta-note').inner_text()
+            page.keyboard.press('Escape')
             page.locator('#detail-tab-meta').click()
             page.locator('[data-meta-more="spreads"]').click()
             assert page.locator('[data-build-card]').count() > 2

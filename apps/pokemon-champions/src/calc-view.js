@@ -6,7 +6,7 @@ import { TYPES, TYPE_COLORS, displayName, grassKnotBP, formFamily, confirmedMove
 import { statsFor, roleOf } from "./effective-stats.js";
 import { attachAutocomplete } from "./autocomplete.js";
 import { defaultAbility, applyAbility } from "./type-defense.js";
-import { POOL, CAP, pointsUsed, optimizeSpread, emptySpread } from "./stat-lab.js";
+import { POOL, CAP, pointsUsed, optimizeSpread, emptySpread, exactPointInput, legalStatPoints, bindExactPointKeys } from "./stat-lab.js";
 import { hasFlag, OFF_ABIL, abilityMods, hiStatOf, attackTyping, offDefaultAbility, stageMult, expectedHitsForAccuracy } from "./offense-model.js";
 import { normalizeItem, itemLabel, itemSelect, itemActive, itemDamage, itemAccuracy, itemSpeed, seedEffect, itemAtHit, isGrounded, resistBerry, critChance, usageItem } from "./item-model.js";
 import { NATURES, natureMultiplier as natureMult } from "./set-model.js";
@@ -323,7 +323,22 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
   });
 
   const clampPts = (v) => Math.max(0, Math.min(32, v));
+  bindExactPointKeys(container, "[data-eb-point]");
+  function setTargetPoints(key, requested) {
+    const spread = tc().spread, value = legalStatPoints(spread, key, requested);
+    if (spread[key] !== value) { spread[key] = value; renderEb(); }
+    return value;
+  }
   container.addEventListener("input", (e) => {
+    if (e.target.matches("[data-eb-point]")) {
+      const { ebPoint: key } = e.target.dataset, raw = e.target.value;
+      if (!/^\d*$/.test(raw)) { e.target.value = tc().spread[key] || 0; return; }
+      const value = setTargetPoints(key, raw);
+      const input = $(`[data-eb-point="${key}"]`);
+      // Allow erasing the field before typing a replacement.
+      if (input) input.value = raw === "" ? "" : value;
+      return;
+    }
     if (e.target.classList.contains("ehp-atk-search")) { eb.fSearch = e.target.value.trim().toLowerCase(); renderResults(); return; }
     if (e.target.classList.contains("rev-def-search")) { eb.revSearch = e.target.value.trim().toLowerCase(); renderRevResults(); return; }
     // custom-mon draft fields: update the draft live WITHOUT re-rendering (inputs keep focus)
@@ -333,6 +348,9 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
       else if (cf.startsWith("stat.")) eb.customDraft.stats[cf.slice(5)] = clampStat(e.target.value);
       return;
     }
+  });
+  container.addEventListener("focusout", (e) => {
+    if (e.target.matches("[data-eb-point]") && !e.target.value) e.target.value = tc().spread[e.target.dataset.ebPoint] || 0;
   });
   container.addEventListener("change", (e) => {
     // custom-mon draft selects (types / ability) — re-render so the preview updates
@@ -504,15 +522,15 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
     if (rts) { eb.revTypesOff.clear(); if (rts.dataset.revtypeset === "none") TYPES.forEach((t) => eb.revTypesOff.add(t)); renderRev(); return; }
     const r2c = e.target.closest("[data-rev2counter]");
     if (r2c) { eb.editing = 0; s.mode = "ehp"; eb.expanded = null; setTarget(r2c.dataset.rev2counter); syncMode(); return; }   // open this defender fully configurable in Counters
+    const endpoint = e.target.closest("[data-eb-point-limit]");
+    if (endpoint) { setTargetPoints(endpoint.dataset.ebPointLimit, endpoint.dataset.limit === "max" ? CAP : 0); return; }
     const pt = e.target.closest("[data-ebstep]");
     if (pt) {
       const [g, k] = pt.dataset.ebstep.split(".");
       if (g === "spread") {
         // ±2 (real spreads are 32/32/2-style), capped per-stat at 32 AND by the shared 66-point pool
-        const sp = tc().spread;
-        const cur = sp[k] || 0;
-        const room = POOL - (pointsUsed(sp) - cur);
-        sp[k] = Math.max(0, Math.min(cur + Number(pt.dataset.dir) * 2, CAP, room));
+        setTargetPoints(k, (tc().spread[k] || 0) + Number(pt.dataset.dir) * 2);
+        return;
       } else {
         const o = TCFG_KEYS.has(k) ? tc() : eb;
         o[k] = clampPts((o[k] || 0) + Number(pt.dataset.dir));
@@ -873,8 +891,11 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
   const typeSpan = (t) => `<span class="type" style="background:${TYPE_COLORS[t]}">${t}</span>`;
   const segLabels = { weather: "Weather", terrain: "Terrain", screen: "Defender screen", targetStatus: "Target status", userStatus: "Attacker status", fRole: "Attacker role", fCat: "Attacking category", threshold: "Damage filter", revSort: "Defender sort" };
   const seg = (key, map, cur) => `<select class="cl-sel" aria-label="${segLabels[key] || key}" data-ebsel="${key}">${Object.entries(map).map(([v, l]) => `<option value="${v}" ${v === cur ? "selected" : ""}>${l}</option>`).join("")}</select>`;
-  const ptStepper = (label, key, val, title = "") => `<div class="cl-stat"${title ? ` title="${title}"` : ""}><span class="cl-stat-lab">${label}</span>
-    <div class="cl-step"><button data-ebstep="${key}" data-dir="-1">−</button><b>${val}</b><button data-ebstep="${key}" data-dir="1">+</button></div></div>`;
+  const ptStepper = (label, path, val, title = "") => {
+    const key = path.slice("spread.".length);
+    return `<div class="cl-stat cl-point-stat"${title ? ` title="${title}"` : ""}><span class="cl-stat-lab">${label}</span>
+      <div class="cl-step point-control"><button type="button" class="point-limit" data-eb-point-limit="${key}" data-limit="zero" aria-label="Clear ${label} points">0</button><button type="button" data-ebstep="${path}" data-dir="-1" aria-label="Decrease ${label} points by 2">−</button><input ${exactPointInput(tc().spread,key)} value="${val}" data-eb-point="${key}" aria-label="${label} Stat Points"><button type="button" data-ebstep="${path}" data-dir="1" aria-label="Increase ${label} points by 2">+</button><button type="button" class="point-limit" data-eb-point-limit="${key}" data-limit="max" aria-label="Maximize ${label} points">Max</button></div></div>`;
+  };
   const stageStepper = (label, key, val, title = "") => `<div class="cl-stat"${title ? ` title="${title}"` : ""}><span class="cl-stat-lab">${label}</span>
     <div class="cl-step"><button data-ebstage="${key}" data-dir="-1">−</button><b>${val >= 0 ? "+" : ""}${val}</b><button data-ebstage="${key}" data-dir="1">+</button></div></div>`;
 
@@ -958,13 +979,14 @@ export function initCalcView({ container, data, onOpen, onMoveInfo, getTeam, onG
           <div class="cl-stat"><span class="cl-stat-lab">Item</span>${itemSelect('data-ebsel="item"', cfg.item, mon, cfg.ability)}</div>
         </div>
         ${abilRow}
-        ${editor(`target-${eb.editing}`, `Edit points & stages · ${pointsUsed(cfg.spread)}/${POOL} · ${stageSummary({ def: cfg.defStage, spd: cfg.spdStage, spe: cfg.speStage })}`, `<div class="cl-editor">
+        ${editor(`target-${eb.editing}`, `Edit points & stages · ${pointsUsed(cfg.spread)}/${POOL} · ${stageSummary({ def: cfg.defStage, spd: cfg.spdStage, spe: cfg.speStage })}`, `<div class="cl-point-grid">
           ${ptStepper("HP", "spread.hp", cfg.spread.hp)}
+          ${ptStepper("Atk", "spread.atk", cfg.spread.atk, "Attack — its physical damage back")}
           ${ptStepper("Def", "spread.def", cfg.spread.def)}
+          ${ptStepper("Sp.Atk", "spread.spa", cfg.spread.spa, "Sp. Atk — its special damage back")}
           ${ptStepper("Sp.Def", "spread.spd", cfg.spread.spd, "Special Defense — not Speed")}
           ${ptStepper("Speed", "spread.spe", cfg.spread.spe, "Speed — decides who moves first")}
-          ${ptStepper("Atk", "spread.atk", cfg.spread.atk, "Attack — its physical damage back")}
-          ${ptStepper("Sp.Atk", "spread.spa", cfg.spread.spa, "Sp. Atk — its special damage back")}
+        </div><div class="cl-editor cl-stage-strip">
           ${stageStepper("Def boost", "defStage", cfg.defStage)}
           ${stageStepper("Sp.Def boost", "spdStage", cfg.spdStage, "Special Defense — not Speed")}
           ${stageStepper("Speed boost", "speStage", cfg.speStage)}

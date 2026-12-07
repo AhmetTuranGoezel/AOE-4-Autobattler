@@ -90,23 +90,19 @@ def run(live_images=False):
                 assert page.locator('.detail-tabs [aria-controls]').evaluate_all("els => els.every(el => document.getElementById(el.getAttribute('aria-controls')))")
                 assert page.locator('.detail-ab').is_visible()
                 assert page.locator('.meta-set-card, .detail-moves').count() == 0
-                assert not page.locator('#detail-build-editor').is_visible()
+                assert page.locator('#detail-build-editor').is_visible()
                 assert page.locator('[data-stat-current]').count() == 6
                 for value in page.locator('[data-stat-current]').all(): first_screen(value, f'{width}px Overview stat')
-                first_screen(page.locator('[data-lab-toggle]'), f'{width}px Edit build action')
-                assert 'Lv50' in page.locator('.build-assumptions').inner_text()
+                first_screen(page.locator('[data-lab-nature]'), f'{width}px Nature control')
                 shot('hydreigon-overview', width)
-                page.locator('[data-lab-toggle]').click()
                 initial_hp = int(page.locator('[data-stat-current="hp"]').inner_text())
                 page.locator('[data-pt-num="hp"]').fill('4')
                 page.locator('[data-pt-num="hp"]').press('Tab')
                 assert int(page.locator('[data-stat-current="hp"]').inner_text()) == initial_hp + 4
                 page.locator('[data-lab-nature]').select_option('timid')
-                assert page.locator('[data-build-nature]').inner_text() == 'Timid Nature'
-                page.locator('[data-lab-toggle]').click()
-                assert not page.locator('#detail-build-editor').is_visible()
+                assert page.locator('[data-lab-nature]').input_value() == 'timid'
                 assert int(page.locator('[data-stat-current="hp"]').inner_text()) == initial_hp + 4
-                assert '4/66 points' in page.locator('[data-build-points]').inner_text()
+                assert page.locator('[data-build-points]').inner_text() == '62 left'
                 shot('hydreigon-overview-edited', width)
                 # Roving keyboard tabs and selection stay aligned.
                 page.locator('#detail-tab-overview').focus()
@@ -146,9 +142,7 @@ def run(live_images=False):
                 tab('meta')
                 tab('overview')
                 assert page.locator('[data-lab-nature]').input_value() == 'modest', 'Tab navigation preserves Stat Lab edits'
-                page.locator('[data-lab-toggle]').click()
-                assert not page.locator('#detail-build-editor').is_visible()
-                assert 'Modest Nature' in page.locator('.build-assumptions').inner_text()
+                assert page.locator('#detail-build-editor').is_visible()
                 assert page.locator('[data-stat-current]').count() == 6
                 shot('hydreigon-build', width)
 
@@ -210,8 +204,7 @@ def run(live_images=False):
                 assert page.locator('#detail-tab-overview').get_attribute('aria-selected') == 'true'
                 assert page.locator('[data-lab-nature]').input_value() == ''
                 assert page.locator('[data-pt-num]').evaluate_all('els => els.map(el => Number(el.value))') == [32, 0, 0, 2, 0, 32]
-                page.locator('[data-lab-toggle]').click()
-                assert not page.locator('#detail-build-editor').is_visible()
+                assert page.locator('#detail-build-editor').is_visible()
                 first_screen(page.locator('[data-stat-current="spe"]'), f'{width}px applied Florges stats')
                 shot('florges-build', width)
                 # Ordinary reopening resets Meta/Moves to Overview, while form

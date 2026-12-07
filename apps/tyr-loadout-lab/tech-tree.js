@@ -36,7 +36,7 @@ function talentCard(choice,selected,required) {
 }
 function pointBreakdown(choice,index){
   const {source,rank,max,addIssue}=choice;
-  const next=rank===max?'':'<h4>'+(addIssue?'Locked · next point preview':'Next point')+'</h4>'+upgradeEffects(choice.next,source,index,'point',true);
+  const next=rank===max?'':'<h4>'+(addIssue?'Locked · next point preview':'Next point')+'</h4>'+talentEffects(choice.next,source,index);
   const invested=rank?'<h4>Invested · '+rank+(rank===1?' point':' points')+(rank===max?' · maximum rank':'')+'</h4>'+effectLines(choice.invested,true):'';
   return next+invested;
 }

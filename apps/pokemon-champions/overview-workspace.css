@@ -1,0 +1,73 @@
+/* Species stats and its editable build share one table; the adjacent panel is the roster. */
+#detail .detail-tab-overview .detail-head { align-items:center; gap:16px; }
+.detail-tab-overview .detail-art { width:82px; height:82px; }
+.detail-tab-overview .detail-name { font-size:clamp(21px,2.1vw,30px); line-height:1.15; }
+.detail-tab-overview .detail-sub { margin:2px 0 5px; }
+.detail-tab-overview .detail-actions { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:7px; }
+.detail-tab-overview .detail-meta { min-width:0; }
+.ws-identity-extras { display:inline-flex; gap:9px; color:#b0bac6; font-size:12px; margin-left:8px; }
+.detail-tab-overview .detail-meta > .types { display:inline-flex; }
+.overview-workspace { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); align-items:start; gap:12px; margin-top:14px; }
+.detail-card .overview-lab { margin:0; padding:14px; min-width:0; background:#192028; border:1px solid #36404b; border-radius:7px; color:#edf2f8; font-variant-numeric:tabular-nums; }
+.ws-lab-heading, .ws-build-controls, .ws-lab-actions, .ws-opt, .ws-minor-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.detail-card .ws-lab-heading h4 { margin:0; font-size:15px; color:#edf2f8; text-transform:none; letter-spacing:-.02em; }
+.ws-reg-label, .ws-point-budget, .ws-minor-title small { margin-left:auto; color:#aab8c6; font-size:11px; }
+.ws-build-controls { margin:12px 0 5px; }
+.ws-build-controls label { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#c3ceda; }
+.ws-build-controls select { max-width:9rem; min-height:30px; }
+.ws-point-budget b { color:#e4edf5; font-size:13px; }
+.ws-stat-table { width:100%; table-layout:auto; border-collapse:collapse; font-size:13px; }
+.ws-stat-table :is(th,td) { text-align:right; padding:5px 3px; white-space:nowrap; }
+.ws-stat-table th:first-child { text-align:left; }
+.ws-stat-table thead th { font-size:11px; font-weight:550; color:#abb9c7; }
+.ws-stat-table .stat-summary-row { display:table-row; height:42px; border-block:1px solid #35404b; }
+.ws-stat-table .stat-summary-row th { color:var(--stat-ink); font-weight:700; }
+.ws-stat-table abbr { text-decoration:none; }
+.ws-stat-table [data-stat-row=hp] { --stat-ink:#64d6a0; }
+.ws-stat-table [data-stat-row=atk] { --stat-ink:#ff8a91; }
+.ws-stat-table [data-stat-row=def] { --stat-ink:#f3c667; }
+.ws-stat-table [data-stat-row=spa] { --stat-ink:#78cfff; }
+.ws-stat-table [data-stat-row=spd] { --stat-ink:#c29aff; }
+.ws-stat-table [data-stat-row=spe] { --stat-ink:#eb96e6; }
+.ws-stat-table .ws-base { color:#e7edf3; font-weight:650; }
+.ws-profile { display:grid; grid-template-columns:minmax(32px,1fr) 61px; align-items:center; gap:6px; }
+.ws-profile small,.ws-stat-table tfoot small { font-size:11px; color:#bccbd9; }
+.ws-bar { position:relative; height:9px; background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#75829465 calc(20% - 1px) 20%),#293440; }
+.ws-bar i { display:block; height:100%; background:var(--stat-ink); }
+.ws-bar b { position:absolute; top:-2px; bottom:-2px; border-left:1px solid #fff; box-shadow:1px 0 #17212d; }
+.ws-result b { display:block; font-size:18px; line-height:1.1; color:#f1f5fb; }
+.ws-result small { color:#aab9c7; font-size:10px; }
+.ws-stat-table tfoot { border-block:1px solid #566472; color:#dce7f1; }
+.ws-total-points { font-size:12px; }
+.ws-text-btn,.ws-opt button { border:0; background:none; color:#abd9f3; font:inherit; font-size:12px; padding:5px 3px; }
+.ws-text-btn:hover,.ws-opt button:hover { text-decoration:underline; }
+.ws-spreads { margin-top:10px; }
+.ws-minor-title, .ws-opt > span { font-size:12px; color:#b9c9d6; }
+.ws-minor-title small { margin-left:0; }
+.ws-spread-list { display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
+.ws-spread-chip,.ws-action-btn { padding:5px 8px; border:1px solid #4b606d; background:#243440; color:#e3edf6; border-radius:4px; font-size:12px; }
+.ws-spread-chip b { margin-left:6px; color:#a9d8f6; }
+.ws-bulk { border-block:1px solid #364552; margin:12px 0 8px; padding:8px 0; }
+.ws-bulk .ehp-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+.ws-bulk .ehp-card { margin:0; padding:3px 4px; border:0; border-radius:0; background:none; }
+.ws-bulk .ehp-card + .ehp-card { border-left:1px solid #3a4653; padding-left:8px; }
+.ws-bulk .ehp-lab { color:#b0bfce; font-size:11px; text-transform:none; }
+.ws-bulk .ehp-val { color:#e4ecf4; font-size:16px; }
+.ws-opt { margin-top:6px; }
+.ws-opt button { margin-right:6px; }
+.ws-lab-actions { justify-content:space-between; }
+.ws-source-points { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+@media(max-width:900px) { .overview-workspace { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:640px) {
+  #detail .detail-tab-overview .detail-art { width:64px; height:64px; }
+  #detail .detail-tab-overview .detail-head { gap:8px; }
+  .overview-workspace { gap:10px; margin-top:8px; }
+  .detail-card .overview-lab { padding:10px; }
+  .ws-stat-table :is(th,td) { padding-inline:2px; }
+  .ws-profile { grid-template-columns:minmax(25px,1fr); gap:1px; }
+  .ws-profile small { font-size:10px; }
+  .ws-bar { height:6px; }
+  .ws-stat-table .stat-summary-row { height:44px; }
+  .ws-spread-chip,.ws-text-btn,.ws-opt button,.ws-action-btn { min-height:34px; }
+  .ws-build-controls select { min-height:36px; }
+}

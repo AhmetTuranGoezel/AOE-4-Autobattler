@@ -1,13 +1,10 @@
-// Champions-style stat lab for the detail panel. ONE stats section (no duplicate
-// breakdown): each row shows the stat bar (with cleaned/wasted shading) + a point
-// stepper (− N + / MAX), and the Lv50 / base values. Above it sit the three eHP
-// figures; below, a one-click optimizer for the best bulk spread.
+// The build editor and the shared Level 50 math used by the app.
 //
 // eHP at Lv50: Physical = HP·Def, Special = HP·SpD. They share HP, so "Mixed" is
 // their harmonic mean — effective HP against an equal physical+special mix.
-import { STAT_KEYS, STAT_LABELS, statsFor, statScaleMax, explainEffective } from "./effective-stats.js";
+import { STAT_KEYS, STAT_LABELS, statsFor } from "./effective-stats.js";
 import { statColor } from "./table.js";
-import { natureMultiplier } from "./set-model.js";
+import { escapeHtml, natureMultiplier } from "./set-model.js";
 
 export const POOL = 66;   // total points to distribute
 export const CAP = 32;    // most points one stat can take
@@ -17,6 +14,22 @@ const SCALE = 255;        // bar scale (a maxed Lv50 stat stays under 100%)
 export const emptySpread = () => ({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 });
 const used = (spread) => STAT_KEYS.reduce((s, k) => s + (spread[k] || 0), 0);
 export const pointsUsed = used;
+// Allocate on one row only. A missing spread is not materialized by reading its limit.
+export const maxStatPoints = (spread, key) => Math.max(0, Math.min(CAP, POOL - used(spread || {}) + (spread?.[key] || 0)));
+export const legalStatPoints = (spread, key, value) => Math.max(0, Math.min(maxStatPoints(spread, key), Math.trunc(Number(value)) || 0));
+// A numeric-keypad text field exposes its caret to retainRenderFocus. Native
+// number inputs don't expose selectionStart, so repainting between "1" and "7"
+// can reverse the digits. Use for editors that rebuild their results live.
+export const exactPointInput = (spread, key) =>
+  `type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" role="spinbutton" aria-valuemin="0" aria-valuemax="${maxStatPoints(spread,key)}" aria-valuenow="${spread?.[key] || 0}"${spread ? "" : ' aria-valuetext="Not set"'}`;
+export function bindExactPointKeys(root, selector) {
+  root.addEventListener("keydown", (e) => {
+    if (!e.target.matches(selector) || !["ArrowUp","ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.target.value = Math.max(0, (Number(e.target.value) || 0) + (e.key === "ArrowUp" ? 1 : -1));
+    e.target.dispatchEvent(new Event("input", { bubbles:true }));
+  });
+}
 // Shared presentation of an ordinary Lv50 build, before battle/item/stage effects.
 export function statValues(mon, spread = emptySpread(), nature = null) {
   const lv = statsFor(mon, "lv50");
@@ -87,100 +100,61 @@ export function renderEhpCards(mon, spread, nature = null) {
   </div>`;
 }
 
-// --- the single stat section: bar + stepper + Lv50/base, per stat ---
-export function renderStatRows(mon, spread, nature = null) {
-  const lv = statsFor(mon, "lv50");
-  const e = mon._eff;
-  const u = used(spread);
-
-  const metaSpread = mon.usage && mon.usage.spread;
-  const rows = STAT_KEYS.map((k) => {
-    const pts = spread[k] || 0;
-    const bulk = BULK_KEYS.includes(k);
-    const wasted = e && e.eff[k] === 0;          // cleaned to zero (lower attacker / too slow)
-    const base = lv[k], cur = Math.floor((base + pts) * natureMultiplier(nature, k));
-    const bp = barPct(Math.floor(base * natureMultiplier(nature, k))), inv = barPct(cur) - bp;
-    const meta = metaSpread && metaSpread[k];     // [pts, pct] the meta typically invests here
-    const metaPts = meta ? meta[0] : 0;
-    // Simple, readable: "how much of the meta's points went to this stat".
-    const metaLab = meta ? `<small class="pt-meta" title="Featured-set modal investment; percentage is this stat's share of all allocated points, NOT the frequency of that investment">meta +${metaPts} · ${meta[1]}%</small>` : "";
-    return `<div class="pt-row${wasted ? " is-wasted" : ""}">
-      <span class="pt-lab">${STAT_LABELS[k]}${bulk ? '<i class="pt-bulk-dot" title="affects eHP"></i>' : ""}${wasted ? '<span class="pt-wtag" title="counts as 0 in the cleaned total">wasted</span>' : ""}</span>
-      <span class="pt-bar"><i class="pt-bar-base" style="width:${bp}%;background:${statColor(base, SCALE)}"></i><i class="pt-bar-inv" style="left:${bp}%;width:${inv}%"></i></span>
-      <span class="pt-step">
-        <button class="pt-pm" data-pt-step="${k}" data-dir="-1" aria-label="${STAT_LABELS[k]} minus">−</button>
-        <input class="pt-num" type="number" min="0" max="${CAP}" value="${pts}" data-pt-num="${k}" aria-label="${STAT_LABELS[k]} points">
-        <button class="pt-pm" data-pt-step="${k}" data-dir="1" aria-label="${STAT_LABELS[k]} plus">+</button>
-      </span>
-      <button class="pt-max" data-pt-max="${k}" title="Fill with the points you have left">MAX</button>
-      <button class="pt-x" data-pt-clear="${k}" ${pts ? "" : "disabled"} title="Clear">✕</button>
-      <span class="pt-rl"><b class="pt-cur">${cur}</b><small class="pt-amt">${pts ? ` +${pts}` : ""}</small><small class="pt-raw">${base} base</small>${metaLab}</span>
-    </div>`;
-  }).join("");
-
-  const reasons = e ? explainEffective(mon, e).map((r) => `<li>${r}</li>`).join("") : "";
-  const metaNote = metaSpread ? `<p class="lab-meta-note">“meta +N” = modal investment in featured sets. % = share of all allocated points, not % of Pokémon using +N. PokéBase ${mon.metaRegulation || "historical snapshot"}; fetched ${mon.metaUsage?.fetchedAt?.slice(0, 10) || "unknown"}.</p>` : "";
-
-  return `<section class="stat-rows">
-    <div class="pt-pool">
-      <span class="pt-pool-lab">Points <b class="pt-pool-used">${u}</b> / ${POOL} <em class="pt-pool-left">(${POOL - u} left)</em></span>
-      <span class="pt-pool-bar"><i style="width:${(u / POOL) * 100}%"></i></span>
-    </div>
-    <div class="pt-rows">${rows}</div>
-    <details class="lab-source-notes"><summary>Per-stat source &amp; ranking notes</summary>${metaNote}<ul class="why">${reasons}</ul></details>
-    <div class="lab-actions">
-      <span class="lab-opt-lab" title="Optimizes HP/Def/SpD for the chosen bulk; keeps your Atk/SpA/Speed points">Best spread for eHP</span>
-      <div class="seg lab-opt">
-        <button data-pt-opt="phys" title="Maximize physical eHP (HP·Def)">Physical</button>
-        <button data-pt-opt="spec" title="Maximize special eHP (HP·SpD)">Special</button>
-        <button data-pt-opt="mixed" title="Maximize mixed eHP (balanced Def/SpD)">Mixed</button>
-      </div>
-      <button class="btn-sm lab-reset" data-pt-reset>Clear all</button>
-    </div>
-  </section>`;
+const shortStat = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", spe: "Spe", bst: "BST" };
+function standing({ rank, bottomRank, total } = {}) {
+  if (!rank || !bottomRank || !total) return "—";
+  const top = rank <= bottomRank, pct = Math.max(1, Math.ceil(100 * (top ? rank : bottomRank) / total));
+  return `${top ? "Top" : "Bottom"} ${pct}%`;
 }
 
-// Single live update for every interaction: refresh eHP cards, the pool, and each
-// row's number / bar / values — no DOM rebuild, so inputs keep focus and it's snappy.
-// `root` is the detail panel (#detail) since eHP cards and stat rows are siblings.
-export function tickStatLab(root, mon, spread, nature = null) {
-  const v = ehpValues(mon, spread, nature);
-  const lv = statsFor(mon, "lv50");
-  const u = used(spread);
+// The same six rows carry both immutable species context and the editable build.
+export function renderStatRows(mon, spread, nature = null, context = []) {
   const values = statValues(mon, spread, nature);
-  root.querySelectorAll('[data-stat-current]').forEach(el => {
-    el.textContent = values[el.dataset.statCurrent];
-    const bar = el.closest('.stat-summary-row')?.querySelector('.stat-summary-bar i');
-    if (bar) {
-      bar.style.width = `${Math.min(100, values[el.dataset.statCurrent] / 255 * 100)}%`;
-      bar.style.background = statColor(values[el.dataset.statCurrent], 255);
+  const byKey = new Map(context.map(row => [row.key, row]));
+  const rows = STAT_KEYS.map(key => {
+    const row = byKey.get(key), raw = mon.stats[key], name = shortStat[key];
+    return `<tr class="stat-summary-row" data-stat-row="${key}">
+      <th scope="row"><abbr title="${STAT_LABELS[key]}">${name}</abbr></th>
+      <td class="ws-base">${raw ?? "—"}</td>
+      <td><div class="ws-profile"><span class="ws-bar" aria-hidden="true"><i style="width:${barPct(raw || 0)}%"></i>${row?.median != null ? `<b style="left:${barPct(row.median)}%" data-base-median="${row.median}"></b>` : ""}</span><small data-stat-standing title="Base stat rank ${row?.rank ?? 'unknown'} of ${row?.total ?? 0}; median ${row?.median ?? 'unknown'}">${standing(row)}</small></div></td>
+      <td><span class="ws-step point-control"><button type="button" class="point-limit" data-pt-clear="${key}" aria-label="Clear ${STAT_LABELS[key]} points">0</button><button type="button" data-pt-step="${key}" data-dir="-1" aria-label="Decrease ${STAT_LABELS[key]} points">−</button><input class="pt-num" type="number" inputmode="numeric" min="0" max="${maxStatPoints(spread,key)}" value="${spread[key] || 0}" data-pt-num="${key}" aria-label="${STAT_LABELS[key]} points"><button type="button" data-pt-step="${key}" data-dir="1" aria-label="Increase ${STAT_LABELS[key]} points">+</button><button type="button" class="point-limit" data-pt-max="${key}" aria-label="Maximize ${STAT_LABELS[key]} points">Max</button></span></td>
+      <td class="ws-result"><b data-stat-current="${key}">${values[key]}</b><small aria-label="Attainable level 50 range">${row?.range?.join("–") || "—"}</small></td>
+    </tr>`;
+  }).join("");
+  const bst = STAT_KEYS.reduce((s,k) => s + (mon.stats[k] || 0), 0);
+  const allValues = Object.values(values).reduce((a,b) => a+b, 0), total = byKey.get("bst");
+  const pointAllocation = mon.usage?.spread;
+  return `<table class="ws-stat-table" aria-label="Base stats and editable level 50 build">
+    <thead><tr><th scope="col">Stat</th><th scope="col">Base</th><th scope="col">Roster rank</th><th scope="col">Points</th><th scope="col">Lv50</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><th scope="row">Total</th><td class="ws-base">${bst}</td><td><small data-stat-standing>${standing(total)}</small></td><td class="ws-total-points"><span data-points-used>${used(spread)}</span> / ${POOL}</td><td class="ws-result"><b data-build-total>${allValues}</b></td></tr></tfoot>
+  </table>
+  <div class="meta-help ws-source-notes lab-source-notes" id="stat-lab-info" popover role="dialog" aria-labelledby="stat-info-title"><h3 id="stat-info-title">Reading the stats</h3>
+    <p>Bars show raw base stats on the same 0–255 scale; each notch marks the roster median. Top and bottom percentages use shared ranks among available forms. The range under each Lv50 value is that stat’s minimum and maximum, not a single build.</p>
+    <p>Allocate up to 32 points per stat and 66 total. Lv50 values include Nature, before items, abilities or field effects.</p>
+    ${pointAllocation ? `<h3>Featured-set allocation</h3><p class="lab-meta-note">Modal investment by stat. The percentage is its share of all allocated points, not the frequency of a spread. PokéBase ${escapeHtml(mon.metaRegulation || "snapshot")}, ${escapeHtml(mon.metaUsage?.fetchedAt?.slice(0,10) || "date unknown")}.</p><div class="ws-source-points">${STAT_KEYS.filter(k => pointAllocation[k]).map(k => `<span class="pt-meta">${shortStat[k]} +${+pointAllocation[k][0]} · ${+pointAllocation[k][1]}%</span>`).join("")}</div>` : ""}
+    <button class="btn-sm" popovertarget="stat-lab-info" popovertargetaction="hide">Done</button>
+  </div>`;
+}
+
+// Patch values in place so repeated key presses and number edits keep focus.
+export function tickStatLab(root, mon, spread, nature = null) {
+  const values = statValues(mon, spread, nature), u = used(spread);
+  const set = (selector, value) => root.querySelectorAll(selector).forEach(el => { el.textContent = value; });
+  set("[data-build-points]", `${POOL-u} left`);
+  set("[data-points-used]", u);
+  set("[data-build-total]", Object.values(values).reduce((a,b) => a+b, 0));
+  for (const k of STAT_KEYS) {
+    set(`[data-stat-current="${k}"]`, values[k]);
+    const input = root.querySelector(`[data-pt-num="${k}"]`), pts = spread[k] || 0;
+    if (input) {
+      input.max = maxStatPoints(spread, k);
+      if (+input.value !== pts || (!input.value && root.ownerDocument?.activeElement !== input)) input.value = pts;
     }
-  });
-  root.querySelectorAll('[data-build-points]').forEach(el => { el.textContent = `${u}/66 points`; });
-  root.querySelectorAll('[data-build-nature]').forEach(el => { el.textContent = nature ? `${nature[0].toUpperCase()}${nature.slice(1)} Nature` : 'Neutral Nature'; });
-  const card = (cls, value, base) => {
-    const c = root.querySelector(`.ehp-card.${cls}`);
-    if (!c) return;
-    c.querySelector(".ehp-val").textContent = sep(value);
-    c.querySelector(".ehp-delta").textContent = fmtDelta(value, base);
-  };
-  card("phys", v.phys, v.base.phys);
-  card("spec", v.spec, v.base.spec);
-  card("mixed", v.mixed, v.base.mixed);
-  const set = (sel, txt) => { const el = root.querySelector(sel); if (el) el.textContent = txt; };
-  set(".pt-pool-used", u);
-  set(".pt-pool-left", `(${POOL - u} left)`);
-  const pbar = root.querySelector(".pt-pool-bar i"); if (pbar) pbar.style.width = `${(u / POOL) * 100}%`;
-  root.querySelectorAll(".pt-row").forEach((rowEl, i) => {
-    const k = STAT_KEYS[i];
-    const pts = spread[k] || 0;
-    const cur = Math.floor((lv[k] + pts) * natureMultiplier(nature, k));
-    const num = rowEl.querySelector(".pt-num"); if (num && +num.value !== pts) num.value = pts;
-    const bp = barPct(Math.floor(lv[k] * natureMultiplier(nature, k)));
-    const baseBar = rowEl.querySelector(".pt-bar-base"); if (baseBar) baseBar.style.width = `${bp}%`;
-    const inv = rowEl.querySelector(".pt-bar-inv"); if (inv) { inv.style.left = `${bp}%`; inv.style.width = `${barPct(cur) - bp}%`; }
-    const curEl = rowEl.querySelector(".pt-cur"); if (curEl) curEl.textContent = cur;
-    const amt = rowEl.querySelector(".pt-amt"); if (amt) amt.textContent = pts ? ` +${pts}` : "";
-    const x = rowEl.querySelector(".pt-x"); if (x) x.disabled = !pts;
-  });
+  }
+  const ehp = ehpValues(mon, spread, nature);
+  for (const k of ["phys","spec","mixed"]) {
+    set(`.ehp-card.${k} .ehp-val`, sep(ehp[k]));
+    set(`.ehp-card.${k} .ehp-delta`, fmtDelta(ehp[k],ehp.base[k]));
+  }
 }

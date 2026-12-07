@@ -19,7 +19,7 @@ import { rosterAbilities, defaultRosterAbility } from "./type-defense.js";
 import { initCoverageView } from "./coverage-view.js";
 import { renderMovePopup, renderAbilityPopup } from "./info.js";
 import { renderCompare } from "./compare.js";
-import { tickStatLab, optimizeSpread, emptySpread, POOL, CAP, pointsUsed } from "./stat-lab.js";
+import { tickStatLab, optimizeSpread, emptySpread, CAP, legalStatPoints, bindExactPointKeys } from "./stat-lab.js";
 import { initSync } from "./sync.js";
 import { normalizeItem } from "./item-model.js";
 import { initSyncView } from "./sync-view.js";
@@ -29,7 +29,7 @@ import { selectMetaDataset, mapTournamentTeam } from "./meta-model.js";
 import { NATURES, SET_STATS, validSpread } from "./set-model.js";
 import { attackTyping } from "./offense-model.js";
 import { speedPreset, teamMemberSpeed, unmodifiedSpeed } from "./speed-model.js";
-import { speedComparisonState, updateOverviewSpeed, updateSpeedResults } from "./speed-view.js";
+import { centerSpeedLadder, speedComparisonState, updateOverviewSpeed, updateSpeedResults } from "./speed-view.js";
 import { recommendationMember } from "./recommendation-engine.js";
 import { createRecommendationClient } from "./recommendation-client.js";
 import { renderBuildRecommendations } from "./recommendation-view.js";
@@ -58,14 +58,13 @@ const state = {
   savedTeams: [],        // [{ id, name, members: [{slug,moves,ability,picked}] }] (persisted)
   teamContext: emptyTeamContext(),
   teamScope: "full",     // "full" | "battle" (view preference; picks themselves persist)
-  teamSpeed: speedComparisonState(),   // presentation only, never part of a saved team
+  teamSpeed: speedComparisonState("build"),   // presentation only, never part of a saved team
   selected: null,
   spread: emptySpread(), // eHP stat-point lab allocation for the open detail panel
   spreadNature: null,
   metaLimits: {},
   detailTab: "overview",
   detailMetaView: "dashboard",
-  statEditorOpen: false,
   detailSpeed: speedComparisonState(),
   metaTeamKind: null,
   metaTeamId: null,
@@ -505,7 +504,7 @@ function openDetail(slug, { requestTeams = true, preserveTab = false } = {}) {
   const wasOpen = $("#detail").classList.contains("open");
   if (!wasOpen) detailReturnFocus = document.activeElement;
   if ((!wasOpen || slug !== state.selected) && !preserveTab) {
-    state.detailTab = "overview"; state.detailMetaView = "dashboard"; state.statEditorOpen = false;
+    state.detailTab = "overview"; state.detailMetaView = "dashboard";
     state.detailSpeed = speedComparisonState();
   }
   if (requestTeams && state.detailTab === "meta" && state.detailMetaView === "teams" && state.data.tournamentMeta && !state.metaTeamsRequested && !state.data.tournamentTeams) {
@@ -526,6 +525,7 @@ function openDetail(slug, { requestTeams = true, preserveTab = false } = {}) {
   $("#detail-body").innerHTML = renderDetail(mon, { ...state, pinned: state.pinned });
   $("#detail").scrollTop = sameMon ? scroll : 0;
   $("#detail").classList.add("open");
+  centerSpeedLadder($("#detail"));
   if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
   else if (!wasOpen) $(`#detail-tab-${state.detailTab}`)?.focus({ preventScroll: true });
   syncCmpButtons();
@@ -549,7 +549,7 @@ function toggleDetailShiny() {
 
 // --- eHP stat-point lab (inside the detail panel) ---
 // Points available for stat k = the pool minus everything spent on the other stats.
-const clampPts = (k, v) => Math.max(0, Math.min(v, CAP, POOL - (pointsUsed(state.spread) - (state.spread[k] || 0))));
+const clampPts = (k, v) => legalStatPoints(state.spread, k, v);
 // One live update for every interaction — refreshes eHP cards + pool + every row
 // from state.spread without rebuilding the DOM (inputs keep focus).
 function tickLab() {
@@ -562,26 +562,55 @@ function tickLab() {
 
 function bindSpeedComparison(root, uiOf, subjectOf) {
   const paint = () => updateSpeedResults(root, state.data, subjectOf(), uiOf());
-  root.addEventListener("toggle", (e) => {
-    if (!e.target.matches("[data-speed-compare]")) return;
-    const ui = uiOf();
-    if (ui.open === e.target.open) return;
-    ui.open = e.target.open;
-    if (ui.open) paint();
-  }, true);
+  root.addEventListener("keydown", (e) => {
+    const box = e.target.closest("[data-speed-scroll]");
+    if (!box || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const rows = [...box.querySelectorAll("[data-speed-open], [data-speed-subject], [data-speed-ties]")];
+    if (!rows.length) return;
+    e.preventDefault();
+    const i = rows.indexOf(e.target), subject = rows.findIndex(el => el.hasAttribute("data-speed-subject"));
+    const origin = i < 0 ? (subject < 0 ? -1 : subject) : i;
+    const next = e.key === "Home" ? 0 : e.key === "End" ? rows.length - 1 : Math.max(0, Math.min(rows.length - 1, origin + (e.key === "ArrowDown" ? 1 : -1)));
+    rows[next].focus({ preventScroll: true });
+    const r = rows[next].getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.top < b.top) box.scrollTop += r.top - b.top;
+    else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
+  });
   root.addEventListener("change", (e) => {
     const ui = uiOf();
     if (e.target.matches("[data-speed-preset]")) ui.preset = speedPreset(e.target.value).id;
     else if (e.target.matches("[data-speed-member]")) ui.member = e.target.value;
     else return;
+    ui.bucket = null;
     ui.showTies = false;
     paint();
   });
   root.addEventListener("click", (e) => {
-    if (!e.target.closest("[data-speed-ties]")) return;
+    const page = e.target.closest("[data-speed-page]");
+    if (page) {
+      const box = root.querySelector("[data-speed-scroll]");
+      if (box) box.scrollTop += Number(page.dataset.speedPage) * (box.clientHeight - 36);
+      return;
+    }
+    if (e.target.closest("[data-speed-center]")) { centerSpeedLadder(root); return; }
+    const control = e.target.closest("[data-speed-mode], [data-speed-bin], [data-speed-back], [data-speed-ties], [data-speed-open]");
+    if (!control) return;
     const ui = uiOf();
-    ui.showTies = !ui.showTies;
+    if (control.hasAttribute("data-speed-open")) {
+      openDetail(control.dataset.speedOpen);
+      $("#detail-tab-overview")?.focus({ preventScroll: true });
+      return;
+    }
+    const previousBucket = ui.bucket;
+    if (control.hasAttribute("data-speed-ties")) ui.showTies = !ui.showTies;
+    else {
+      ui.showTies = false;
+      ui.bucket = control.hasAttribute("data-speed-bin") ? Number(control.dataset.speedBin) : null;
+      if (control.hasAttribute("data-speed-mode")) ui.mode = control.dataset.speedMode;
+    }
     paint();
+    if (control.hasAttribute("data-speed-bin")) root.querySelector("[data-speed-back]")?.focus({ preventScroll: true });
+    if (control.hasAttribute("data-speed-back")) root.querySelector(`[data-speed-bin="${previousBucket}"]`)?.focus({ preventScroll: true });
   });
 }
 
@@ -1070,12 +1099,14 @@ function renderTeam(recommendationsOnly = false) {
   const selectedSpeedMember = $("[data-speed-member]", root)?.value || null;
   if (selectedSpeedMember !== state.teamSpeed.member) {
     state.teamSpeed.member = selectedSpeedMember;
-    if (state.teamSpeed.showTies) {
+    if (state.teamSpeed.showTies || state.teamSpeed.bucket !== null) {
       state.teamSpeed.showTies = false;
+      state.teamSpeed.bucket = null;
       updateSpeedResults(root, state.data, teamSpeedSubject(), state.teamSpeed);
     }
   }
   attachTeamAutocompletes();
+  centerSpeedLadder(root);
   restoreFocus();
 }
 
@@ -1144,7 +1175,6 @@ function bindGlobal() {
   $("#detail").addEventListener("click", (e) => {
     const tab = e.target.closest("[data-detail-tab]");
     if (tab) { switchDetailTab(tab.dataset.detailTab); return; }
-    if (e.target.closest("[data-lab-toggle]")) { state.statEditorOpen = !state.statEditorOpen; openDetail(state.selected); $("#detail-edit-build")?.focus({ preventScroll: true }); return; }
     if (e.target.closest("[data-meta-browse-teams]")) { state.detailMetaView = "teams"; state.metaTeamId = null; openDetail(state.selected); $("#detail").scrollTop = 0; $("[data-meta-dashboard]")?.focus({ preventScroll: true }); return; }
     if (e.target.closest("[data-meta-dashboard]")) { state.detailMetaView = "dashboard"; state.metaTeamId = null; openDetail(state.selected); $("#detail").scrollTop = 0; $("[data-meta-browse-teams]")?.focus({ preventScroll: true }); return; }
     const kind = e.target.closest("[data-meta-team-kind]");
@@ -1162,7 +1192,13 @@ function bindGlobal() {
       const entry = state.bySlug.get(state.selected)?.metaUsage;
       const joint = spread.hasAttribute("data-meta-joint");
       const row = (joint ? entry?.observedSpreads : entry?.spreads)?.[Number(joint ? spread.dataset.metaJoint : spread.dataset.metaSpread)];
-      if (row) { state.spread = { ...row.stats }; state.spreadNature = joint ? spread.dataset.metaNature : null; state.detailTab = "overview"; state.statEditorOpen = true; openDetail(state.selected); $("#detail").scrollTop = 0; $("[data-lab-nature]", $("#detail"))?.focus({ preventScroll: true }); }
+      if (row) {
+        state.spread = { ...row.stats };
+        if (spread.hasAttribute("data-overview-spread")) { tickLab(); return; }
+        state.spreadNature = joint ? spread.dataset.metaNature : null;
+        state.detailTab = "overview"; openDetail(state.selected); $("#detail").scrollTop = 0;
+        $("[data-lab-nature]", $("#detail"))?.focus({ preventScroll: true });
+      }
       return;
     }
     if (e.target.closest("[data-lab-to-team]")) {
@@ -1219,6 +1255,9 @@ function bindGlobal() {
   });
 
   // detail interactions
+  $("#detail").addEventListener("focusout", (e) => {
+    if (e.target.matches("[data-pt-num]") && !e.target.value) e.target.value = state.spread[e.target.dataset.ptNum] || 0;
+  });
   $("#detail").addEventListener("input", (e) => {
     if (e.target.classList.contains("mv-search")) { filterDetailMoves(); return; }
     const num = e.target.closest("[data-pt-num]");
@@ -1419,25 +1458,38 @@ function switchTab(tab) {
     teamInited = true;
     const tc = $("#team-results");
     bindSpeedComparison(tc, () => state.teamSpeed, teamSpeedSubject);
+    bindExactPointKeys(tc, "[data-team-stat]");
+    function setTeamPoints(member, key, requested) {
+      const points = legalStatPoints(member.spread, key, requested);
+      if (member.spread?.[key] !== points) {
+        member.spread = { ...(member.spread || emptySpread()), [key]: points };
+        teamAfterChange();
+      }
+      return points;
+    }
+    tc.addEventListener("input", (e) => {
+      const field = e.target.closest("[data-team-stat]");
+      if (!field) return;
+      const member = state.team.find(m => m.slug === field.dataset.slug);
+      if (!member || (!member.spread && field.value === "")) return;
+      const raw = field.value, key = field.dataset.teamStat;
+      if (!/^\d*$/.test(raw)) { field.value = member.spread?.[key] ?? ""; return; }
+      const points = setTeamPoints(member, key, raw);
+      const current = tc.querySelector(`[data-team-stat="${key}"][data-slug="${member.slug}"]`);
+      if (current) current.value = raw === "" ? "" : points;
+    });
+    tc.addEventListener("focusout", (e) => {
+      const field = e.target.closest("[data-team-stat]");
+      if (field && field.value === "") field.value = state.team.find(m => m.slug === field.dataset.slug)?.spread?.[field.dataset.teamStat] ?? "";
+    });
     tc.addEventListener("change", (e) => {
-      const build = e.target.closest("[data-team-nature],[data-team-stat]");
+      const build = e.target.closest("[data-team-nature]");
       if (build) {
         const member = state.team.find((m) => m.slug === build.dataset.slug);
         if (!member) return;
-        // Removing a focused number input can emit its pending native change
-        // again during blur. Do not recursively rebuild the same unchanged set.
-        if (build.hasAttribute("data-team-nature")) {
-          const nature = build.value || null;
-          if (member.nature === nature) return;
-          member.nature = nature;
-        }
-        else {
-          const spread = member.spread || emptySpread(), key = build.dataset.teamStat;
-          const remaining = POOL - pointsUsed(spread) + spread[key];
-          const points = Math.max(0, Math.min(CAP, remaining, Math.floor(Number(build.value) || 0)));
-          if (member.spread && spread[key] === points) return;
-          member.spread = { ...spread, [key]: points };
-        }
+        const nature = build.value || null;
+        if (member.nature === nature) return;
+        member.nature = nature;
         teamAfterChange(); return;
       }
       const select = e.target.closest("[data-team-item]");
@@ -1454,6 +1506,22 @@ function switchTab(tab) {
       }
     });
     tc.addEventListener("click", (e) => {
+      const edit = e.target.closest("[data-team-edit-stat]");
+      if (edit) {
+        const editor = edit.closest(".team-member").querySelector("[data-team-build]");
+        editor.open = true;
+        const field = editor.querySelector(`[data-team-stat="${edit.dataset.teamEditStat}"]`);
+        field.focus({ preventScroll: true });
+        field.select();
+        field.scrollIntoView({ block: "nearest", inline: "nearest" });
+        return;
+      }
+      const point = e.target.closest("[data-team-point]");
+      if (point) {
+        const member = state.team.find(m => m.slug === point.dataset.slug);
+        if (member) setTeamPoints(member, point.dataset.teamPoint, point.dataset.endpoint === "max" ? CAP : 0);
+        return;
+      }
       if (e.target.closest("[data-toggle-evaluated-threats]")) {
         recommendationUI.open = !recommendationUI.open;
         updateEvaluatedOpponents(); return;
