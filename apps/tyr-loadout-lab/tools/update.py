@@ -115,7 +115,7 @@ def normalize(raw, contracts):
         values = {"LevelValue": p, "LevelValueAbs": abs(p), "LevelValuePercent": p*100,
                   "LevelValuePercentMultiplyIncrease": (p-1)*100, "LevelValuePercentMultiplyDecrease": (1-p)*100}
         desc = re.sub(r"\{(\w+)\}", lambda m: f"{values[m[1]]:.5g}" + ("%" if "Percent" in m[1] else ""), c["descriptionTemplate"])
-        components.append(dict(id=c["id"], name=c["name"].title(), description=re.sub("<[^>]+>", "", desc),
+        components.append(dict(id=c["id"], gameTag=c["key"], name=c["name"].title(), description=re.sub("<[^>]+>", "", desc),
                                category=c["category"], native=c["nativeVehicles"], rules=rules_for(spec["rules"], p, effects)))
     for v in raw["vehicles"]:
         if not v["selectable"]:
@@ -134,7 +134,7 @@ def normalize(raw, contracts):
                 ranks = [0] * cap
             if len(ranks) != cap or not ranks:
                 raise ValueError("Invalid rank data: " + n["id"])
-            tree.append(dict(id=n["id"], name=n["name"], description=n["descriptionTemplate"], ranks=ranks,
+            tree.append(dict(id=n["id"], gameTag=n["key"], name=n["name"], description=n["descriptionTemplate"], ranks=ranks,
                              tier=node["tier"], row=node["row"], keystone=node["isKeystone"],
                              requires=node["prerequisiteIds"], rules=rules_for(spec, None, effects)))
         ability = v["ability"]
@@ -145,7 +145,8 @@ def normalize(raw, contracts):
         if v["id"] == "healer":
             heal, self_heal = numbers(r"for ([\d.]+)% .*?for ([\d.]+)%", ability["description"])
             mechanics.update(healFactor=heal/100, selfHealFactor=self_heal/100)
-        tanks.append(dict(id=v["id"], name=v["name"], group=v["classLabel"], stats=v["stats"], tree=tree,
+        tanks.append(dict(id=v["id"], gameTag=v["key"], treeVersion=trees[v["loadout"]["talentTreeId"]]["version"],
+                          name=v["name"], group=v["classLabel"], stats=v["stats"], tree=tree,
                           image=v["id"], ability=ability["name"], about=ability["description"], mechanics=mechanics))
     for a in raw["ammo"]:
         if not a["selectable"]:
@@ -158,7 +159,7 @@ def normalize(raw, contracts):
             mod["rangeThreshold"], = numbers(r"after traveling ([\d.]+) meters", desc)
         if a["id"] == "highexplosive":
             mod["fixedPenetration"], = numbers(r"fixed ([\d.]+)mm", desc)
-        ammo.append(dict(id=a["id"], name=a["displayName"], description=desc, secondary=a["canLoadSecondary"], mod=mod))
+        ammo.append(dict(id=a["id"], gameTag=a["key"], name=a["displayName"], description=desc, secondary=a["canLoadSecondary"], mod=mod))
     if warnings:
         raise ValueError("Mechanics need review: " + ", ".join(sorted(set(warnings))))
     catalog = dict(tanks=tanks, components=components, ammo=ammo, cl=raw["metadata"]["sourceChangelist"], energyRates=rates)
