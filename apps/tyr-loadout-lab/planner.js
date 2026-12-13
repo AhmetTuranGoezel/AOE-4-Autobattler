@@ -81,7 +81,9 @@ let filterClass='All', showingPicker=false, expert=false;
 const fold=(id,title,body)=>'<details data-fold="'+esc(id)+'" '+(keepOpen.has(id)?'open':'')+'><summary>'+title+'</summary>'+body+'</details>';
 function picker() {
   const classes=['All','Light','Medium','Heavy'];
-  return '<div class="picker-head"><h1>Select a tank</h1>'+(U.selected?control('cancelPicker','Return to '+esc(T().name)):'')+'</div><div class="segments">'+classes.map(x=>control('class',x,'data-id="'+x+'" aria-pressed="'+(x===filterClass)+'"')).join('')+'</div><div class="roster">'+
+  return '<div class="picker-head"><h1>Select a tank</h1><div class="picker-actions">'+control('gameImport','Import game code')+
+    (U.selected?control('cancelPicker','Return to '+esc(T().name)):state.savedBuilds.length?control('builds','Saved builds'):'')+
+    '</div></div><div class="segments">'+classes.map(x=>control('class',x,'data-id="'+x+'" aria-pressed="'+(x===filterClass)+'"')).join('')+'</div><div class="roster">'+
     D.tanks.filter(t=>filterClass==='All'||t.group===filterClass).map(t=>control('select',pic(t.image)+'<b>'+esc(t.name)+'</b><small>'+esc(t.group)+'</small>','data-id="'+esc(t.id)+'"')).join('')+'</div>';
 }
 function limited(t) {return kit(t).ammo[kit(t).slot]!=='standard';}
@@ -263,8 +265,9 @@ function settingsView() {
 }
 function savedDialog() {
   const builds=state.savedBuilds.filter(b=>D.tanks.some(t=>t.id===b.tank));
-  show('builds','Saved builds','<div class="buttons"><input id="buildName" aria-label="Build name" placeholder="'+esc(T().name)+' build" maxlength="80">'+control('saveNamed','Save current build')+'</div>'+
-    (builds.length?'<div class="buttons">'+pick('savedChoice',builds.map(b=>[b.id,b.name+' · '+T(b.tank).name]),U.savedChoice,'Saved build')+control('compareSaved','Compare build')+control('loadNamed','Load build')+'</div>':''));
+  show('builds','Saved builds',(U.selected?'<div class="buttons"><input id="buildName" aria-label="Build name" placeholder="'+esc(T().name)+' build" maxlength="80">'+control('saveNamed','Save current build')+'</div>':'')+
+    (builds.length?'<div class="buttons">'+pick('savedChoice',builds.map(b=>[b.id,b.name+' · '+T(b.tank).name]),U.savedChoice,'Saved build')+control('compareSaved','Compare build')+control('loadNamed','Load build')+control('gameExportSaved','Export saved build')+'</div>':'')+
+    '<div class="buttons">'+control('gameImport','Import game code')+(U.selected?control('gameExportDraft','Export draft'):'')+'</div>');
 }
 const summarySize=new ResizeObserver(entries=>{
   for(const {target} of entries)target.closest('.work-layout')?.style.setProperty('--summary-height',target.offsetHeight+'px');
@@ -406,11 +409,23 @@ function actions(button) {
       return render({focus:'equip-'+choice.added.id,pin:true});
     }
     case 'builds':return savedDialog();
+    case 'gameImport':return showGameImport();
+    case 'gamePaste':return pasteGameCode();
+    case 'gamePreview':return previewGameImport();
+    case 'gameSave':return saveGameImport(false);
+    case 'gameLoad':return saveGameImport(true);
+    case 'gameCopy':return copyGameCode();
+    case 'gameExportDraft':return showGameExport({tank:t.id,name:el('buildName').value.trim(),kit:clone(kit(t)),ranks:clone(tree(t))});
+    case 'gameExportSaved':return showGameExport(state.savedBuilds.find(build=>build.id===el('savedChoice').value));
     case 'compareSaved':
-      U.compareLeft='current';U.compareRight='saved:'+el('savedChoice').value;U.workspace='compare';close();
+      U.compareLeft=U.selected?'current':'stock:'+state.savedBuilds.find(build=>build.id===el('savedChoice').value).tank;
+      U.compareRight='saved:'+el('savedChoice').value;U.selected=true;showingPicker=false;U.workspace='compare';close();
       return render({focus:'compare-right-input'});
     case 'saveNamed':processAction({dataset:{act:'savebuild'}});close();break;
-    case 'loadNamed':componentOrder=null;U.savedChoice=el('savedChoice').value;close();return processAction({dataset:{act:'loadbuild'}});
+    case 'loadNamed':
+      componentOrder=null;U.savedChoice=el('savedChoice').value;
+      if(!U.selected){U.selected=true;U.workspace='tree';}
+      showingPicker=false;close();return processAction({dataset:{act:'loadbuild'}});
     case 'resetOfficial':
       if(!confirm('Reset custom game-data edits? Saved builds will be checked against official values.'))return;
       {const profile=packPlanner(state,original);profile.overrides=[];profile.sourceCL=null;state=hydratePlanner(profile,original,read('legacy'));D=state.db;U=state.ui;}break;
@@ -456,7 +471,12 @@ function changeAssumption(input) {
   save();
 }
 document.addEventListener('input',e=>{
-  if(e.target.id==='component-search'){U.componentSearch=e.target.value;filterComponents();save();}
+  if(e.target.id==='game-import-code'){
+    gameImportPreview = null;
+    el('game-import-preview').replaceChildren();
+    el('game-code-status').textContent = '';
+  }
+  else if(e.target.id==='component-search'){U.componentSearch=e.target.value;filterComponents();save();}
   else if(e.target.dataset.match)changeMatchInput(e.target);
   else if(e.target.dataset.scene && e.target.type==='number')changeAssumption(e.target);
 });

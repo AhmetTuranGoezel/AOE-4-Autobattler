@@ -348,9 +348,65 @@ def check_missing_values(page):
     assert actual == [0, True, ["—"] * 6]
 
 
+def check_game_build_codes(browser):
+    sample = (Path(__file__).parent / "fixtures" / "tricera.tyr").read_text().strip()
+    page = browser.new_page(viewport={"width": 320, "height": 850})
+    page.add_init_script("""Object.defineProperty(navigator,'clipboard',{value:{
+      readText: async () => window.testGameCode,
+      writeText: async code => { window.copiedGameCode=code; }
+    }});""")
+    page.goto(URL)
+    page.evaluate("code => window.testGameCode=code", sample)
+    action(page, "gameImport").click()
+    page.locator("#game-import-code").fill("TYR01_bad")
+    action(page, "gamePreview").click()
+    expect(page.locator("#game-code-status")).to_contain_text("incomplete")
+    assert page.evaluate("state.savedBuilds.length") == 0
+    action(page, "gamePaste").click()
+    preview = page.locator(".game-build-preview")
+    expect(preview).to_contain_text("Tricera · 30 talent points · Keystone")
+    expect(preview).to_contain_text("Slow Mana+ Spot-")
+    expect(preview).to_contain_text("Overflow Shunt")
+    no_overflow(page)
+
+    action(page, "gameSave").click()
+    expect(page.get_by_role("heading", name="Select a tank")).to_be_visible()
+    action(page, "builds").click()
+    action(page, "loadNamed").click()
+    expect(page.get_by_role("heading", name="Tricera", exact=True)).to_be_visible()
+    assert page.evaluate("kit(T()).ammo") == ["standard", "unstable", "momentum"]
+    assert page.evaluate("tree(T())['sentinel-talent027']") == 1
+    page.reload()
+    action(page, "builds").click()
+    action(page, "gameExportSaved").click()
+    expect(page.locator("#game-export-code")).to_have_value(sample)
+    action(page, "gameCopy").click()
+    expect(page.locator("#game-code-status")).to_have_text("Game code copied.")
+    assert page.evaluate("window.copiedGameCode") == sample
+    page.get_by_role("button", name="Close", exact=True).click()
+
+    action(page, "builds").click()
+    page.locator("#buildName").fill("Renamed Tricera")
+    action(page, "gameExportDraft").click()
+    expect(page.locator("#game-export-code")).to_be_visible()
+    assert page.evaluate("async () => (await decodeGameCode(el('game-export-code').value)).name") == "Renamed Tricera"
+    page.get_by_role("button", name="Close", exact=True).click()
+    action(page, "builds").click()
+    action(page, "gameImport").click()
+    page.locator("#game-import-code").fill(sample)
+    action(page, "gamePreview").click()
+    expect(preview).to_contain_text("replaces your current Tricera draft")
+    action(page, "gameLoad").click()
+    expect(page.get_by_role("heading", name="Tricera", exact=True)).to_be_visible()
+    assert page.evaluate("state.savedBuilds.length") == 2
+    page.close()
+    print("Passed game-code import, preview, save, load and clipboard export.")
+
+
 def main():
     os.chdir(tempfile.gettempdir())
     with sync_playwright() as pw, pw.chromium.launch() as browser:
+        check_game_build_codes(browser)
         for width in [320, 390, 1440]:
             page = browser.new_page(viewport={"width": width, "height": 850})
             errors = []

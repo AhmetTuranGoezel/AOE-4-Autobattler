@@ -168,11 +168,20 @@ def normalize(raw, contracts):
 
 
 def validate(catalog):
+    def game_tags(records, prefix):
+        tags = [record["gameTag"].lower() for record in records]
+        pattern = re.escape(prefix.lower()) + r"(?:[a-z0-9_]+\.)*[a-z0-9_]+"
+        if len(set(tags)) != len(tags) or any(not re.fullmatch(pattern, tag) for tag in tags):
+            raise ValueError("Invalid or duplicate game tag under " + prefix)
+
     if set(catalog.get("energyRates", {})) != set(ENERGY_NOTES) or not all(math.isfinite(r) and 0 <= r <= 1 for r in catalog["energyRates"].values()):
         raise ValueError("Missing or invalid base energy conversions in the game data")
     for group in ("tanks","components","ammo"):
         if not keyed(catalog[group]):
             raise ValueError("Empty " + group)
+    game_tags(catalog["tanks"], "Gameplay.Vehicle.")
+    game_tags(catalog["components"], "Gameplay.Components.")
+    game_tags(catalog["ammo"], "Gameplay.Ammunition.Type.")
     if "standard" not in keyed(catalog["ammo"]):
         raise ValueError("Missing standard ammunition")
     for t in catalog["tanks"]:
@@ -183,6 +192,9 @@ def validate(catalog):
         if int(stats["ClipSize"]) != stats["ClipSize"] or not 1 <= stats["ClipSize"] <= 100 or stats["ReloadTime"] <= 0 or stats["MaxHealth"] <= 0:
             raise ValueError("Invalid firing cycle for " + t["id"])
         nodes = keyed(t["tree"])
+        game_tags(t["tree"], "Gameplay.TalentTree.")
+        if type(t["treeVersion"]) is not int or not 0 <= t["treeVersion"] <= 2**31 - 1:
+            raise ValueError("Invalid talent tree version for " + t["id"])
         for n in nodes.values():
             if not all(math.isfinite(x) for x in n["ranks"]) or any(p not in nodes for p in n["requires"]):
                 raise ValueError("Invalid prerequisites or ranks for " + n["id"])

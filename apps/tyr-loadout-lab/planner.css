@@ -11,6 +11,16 @@ input::placeholder{color:var(--faint);opacity:1}
 .picker-head,.view-head{justify-content:space-between}
 .picker-head h1,.tank-head h1{font-size:36px}
 .picker-head{margin-bottom:20px}
+.picker-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.game-code-field{display:grid;gap:5px;margin-top:12px}
+.game-code-field textarea{width:100%;font-family:var(--mono);font-size:13px;resize:vertical;overflow-wrap:anywhere}
+#game-code-status:empty{display:none}
+#game-code-status{margin:8px 0;color:var(--m)}
+.game-build-preview{padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.game-build-preview p{margin-top:5px}
+.game-build-preview dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0}
+.game-build-preview dt{color:var(--m)}
+.game-build-preview dd{margin:0}
 .segments,.order,.equipment,.settings-actions{flex-wrap:wrap;margin:12px 0}
 .segments button,.stepper button,.equipment button{font-size:12px}
 .segments [aria-pressed=true],.order [aria-pressed=true],#planner nav [aria-current]{
@@ -262,6 +272,8 @@ input::placeholder{color:var(--faint);opacity:1}
   .compare-table td:last-child,.tank-stat-table td:last-child{font-size:11px}
 }
 @media(max-width:560px){
+  .picker-head{align-items:flex-start}
+  .picker-actions button{min-height:44px}
   #planner{padding-top:12px}
   .bar{height:auto;min-height:48px;gap:6px}
   .bar .brand{font-size:17px;gap:6px}

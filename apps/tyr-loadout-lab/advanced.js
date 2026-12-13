@@ -503,6 +503,13 @@ function renderAdvanced(){
  save();
 }
 function close(){el('modal').close();modalKind='';}
+function loadSavedBuild(item){
+ U.tank=item.tank;U.techMask=clone(item.techMask||{});U.savedChoice=item.id;
+ state.kits[item.tank]=clone(item.kit);setRanks(item.tank,clone(item.ranks));state.scene=clone(item.scene);
+ U.mode=item.rankingMode||'scenario';
+ if(item.alternateScene)state.alternateScene=clone(item.alternateScene);
+ if(item.alternatePercent!=null)state.alternatePercent=item.alternatePercent;
+}
 function redraw(){searchResults=null;render();}
 function inp(id){
  const n=el(id);
@@ -557,7 +564,7 @@ function processAction(b){
  state.savedBuilds.push(item);U.savedChoice=item.id;redraw();return toast('Saved '+name+'.');
  }
  case 'loadbuild':{const item=state.savedBuilds.find(x=>x.id===el('savedChoice').value);if(!item)return;if(!T(item.tank))return toast('This saved build uses a retired tank.');
- U.tank=item.tank;U.techMask=clone(item.techMask||{});U.savedChoice=item.id;state.kits[item.tank]=clone(item.kit);setRanks(item.tank,clone(item.ranks));state.scene=clone(item.scene);U.mode=item.rankingMode||'scenario';if(item.alternateScene)state.alternateScene=clone(item.alternateScene);if(item.alternatePercent!=null)state.alternatePercent=item.alternatePercent;return redraw();}
+ loadSavedBuild(item);return redraw();}
  case 'editTab':U.editTab=b.dataset.id;return redraw();
  case 'cloneTank':{
  const t=clone(T());t.id='custom-'+uid();t.name+=' (custom)';D.tanks.push(t);state.ranks[t.id]={};U.tank=t.id;redraw();el('tankName').focus();el('tankName').select();return toast('Created an independent tank with its own base stats and tree.');
