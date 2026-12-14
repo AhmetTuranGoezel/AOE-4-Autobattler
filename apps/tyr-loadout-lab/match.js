@@ -93,31 +93,29 @@ function matchForm(t){
   const extras=field('minutes','Time active (minutes)')+field('starts','Fresh starting energy bars')+
     field('bounceAssistEnergy','Base energy from bounce assists')+field('otherEnergy','Other base energy (pickups, special shells)')+
     [...eventFields].map(([key,label])=>field(key,label)).join('')+(stats.has('InstantTrackEngineRepair')?field('repairCasts','Casts with a damaged track or engine'):'');
-  const replacement=gear.ids.every(Boolean)?'<label class="match-slot">For unequipped components, replace <select data-match-slot aria-label="Match estimate replacement slot">'+
-    gear.ids.map((id,i)=>option(i,'Slot '+(i+1)+' · '+C(id).name,profile.replaceSlot??0)).join('')+'</select></label>':'';
   return '<p>Enter your averages for one match on '+esc(t.name)+'. These totals are shared by its builds.</p>'+grid(common)+
     fold('match-triggers-'+t.id,'Ability triggers',grid(triggers)+'<p>Count each individual energy gain for Core Booster. Core Amp can trigger once per ability use. Cascade Gate uses the share of gains inside its active windows.</p>')+
     fold('match-events-'+t.id,'Other energy, time &amp; tank events',grid(extras)+'<p>Enter bounce-assist energy before bonuses. Damage blocked above is the potential damage of shots you bounced.</p>')+
-    replacement+'<div data-match-output>'+matchReport(t,profile)+'</div>';
+    '<div data-match-output>'+matchReport(t,profile)+'</div>';
 }
 function matchReport(t,profile){
-  const gear=kit(t),ids=gear.ids.filter(Boolean),cache=new Map();
-  function project(parts){
-    const key=JSON.stringify(parts);
-    if(!cache.has(key))cache.set(key,matchProjection(t,parts.map(C),tree(t),state.scene,A(gear.ammo[gear.slot]),gear.slot,profile,D.energyRates));
+  const gear=kit(t),context=componentContext(t),{ids,slot,column,ranks}=context,cache=new Map();
+  function project(parts,withTech=true){
+    const key=JSON.stringify([withTech,parts]);
+    if(!cache.has(key))cache.set(key,matchProjection(t,parts.map(C),withTech?ranks:{},state.scene,A(gear.ammo[gear.slot]),gear.slot,profile,D.energyRates));
     return cache.get(key);
   }
-  const built=project(ids),bare=project([]);
+  const built=project(ids),bare=project([],false);
   const value=n=>Number.isFinite(n)?fmt(n):'—';
   function change(n){return Math.abs(n)>1e-7?signed(n):'0';}
   const metric=(label,k)=>'<div><dt>'+label+'</dt><dd>'+value(built[k])+'</dd>'+
-    (ids.length&&built[k]!==null&&bare[k]!==null?'<small>'+change(built[k]-bare[k])+' from equipment</small>':'')+'</div>';
+    (context.hasTech&&built[k]!==null&&bare[k]!==null?'<small>'+change(built[k]-bare[k])+' vs stock</small>':'')+'</div>';
   const choices=D.components.filter(c=>c.category==='Ability'||ids.includes(c.id)||eventComponent(c));
-  const full=ids.length===gear.ids.length,slot=Number.isInteger(profile.replaceSlot)&&profile.replaceSlot>=0&&profile.replaceSlot<ids.length?profile.replaceSlot:0;
   function row(c){
     const equipped=ids.includes(c.id);
-    const before=equipped?project(ids.filter(id=>id!==c.id)):built;
-    const after=equipped?built:project(full?ids.map((id,i)=>i===slot?c.id:id):[...ids,c.id]);
+    const pair=componentChange(context,c.id);
+    const before=column==='on'?project(pair.before):bare;
+    const after=column==='on'?project(pair.after):project([c.id],false);
     const differences=[];
     function add(label,n,good=1){
       if(!Number.isFinite(n)||Math.abs(n)<1e-7)return;
@@ -145,7 +143,8 @@ function matchReport(t,profile){
   return '<h3>Equipped build · '+esc(t.ability)+'</h3><dl class="match-totals">'+metric('Energy available','available')+metric('Cast equivalents','equivalents')+metric('Potential healing (HP)','healing')+'</dl>'+
     '<p>'+budget+(built.ceiling!==null?' Up to '+fmt(built.ceiling)+' whole casts'+(matchNumber(profile,'minutes')?' in '+fmt(profile.minutes)+' active minutes':' on this budget')+'.':'')+'</p>'+
     (built.spent>built.available+1e-6?'<p class="lock-reason">The reported uses need '+fmt(built.spent-built.available)+' more energy than these inputs supply.</p>':'')+
-    '<p class="match-baseline">Equipped rows show the contribution of that item in your kit. Other rows preview '+(full?'replacing '+esc(C(ids[slot]).name):'adding one item')+' with your current tech.</p>'+
+    '<p class="match-baseline">'+(column==='off'?'No tech · Each row tests one component on the stock tank.':
+      'With tech · Equipped rows show each part’s contribution. Other rows preview '+(slot!==null?'replacing '+esc(C(ids[slot]).name):'adding one part')+'.')+'</p>'+
     table(primary)+(other.length?fold('match-other-'+t.id,'Other event-driven components',table(other)):'')+
     fold('match-method-'+t.id,'How the estimate works','<p>'+rates+'.</p><p>Cast equivalents divide available energy by the ability cost. The ceiling assumes timely spending, with energy overflow and downtime excluded. Potential healing counts the modeled component and event heals at missing HP. Life-end stats use the average number of triggers per fresh starting bar. Damage and event totals stay fixed across builds.'+
     (matchNumber(profile,'abilityShare')&&matchNumber(profile,'cascadeShare')?' Overlap between the two energy buffs is estimated from independent shares.':'')+

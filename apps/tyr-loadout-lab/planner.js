@@ -116,7 +116,9 @@ function summaryCaption(t,current) {
   return values.map(([key,label])=>'<span><small>'+label+'</small><strong>'+numberText(key,current[key])+(key==='reload'?' s':'')+'</strong></span>').join('');
 }
 function summaryBody(t,stock,current) {
-  return '<small>'+esc(A(kit(t).ammo[kit(t).slot]).name)+' shell'+(limited(t)?' · limited supply, DPM is theoretical':'')+'</small>'+statTable(summaryKeys(current),stock,current);
+  const keys=summaryKeys(current);
+  const table=componentModel?statTable(keys,componentModel.base,current,'No tech','With tech','Both use the same shell and conditions. With tech includes all equipped upgrades.'):statTable(keys,stock,current);
+  return '<small>'+esc(A(kit(t).ammo[kit(t).slot]).name)+' shell'+(limited(t)?' · limited supply, DPM is theoretical':'')+'</small>'+table;
 }
 function sidebar(t,stock,current) {
   return '<aside class="summary-panel"><details id="live-summary" '+(U.summaryOpen??!matchMedia('(max-width:850px)').matches?'open':'')+'><summary><span class="sr-only">Build stats</span><div class="summary-numbers">'+summaryCaption(t,current)+'</div></summary>'+
@@ -261,7 +263,7 @@ function firingControls(t) {
 }
 function ammoView(t) {
   const gear=kit(t),slot=gear.slot,ammo=A(gear.ammo[slot]);
-  const stock=buildResult(t,{},[]),tech=buildResult(t,tree(t),[]),built=buildResult(t);
+  const stock=buildResult(t,{},[]),built=buildResult(t);
   const countKey=slot===1?'StartingSecondaryShellsCount':'StartingTertiaryShellsCount';
   const ammoParts=gear.ids.filter(Boolean).map(C).filter(c=>c.rules.some(r=>r.driver==='alt'||/Shells|Tertiary/.test(r.stat)));
   const contributions=ammoParts.map(c=>{
@@ -269,7 +271,7 @@ function ammoView(t) {
     return '<h4>'+esc(c.name)+'</h4>'+effectLines(ruleFields(t,c.rules,without,built),true);
   }).join('');
   return '<section class="ammo"><h3>'+esc(ammo.name)+' shell</h3><p>'+esc(ammo.description)+'</p>'+
-    (slot?'<p>Starting shells · '+numberText(countKey,stock[countKey])+' stock · '+gain(countKey,stock[countKey],tech[countKey])+' from tech · '+numberText(countKey,built[countKey])+' equipped</p>':'')+
+    (slot?'<p>Starting shells · '+numberText(countKey,stock[countKey])+' stock → '+numberText(countKey,built[countKey])+' equipped</p>':'')+
     fold('ammo-effects','Shell and component effects','<p>Shell multipliers · damage '+fmt(ammo.mod.damage)+'× · penetration '+fmt(ammo.mod.penetration)+'× · reload '+fmt(ammo.mod.reload)+'×</p>'+
     statTable(['first','ShellPenetration','reload','ShellVelocity','BaseDispersionPenalty','MaxSpeed'],buildResult(t,tree(t),gear.ids,state.scene,A('standard'),slot),built,'Standard',ammo.name,'Both columns use the same ranks, firing slot and components.')+
     (contributions||'<p>No equipped component has a slot-specific ammunition bonus.</p>'))+'</section>';
@@ -322,11 +324,13 @@ function render({focus,pin=false,reveal=false}={}) {
     planner.innerHTML=control('cancelPicker','← Select a tank')+settingsView();save();return;
   }
   if(showingPicker||!U.selected){planner.innerHTML=picker();save();return;}
-  const t=T(),base=stockResult(t),built=buildResult(t),view=U.workspace||'tree';
+  const t=T(),base=stockResult(t),view=U.workspace||'tree';
+  componentModel=view==='components'?compareComponents(t):null;
+  const built=componentModel?.equipped??buildResult(t);
   const custom=state.unresolved?.length||catalogEdits(original,D).length;
   const head='<div class="tank-head">'+pic(t.image)+'<div><small>'+esc(t.group)+' tank'+(custom?' · Custom data':'')+'</small><h1>'+esc(t.name)+'</h1></div>'+control('picker','Change tank')+control('builds','Saved builds')+'</div>';
   const nav='<nav aria-label="Build views">'+Object.entries(tabs).map(([id,label])=>control('view',label,'data-id="'+id+'" data-focus="view-'+id+'" '+(view===id?'aria-current="page"':''))).join('')+'</nav>';
-  const body=view==='components'?componentsView(t):view==='stats'?statsView(t,base,built):view==='compare'?compareView(t):view==='settings'?settingsView():talentsView(t,built);
+  const body=view==='components'?componentsView(componentModel):view==='stats'?statsView(t,base,built):view==='compare'?compareView(t):view==='settings'?settingsView():talentsView(t,built);
   const showSummary=view==='tree'||view==='components';
   planner.innerHTML=head+nav+'<div class="work-layout'+(showSummary?'':' full-width')+'">'+
     (showSummary?sidebar(t,base,built):'')+'<div class="workspace" id="workspace-'+esc(view)+'">'+body+'</div></div>';
@@ -478,9 +482,9 @@ function changeAssumption(input) {
   const top=input.getBoundingClientRect().top,t=T();
   state.scene[key]=value;
   if(key==='chargeCap')state.scene.startStacks=Math.min(state.scene.startStacks,value);
-  const built=buildResult(t);
-  if(U.workspace==='components')updateComponentGains(t,input);
-  else updateTalentGains(t,built);
+  if(componentModel)updateComponentGains(t,input);
+  const built=componentModel?.equipped??buildResult(t);
+  if(!componentModel)updateTalentGains(t,built);
   for(const other of el('planner').querySelectorAll('[data-scene]')){
     if(other.dataset.scene==='startStacks')other.max=sceneValue('chargeCap');
     if(other===input)continue;
@@ -512,9 +516,9 @@ document.addEventListener('focusout',e=>{
 });
 document.addEventListener('change',e=>{
   const input=e.target;
-  if(input.hasAttribute('data-match-slot')){
+  if(input.id==='preview-slot'){
     ((state.matchProfiles??={})[T().id]??={}).replaceSlot=Number(input.value);
-    refreshMatchReport(T());save();return;
+    return render();
   }
   if(input.dataset.scene)return changeAssumption(input);
   if(input.name==='replace-slot')return previewSwap();

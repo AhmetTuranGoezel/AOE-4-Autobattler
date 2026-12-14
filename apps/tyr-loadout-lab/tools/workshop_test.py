@@ -161,8 +161,15 @@ def check_match(page):
     injector = panel.locator('[data-match-component="coreinjector"]')
     expect(injector).to_contain_text("+8.8 energy saved")
     expect(injector).to_contain_text("-8.8 HP of potential healing")
+    action(page, "componentSettings").click()
+    page.locator("#sortColumn").select_option("off")
+    expect(injector).not_to_contain_text("potential healing")
+    expect(numbers.last).to_have_text("79.2")
+    page.locator("#sortColumn").select_option("on")
+    expect(injector).to_contain_text("-8.8 HP of potential healing")
+    action(page, "componentSettings").click()
     action(component(page, "synchronizer"), "equip", "synchronizer").click()
-    slot = panel.get_by_role("combobox", name="Match estimate replacement slot")
+    slot = page.get_by_role("combobox", name="Preview swaps for")
     slot.select_option("1")
     expect(panel.locator(".match-baseline")).to_contain_text("Power Converter")
     assert page.evaluate("kit(T()).ids") == ["coreinjector", "powerconverter", "synchronizer"]
@@ -248,7 +255,8 @@ def check_loadout(page):
     if page.evaluate("original.cl") == 40062:
         bulk = component(page, "bulkheads")
         expect(bulk.locator("[data-gains=off]")).to_contain_text("+89.25 HP")
-        expect(bulk.locator("[data-gains=on]")).to_contain_text("+98.81 HP")
+        # Ranks and the active Propagation Drive both increase Bulkheads' contribution.
+        expect(bulk.locator("[data-gains=on]")).to_contain_text("+107.31 HP")
     expect(drive.locator(".component-outcome").first).to_contain_text("shots needed · 2 available")
     no_overflow(page)
 
@@ -348,6 +356,43 @@ def check_missing_values(page):
     assert actual == [0, True, ["—"] * 6]
 
 
+def check_component_baselines(browser):
+    page = browser.new_page()
+    page.set_default_timeout(5000)
+    page.goto(URL)
+    select_tank(page, "blink")
+    tab(page, "components")
+    action(page, "componentSettings").click()
+    action(page, "componentExact").click()
+    for item in ["duplicator", "overflowshunt"]:
+        action(component(page, item), "equip", item).click()
+    component(page, "overflowshunt").locator('[data-scene="energy"]').fill("100")
+    drive = component(page, "propagationdrive")
+    drive.locator('[data-scene="uses"]').fill("5")
+    dpm = component_stat(drive, "dpm")
+    expect(dpm.locator("[data-gains=off]")).to_contain_text("2,640 → 2,880")
+    expect(dpm.locator("[data-gains=on]")).to_contain_text("3,036 → 3,300")
+    expect(drive).to_contain_text("10 → 9 shots")
+    expect(drive).not_to_contain_text("In your kit")
+    page.locator("#sortColumn").select_option("off")
+    expect(drive).to_contain_text("11 → 10 shots")
+    page.locator("#sortColumn").select_option("on")
+    action(drive, "equip", "propagationdrive").click()
+    expect(dpm.locator("[data-gains=on]")).to_contain_text("3,036 → 3,300")
+    page.locator("#preview-slot").select_option("2")
+    swap = component_stat(component(page, "bulkheads"), "dpm")
+    expect(swap.locator("[data-gains=on]")).to_contain_text("3,300 → 3,036")
+    assert page.evaluate("kit(T()).ids") == ["duplicator", "overflowshunt", "propagationdrive"]
+    action(page, "settings").click()
+    action(page, "expert").click()
+    page.locator("#nav-compare").click()
+    page.locator("#sort").select_option("on")
+    expect(page.locator('[data-c=propagationdrive] .num')).to_have_text(["3,036", "3,300", "+264"])
+    expect(page.locator('[data-c=bulkheads] .num')).to_have_text(["3,300", "3,036", "-264"])
+    page.close()
+    print("Passed component, combat and ranking comparisons with equipped parts and zero ranks.")
+
+
 def check_ram_estimates(browser, width):
     mobile = width == 320
     page = browser.new_page(viewport={"width": width, "height": 800}, has_touch=mobile)
@@ -357,8 +402,8 @@ def check_ram_estimates(browser, width):
     tip = page.locator("#tip")
     estimate = page.locator("#talent-inspector .ram-estimate")
 
-    def show_speed(container):
-        speed = container.get_by_role("button", name=re.compile("Forward speed"))
+    def show_speed(container, name="Forward speed"):
+        speed = container.get_by_role("button", name=re.compile(name))
         speed.evaluate("el=>el.scrollIntoView({block:'center'})")
         if mobile:
             speed.tap()
@@ -434,6 +479,74 @@ def check_ram_estimates(browser, width):
     show_speed(page.locator(".compare-table"))
     expect(tip).not_to_contain_text("Maul")
     no_overflow(page)
+
+    # Equipped parts alone enable the same comparison as allocated points.
+    tab(page, "stats")
+    page.locator("#work-slot").select_option("0")
+    tab(page, "components")
+    part.locator('[data-scene="landed"]').uncheck()
+    action(page, "componentSettings").click()
+    basis = page.locator("#sortColumn")
+    expect(basis).to_have_count(0)
+    for item, trigger in [("driftsparker", "drift"), ("extendedgearing", "throttle")]:
+        card = component(page, item)
+        card.locator(f'[data-scene="{trigger}"]').check()
+        action(card, "equip", item).click()
+    expect(basis).to_have_value("on")
+    speed = component_stat(part, "MaxSpeed")
+    expect(speed.locator("[data-gains=off]")).to_have_text("+2 km/h")
+    expect(speed.locator("[data-gains=on]")).to_have_text("+2.6 km/h")
+    basis.select_option("off")
+    show_speed(part)
+    expect(tip).to_contain_text("No tech")
+    expect(tip).to_contain_text("Normal 100 → 110.25")
+    basis.select_option("on")
+    # A third part previews the exact same change before and after equipping it.
+    for equipped in [False, True]:
+        if equipped:
+            action(part, "equip", "frictioncapacitor").click()
+        show_speed(part)
+        expect(tip).to_contain_text("Normal 169 → 186.32 +17.32 (+10.25%)")
+        expect(tip).to_contain_text("Maul ability 545.27 → 548.53")
+    equipment = page.locator(".equipment")
+    show_speed(equipment, "Equipped")
+    expect(tip).to_contain_text("40 → 54.6 km/h")
+    expect(tip).to_contain_text("Normal 100 → 186.32")
+    expect(tip).to_contain_text("Maul ability 531.38 → 548.53")
+    if mobile:
+        page.locator("#live-summary summary").click()
+    show_speed(page.locator("#live-summary"))
+    expect(tip).to_contain_text("Normal 100 → 186.32")
+    if mobile:
+        page.locator("#live-summary summary").click()
+    drift = component(page, "driftsparker").locator('[data-scene="drift"]')
+    drift.uncheck()
+    show_speed(equipment, "Equipped")
+    expect(tip).to_contain_text("Inactive boosts from Drift Sparker")
+    expect(tip).to_contain_text("Normal 100 → 145.81")
+    drift.check()
+    action(component(page, "bulkheads"), "equip", "bulkheads").click()
+    page.get_by_role("dialog").get_by_label(re.compile("Friction Capacitor")).check()
+    expect(page.locator("#swap-preview")).to_contain_text("Normal 186.32 → 169")
+    page.get_by_role("button", name="Cancel").click()
+    # With both kinds of upgrades, the baseline includes the other two slots and all ranks.
+    page.evaluate("""() => {
+        setRanks('ram',{'ram-talent002':5,'ram-talent003':5,'ram-talent006':5,
+          'ram-talent009':5,'ram-talent011':3,'ram-talent019':2,'ram-talent023':5});
+        render();
+    }""")
+    basis.select_option("off")
+    show_speed(part)
+    expect(tip).to_contain_text("Normal 100 → 110.25")
+    basis.select_option("on")
+    show_speed(part)
+    expect(tip).to_contain_text("With tech")
+    expect(tip).to_contain_text("Normal 224.85 → 246")
+    show_speed(equipment, "Equipped")
+    expect(tip).to_contain_text("Normal 100 → 246")
+    expect(tip).to_contain_text("Maul ability 531.38 → 614.51")
+    assert page.evaluate("totalRanks(tree(T()))") == 30
+    no_overflow(page)
     page.close()
     print(f"Passed ram damage tooltips and upgrade previews at {width}px")
 
@@ -497,6 +610,7 @@ def main():
     os.chdir(tempfile.gettempdir())
     with sync_playwright() as pw, pw.chromium.launch() as browser:
         check_game_build_codes(browser)
+        check_component_baselines(browser)
         for width in [320, 390, 1440]:
             if width != 390:
                 check_ram_estimates(browser, width)

@@ -1,20 +1,57 @@
 let componentOrder=null,componentModel=null,editingComponent='',replacement=null;
 const componentGroups=['All','Damage','Durability','Mobility','Utility'];
 
-function equipment(t) {
+// Shared by stat comparisons, match estimates and the advanced rankings.
+function componentContext(t) {
+  const ids=kit(t).ids.filter(Boolean),ranks=tree(t);
+  const selected=state.matchProfiles?.[t.id]?.replaceSlot;
+  const slot=ids.length<3?null:(Number.isInteger(selected)&&ids[selected]?selected:0);
+  const hasTech=ids.length>0||totalRanks(ranks)>0;
+  const column=hasTech&&U.gainColumn!=='off'?'on':'off';
+  return {ids,ranks,slot,hasTech,column};
+}
+function componentChange({ids,slot},id) {
+  if(ids.includes(id))return {before:ids.filter(part=>part!==id),after:ids};
+  if(slot===null)return {before:ids,after:[...ids,id]};
+  return {before:ids,after:ids.map((part,i)=>i===slot?id:part),removed:ids[slot]};
+}
+function replacementSelect({ids,slot}) {
+  if(slot===null)return '';
+  return '<label class="preview-slot">Preview swap <select id="preview-slot" aria-label="Preview swaps for">'+
+    ids.map((id,i)=>option(i,'Slot '+(i+1)+' · '+C(id).name,slot)).join('')+'</select></label>';
+}
+function equipmentLabel(ids,model) {
+  const label='Equipped <span>'+ids.length+' / 3</span>';
+  if(!model)return label;
+  const boosts=ids.map(id=>model.byID.get(id)).filter(c=>c.source.rules.some(r=>r.stat==='MaxSpeed'));
+  if(!boosts.length)return label;
+  const {t,base,equipped}=model;
+  const ram=ramSummary(t,base,equipped,'With tech');
+  if(!ram)return label;
+  const inactive=boosts.filter(c=>c.on.before.MaxSpeed===equipped.MaxSpeed).map(c=>c.source.name);
+  const speed=numberText('MaxSpeed',equipped.MaxSpeed)+' km/h';
+  const description='Full build · '+numberText('MaxSpeed',base.MaxSpeed)+' → '+speed+
+    (inactive.length?'. Inactive boosts from '+inactive.join(', ')+'.':'');
+  return statTip(label+' · '+speed,description,ram);
+}
+function equipment(t,model) {
   const ids=kit(t).ids.filter(Boolean);
-  return '<div class="equipment"><strong tabindex="-1" data-focus="equipment">Equipped <span>'+ids.length+' / 3</span></strong>'+ids.map(id=>control('equip',esc(C(id).name)+' ×',
-    'class="equipped-chip" data-id="'+esc(id)+'" data-focus="chip-'+esc(id)+'" aria-label="Remove '+esc(C(id).name)+' from loadout"')).join('')+'</div>';
+  return '<div class="equipment"><strong tabindex="-1" data-focus="equipment">'+equipmentLabel(ids,model)+'</strong>'+ids.map(id=>control('equip',esc(C(id).name)+' ×',
+    'class="equipped-chip" data-id="'+esc(id)+'" data-focus="chip-'+esc(id)+'" aria-label="Remove '+esc(C(id).name)+' from loadout"')).join('')+(model?replacementSelect(model):'')+'</div>';
 }
 function compareComponents(t) {
-  const hasTech=totalRanks(tree(t))>0,columns=hasTech?['off','on']:['off'];
-  const base={off:buildResult(t,{},[])};
-  if(hasTech)base.on=buildResult(t,tree(t),[]);
+  const context=componentContext(t),{ids,ranks,hasTech,column}=context;
+  const columns=hasTech?['off','on']:['off'];
+  const base=buildResult(t,{},[]),equipped=hasTech?buildResult(t,ranks,ids):base;
+  const result=parts=>parts===ids?equipped:buildResult(t,ranks,parts);
+  const comparison=(rules,before,after)=>({before,after,fields:ruleFields(t,rules,before,after)});
   const choices=D.components.map(source=>{
-    const choice={source};
-    for(const column of columns){
-      const result=buildResult(t,column==='on'?tree(t):{},[source.id]);
-      choice[column]={result,fields:ruleFields(t,source.rules,base[column],result)};
+    const choice={source,off:comparison(source.rules,base,buildResult(t,{},[source.id]))};
+    if(hasTech){
+      const {before,after,removed}=componentChange(context,source.id);
+      choice.removed=removed;
+      const rules=removed?[...C(removed).rules,...source.rules]:source.rules;
+      choice.on=comparison(rules,result(before),result(after));
     }
     return choice;
   });
@@ -27,10 +64,10 @@ function compareComponents(t) {
   }
   const sortKey=direction(U.sortStat)?U.sortStat:'dpm';
   sortStats.add(sortKey);
-  const column=hasTech&&U.gainColumn!=='off'?'on':'off';
+  const basis=column==='on'?'With tech':'No tech';
   const byID=new Map(choices.map(c=>[c.source.id,c]));
   const visible=choices.filter(c=>group==='All'||c.source.rules.some(r=>groupOf(r.stat)===group)||
-    columns.some(col=>c[col].fields.some(f=>groupOf(f.k)===group)));
+    c.off.fields.some(f=>groupOf(f.k)===group));
   function score(choice){
     const field=choice[column].fields.find(f=>f.k===sortKey);
     if(!field)return 0;
@@ -43,10 +80,10 @@ function compareComponents(t) {
     if((x===null)!==(y===null))return x===null?1:-1;
     return (U.ascending?x-y:y-x)||a.source.name.localeCompare(b.source.name);
   }).map(c=>c.source.id);
-  const key=JSON.stringify([t.id,group,column,hasTech,sortKey,!!U.relative,!!U.ascending]);
+  const key=JSON.stringify([t.id,group,U.gainColumn||'on',sortKey,!!U.relative,!!U.ascending]);
   if(componentOrder?.key!==key)componentOrder={key,ids:sorted};
   const stale=sorted.length!==componentOrder.ids.length||sorted.some((id,i)=>componentOrder.ids[i]!==id);
-  return {t,base,columns,group,sortStats:[...sortStats],sortKey,column,indexes,byID,sorted,stale};
+  return {...context,t,base,columns,group,sortStats:[...sortStats],sortKey,indexes,byID,sorted,stale,equipped,basis};
 }
 
 const componentRawStats={
@@ -89,7 +126,8 @@ function componentOutcomeLine(t,before,after) {
   return lines.map(line=>'<p class="component-outcome">'+esc(line)+'</p>').join('');
 }
 function componentAnalysis(choice,model) {
-  const fields=componentEffectRows(choice,model),column=model.columns.at(-1),exact=!!U.componentExact;
+  const fields=componentEffectRows(choice,model),column=model.column,exact=!!U.componentExact;
+  const {before,after}=choice[column];
   const header=model.columns.length===1?['Gain']:['No tech','With tech'];
   const options=model.indexes[column];
   const primary=fields.find(([,values])=>values[column]&&alternativesFor(choice.source,values[column],options))?.[0];
@@ -101,10 +139,12 @@ function componentAnalysis(choice,model) {
   };
   const label=key=>{
     const text=esc(labelOf(key));
-    if(key!=='MaxSpeed')return text;
-    const context=column==='on'?'With tech':'No tech';
-    const ram=ramSummary(model.t,model.base[column],choice[column].result,context);
-    return ram?statTip(text,'Before → after adding '+choice.source.name+'.',ram):text;
+    if(key!=='MaxSpeed'||before.MaxSpeed===after.MaxSpeed)return text;
+    const ram=ramSummary(model.t,before,after,model.basis);
+    const context=column==='off'?choice.source.name+' alone':choice.removed?'Replace '+C(choice.removed).name+' with '+choice.source.name:
+      model.ids.includes(choice.source.id)?'Without → with '+choice.source.name:'Add '+choice.source.name;
+    const speed=numberText(key,before.MaxSpeed)+' → '+numberText(key,after.MaxSpeed)+' km/h';
+    return ram?statTip(text,context+' · '+speed,ram):text;
   };
   const rows=fields.map(([key,byColumn])=>'<tr data-component-stat="'+esc(key)+'"><th scope="row">'+label(key)+
     (exact||key===primary?alternativeNote(choice.source,byColumn[column],options,'Only component that improves this stat'):'')+'</th>'+
@@ -112,16 +152,7 @@ function componentAnalysis(choice,model) {
   const table=rows?'<table class="component-stats" aria-label="'+esc(choice.source.name)+' effects"><thead><tr><th scope="col">Stat</th>'+
     header.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>':
     '<p class="no-effect">No '+(model.group==='All'?'stat':model.group.toLowerCase())+' change under these conditions</p>';
-  const outcomes=componentOutcomeLine(model.t,model.base[column],choice[column].result);
-  if(!exact)return table+outcomes;
-  const t=model.t,ids=kit(t).ids.filter(Boolean),equipped=ids.includes(choice.source.id);
-  if(!ids.length||!equipped&&ids.length===3)return table+outcomes;
-  const others=ids.filter(id=>id!==choice.source.id);
-  const before=buildResult(t,tree(t),others),after=buildResult(t,tree(t),equipped?ids:[...ids,choice.source.id]);
-  const solo=new Map(choice[column].fields.map(field=>[field.k,diff(field.b,field.a)]));
-  const combined=ruleFields(t,choice.source.rules,before,after).filter(field=>fields.some(([key])=>key===field.k)&&
-    Math.abs((diff(field.b,field.a)||0)-(solo.get(field.k)||0))>1e-6);
-  return table+outcomes+(combined.length?'<p class="component-outcome"><b>In your kit</b> '+effectLines(combined)+'</p>':'');
+  return table+componentOutcomeLine(model.t,before,after);
 }
 function orderButton(model,id='') {
   return control('reorder','Update order','class="update-order" data-order-for="'+esc(id)+'" data-focus="order-'+esc(id)+'"'+(model.stale&&(!id||editingComponent===id)?'':' hidden'));
@@ -148,11 +179,11 @@ function filterComponents() {
   }
   el('component-empty').hidden=!!count;
 }
-function componentsView(t) {
-  const model=componentModel=compareComponents(t);
-  const basis=model.columns.length===2?'<label>Sort using '+pick('sortColumn',[['on','With tech'],['off','No tech']],model.column,'Sort using')+'</label>':'';
+function componentsView(model) {
+  const {t}=model;
+  const basis=model.columns.length===2?'<label>Preview &amp; sort '+pick('sortColumn',[['on','With tech'],['off','No tech']],model.column,'Preview and sort')+'</label>':'';
   const shell=A(kit(t).ammo[kit(t).slot]);
-  return '<div class="view-head"><h2>Components</h2>'+btn('scene','Battle conditions')+'</div>'+equipment(t)+matchPanel(t)+
+  return '<div class="view-head"><h2>Components</h2>'+btn('scene','Battle conditions')+'</div>'+equipment(t,model)+matchPanel(t)+
     '<div class="component-controls"><div class="component-searchbar"><label class="sr-only" for="component-search">Find a component</label>'+
     '<input type="search" id="component-search" placeholder="Search components" value="'+esc(U.componentSearch||'')+'">'+
     control('componentSettings','Sort &amp; display','aria-controls="component-settings" aria-expanded="'+!!U.componentSettings+'" data-focus="component-settings"')+'</div>'+
@@ -161,7 +192,7 @@ function componentsView(t) {
     control('relative','% gain','aria-label="Sort by percentage" aria-pressed="'+!!U.relative+'" data-focus="sort-mode"')+
     control('componentExact','Exact values','aria-pressed="'+!!U.componentExact+'" data-focus="component-exact"')+'</div>'+
     '<div class="segments" aria-label="Filter by effect">'+componentGroups.map(g=>control('group',g,'data-id="'+g+'" data-focus="group-'+g+'" aria-pressed="'+(g===model.group)+'"')).join('')+'</div>'+
-    '<div class="component-caption"><p class="view-note">Single-component gains · '+esc(shell.name)+' shell'+(limited(t)?' · Theoretical DPM':'')+'</p>'+orderButton(model)+'</div></div>'+
+    '<div class="component-caption"><p class="view-note">'+esc(shell.name)+' shell'+(limited(t)?' · Theoretical DPM':'')+(model.hasTech?' · No tech tests each part alone. With tech uses your current build.':'')+'</p>'+orderButton(model)+'</div></div>'+
     '<div class="sr-only" id="gain-announcement" role="status"></div><div class="component-list" id="component-list">'+
     componentOrder.ids.filter(id=>model.byID.has(id)).map(id=>componentCard(model.byID.get(id),model)).join('')+'</div>'+
     '<p class="view-note" id="component-empty" role="status" hidden>No components match these filters.</p>';
@@ -170,6 +201,7 @@ function updateComponentGains(t,input) {
   const card=input.closest('[data-component]');
   editingComponent=card?.dataset.component||'';
   const model=componentModel=compareComponents(t);
+  el('planner').querySelector('[data-focus="equipment"]').innerHTML=equipmentLabel(model.ids,model);
   for(const entry of el('component-list').children){
     const choice=model.byID.get(entry.dataset.component);
     entry.querySelector('[data-analysis]').innerHTML=componentAnalysis(choice,model);
@@ -182,7 +214,7 @@ function updateComponentGains(t,input) {
     btn.hidden=!model.stale||!!btn.dataset.orderFor&&btn.dataset.orderFor!==editingComponent;
   }
   if(card){
-    const actual=model.columns.at(-1);
+    const actual=model.column;
     const rows=[...card.querySelectorAll('[data-component-stat]')].slice(0,3);
     const gains=rows.map(row=>labelOf(row.dataset.componentStat)+' '+row.querySelector('[data-gains="'+actual+'"]').textContent);
     el('gain-announcement').textContent=model.byID.get(editingComponent).source.name+' · '+(gains.join(', ')||'No change');
@@ -201,15 +233,17 @@ function swapChoice() {
   if(!replacement||!slot||replacement.tank!==T().id)return null;
   const ids=kit(T()).ids,index=Number(slot.value);
   if(!ids[index]||ids.some((id,i)=>id!==replacement.ids[i])||ids.includes(replacement.candidate))return null;
-  return {index,removed:C(ids[index]),added:C(replacement.candidate),ids:ids.map((id,i)=>i===index?replacement.candidate:id)};
+  const change=componentChange({ids,slot:index},replacement.candidate);
+  return {index,removed:C(change.removed),added:C(replacement.candidate),ids:change.after};
 }
 function previewSwap() {
   const choice=swapChoice(),confirm=el('mbody').querySelector('[data-work="confirmReplace"]');
   if(!choice){confirm.disabled=true;return;}
-  const before=buildResult(T()),after=buildResult(T(),tree(T()),choice.ids);
-  const fields=ruleFields(T(),[...choice.removed.rules,...choice.added.rules],before,after);
+  const {t,equipped:before}=componentModel;
+  const after=buildResult(t,tree(t),choice.ids);
+  const fields=ruleFields(t,[...choice.removed.rules,...choice.added.rules],before,after);
   const changes=fields.length?'<table class="swap-stats"><thead><tr><th>Stat</th><th>Current</th><th>After swap</th><th>Change</th></tr></thead><tbody>'+
     fields.map(({k,a,b})=>'<tr><th scope="row">'+esc(labelOf(k))+'</th><td>'+numberText(k,a)+'</td><td>'+numberText(k,b)+'</td><td>'+(a===null?'Baseline unknown':gain(k,a,b))+'</td></tr>').join('')+'</tbody></table>':'<p>No change under these conditions</p>';
-  el('swap-preview').innerHTML='<h3>Change to your equipped build</h3>'+changes+combatOutcomes(T(),before,after);
+  el('swap-preview').innerHTML='<h3>Change to your equipped build</h3>'+changes+combatOutcomes(t,before,after);
   confirm.disabled=false;
 }

@@ -14,11 +14,11 @@ function comparisonIds(){
   return U.compareIds || comparisonDefaults.map(id=>T(id)?id:'');
 }
 function vehiclePage(){
-  const ids=comparisonIds(), setup=U.vehicleSetup||'stock', equipped=U.vehicleAmmo==='equipped';
+  const ids=comparisonIds(), setup=U.vehicleSetup&&U.vehicleSetup!=='stock'?'full':'stock', equipped=U.vehicleAmmo==='equipped';
   const cols=ids.filter(Boolean).map(id=>{
     const t=T(id), k=kit(t), slot=equipped?k.slot:0, ammo=A(equipped?k.ammo[k.slot]:'standard');
-    const components=(setup==='full'||setup==='components')?k.ids.filter(Boolean).map(id=>C(id)):[];
-    const ranks=(setup==='tech'||setup==='full')?tree(t):{};
+    const components=setup==='full'?k.ids.filter(Boolean).map(C):[];
+    const ranks=setup==='full'?tree(t):{};
     return {t,ammo,stats:calculate(techTank(t),components,ranks,state.scene,ammo,slot)};
   });
   const pickers=ids.map((id,slot)=>{
@@ -34,7 +34,7 @@ function vehiclePage(){
     return '<tr data-vstat="'+key+'"><th scope="row">'+esc(statName(key))+'</th>'+numbers.map(n=>'<td class="num '+(canRank&&Number.isFinite(n)&&Math.abs(n-best)<1e-8?'winner':'')+'">'+formatted(n)+'</td>').join('')+'</tr>';
   }).join('');
   const table=(body,label,summary=false)=>'<div class="tablewrap'+(summary?'':' vehicleScroll')+'"><table class="vehicleTable'+(summary?' summary-table':'')+'" aria-label="'+label+'"><thead><tr><th scope="col">Stat</th>'+cols.map(c=>'<th scope="col">'+esc(c.t.name)+(equipped?'<small class="sub">'+esc(c.ammo.name)+'</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
-  const controls='<div class="filter compare-controls">'+tagged('vehicleSetup',[['stock','Stock'],['tech','Tech tree only'],['components','Components only'],['full','Full build']],setup,'Upgrades')+tagged('vehicleAmmo',[['standard','Standard shell for all'],['equipped','Each tank’s firing shell']],equipped?'equipped':'standard','Ammunition')+'</div>';
+  const controls='<div class="filter compare-controls">'+tagged('vehicleSetup',[['stock','No tech'],['full','With tech']],setup,'Upgrades')+tagged('vehicleAmmo',[['standard','Standard shell for all'],['equipped','Each tank’s firing shell']],equipped?'equipped':'standard','Ammunition')+'</div>';
   const selection='<div class="vehicleSlots">'+pickers+'</div>'+controls;
   if(!cols.length)return selection+'<p class="empty">Choose a tank above to see its stats.</p>';
   const sections=vehicleSections.map(([title,keys])=>'<tr class="band"><th colspan="'+(cols.length+1)+'">'+title+'</th></tr>'+rows(keys)).join('');
@@ -101,9 +101,9 @@ function poolDialog(){
   const rows=D.components.map(c=>'<label class="poolrow"><input type="checkbox" data-eligible="'+esc(c.id)+'" '+(excl.includes(c.id)?'':'checked')+'><span>'+esc(c.name)+'<small>'+esc(c.category)+' · '+triggerClass(c)+'</small></span></label>').join('');
   show('pool','Components eligible for ranking','<p class="muted">Uncheck any component you would skip. The same pool is used for single-component rankings and three-slot builds. A mixed component has both passive and triggered benefits.</p><div class="buttons">'+btn('checkAllPool','Select all')+btn('clearPool','Clear all')+'</div><div class="poolgrid">'+rows+'</div><div class="buttons">'+btn('applyPool','Apply selection','action')+btn('close','Cancel')+'</div>');
 }
-function weightedShotMath(t,c,p){
+function weightedShotMath(t,p){
   const rows=[state.scene,alternateScene()].map((scene,i)=>{
-    const v=calculate(techTank(t),[c],tree(t),scene,p.ammo,p.slot);
+    const v=calculate(techTank(t),p.change.after.map(C),tree(t),scene,p.ammo,p.slot);
     return (i?'B':'A')+' · '+esc(sceneSummary(scene))+' · '+fmt(v.clip)+' damage per '+fmt(v.cycle)+' s → '+value('dpm',v.dpm)+' DPM';
   });
   return '<div class="formula">'+rows.join('<br>')+'<br>'+fmt(100-weightB()*100)+'% A + '+fmt(weightB()*100)+'% B = '+value('dpm',p.both.dpm)+' DPM</div>';
@@ -161,7 +161,7 @@ function techTank(t){
  const mask=U.techMask||{};if(!Object.values(mask).includes(false))return t;
  return {...t,tree:t.tree.map(n=>({...n,rules:n.rules.filter(r=>mask[techGroup(r.stat)]!==false)}))};
 }
-function treeFilters(){return '<div class="treefilters"><span class="coltitle">Tech effects included</span>'+Object.entries(techGroups).map(([k,l])=>'<label><input type="checkbox" data-mask="'+k+'" '+(U.techMask?.[k]===false?'':'checked')+'>'+l+'</label>').join('')+'</div>';}
+function treeFilters(){return '<div class="treefilters"><span class="coltitle">Talent effects included</span>'+Object.entries(techGroups).map(([k,l])=>'<label><input type="checkbox" data-mask="'+k+'" '+(U.techMask?.[k]===false?'':'checked')+'>'+l+'</label>').join('')+'</div>';}
 function conditionLabel(c){if(U.mode==='mix')return 'A/B weighted';return U.mode==='trial'?(trialLabels[c.id]||(c.id.startsWith('custom-')?'Shared scenario':'Passive / per event')):'Shared scenario';}
 function componentDescription(c){
  const orig=original.components.find(x=>x.id===c.id);
@@ -171,7 +171,8 @@ function componentDescription(c){
 function getPair(t,c){
   const gear=kit(t),slot=gear.slot,ammo=A(gear.ammo[slot]),s=U.mode==='trial'?{...state.scene,externalBoost:true,...(trialSettings[c.id]||{})}:state.scene;
   const target=techTank(t),calc=(rs,cs)=>profileResult(target,cs,rs,s,ammo,slot),rs=tree(t);
-  return {base:calc({},[]),only:calc({},[c]),tech:calc(rs,[]),both:calc(rs,[c]),s,ammo,slot};
+  const change=componentChange(componentContext(t),c.id);
+  return {base:calc({},[]),only:calc({},[c]),tech:calc(rs,change.before.map(C)),both:calc(rs,change.after.map(C)),s,ammo,slot,change};
 }
 function extraStats(p,c){
   const all=new Set([...c.rules.map(r=>r.stat),'HealPerCast','HealShot','SonarHeal','WallExtraHP','ehp','incomingHit']);
@@ -223,23 +224,24 @@ function tableView(){
  const showCondition=fullComponentTable||U.mode==='trial';
  const showUtility=fullComponentTable&&!isTank;
  const cols=fullComponentTable?
-   ['No tech','Component only','Change','Change %','Tech only','Tech + component','Change','Change %']:
-   ['Without component','With component',percentChange?'Change %':'Change'];
+   ['Stock','Component only','Change','Change %','Build before','Build after','Change','Change %']:
+   ['Before','After',percentChange?'Change %':'Change'];
  const rankDelta=(v,pc)=>v===null?blank():'<span class="'+tone(v,k)+(pc&&tone(v,k)==='positive'?' pct':'')+'">'+(pc?signed(v)+'%':delta(k,v))+'</span>';
  const lines=rows.map(r=>{
   const item=isTank?r.t:r.c,native=r.c.native?.find(x=>x.vehicleId===r.t.id);
   const values=fullComponentTable?
     [value(k,r.x),value(k,r.y),rankDelta(r.off,false),rankDelta(r.offPct,true),value(k,r.z),value(k,r.w),rankDelta(r.on,false),rankDelta(r.onPct,true)]:
     [value(k,useTech?r.z:r.x),value(k,useTech?r.w:r.y),rankDelta(r[useTech?(percentChange?'onPct':'on'):(percentChange?'offPct':'off')],percentChange)];
-  return '<tr class="clickrow" data-act="pair" data-t="'+esc(r.t.id)+'" data-c="'+esc(r.c.id)+'"><td><span class="rowhead">'+pic(isTank?r.t.image:r.c.id+'-c',isTank?'':'cpic')+'<span><button class="linklike">'+esc(item.name)+'</button><small class="sub">'+esc(isTank?r.t.group:r.c.category)+(fullComponentTable&&!isTank?' · '+esc(triggerClass(r.c)):'')+(fullComponentTable&&native?' · Native L'+native.level:'')+'</small></span></span></td>'+
+  return '<tr class="clickrow" data-act="pair" data-t="'+esc(r.t.id)+'" data-c="'+esc(r.c.id)+'"><td><span class="rowhead">'+pic(isTank?r.t.image:r.c.id+'-c',isTank?'':'cpic')+'<span><button class="linklike">'+esc(item.name)+'</button><small class="sub">'+esc(isTank?r.t.group:r.c.category)+((useTech||fullComponentTable)&&r.p.change.removed?' · Replaces '+esc(C(r.p.change.removed).name):'')+(fullComponentTable&&!isTank?' · '+esc(triggerClass(r.c)):'')+(fullComponentTable&&native?' · Native L'+native.level:'')+'</small></span></span></td>'+
     (showCondition?'<td class="left"><small>'+esc(conditionLabel(r.c))+'</small></td>':'')+
     values.map(x=>'<td class="num">'+x+'</td>').join('')+
     (showUtility?'<td class="left"><small>'+esc(extraStats(r.p,r.c).join(' · ')||'—')+'</small></td>':'')+'</tr>';
  }).join('');
  return '<div class="toolbar">'+comparisonModes()+tagged('focusSelect',itemOpts(isTank?D.components:D.tanks),isTank?U.mod:U.tank,isTank?'Component':'Tank')+'</div>'+(isTank?focus(t,c,U.axis):'')+
- '<div class="toolbar compare-controls"><div class="filter comparison-filters">'+tagged('metric',[...new Set([...metrics,...D.components.flatMap(c=>c.rules.map(r=>r.stat))])].map(k=>[k,statName(k)]),U.metric,'Stat to compare')+tagged('sort',[['offPct','% change · stock'],['off','Change · stock'],['onPct','% change · tech'],['on','Change · tech'],['w','Final value · tech'],['name','Name A–Z']],U.sort,'Sort by')+'</div><input id="term" aria-label="Filter names" type="search" value="'+esc(U.term)+'" placeholder="Filter '+(isTank?'tanks':'components')+'…"></div>'+
+ '<div class="toolbar compare-controls"><div class="filter comparison-filters">'+tagged('metric',[...new Set([...metrics,...D.components.flatMap(c=>c.rules.map(r=>r.stat))])].map(k=>[k,statName(k)]),U.metric,'Stat to compare')+tagged('sort',[['offPct','% change · no tech'],['off','Change · no tech'],['onPct','% change · with tech'],['on','Change · with tech'],['w','Final value · with tech'],['name','Name A–Z']],U.sort,'Sort by')+'</div><input id="term" aria-label="Filter names" type="search" value="'+esc(U.term)+'" placeholder="Filter '+(isTank?'tanks':'components')+'…"></div>'+
  disclosure('component-settings','Advanced comparison settings',rankingControls()+(!isTank?tagged('category',['All',...new Set(D.components.map(x=>x.category))].map(x=>[x,x==='All'?'All categories':x]),U.category,'Component category'):'')+treeFilters())+
- '<div class="sectiontitle"><div><h2>Results</h2><p class="muted">'+esc(statName(k))+' · '+(fullComponentTable?'With and without tech ranks':useTech?'With selected tech ranks':'Without tech ranks')+'</p></div>'+
+ (!isTank&&(fullComponentTable||useTech)?replacementSelect(componentContext(t)):'')+
+ '<div class="sectiontitle"><div><h2>Results</h2><p class="muted">'+esc(statName(k))+' · '+(fullComponentTable?'No tech and with tech':useTech?'With tech':'No tech')+'</p></div>'+
  btn('toggleComponentTable',fullComponentTable?'Show fewer columns':'Show all columns','','id="component-columns" aria-controls="component-results"')+'</div>'+
  '<p class="table-note">'+comparisonConditions()+' Select a row for the full effect breakdown.</p>'+
  '<div class="tablewrap" id="component-results"><table class="matrix'+(fullComponentTable?'':' compact-matrix'+(showCondition?' with-conditions':''))+'"><thead><tr><th scope="col">'+(isTank?'Tank':'Component')+'</th>'+
@@ -277,15 +279,15 @@ function inspect(t,c){
  return '<tr><td>'+esc(statName(key))+'</td>'+vals.map(x=>'<td class="num">'+value(key,x)+'</td>').join('')+'<td class="num '+tone(d,key)+'">'+(d===null?'—':delta(key,d))+'</td></tr>';}).join('');
  const shots=arr=>arr.length>8?arr.slice(0,8).map(n=>fmt(n)).join(' + ')+' …':arr.map(n=>fmt(n)).join(' + ');
  const used=t.tree.filter(n=>rs[n.id]&&fireNames.includes(n.name)).map(n=>n.name+' '+rs[n.id]+'/'+n.ranks.length).join(' · ')||'No firepower ranks selected';
- show('pair',t.name+' × '+c.name,'<div class="group"><span class="pill">'+esc(c.category)+'</span> '+(native?'<span class="pill">Native · level '+native.level+'</span>':'<span class="pill">Cross-tank component</span>')+'<p class="desc" style="margin-top:8px">'+esc(componentDescription(c))+'</p></div><div class="note">'+esc(conditionLabel(c))+' · '+esc(p.ammo.name)+' · '+(U.mode==='mix'?fmt(state.scene.moduleShare)+'% A / '+fmt(alternateScene().moduleShare)+'% B':fmt(p.s.moduleShare)+'%')+' module hits · '+esc(issueText(t))+'<br>'+esc(used)+'</div><div class="buttons">'+btn('usepair','Try in a loadout','action')+btn('pairtree','Edit this tech tree')+btn('paircomponent','Edit component values')+'</div><div class="sectiontitle"><h3>Four-way comparison</h3></div><div class="inspector"><table><thead><tr><th>Stat</th><th>Stock</th><th>Mod only</th><th>Tech only</th><th>Tech + mod</th><th>Δ vs tech</th></tr></thead><tbody>'+data+'</tbody></table></div><details class="box"><summary>Shot math</summary>'+(U.mode==='mix'?weightedShotMath(t,c,p):'<div class="formula">Opening clip = '+shots(p.both.opening)+' = '+fmt(p.both.burst)+'<br>Sustained clip = '+shots(p.both.steady)+' = '+fmt(p.both.clip)+'<br>Cycle = '+fmt(p.both.reload)+' s reload + '+(p.both.gapCount-1)+' × '+fmt(p.both.gap)+' s gaps + '+fmt(p.s.delay)+' s delay = '+fmt(p.both.cycle)+' s<br>DPM = 60 × '+fmt(p.both.clip)+' / '+fmt(p.both.cycle)+' = '+fmt(p.both.dpm)+'</div>')+'</details>');
+ show('pair',t.name+' × '+c.name,'<div class="group"><span class="pill">'+esc(c.category)+'</span> '+(native?'<span class="pill">Native · level '+native.level+'</span>':'<span class="pill">Cross-tank component</span>')+'<p class="desc" style="margin-top:8px">'+esc(componentDescription(c))+'</p></div><div class="note">'+esc(conditionLabel(c))+' · '+esc(p.ammo.name)+' · '+(U.mode==='mix'?fmt(state.scene.moduleShare)+'% A / '+fmt(alternateScene().moduleShare)+'% B':fmt(p.s.moduleShare)+'%')+' module hits · '+esc(issueText(t))+'<br>'+esc(used)+'</div><div class="buttons">'+btn('usepair','Try in a loadout','action')+btn('pairtree','Edit this tech tree')+btn('paircomponent','Edit component values')+'</div><div class="sectiontitle"><h3>Component comparison</h3>'+(p.change.removed?'<small>Replaces '+esc(C(p.change.removed).name)+'</small>':'')+'</div><div class="inspector"><table><thead><tr><th>Stat</th><th>Stock</th><th>Component only</th><th>Build before</th><th>Build after</th><th>Δ with tech</th></tr></thead><tbody>'+data+'</tbody></table></div><details class="box"><summary>Shot math</summary>'+(U.mode==='mix'?weightedShotMath(t,p):'<div class="formula">Opening clip = '+shots(p.both.opening)+' = '+fmt(p.both.burst)+'<br>Sustained clip = '+shots(p.both.steady)+' = '+fmt(p.both.clip)+'<br>Cycle = '+fmt(p.both.reload)+' s reload + '+(p.both.gapCount-1)+' × '+fmt(p.both.gap)+' s gaps + '+fmt(p.s.delay)+' s delay = '+fmt(p.both.cycle)+' s<br>DPM = 60 × '+fmt(p.both.clip)+' / '+fmt(p.both.cycle)+' = '+fmt(p.both.dpm)+'</div>')+'</details>');
 }
 function currentBuild(t=T(),ids=kit(t).ids,rs=tree(t)){
  const k=kit(t);return profileResult(techTank(t),ids.filter(Boolean).map(id=>C(id)),rs,state.scene,A(k.ammo[k.slot]),k.slot);
 }
 function compareBuildTable(t){
- const rs=tree(t),zero=currentBuild(t,[],{}),noTech=currentBuild(t,kit(t).ids,{}),tech=currentBuild(t,[],rs),full=currentBuild(t);
+ const zero=currentBuild(t,[],{}),full=currentBuild(t);
  const keys=[...new Set([...metrics,'gap','dps','shots','gapCount','ShellPenetration','ShellVelocity','SpottedTime',...Object.keys(full).filter(k=>Number.isFinite(full[k])&&Math.abs(full[k]-(zero[k]??0))>1e-7)])];
- return '<div class="inspector"><table><thead><tr><th>Stat</th><th>No upgrades</th><th>Components only</th><th>Tech only</th><th>Complete build</th><th>Δ vs stock</th></tr></thead><tbody>'+keys.map(k=>{const v=[zero,noTech,tech,full].map(x=>x[k]===undefined?0:x[k]),d=diff(v[3],v[0]);return '<tr><td>'+esc(statName(k))+'</td>'+v.map(n=>'<td class="num">'+value(k,n)+'</td>').join('')+'<td class="num '+tone(d,k)+'">'+delta(k,d)+'</td></tr>';}).join('')+'</tbody></table></div>';
+ return '<div class="inspector"><table><thead><tr><th>Stat</th><th>No tech</th><th>With tech</th><th>Δ vs stock</th></tr></thead><tbody>'+keys.map(k=>{const v=[zero,full].map(x=>x[k]===undefined?0:x[k]),d=diff(v[1],v[0]);return '<tr><td>'+esc(statName(k))+'</td>'+v.map(n=>'<td class="num">'+value(k,n)+'</td>').join('')+'<td class="num '+tone(d,k)+'">'+delta(k,d)+'</td></tr>';}).join('')+'</tbody></table></div>';
 }
 function tankPicker(){return '<div class="toolbar">'+tagged('tank',itemOpts(D.tanks),U.tank,'Tank')+'</div>';}
 function buildPage(){
@@ -406,7 +408,7 @@ function help(){
    '<li>'+btn('page','Compare components','linklike','data-id="compare"')+' to see what one component changes. Select its name to inspect all affected stats.</li>'+
    '<li>'+btn('page','Build a loadout','linklike','data-id="build"')+' to try up to three components together and save the result in this browser.</li>'+
    '</ol><details class="box"><summary>Common terms</summary><div class="help">'+
-   '<p><strong>Stock</strong> uses zero tech ranks and no components. <strong>Tech ranks</strong> are the points assigned to upgrades in the tank’s tech tree.</p>'+
+   '<p><strong>No tech</strong> starts with an empty tank. <strong>With tech</strong> uses your current talent points and equipped components.</p>'+
    '<p><strong>Damage per minute</strong> estimates sustained firing with reloads included. <strong>Time to kill</strong> starts at the first shot and uses the target health in Battle conditions.</p>'+
    '<p><strong>Battle conditions</strong> are shared assumptions such as whether the tank is moving or spotted. They affect which bonuses apply.</p>'+
    '</div></details>'+btn('method','Sources & calculation notes','linklike'));
@@ -414,7 +416,7 @@ function help(){
 function method(){
  show('method','Sources & calculation notes','<div class="help"><h3>Game data</h3><p>Stoke Games snapshot CL '+original.cl+', generated '+esc(publication.snapshot.slice(0,10))+'. This release includes '+original.tanks.length+' tanks, '+original.components.length+' components and '+original.ammo.length+' shell types. A native component label identifies its unlock tank.</p>'+
   '<p><a target="_blank" rel="noopener" href="https://github.com/StokeGames/GameData/tree/'+esc(publication.revision)+'">Pinned Stoke Games export</a> · <a target="_blank" rel="noopener" href="https://www.playtyr.com/dev-blog/678515671123886389">November 19 patch</a> · <a target="_blank" rel="noopener" href="https://www.playtyr.com/dev-blog/678515671123886856">November 20 hotfix</a> · <a target="_blank" rel="noopener" href="https://www.tyrhq.com/articles/how-damage-is-calculated">Damage calculation</a> · <a target="_blank" rel="noopener" href="https://www.tyrhq.com/guides/armor-and-modules">Armor and modules</a> · <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/main/src/lib/game-engine/firepower.ts">Clip timing reference</a> · <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/main/src/lib/game-engine/build.ts">Talent gates</a></p>'+
- '<h3>Mobility</h3><p>Forward acceleration uses <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/46f1e55758e0b36fef634b87a6f1364de1df3c15/src/lib/data/vehicle-real-acceleration.ts">Tyr HQ’s formula</a>. Reverse acceleration substitutes reverse speed and shares the forward acceleration time. Both use the adjusted speeds and acceleration time after ammo, components and selected tech.</p><h3>Comparisons and builds</h3><p>Each component is tested alone, against the same tank, shell, scenario and ranks. The no-tech columns use zero ranks. The with-tech columns use the editable example allocation or your replacement. The four tech-effect checkboxes let you isolate shell damage, reload and module bonuses while preserving spent points and prerequisites. The same filter applies in the loadout builder and CSV exports. The builder combines up to three distinct components. Named builds save the settings and reference the current editable catalog. The optimizer ranks eligible trios under one scenario or a weighted average of two. The same component pool filters both ranking pages. Vehicle comparisons always show Scenario A. Trigger tests apply one component’s indicated condition to both reference and upgraded results. This can include a requested speed above a tank’s stock top speed.</p>'+
+ '<h3>Mobility</h3><p>Forward acceleration uses <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/46f1e55758e0b36fef634b87a6f1364de1df3c15/src/lib/data/vehicle-real-acceleration.ts">Tyr HQ’s formula</a>. Reverse acceleration substitutes reverse speed and shares the forward acceleration time. Both use the adjusted speeds and acceleration time after ammo, components and selected tech.</p><h3>Comparisons and builds</h3><p>No tech tests a single component on an empty tank. With tech uses your allocated points and equipped components. Equipped rows compare the build without and with that part. Other rows add the part or swap it into the preview slot when all slots are full. The shell and conditions stay fixed. The four talent checkboxes let you isolate shell damage, reload and module bonuses while preserving spent points and prerequisites. The same filter applies in the loadout builder and CSV exports. The builder combines up to three distinct components. Named builds save the settings and reference the current editable catalog. The optimizer ranks eligible trios under one scenario or a weighted average of two. The same component pool filters both ranking pages. Vehicle comparisons always show Scenario A. Trigger tests apply one component’s indicated condition to both reference and upgraded results. This can include a requested speed above a tank’s stock top speed.</p>'+
  '<h3>Firepower and modules</h3><p>Flat damage adds to the base before pooled stat percentages and ammo multipliers. Overflow Shunt uses its exported outgoing-damage attribute (0.1% per energy). Module Damage and Vuln Breaker add to a separate module-hit bonus. The selected module-hit share blends ordinary and module penetrations. A 0% share leaves hull DPM unchanged by module-only bonuses. The module-hit column always shows the module case. Target-specific critical weakpoint multipliers, armor angles and penetration chances are outside these averages.</p>'+
  '<p>Assumptions are repeated penetrating hits, continuous ammo supply, average damage rolls and full magazines. An opening clip starts at the chosen Shell Charger stack count. Each successful penetration adds one stack for the following shot, up to the scenario’s stack ceiling (0–3). Sustained DPM uses that ceiling after the opening ramp. Other historical stack counts are held at the scenario snapshot. Hot Chamber uses the first two seconds after a full reload, with the exact two-second boundary treated as expired. Its timer does not restart on intra-clip gaps in this model. Delayed firing shifts the window. Finite-ammo depletion, travel time, ability animation time and a fluctuating combat state are excluded.</p>'+
  '<div class="formula">Cycle = full reload + (clip size − 1) × gap + post-reload delay<br>DPM = 60 × sustained clip damage / cycle<br>Module hit = hull hit × (1 + module bonus)<br>TTK starts at the first shot, with a full magazine.</div>'+
@@ -431,12 +433,12 @@ function portable(){
 }
 function csv(){
  const categories=['forwardAcceleration','reverseAcceleration','AccelerationTime','MaxReverseSpeed','first','burst','alpha','clip','cycle','reload','gap','gapCount','dpm','dps','hull','module','shots','ttk','MaxHealth','ehp','incomingHit','MaxSpeed','CamoPercentage','InitialAbilityResource','AbilityCost','AbilityCooldown'];
- const head=['source_changelist','tech_effect_mask','tank','class','component','category','native_level','mode','component_test','eligible_in_ranking_pool','scenario_B_json','percent_time_in_B','shell','firing_slot','tech_allocation','tech_legal','scenario_json','component_effects','all_effect_values_json',...categories.flatMap(k=>['stock','mod_only','tech_only','tech_and_mod','delta_tree_off','gain_pct_tree_off','delta_tree_on','gain_pct_tree_on'].map(v=>k+'_'+v))];
+ const head=['source_changelist','tech_effect_mask','tank','class','component','category','native_level','mode','component_test','eligible_in_ranking_pool','scenario_B_json','percent_time_in_B','shell','firing_slot','tech_allocation','tech_legal','components_before','components_after','scenario_json','component_effects','all_effect_values_json',...categories.flatMap(k=>['stock','mod_only','build_before','build_after','delta_no_tech','gain_pct_no_tech','delta_with_tech','gain_pct_with_tech'].map(v=>k+'_'+v))];
  const rows=[head],round=x=>Number.isFinite(x)?Number(x.toFixed(6)):'';
  for(const t of D.tanks)for(const c of D.components){
   const p=getPair(t,c),rs=tree(t),effectKeys=[...new Set([...c.rules.map(r=>r.stat),...Object.keys(p.both).filter(k=>!['opening','steady'].includes(k)&&Number.isFinite(p.both[k])&&Math.abs(p.both[k]-(p.tech[k]??0))>1e-7)])];
   const extra=Object.fromEntries(effectKeys.map(k=>[k,['base','only','tech','both'].map(n=>round(p[n][k]===undefined?0:p[n][k]))]));
-  rows.push([D.cl,JSON.stringify(Object.fromEntries(Object.keys(techGroups).map(k=>[k,U.techMask?.[k]!==false]))),t.name,t.group,c.name,c.category,c.native.find(n=>n.vehicleId===t.id)?.level??'',U.mode,conditionLabel(c),inRankings(c),U.mode==='mix'?JSON.stringify(alternateScene()):'',U.mode==='mix'?(state.alternatePercent??25):'',p.ammo.name,p.slot+1,JSON.stringify(rs),!rankIssues(t,rs).length,JSON.stringify(p.s),c.description,JSON.stringify(extra),...categories.flatMap(k=>{const [x,y,z,w]=['base','only','tech','both'].map(n=>p[n][k]);return [x,y,z,w,diff(y,x),percent(y,x),diff(w,z),percent(w,z)].map(round);})]);
+  rows.push([D.cl,JSON.stringify(Object.fromEntries(Object.keys(techGroups).map(k=>[k,U.techMask?.[k]!==false]))),t.name,t.group,c.name,c.category,c.native.find(n=>n.vehicleId===t.id)?.level??'',U.mode,conditionLabel(c),inRankings(c),U.mode==='mix'?JSON.stringify(alternateScene()):'',U.mode==='mix'?(state.alternatePercent??25):'',p.ammo.name,p.slot+1,JSON.stringify(rs),!rankIssues(t,rs).length,JSON.stringify(p.change.before),JSON.stringify(p.change.after),JSON.stringify(p.s),c.description,JSON.stringify(extra),...categories.flatMap(k=>{const [x,y,z,w]=['base','only','tech','both'].map(n=>p[n][k]);return [x,y,z,w,diff(y,x),percent(y,x),diff(w,z),percent(w,z)].map(round);})]);
  }
  const cell=v=>{let s=String(v);if(typeof v==='string'&&/^[=+@\t\r-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  download('Tyr-Component-Matrix.csv','\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('Exported '+(rows.length-1)+' tank–component comparisons.');

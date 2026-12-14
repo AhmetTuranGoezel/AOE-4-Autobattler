@@ -223,9 +223,10 @@ input::placeholder{color:var(--faint);opacity:1}
 .match-panel [data-match-content]{padding:0 12px 10px}
 .match-panel p{line-height:1.45}
 .match-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px 10px;margin:9px 0}
-.match-inputs label,.match-slot{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:3px;font-size:12px;font-weight:550}
+.match-inputs label{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:3px;font-size:12px;font-weight:550}
 .match-inputs input{width:100%;min-width:0;padding:6px 8px;font-variant-numeric:tabular-nums}
-.match-slot{margin-block:12px}
+.preview-slot{display:flex;align-items:center;gap:6px;max-width:100%;font-size:12px;white-space:nowrap}
+.preview-slot select{min-width:0;font:inherit}
 .match-panel h3{margin-top:14px}
 .match-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0;padding:9px;background:var(--surface);border-radius:5px}
 .match-totals dt,.match-totals small{font-size:11px}
@@ -266,7 +267,7 @@ input::placeholder{color:var(--faint);opacity:1}
   .order label{max-width:100%}
   .component-stats th,.component-stats td{padding:5px}
   .match-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .match-inputs input,.match-slot select{min-height:44px}
+  .match-inputs input,.preview-slot select{min-height:44px}
   .match-panel>summary small{display:none}
   .match-table th:first-child{width:33%}
   .compare-picks{gap:7px}

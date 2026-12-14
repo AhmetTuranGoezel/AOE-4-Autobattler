@@ -304,9 +304,10 @@ input::placeholder{color:var(--faint);opacity:1}
 .match-panel [data-match-content]{padding:0 12px 10px}
 .match-panel p{line-height:1.45}
 .match-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px 10px;margin:9px 0}
-.match-inputs label,.match-slot{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:3px;font-size:12px;font-weight:550}
+.match-inputs label{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:3px;font-size:12px;font-weight:550}
 .match-inputs input{width:100%;min-width:0;padding:6px 8px;font-variant-numeric:tabular-nums}
-.match-slot{margin-block:12px}
+.preview-slot{display:flex;align-items:center;gap:6px;max-width:100%;font-size:12px;white-space:nowrap}
+.preview-slot select{min-width:0;font:inherit}
 .match-panel h3{margin-top:14px}
 .match-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0;padding:9px;background:var(--surface);border-radius:5px}
 .match-totals dt,.match-totals small{font-size:11px}
@@ -347,7 +348,7 @@ input::placeholder{color:var(--faint);opacity:1}
   .order label{max-width:100%}
   .component-stats th,.component-stats td{padding:5px}
   .match-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .match-inputs input,.match-slot select{min-height:44px}
+  .match-inputs input,.preview-slot select{min-height:44px}
   .match-panel>summary small{display:none}
   .match-table th:first-child{width:33%}
   .compare-picks{gap:7px}
@@ -1290,11 +1291,11 @@ function comparisonIds(){
   return U.compareIds || comparisonDefaults.map(id=>T(id)?id:'');
 }
 function vehiclePage(){
-  const ids=comparisonIds(), setup=U.vehicleSetup||'stock', equipped=U.vehicleAmmo==='equipped';
+  const ids=comparisonIds(), setup=U.vehicleSetup&&U.vehicleSetup!=='stock'?'full':'stock', equipped=U.vehicleAmmo==='equipped';
   const cols=ids.filter(Boolean).map(id=>{
     const t=T(id), k=kit(t), slot=equipped?k.slot:0, ammo=A(equipped?k.ammo[k.slot]:'standard');
-    const components=(setup==='full'||setup==='components')?k.ids.filter(Boolean).map(id=>C(id)):[];
-    const ranks=(setup==='tech'||setup==='full')?tree(t):{};
+    const components=setup==='full'?k.ids.filter(Boolean).map(C):[];
+    const ranks=setup==='full'?tree(t):{};
     return {t,ammo,stats:calculate(techTank(t),components,ranks,state.scene,ammo,slot)};
   });
   const pickers=ids.map((id,slot)=>{
@@ -1310,7 +1311,7 @@ function vehiclePage(){
     return '<tr data-vstat="'+key+'"><th scope="row">'+esc(statName(key))+'</th>'+numbers.map(n=>'<td class="num '+(canRank&&Number.isFinite(n)&&Math.abs(n-best)<1e-8?'winner':'')+'">'+formatted(n)+'</td>').join('')+'</tr>';
   }).join('');
   const table=(body,label,summary=false)=>'<div class="tablewrap'+(summary?'':' vehicleScroll')+'"><table class="vehicleTable'+(summary?' summary-table':'')+'" aria-label="'+label+'"><thead><tr><th scope="col">Stat</th>'+cols.map(c=>'<th scope="col">'+esc(c.t.name)+(equipped?'<small class="sub">'+esc(c.ammo.name)+'</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
-  const controls='<div class="filter compare-controls">'+tagged('vehicleSetup',[['stock','Stock'],['tech','Tech tree only'],['components','Components only'],['full','Full build']],setup,'Upgrades')+tagged('vehicleAmmo',[['standard','Standard shell for all'],['equipped','Each tank’s firing shell']],equipped?'equipped':'standard','Ammunition')+'</div>';
+  const controls='<div class="filter compare-controls">'+tagged('vehicleSetup',[['stock','No tech'],['full','With tech']],setup,'Upgrades')+tagged('vehicleAmmo',[['standard','Standard shell for all'],['equipped','Each tank’s firing shell']],equipped?'equipped':'standard','Ammunition')+'</div>';
   const selection='<div class="vehicleSlots">'+pickers+'</div>'+controls;
   if(!cols.length)return selection+'<p class="empty">Choose a tank above to see its stats.</p>';
   const sections=vehicleSections.map(([title,keys])=>'<tr class="band"><th colspan="'+(cols.length+1)+'">'+title+'</th></tr>'+rows(keys)).join('');
@@ -1377,9 +1378,9 @@ function poolDialog(){
   const rows=D.components.map(c=>'<label class="poolrow"><input type="checkbox" data-eligible="'+esc(c.id)+'" '+(excl.includes(c.id)?'':'checked')+'><span>'+esc(c.name)+'<small>'+esc(c.category)+' · '+triggerClass(c)+'</small></span></label>').join('');
   show('pool','Components eligible for ranking','<p class="muted">Uncheck any component you would skip. The same pool is used for single-component rankings and three-slot builds. A mixed component has both passive and triggered benefits.</p><div class="buttons">'+btn('checkAllPool','Select all')+btn('clearPool','Clear all')+'</div><div class="poolgrid">'+rows+'</div><div class="buttons">'+btn('applyPool','Apply selection','action')+btn('close','Cancel')+'</div>');
 }
-function weightedShotMath(t,c,p){
+function weightedShotMath(t,p){
   const rows=[state.scene,alternateScene()].map((scene,i)=>{
-    const v=calculate(techTank(t),[c],tree(t),scene,p.ammo,p.slot);
+    const v=calculate(techTank(t),p.change.after.map(C),tree(t),scene,p.ammo,p.slot);
     return (i?'B':'A')+' · '+esc(sceneSummary(scene))+' · '+fmt(v.clip)+' damage per '+fmt(v.cycle)+' s → '+value('dpm',v.dpm)+' DPM';
   });
   return '<div class="formula">'+rows.join('<br>')+'<br>'+fmt(100-weightB()*100)+'% A + '+fmt(weightB()*100)+'% B = '+value('dpm',p.both.dpm)+' DPM</div>';
@@ -1437,7 +1438,7 @@ function techTank(t){
  const mask=U.techMask||{};if(!Object.values(mask).includes(false))return t;
  return {...t,tree:t.tree.map(n=>({...n,rules:n.rules.filter(r=>mask[techGroup(r.stat)]!==false)}))};
 }
-function treeFilters(){return '<div class="treefilters"><span class="coltitle">Tech effects included</span>'+Object.entries(techGroups).map(([k,l])=>'<label><input type="checkbox" data-mask="'+k+'" '+(U.techMask?.[k]===false?'':'checked')+'>'+l+'</label>').join('')+'</div>';}
+function treeFilters(){return '<div class="treefilters"><span class="coltitle">Talent effects included</span>'+Object.entries(techGroups).map(([k,l])=>'<label><input type="checkbox" data-mask="'+k+'" '+(U.techMask?.[k]===false?'':'checked')+'>'+l+'</label>').join('')+'</div>';}
 function conditionLabel(c){if(U.mode==='mix')return 'A/B weighted';return U.mode==='trial'?(trialLabels[c.id]||(c.id.startsWith('custom-')?'Shared scenario':'Passive / per event')):'Shared scenario';}
 function componentDescription(c){
  const orig=original.components.find(x=>x.id===c.id);
@@ -1447,7 +1448,8 @@ function componentDescription(c){
 function getPair(t,c){
   const gear=kit(t),slot=gear.slot,ammo=A(gear.ammo[slot]),s=U.mode==='trial'?{...state.scene,externalBoost:true,...(trialSettings[c.id]||{})}:state.scene;
   const target=techTank(t),calc=(rs,cs)=>profileResult(target,cs,rs,s,ammo,slot),rs=tree(t);
-  return {base:calc({},[]),only:calc({},[c]),tech:calc(rs,[]),both:calc(rs,[c]),s,ammo,slot};
+  const change=componentChange(componentContext(t),c.id);
+  return {base:calc({},[]),only:calc({},[c]),tech:calc(rs,change.before.map(C)),both:calc(rs,change.after.map(C)),s,ammo,slot,change};
 }
 function extraStats(p,c){
   const all=new Set([...c.rules.map(r=>r.stat),'HealPerCast','HealShot','SonarHeal','WallExtraHP','ehp','incomingHit']);
@@ -1499,23 +1501,24 @@ function tableView(){
  const showCondition=fullComponentTable||U.mode==='trial';
  const showUtility=fullComponentTable&&!isTank;
  const cols=fullComponentTable?
-   ['No tech','Component only','Change','Change %','Tech only','Tech + component','Change','Change %']:
-   ['Without component','With component',percentChange?'Change %':'Change'];
+   ['Stock','Component only','Change','Change %','Build before','Build after','Change','Change %']:
+   ['Before','After',percentChange?'Change %':'Change'];
  const rankDelta=(v,pc)=>v===null?blank():'<span class="'+tone(v,k)+(pc&&tone(v,k)==='positive'?' pct':'')+'">'+(pc?signed(v)+'%':delta(k,v))+'</span>';
  const lines=rows.map(r=>{
   const item=isTank?r.t:r.c,native=r.c.native?.find(x=>x.vehicleId===r.t.id);
   const values=fullComponentTable?
     [value(k,r.x),value(k,r.y),rankDelta(r.off,false),rankDelta(r.offPct,true),value(k,r.z),value(k,r.w),rankDelta(r.on,false),rankDelta(r.onPct,true)]:
     [value(k,useTech?r.z:r.x),value(k,useTech?r.w:r.y),rankDelta(r[useTech?(percentChange?'onPct':'on'):(percentChange?'offPct':'off')],percentChange)];
-  return '<tr class="clickrow" data-act="pair" data-t="'+esc(r.t.id)+'" data-c="'+esc(r.c.id)+'"><td><span class="rowhead">'+pic(isTank?r.t.image:r.c.id+'-c',isTank?'':'cpic')+'<span><button class="linklike">'+esc(item.name)+'</button><small class="sub">'+esc(isTank?r.t.group:r.c.category)+(fullComponentTable&&!isTank?' · '+esc(triggerClass(r.c)):'')+(fullComponentTable&&native?' · Native L'+native.level:'')+'</small></span></span></td>'+
+  return '<tr class="clickrow" data-act="pair" data-t="'+esc(r.t.id)+'" data-c="'+esc(r.c.id)+'"><td><span class="rowhead">'+pic(isTank?r.t.image:r.c.id+'-c',isTank?'':'cpic')+'<span><button class="linklike">'+esc(item.name)+'</button><small class="sub">'+esc(isTank?r.t.group:r.c.category)+((useTech||fullComponentTable)&&r.p.change.removed?' · Replaces '+esc(C(r.p.change.removed).name):'')+(fullComponentTable&&!isTank?' · '+esc(triggerClass(r.c)):'')+(fullComponentTable&&native?' · Native L'+native.level:'')+'</small></span></span></td>'+
     (showCondition?'<td class="left"><small>'+esc(conditionLabel(r.c))+'</small></td>':'')+
     values.map(x=>'<td class="num">'+x+'</td>').join('')+
     (showUtility?'<td class="left"><small>'+esc(extraStats(r.p,r.c).join(' · ')||'—')+'</small></td>':'')+'</tr>';
  }).join('');
  return '<div class="toolbar">'+comparisonModes()+tagged('focusSelect',itemOpts(isTank?D.components:D.tanks),isTank?U.mod:U.tank,isTank?'Component':'Tank')+'</div>'+(isTank?focus(t,c,U.axis):'')+
- '<div class="toolbar compare-controls"><div class="filter comparison-filters">'+tagged('metric',[...new Set([...metrics,...D.components.flatMap(c=>c.rules.map(r=>r.stat))])].map(k=>[k,statName(k)]),U.metric,'Stat to compare')+tagged('sort',[['offPct','% change · stock'],['off','Change · stock'],['onPct','% change · tech'],['on','Change · tech'],['w','Final value · tech'],['name','Name A–Z']],U.sort,'Sort by')+'</div><input id="term" aria-label="Filter names" type="search" value="'+esc(U.term)+'" placeholder="Filter '+(isTank?'tanks':'components')+'…"></div>'+
+ '<div class="toolbar compare-controls"><div class="filter comparison-filters">'+tagged('metric',[...new Set([...metrics,...D.components.flatMap(c=>c.rules.map(r=>r.stat))])].map(k=>[k,statName(k)]),U.metric,'Stat to compare')+tagged('sort',[['offPct','% change · no tech'],['off','Change · no tech'],['onPct','% change · with tech'],['on','Change · with tech'],['w','Final value · with tech'],['name','Name A–Z']],U.sort,'Sort by')+'</div><input id="term" aria-label="Filter names" type="search" value="'+esc(U.term)+'" placeholder="Filter '+(isTank?'tanks':'components')+'…"></div>'+
  disclosure('component-settings','Advanced comparison settings',rankingControls()+(!isTank?tagged('category',['All',...new Set(D.components.map(x=>x.category))].map(x=>[x,x==='All'?'All categories':x]),U.category,'Component category'):'')+treeFilters())+
- '<div class="sectiontitle"><div><h2>Results</h2><p class="muted">'+esc(statName(k))+' · '+(fullComponentTable?'With and without tech ranks':useTech?'With selected tech ranks':'Without tech ranks')+'</p></div>'+
+ (!isTank&&(fullComponentTable||useTech)?replacementSelect(componentContext(t)):'')+
+ '<div class="sectiontitle"><div><h2>Results</h2><p class="muted">'+esc(statName(k))+' · '+(fullComponentTable?'No tech and with tech':useTech?'With tech':'No tech')+'</p></div>'+
  btn('toggleComponentTable',fullComponentTable?'Show fewer columns':'Show all columns','','id="component-columns" aria-controls="component-results"')+'</div>'+
  '<p class="table-note">'+comparisonConditions()+' Select a row for the full effect breakdown.</p>'+
  '<div class="tablewrap" id="component-results"><table class="matrix'+(fullComponentTable?'':' compact-matrix'+(showCondition?' with-conditions':''))+'"><thead><tr><th scope="col">'+(isTank?'Tank':'Component')+'</th>'+
@@ -1553,15 +1556,15 @@ function inspect(t,c){
  return '<tr><td>'+esc(statName(key))+'</td>'+vals.map(x=>'<td class="num">'+value(key,x)+'</td>').join('')+'<td class="num '+tone(d,key)+'">'+(d===null?'—':delta(key,d))+'</td></tr>';}).join('');
  const shots=arr=>arr.length>8?arr.slice(0,8).map(n=>fmt(n)).join(' + ')+' …':arr.map(n=>fmt(n)).join(' + ');
  const used=t.tree.filter(n=>rs[n.id]&&fireNames.includes(n.name)).map(n=>n.name+' '+rs[n.id]+'/'+n.ranks.length).join(' · ')||'No firepower ranks selected';
- show('pair',t.name+' × '+c.name,'<div class="group"><span class="pill">'+esc(c.category)+'</span> '+(native?'<span class="pill">Native · level '+native.level+'</span>':'<span class="pill">Cross-tank component</span>')+'<p class="desc" style="margin-top:8px">'+esc(componentDescription(c))+'</p></div><div class="note">'+esc(conditionLabel(c))+' · '+esc(p.ammo.name)+' · '+(U.mode==='mix'?fmt(state.scene.moduleShare)+'% A / '+fmt(alternateScene().moduleShare)+'% B':fmt(p.s.moduleShare)+'%')+' module hits · '+esc(issueText(t))+'<br>'+esc(used)+'</div><div class="buttons">'+btn('usepair','Try in a loadout','action')+btn('pairtree','Edit this tech tree')+btn('paircomponent','Edit component values')+'</div><div class="sectiontitle"><h3>Four-way comparison</h3></div><div class="inspector"><table><thead><tr><th>Stat</th><th>Stock</th><th>Mod only</th><th>Tech only</th><th>Tech + mod</th><th>Δ vs tech</th></tr></thead><tbody>'+data+'</tbody></table></div><details class="box"><summary>Shot math</summary>'+(U.mode==='mix'?weightedShotMath(t,c,p):'<div class="formula">Opening clip = '+shots(p.both.opening)+' = '+fmt(p.both.burst)+'<br>Sustained clip = '+shots(p.both.steady)+' = '+fmt(p.both.clip)+'<br>Cycle = '+fmt(p.both.reload)+' s reload + '+(p.both.gapCount-1)+' × '+fmt(p.both.gap)+' s gaps + '+fmt(p.s.delay)+' s delay = '+fmt(p.both.cycle)+' s<br>DPM = 60 × '+fmt(p.both.clip)+' / '+fmt(p.both.cycle)+' = '+fmt(p.both.dpm)+'</div>')+'</details>');
+ show('pair',t.name+' × '+c.name,'<div class="group"><span class="pill">'+esc(c.category)+'</span> '+(native?'<span class="pill">Native · level '+native.level+'</span>':'<span class="pill">Cross-tank component</span>')+'<p class="desc" style="margin-top:8px">'+esc(componentDescription(c))+'</p></div><div class="note">'+esc(conditionLabel(c))+' · '+esc(p.ammo.name)+' · '+(U.mode==='mix'?fmt(state.scene.moduleShare)+'% A / '+fmt(alternateScene().moduleShare)+'% B':fmt(p.s.moduleShare)+'%')+' module hits · '+esc(issueText(t))+'<br>'+esc(used)+'</div><div class="buttons">'+btn('usepair','Try in a loadout','action')+btn('pairtree','Edit this tech tree')+btn('paircomponent','Edit component values')+'</div><div class="sectiontitle"><h3>Component comparison</h3>'+(p.change.removed?'<small>Replaces '+esc(C(p.change.removed).name)+'</small>':'')+'</div><div class="inspector"><table><thead><tr><th>Stat</th><th>Stock</th><th>Component only</th><th>Build before</th><th>Build after</th><th>Δ with tech</th></tr></thead><tbody>'+data+'</tbody></table></div><details class="box"><summary>Shot math</summary>'+(U.mode==='mix'?weightedShotMath(t,p):'<div class="formula">Opening clip = '+shots(p.both.opening)+' = '+fmt(p.both.burst)+'<br>Sustained clip = '+shots(p.both.steady)+' = '+fmt(p.both.clip)+'<br>Cycle = '+fmt(p.both.reload)+' s reload + '+(p.both.gapCount-1)+' × '+fmt(p.both.gap)+' s gaps + '+fmt(p.s.delay)+' s delay = '+fmt(p.both.cycle)+' s<br>DPM = 60 × '+fmt(p.both.clip)+' / '+fmt(p.both.cycle)+' = '+fmt(p.both.dpm)+'</div>')+'</details>');
 }
 function currentBuild(t=T(),ids=kit(t).ids,rs=tree(t)){
  const k=kit(t);return profileResult(techTank(t),ids.filter(Boolean).map(id=>C(id)),rs,state.scene,A(k.ammo[k.slot]),k.slot);
 }
 function compareBuildTable(t){
- const rs=tree(t),zero=currentBuild(t,[],{}),noTech=currentBuild(t,kit(t).ids,{}),tech=currentBuild(t,[],rs),full=currentBuild(t);
+ const zero=currentBuild(t,[],{}),full=currentBuild(t);
  const keys=[...new Set([...metrics,'gap','dps','shots','gapCount','ShellPenetration','ShellVelocity','SpottedTime',...Object.keys(full).filter(k=>Number.isFinite(full[k])&&Math.abs(full[k]-(zero[k]??0))>1e-7)])];
- return '<div class="inspector"><table><thead><tr><th>Stat</th><th>No upgrades</th><th>Components only</th><th>Tech only</th><th>Complete build</th><th>Δ vs stock</th></tr></thead><tbody>'+keys.map(k=>{const v=[zero,noTech,tech,full].map(x=>x[k]===undefined?0:x[k]),d=diff(v[3],v[0]);return '<tr><td>'+esc(statName(k))+'</td>'+v.map(n=>'<td class="num">'+value(k,n)+'</td>').join('')+'<td class="num '+tone(d,k)+'">'+delta(k,d)+'</td></tr>';}).join('')+'</tbody></table></div>';
+ return '<div class="inspector"><table><thead><tr><th>Stat</th><th>No tech</th><th>With tech</th><th>Δ vs stock</th></tr></thead><tbody>'+keys.map(k=>{const v=[zero,full].map(x=>x[k]===undefined?0:x[k]),d=diff(v[1],v[0]);return '<tr><td>'+esc(statName(k))+'</td>'+v.map(n=>'<td class="num">'+value(k,n)+'</td>').join('')+'<td class="num '+tone(d,k)+'">'+delta(k,d)+'</td></tr>';}).join('')+'</tbody></table></div>';
 }
 function tankPicker(){return '<div class="toolbar">'+tagged('tank',itemOpts(D.tanks),U.tank,'Tank')+'</div>';}
 function buildPage(){
@@ -1682,7 +1685,7 @@ function help(){
    '<li>'+btn('page','Compare components','linklike','data-id="compare"')+' to see what one component changes. Select its name to inspect all affected stats.</li>'+
    '<li>'+btn('page','Build a loadout','linklike','data-id="build"')+' to try up to three components together and save the result in this browser.</li>'+
    '</ol><details class="box"><summary>Common terms</summary><div class="help">'+
-   '<p><strong>Stock</strong> uses zero tech ranks and no components. <strong>Tech ranks</strong> are the points assigned to upgrades in the tank’s tech tree.</p>'+
+   '<p><strong>No tech</strong> starts with an empty tank. <strong>With tech</strong> uses your current talent points and equipped components.</p>'+
    '<p><strong>Damage per minute</strong> estimates sustained firing with reloads included. <strong>Time to kill</strong> starts at the first shot and uses the target health in Battle conditions.</p>'+
    '<p><strong>Battle conditions</strong> are shared assumptions such as whether the tank is moving or spotted. They affect which bonuses apply.</p>'+
    '</div></details>'+btn('method','Sources & calculation notes','linklike'));
@@ -1690,7 +1693,7 @@ function help(){
 function method(){
  show('method','Sources & calculation notes','<div class="help"><h3>Game data</h3><p>Stoke Games snapshot CL '+original.cl+', generated '+esc(publication.snapshot.slice(0,10))+'. This release includes '+original.tanks.length+' tanks, '+original.components.length+' components and '+original.ammo.length+' shell types. A native component label identifies its unlock tank.</p>'+
   '<p><a target="_blank" rel="noopener" href="https://github.com/StokeGames/GameData/tree/'+esc(publication.revision)+'">Pinned Stoke Games export</a> · <a target="_blank" rel="noopener" href="https://www.playtyr.com/dev-blog/678515671123886389">November 19 patch</a> · <a target="_blank" rel="noopener" href="https://www.playtyr.com/dev-blog/678515671123886856">November 20 hotfix</a> · <a target="_blank" rel="noopener" href="https://www.tyrhq.com/articles/how-damage-is-calculated">Damage calculation</a> · <a target="_blank" rel="noopener" href="https://www.tyrhq.com/guides/armor-and-modules">Armor and modules</a> · <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/main/src/lib/game-engine/firepower.ts">Clip timing reference</a> · <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/main/src/lib/game-engine/build.ts">Talent gates</a></p>'+
- '<h3>Mobility</h3><p>Forward acceleration uses <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/46f1e55758e0b36fef634b87a6f1364de1df3c15/src/lib/data/vehicle-real-acceleration.ts">Tyr HQ’s formula</a>. Reverse acceleration substitutes reverse speed and shares the forward acceleration time. Both use the adjusted speeds and acceleration time after ammo, components and selected tech.</p><h3>Comparisons and builds</h3><p>Each component is tested alone, against the same tank, shell, scenario and ranks. The no-tech columns use zero ranks. The with-tech columns use the editable example allocation or your replacement. The four tech-effect checkboxes let you isolate shell damage, reload and module bonuses while preserving spent points and prerequisites. The same filter applies in the loadout builder and CSV exports. The builder combines up to three distinct components. Named builds save the settings and reference the current editable catalog. The optimizer ranks eligible trios under one scenario or a weighted average of two. The same component pool filters both ranking pages. Vehicle comparisons always show Scenario A. Trigger tests apply one component’s indicated condition to both reference and upgraded results. This can include a requested speed above a tank’s stock top speed.</p>'+
+ '<h3>Mobility</h3><p>Forward acceleration uses <a target="_blank" rel="noopener" href="https://github.com/wackoisgod/tyrhq/blob/46f1e55758e0b36fef634b87a6f1364de1df3c15/src/lib/data/vehicle-real-acceleration.ts">Tyr HQ’s formula</a>. Reverse acceleration substitutes reverse speed and shares the forward acceleration time. Both use the adjusted speeds and acceleration time after ammo, components and selected tech.</p><h3>Comparisons and builds</h3><p>No tech tests a single component on an empty tank. With tech uses your allocated points and equipped components. Equipped rows compare the build without and with that part. Other rows add the part or swap it into the preview slot when all slots are full. The shell and conditions stay fixed. The four talent checkboxes let you isolate shell damage, reload and module bonuses while preserving spent points and prerequisites. The same filter applies in the loadout builder and CSV exports. The builder combines up to three distinct components. Named builds save the settings and reference the current editable catalog. The optimizer ranks eligible trios under one scenario or a weighted average of two. The same component pool filters both ranking pages. Vehicle comparisons always show Scenario A. Trigger tests apply one component’s indicated condition to both reference and upgraded results. This can include a requested speed above a tank’s stock top speed.</p>'+
  '<h3>Firepower and modules</h3><p>Flat damage adds to the base before pooled stat percentages and ammo multipliers. Overflow Shunt uses its exported outgoing-damage attribute (0.1% per energy). Module Damage and Vuln Breaker add to a separate module-hit bonus. The selected module-hit share blends ordinary and module penetrations. A 0% share leaves hull DPM unchanged by module-only bonuses. The module-hit column always shows the module case. Target-specific critical weakpoint multipliers, armor angles and penetration chances are outside these averages.</p>'+
  '<p>Assumptions are repeated penetrating hits, continuous ammo supply, average damage rolls and full magazines. An opening clip starts at the chosen Shell Charger stack count. Each successful penetration adds one stack for the following shot, up to the scenario’s stack ceiling (0–3). Sustained DPM uses that ceiling after the opening ramp. Other historical stack counts are held at the scenario snapshot. Hot Chamber uses the first two seconds after a full reload, with the exact two-second boundary treated as expired. Its timer does not restart on intra-clip gaps in this model. Delayed firing shifts the window. Finite-ammo depletion, travel time, ability animation time and a fluctuating combat state are excluded.</p>'+
  '<div class="formula">Cycle = full reload + (clip size − 1) × gap + post-reload delay<br>DPM = 60 × sustained clip damage / cycle<br>Module hit = hull hit × (1 + module bonus)<br>TTK starts at the first shot, with a full magazine.</div>'+
@@ -1707,12 +1710,12 @@ function portable(){
 }
 function csv(){
  const categories=['forwardAcceleration','reverseAcceleration','AccelerationTime','MaxReverseSpeed','first','burst','alpha','clip','cycle','reload','gap','gapCount','dpm','dps','hull','module','shots','ttk','MaxHealth','ehp','incomingHit','MaxSpeed','CamoPercentage','InitialAbilityResource','AbilityCost','AbilityCooldown'];
- const head=['source_changelist','tech_effect_mask','tank','class','component','category','native_level','mode','component_test','eligible_in_ranking_pool','scenario_B_json','percent_time_in_B','shell','firing_slot','tech_allocation','tech_legal','scenario_json','component_effects','all_effect_values_json',...categories.flatMap(k=>['stock','mod_only','tech_only','tech_and_mod','delta_tree_off','gain_pct_tree_off','delta_tree_on','gain_pct_tree_on'].map(v=>k+'_'+v))];
+ const head=['source_changelist','tech_effect_mask','tank','class','component','category','native_level','mode','component_test','eligible_in_ranking_pool','scenario_B_json','percent_time_in_B','shell','firing_slot','tech_allocation','tech_legal','components_before','components_after','scenario_json','component_effects','all_effect_values_json',...categories.flatMap(k=>['stock','mod_only','build_before','build_after','delta_no_tech','gain_pct_no_tech','delta_with_tech','gain_pct_with_tech'].map(v=>k+'_'+v))];
  const rows=[head],round=x=>Number.isFinite(x)?Number(x.toFixed(6)):'';
  for(const t of D.tanks)for(const c of D.components){
   const p=getPair(t,c),rs=tree(t),effectKeys=[...new Set([...c.rules.map(r=>r.stat),...Object.keys(p.both).filter(k=>!['opening','steady'].includes(k)&&Number.isFinite(p.both[k])&&Math.abs(p.both[k]-(p.tech[k]??0))>1e-7)])];
   const extra=Object.fromEntries(effectKeys.map(k=>[k,['base','only','tech','both'].map(n=>round(p[n][k]===undefined?0:p[n][k]))]));
-  rows.push([D.cl,JSON.stringify(Object.fromEntries(Object.keys(techGroups).map(k=>[k,U.techMask?.[k]!==false]))),t.name,t.group,c.name,c.category,c.native.find(n=>n.vehicleId===t.id)?.level??'',U.mode,conditionLabel(c),inRankings(c),U.mode==='mix'?JSON.stringify(alternateScene()):'',U.mode==='mix'?(state.alternatePercent??25):'',p.ammo.name,p.slot+1,JSON.stringify(rs),!rankIssues(t,rs).length,JSON.stringify(p.s),c.description,JSON.stringify(extra),...categories.flatMap(k=>{const [x,y,z,w]=['base','only','tech','both'].map(n=>p[n][k]);return [x,y,z,w,diff(y,x),percent(y,x),diff(w,z),percent(w,z)].map(round);})]);
+  rows.push([D.cl,JSON.stringify(Object.fromEntries(Object.keys(techGroups).map(k=>[k,U.techMask?.[k]!==false]))),t.name,t.group,c.name,c.category,c.native.find(n=>n.vehicleId===t.id)?.level??'',U.mode,conditionLabel(c),inRankings(c),U.mode==='mix'?JSON.stringify(alternateScene()):'',U.mode==='mix'?(state.alternatePercent??25):'',p.ammo.name,p.slot+1,JSON.stringify(rs),!rankIssues(t,rs).length,JSON.stringify(p.change.before),JSON.stringify(p.change.after),JSON.stringify(p.s),c.description,JSON.stringify(extra),...categories.flatMap(k=>{const [x,y,z,w]=['base','only','tech','both'].map(n=>p[n][k]);return [x,y,z,w,diff(y,x),percent(y,x),diff(w,z),percent(w,z)].map(round);})]);
  }
  const cell=v=>{let s=String(v);if(typeof v==='string'&&/^[=+@\t\r-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  download('Tyr-Component-Matrix.csv','\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('Exported '+(rows.length-1)+' tank–component comparisons.');
@@ -2111,31 +2114,29 @@ function matchForm(t){
   const extras=field('minutes','Time active (minutes)')+field('starts','Fresh starting energy bars')+
     field('bounceAssistEnergy','Base energy from bounce assists')+field('otherEnergy','Other base energy (pickups, special shells)')+
     [...eventFields].map(([key,label])=>field(key,label)).join('')+(stats.has('InstantTrackEngineRepair')?field('repairCasts','Casts with a damaged track or engine'):'');
-  const replacement=gear.ids.every(Boolean)?'<label class="match-slot">For unequipped components, replace <select data-match-slot aria-label="Match estimate replacement slot">'+
-    gear.ids.map((id,i)=>option(i,'Slot '+(i+1)+' · '+C(id).name,profile.replaceSlot??0)).join('')+'</select></label>':'';
   return '<p>Enter your averages for one match on '+esc(t.name)+'. These totals are shared by its builds.</p>'+grid(common)+
     fold('match-triggers-'+t.id,'Ability triggers',grid(triggers)+'<p>Count each individual energy gain for Core Booster. Core Amp can trigger once per ability use. Cascade Gate uses the share of gains inside its active windows.</p>')+
     fold('match-events-'+t.id,'Other energy, time &amp; tank events',grid(extras)+'<p>Enter bounce-assist energy before bonuses. Damage blocked above is the potential damage of shots you bounced.</p>')+
-    replacement+'<div data-match-output>'+matchReport(t,profile)+'</div>';
+    '<div data-match-output>'+matchReport(t,profile)+'</div>';
 }
 function matchReport(t,profile){
-  const gear=kit(t),ids=gear.ids.filter(Boolean),cache=new Map();
-  function project(parts){
-    const key=JSON.stringify(parts);
-    if(!cache.has(key))cache.set(key,matchProjection(t,parts.map(C),tree(t),state.scene,A(gear.ammo[gear.slot]),gear.slot,profile,D.energyRates));
+  const gear=kit(t),context=componentContext(t),{ids,slot,column,ranks}=context,cache=new Map();
+  function project(parts,withTech=true){
+    const key=JSON.stringify([withTech,parts]);
+    if(!cache.has(key))cache.set(key,matchProjection(t,parts.map(C),withTech?ranks:{},state.scene,A(gear.ammo[gear.slot]),gear.slot,profile,D.energyRates));
     return cache.get(key);
   }
-  const built=project(ids),bare=project([]);
+  const built=project(ids),bare=project([],false);
   const value=n=>Number.isFinite(n)?fmt(n):'—';
   function change(n){return Math.abs(n)>1e-7?signed(n):'0';}
   const metric=(label,k)=>'<div><dt>'+label+'</dt><dd>'+value(built[k])+'</dd>'+
-    (ids.length&&built[k]!==null&&bare[k]!==null?'<small>'+change(built[k]-bare[k])+' from equipment</small>':'')+'</div>';
+    (context.hasTech&&built[k]!==null&&bare[k]!==null?'<small>'+change(built[k]-bare[k])+' vs stock</small>':'')+'</div>';
   const choices=D.components.filter(c=>c.category==='Ability'||ids.includes(c.id)||eventComponent(c));
-  const full=ids.length===gear.ids.length,slot=Number.isInteger(profile.replaceSlot)&&profile.replaceSlot>=0&&profile.replaceSlot<ids.length?profile.replaceSlot:0;
   function row(c){
     const equipped=ids.includes(c.id);
-    const before=equipped?project(ids.filter(id=>id!==c.id)):built;
-    const after=equipped?built:project(full?ids.map((id,i)=>i===slot?c.id:id):[...ids,c.id]);
+    const pair=componentChange(context,c.id);
+    const before=column==='on'?project(pair.before):bare;
+    const after=column==='on'?project(pair.after):project([c.id],false);
     const differences=[];
     function add(label,n,good=1){
       if(!Number.isFinite(n)||Math.abs(n)<1e-7)return;
@@ -2163,7 +2164,8 @@ function matchReport(t,profile){
   return '<h3>Equipped build · '+esc(t.ability)+'</h3><dl class="match-totals">'+metric('Energy available','available')+metric('Cast equivalents','equivalents')+metric('Potential healing (HP)','healing')+'</dl>'+
     '<p>'+budget+(built.ceiling!==null?' Up to '+fmt(built.ceiling)+' whole casts'+(matchNumber(profile,'minutes')?' in '+fmt(profile.minutes)+' active minutes':' on this budget')+'.':'')+'</p>'+
     (built.spent>built.available+1e-6?'<p class="lock-reason">The reported uses need '+fmt(built.spent-built.available)+' more energy than these inputs supply.</p>':'')+
-    '<p class="match-baseline">Equipped rows show the contribution of that item in your kit. Other rows preview '+(full?'replacing '+esc(C(ids[slot]).name):'adding one item')+' with your current tech.</p>'+
+    '<p class="match-baseline">'+(column==='off'?'No tech · Each row tests one component on the stock tank.':
+      'With tech · Equipped rows show each part’s contribution. Other rows preview '+(slot!==null?'replacing '+esc(C(ids[slot]).name):'adding one part')+'.')+'</p>'+
     table(primary)+(other.length?fold('match-other-'+t.id,'Other event-driven components',table(other)):'')+
     fold('match-method-'+t.id,'How the estimate works','<p>'+rates+'.</p><p>Cast equivalents divide available energy by the ability cost. The ceiling assumes timely spending, with energy overflow and downtime excluded. Potential healing counts the modeled component and event heals at missing HP. Life-end stats use the average number of triggers per fresh starting bar. Damage and event totals stay fixed across builds.'+
     (matchNumber(profile,'abilityShare')&&matchNumber(profile,'cascadeShare')?' Overlap between the two energy buffs is estimated from independent shares.':'')+
@@ -2189,20 +2191,57 @@ function changeMatchInput(input){
 let componentOrder=null,componentModel=null,editingComponent='',replacement=null;
 const componentGroups=['All','Damage','Durability','Mobility','Utility'];
 
-function equipment(t) {
+// Shared by stat comparisons, match estimates and the advanced rankings.
+function componentContext(t) {
+  const ids=kit(t).ids.filter(Boolean),ranks=tree(t);
+  const selected=state.matchProfiles?.[t.id]?.replaceSlot;
+  const slot=ids.length<3?null:(Number.isInteger(selected)&&ids[selected]?selected:0);
+  const hasTech=ids.length>0||totalRanks(ranks)>0;
+  const column=hasTech&&U.gainColumn!=='off'?'on':'off';
+  return {ids,ranks,slot,hasTech,column};
+}
+function componentChange({ids,slot},id) {
+  if(ids.includes(id))return {before:ids.filter(part=>part!==id),after:ids};
+  if(slot===null)return {before:ids,after:[...ids,id]};
+  return {before:ids,after:ids.map((part,i)=>i===slot?id:part),removed:ids[slot]};
+}
+function replacementSelect({ids,slot}) {
+  if(slot===null)return '';
+  return '<label class="preview-slot">Preview swap <select id="preview-slot" aria-label="Preview swaps for">'+
+    ids.map((id,i)=>option(i,'Slot '+(i+1)+' · '+C(id).name,slot)).join('')+'</select></label>';
+}
+function equipmentLabel(ids,model) {
+  const label='Equipped <span>'+ids.length+' / 3</span>';
+  if(!model)return label;
+  const boosts=ids.map(id=>model.byID.get(id)).filter(c=>c.source.rules.some(r=>r.stat==='MaxSpeed'));
+  if(!boosts.length)return label;
+  const {t,base,equipped}=model;
+  const ram=ramSummary(t,base,equipped,'With tech');
+  if(!ram)return label;
+  const inactive=boosts.filter(c=>c.on.before.MaxSpeed===equipped.MaxSpeed).map(c=>c.source.name);
+  const speed=numberText('MaxSpeed',equipped.MaxSpeed)+' km/h';
+  const description='Full build · '+numberText('MaxSpeed',base.MaxSpeed)+' → '+speed+
+    (inactive.length?'. Inactive boosts from '+inactive.join(', ')+'.':'');
+  return statTip(label+' · '+speed,description,ram);
+}
+function equipment(t,model) {
   const ids=kit(t).ids.filter(Boolean);
-  return '<div class="equipment"><strong tabindex="-1" data-focus="equipment">Equipped <span>'+ids.length+' / 3</span></strong>'+ids.map(id=>control('equip',esc(C(id).name)+' ×',
-    'class="equipped-chip" data-id="'+esc(id)+'" data-focus="chip-'+esc(id)+'" aria-label="Remove '+esc(C(id).name)+' from loadout"')).join('')+'</div>';
+  return '<div class="equipment"><strong tabindex="-1" data-focus="equipment">'+equipmentLabel(ids,model)+'</strong>'+ids.map(id=>control('equip',esc(C(id).name)+' ×',
+    'class="equipped-chip" data-id="'+esc(id)+'" data-focus="chip-'+esc(id)+'" aria-label="Remove '+esc(C(id).name)+' from loadout"')).join('')+(model?replacementSelect(model):'')+'</div>';
 }
 function compareComponents(t) {
-  const hasTech=totalRanks(tree(t))>0,columns=hasTech?['off','on']:['off'];
-  const base={off:buildResult(t,{},[])};
-  if(hasTech)base.on=buildResult(t,tree(t),[]);
+  const context=componentContext(t),{ids,ranks,hasTech,column}=context;
+  const columns=hasTech?['off','on']:['off'];
+  const base=buildResult(t,{},[]),equipped=hasTech?buildResult(t,ranks,ids):base;
+  const result=parts=>parts===ids?equipped:buildResult(t,ranks,parts);
+  const comparison=(rules,before,after)=>({before,after,fields:ruleFields(t,rules,before,after)});
   const choices=D.components.map(source=>{
-    const choice={source};
-    for(const column of columns){
-      const result=buildResult(t,column==='on'?tree(t):{},[source.id]);
-      choice[column]={result,fields:ruleFields(t,source.rules,base[column],result)};
+    const choice={source,off:comparison(source.rules,base,buildResult(t,{},[source.id]))};
+    if(hasTech){
+      const {before,after,removed}=componentChange(context,source.id);
+      choice.removed=removed;
+      const rules=removed?[...C(removed).rules,...source.rules]:source.rules;
+      choice.on=comparison(rules,result(before),result(after));
     }
     return choice;
   });
@@ -2215,10 +2254,10 @@ function compareComponents(t) {
   }
   const sortKey=direction(U.sortStat)?U.sortStat:'dpm';
   sortStats.add(sortKey);
-  const column=hasTech&&U.gainColumn!=='off'?'on':'off';
+  const basis=column==='on'?'With tech':'No tech';
   const byID=new Map(choices.map(c=>[c.source.id,c]));
   const visible=choices.filter(c=>group==='All'||c.source.rules.some(r=>groupOf(r.stat)===group)||
-    columns.some(col=>c[col].fields.some(f=>groupOf(f.k)===group)));
+    c.off.fields.some(f=>groupOf(f.k)===group));
   function score(choice){
     const field=choice[column].fields.find(f=>f.k===sortKey);
     if(!field)return 0;
@@ -2231,10 +2270,10 @@ function compareComponents(t) {
     if((x===null)!==(y===null))return x===null?1:-1;
     return (U.ascending?x-y:y-x)||a.source.name.localeCompare(b.source.name);
   }).map(c=>c.source.id);
-  const key=JSON.stringify([t.id,group,column,hasTech,sortKey,!!U.relative,!!U.ascending]);
+  const key=JSON.stringify([t.id,group,U.gainColumn||'on',sortKey,!!U.relative,!!U.ascending]);
   if(componentOrder?.key!==key)componentOrder={key,ids:sorted};
   const stale=sorted.length!==componentOrder.ids.length||sorted.some((id,i)=>componentOrder.ids[i]!==id);
-  return {t,base,columns,group,sortStats:[...sortStats],sortKey,column,indexes,byID,sorted,stale};
+  return {...context,t,base,columns,group,sortStats:[...sortStats],sortKey,indexes,byID,sorted,stale,equipped,basis};
 }
 
 const componentRawStats={
@@ -2277,7 +2316,8 @@ function componentOutcomeLine(t,before,after) {
   return lines.map(line=>'<p class="component-outcome">'+esc(line)+'</p>').join('');
 }
 function componentAnalysis(choice,model) {
-  const fields=componentEffectRows(choice,model),column=model.columns.at(-1),exact=!!U.componentExact;
+  const fields=componentEffectRows(choice,model),column=model.column,exact=!!U.componentExact;
+  const {before,after}=choice[column];
   const header=model.columns.length===1?['Gain']:['No tech','With tech'];
   const options=model.indexes[column];
   const primary=fields.find(([,values])=>values[column]&&alternativesFor(choice.source,values[column],options))?.[0];
@@ -2289,10 +2329,12 @@ function componentAnalysis(choice,model) {
   };
   const label=key=>{
     const text=esc(labelOf(key));
-    if(key!=='MaxSpeed')return text;
-    const context=column==='on'?'With tech':'No tech';
-    const ram=ramSummary(model.t,model.base[column],choice[column].result,context);
-    return ram?statTip(text,'Before → after adding '+choice.source.name+'.',ram):text;
+    if(key!=='MaxSpeed'||before.MaxSpeed===after.MaxSpeed)return text;
+    const ram=ramSummary(model.t,before,after,model.basis);
+    const context=column==='off'?choice.source.name+' alone':choice.removed?'Replace '+C(choice.removed).name+' with '+choice.source.name:
+      model.ids.includes(choice.source.id)?'Without → with '+choice.source.name:'Add '+choice.source.name;
+    const speed=numberText(key,before.MaxSpeed)+' → '+numberText(key,after.MaxSpeed)+' km/h';
+    return ram?statTip(text,context+' · '+speed,ram):text;
   };
   const rows=fields.map(([key,byColumn])=>'<tr data-component-stat="'+esc(key)+'"><th scope="row">'+label(key)+
     (exact||key===primary?alternativeNote(choice.source,byColumn[column],options,'Only component that improves this stat'):'')+'</th>'+
@@ -2300,16 +2342,7 @@ function componentAnalysis(choice,model) {
   const table=rows?'<table class="component-stats" aria-label="'+esc(choice.source.name)+' effects"><thead><tr><th scope="col">Stat</th>'+
     header.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>':
     '<p class="no-effect">No '+(model.group==='All'?'stat':model.group.toLowerCase())+' change under these conditions</p>';
-  const outcomes=componentOutcomeLine(model.t,model.base[column],choice[column].result);
-  if(!exact)return table+outcomes;
-  const t=model.t,ids=kit(t).ids.filter(Boolean),equipped=ids.includes(choice.source.id);
-  if(!ids.length||!equipped&&ids.length===3)return table+outcomes;
-  const others=ids.filter(id=>id!==choice.source.id);
-  const before=buildResult(t,tree(t),others),after=buildResult(t,tree(t),equipped?ids:[...ids,choice.source.id]);
-  const solo=new Map(choice[column].fields.map(field=>[field.k,diff(field.b,field.a)]));
-  const combined=ruleFields(t,choice.source.rules,before,after).filter(field=>fields.some(([key])=>key===field.k)&&
-    Math.abs((diff(field.b,field.a)||0)-(solo.get(field.k)||0))>1e-6);
-  return table+outcomes+(combined.length?'<p class="component-outcome"><b>In your kit</b> '+effectLines(combined)+'</p>':'');
+  return table+componentOutcomeLine(model.t,before,after);
 }
 function orderButton(model,id='') {
   return control('reorder','Update order','class="update-order" data-order-for="'+esc(id)+'" data-focus="order-'+esc(id)+'"'+(model.stale&&(!id||editingComponent===id)?'':' hidden'));
@@ -2336,11 +2369,11 @@ function filterComponents() {
   }
   el('component-empty').hidden=!!count;
 }
-function componentsView(t) {
-  const model=componentModel=compareComponents(t);
-  const basis=model.columns.length===2?'<label>Sort using '+pick('sortColumn',[['on','With tech'],['off','No tech']],model.column,'Sort using')+'</label>':'';
+function componentsView(model) {
+  const {t}=model;
+  const basis=model.columns.length===2?'<label>Preview &amp; sort '+pick('sortColumn',[['on','With tech'],['off','No tech']],model.column,'Preview and sort')+'</label>':'';
   const shell=A(kit(t).ammo[kit(t).slot]);
-  return '<div class="view-head"><h2>Components</h2>'+btn('scene','Battle conditions')+'</div>'+equipment(t)+matchPanel(t)+
+  return '<div class="view-head"><h2>Components</h2>'+btn('scene','Battle conditions')+'</div>'+equipment(t,model)+matchPanel(t)+
     '<div class="component-controls"><div class="component-searchbar"><label class="sr-only" for="component-search">Find a component</label>'+
     '<input type="search" id="component-search" placeholder="Search components" value="'+esc(U.componentSearch||'')+'">'+
     control('componentSettings','Sort &amp; display','aria-controls="component-settings" aria-expanded="'+!!U.componentSettings+'" data-focus="component-settings"')+'</div>'+
@@ -2349,7 +2382,7 @@ function componentsView(t) {
     control('relative','% gain','aria-label="Sort by percentage" aria-pressed="'+!!U.relative+'" data-focus="sort-mode"')+
     control('componentExact','Exact values','aria-pressed="'+!!U.componentExact+'" data-focus="component-exact"')+'</div>'+
     '<div class="segments" aria-label="Filter by effect">'+componentGroups.map(g=>control('group',g,'data-id="'+g+'" data-focus="group-'+g+'" aria-pressed="'+(g===model.group)+'"')).join('')+'</div>'+
-    '<div class="component-caption"><p class="view-note">Single-component gains · '+esc(shell.name)+' shell'+(limited(t)?' · Theoretical DPM':'')+'</p>'+orderButton(model)+'</div></div>'+
+    '<div class="component-caption"><p class="view-note">'+esc(shell.name)+' shell'+(limited(t)?' · Theoretical DPM':'')+(model.hasTech?' · No tech tests each part alone. With tech uses your current build.':'')+'</p>'+orderButton(model)+'</div></div>'+
     '<div class="sr-only" id="gain-announcement" role="status"></div><div class="component-list" id="component-list">'+
     componentOrder.ids.filter(id=>model.byID.has(id)).map(id=>componentCard(model.byID.get(id),model)).join('')+'</div>'+
     '<p class="view-note" id="component-empty" role="status" hidden>No components match these filters.</p>';
@@ -2358,6 +2391,7 @@ function updateComponentGains(t,input) {
   const card=input.closest('[data-component]');
   editingComponent=card?.dataset.component||'';
   const model=componentModel=compareComponents(t);
+  el('planner').querySelector('[data-focus="equipment"]').innerHTML=equipmentLabel(model.ids,model);
   for(const entry of el('component-list').children){
     const choice=model.byID.get(entry.dataset.component);
     entry.querySelector('[data-analysis]').innerHTML=componentAnalysis(choice,model);
@@ -2370,7 +2404,7 @@ function updateComponentGains(t,input) {
     btn.hidden=!model.stale||!!btn.dataset.orderFor&&btn.dataset.orderFor!==editingComponent;
   }
   if(card){
-    const actual=model.columns.at(-1);
+    const actual=model.column;
     const rows=[...card.querySelectorAll('[data-component-stat]')].slice(0,3);
     const gains=rows.map(row=>labelOf(row.dataset.componentStat)+' '+row.querySelector('[data-gains="'+actual+'"]').textContent);
     el('gain-announcement').textContent=model.byID.get(editingComponent).source.name+' · '+(gains.join(', ')||'No change');
@@ -2389,16 +2423,18 @@ function swapChoice() {
   if(!replacement||!slot||replacement.tank!==T().id)return null;
   const ids=kit(T()).ids,index=Number(slot.value);
   if(!ids[index]||ids.some((id,i)=>id!==replacement.ids[i])||ids.includes(replacement.candidate))return null;
-  return {index,removed:C(ids[index]),added:C(replacement.candidate),ids:ids.map((id,i)=>i===index?replacement.candidate:id)};
+  const change=componentChange({ids,slot:index},replacement.candidate);
+  return {index,removed:C(change.removed),added:C(replacement.candidate),ids:change.after};
 }
 function previewSwap() {
   const choice=swapChoice(),confirm=el('mbody').querySelector('[data-work="confirmReplace"]');
   if(!choice){confirm.disabled=true;return;}
-  const before=buildResult(T()),after=buildResult(T(),tree(T()),choice.ids);
-  const fields=ruleFields(T(),[...choice.removed.rules,...choice.added.rules],before,after);
+  const {t,equipped:before}=componentModel;
+  const after=buildResult(t,tree(t),choice.ids);
+  const fields=ruleFields(t,[...choice.removed.rules,...choice.added.rules],before,after);
   const changes=fields.length?'<table class="swap-stats"><thead><tr><th>Stat</th><th>Current</th><th>After swap</th><th>Change</th></tr></thead><tbody>'+
     fields.map(({k,a,b})=>'<tr><th scope="row">'+esc(labelOf(k))+'</th><td>'+numberText(k,a)+'</td><td>'+numberText(k,b)+'</td><td>'+(a===null?'Baseline unknown':gain(k,a,b))+'</td></tr>').join('')+'</tbody></table>':'<p>No change under these conditions</p>';
-  el('swap-preview').innerHTML='<h3>Change to your equipped build</h3>'+changes+combatOutcomes(T(),before,after);
+  el('swap-preview').innerHTML='<h3>Change to your equipped build</h3>'+changes+combatOutcomes(t,before,after);
   confirm.disabled=false;
 }
 
@@ -2893,7 +2929,9 @@ function summaryCaption(t,current) {
   return values.map(([key,label])=>'<span><small>'+label+'</small><strong>'+numberText(key,current[key])+(key==='reload'?' s':'')+'</strong></span>').join('');
 }
 function summaryBody(t,stock,current) {
-  return '<small>'+esc(A(kit(t).ammo[kit(t).slot]).name)+' shell'+(limited(t)?' · limited supply, DPM is theoretical':'')+'</small>'+statTable(summaryKeys(current),stock,current);
+  const keys=summaryKeys(current);
+  const table=componentModel?statTable(keys,componentModel.base,current,'No tech','With tech','Both use the same shell and conditions. With tech includes all equipped upgrades.'):statTable(keys,stock,current);
+  return '<small>'+esc(A(kit(t).ammo[kit(t).slot]).name)+' shell'+(limited(t)?' · limited supply, DPM is theoretical':'')+'</small>'+table;
 }
 function sidebar(t,stock,current) {
   return '<aside class="summary-panel"><details id="live-summary" '+(U.summaryOpen??!matchMedia('(max-width:850px)').matches?'open':'')+'><summary><span class="sr-only">Build stats</span><div class="summary-numbers">'+summaryCaption(t,current)+'</div></summary>'+
@@ -3038,7 +3076,7 @@ function firingControls(t) {
 }
 function ammoView(t) {
   const gear=kit(t),slot=gear.slot,ammo=A(gear.ammo[slot]);
-  const stock=buildResult(t,{},[]),tech=buildResult(t,tree(t),[]),built=buildResult(t);
+  const stock=buildResult(t,{},[]),built=buildResult(t);
   const countKey=slot===1?'StartingSecondaryShellsCount':'StartingTertiaryShellsCount';
   const ammoParts=gear.ids.filter(Boolean).map(C).filter(c=>c.rules.some(r=>r.driver==='alt'||/Shells|Tertiary/.test(r.stat)));
   const contributions=ammoParts.map(c=>{
@@ -3046,7 +3084,7 @@ function ammoView(t) {
     return '<h4>'+esc(c.name)+'</h4>'+effectLines(ruleFields(t,c.rules,without,built),true);
   }).join('');
   return '<section class="ammo"><h3>'+esc(ammo.name)+' shell</h3><p>'+esc(ammo.description)+'</p>'+
-    (slot?'<p>Starting shells · '+numberText(countKey,stock[countKey])+' stock · '+gain(countKey,stock[countKey],tech[countKey])+' from tech · '+numberText(countKey,built[countKey])+' equipped</p>':'')+
+    (slot?'<p>Starting shells · '+numberText(countKey,stock[countKey])+' stock → '+numberText(countKey,built[countKey])+' equipped</p>':'')+
     fold('ammo-effects','Shell and component effects','<p>Shell multipliers · damage '+fmt(ammo.mod.damage)+'× · penetration '+fmt(ammo.mod.penetration)+'× · reload '+fmt(ammo.mod.reload)+'×</p>'+
     statTable(['first','ShellPenetration','reload','ShellVelocity','BaseDispersionPenalty','MaxSpeed'],buildResult(t,tree(t),gear.ids,state.scene,A('standard'),slot),built,'Standard',ammo.name,'Both columns use the same ranks, firing slot and components.')+
     (contributions||'<p>No equipped component has a slot-specific ammunition bonus.</p>'))+'</section>';
@@ -3099,11 +3137,13 @@ function render({focus,pin=false,reveal=false}={}) {
     planner.innerHTML=control('cancelPicker','← Select a tank')+settingsView();save();return;
   }
   if(showingPicker||!U.selected){planner.innerHTML=picker();save();return;}
-  const t=T(),base=stockResult(t),built=buildResult(t),view=U.workspace||'tree';
+  const t=T(),base=stockResult(t),view=U.workspace||'tree';
+  componentModel=view==='components'?compareComponents(t):null;
+  const built=componentModel?.equipped??buildResult(t);
   const custom=state.unresolved?.length||catalogEdits(original,D).length;
   const head='<div class="tank-head">'+pic(t.image)+'<div><small>'+esc(t.group)+' tank'+(custom?' · Custom data':'')+'</small><h1>'+esc(t.name)+'</h1></div>'+control('picker','Change tank')+control('builds','Saved builds')+'</div>';
   const nav='<nav aria-label="Build views">'+Object.entries(tabs).map(([id,label])=>control('view',label,'data-id="'+id+'" data-focus="view-'+id+'" '+(view===id?'aria-current="page"':''))).join('')+'</nav>';
-  const body=view==='components'?componentsView(t):view==='stats'?statsView(t,base,built):view==='compare'?compareView(t):view==='settings'?settingsView():talentsView(t,built);
+  const body=view==='components'?componentsView(componentModel):view==='stats'?statsView(t,base,built):view==='compare'?compareView(t):view==='settings'?settingsView():talentsView(t,built);
   const showSummary=view==='tree'||view==='components';
   planner.innerHTML=head+nav+'<div class="work-layout'+(showSummary?'':' full-width')+'">'+
     (showSummary?sidebar(t,base,built):'')+'<div class="workspace" id="workspace-'+esc(view)+'">'+body+'</div></div>';
@@ -3255,9 +3295,9 @@ function changeAssumption(input) {
   const top=input.getBoundingClientRect().top,t=T();
   state.scene[key]=value;
   if(key==='chargeCap')state.scene.startStacks=Math.min(state.scene.startStacks,value);
-  const built=buildResult(t);
-  if(U.workspace==='components')updateComponentGains(t,input);
-  else updateTalentGains(t,built);
+  if(componentModel)updateComponentGains(t,input);
+  const built=componentModel?.equipped??buildResult(t);
+  if(!componentModel)updateTalentGains(t,built);
   for(const other of el('planner').querySelectorAll('[data-scene]')){
     if(other.dataset.scene==='startStacks')other.max=sceneValue('chargeCap');
     if(other===input)continue;
@@ -3289,9 +3329,9 @@ document.addEventListener('focusout',e=>{
 });
 document.addEventListener('change',e=>{
   const input=e.target;
-  if(input.hasAttribute('data-match-slot')){
+  if(input.id==='preview-slot'){
     ((state.matchProfiles??={})[T().id]??={}).replaceSlot=Number(input.value);
-    refreshMatchReport(T());save();return;
+    return render();
   }
   if(input.dataset.scene)return changeAssumption(input);
   if(input.name==='replace-slot')return previewSwap();
