@@ -41,10 +41,15 @@ function pointBreakdown(choice,index){
   return next+invested;
 }
 function pointOutcomes(t,choice,current){
-  return choice.after?combatOutcomes(t,current,choice.after,false):combatOutcomes(t,choice.before,current,false);
+  return choice.after?combatOutcomes(t,current,choice.after,false,'Next point'):combatOutcomes(t,choice.before,current,false,'All invested points');
+}
+function outcomeLabel(choice){
+  const fields=choice.after?choice.next:choice.invested;
+  return fields.some(f=>f.a!==null&&(f.k==='MaxSpeed'||f.k==='RamBonus'))?'Combat outcomes · ram damage':'Combat outcomes';
 }
 function talentInspector(t,choice,current,index,deficit) {
   const {source:n,rank,max,addIssue,removeIssue}=choice;
+  const reach=n.rules.some(r=>r.stat==='RamDurationBonus')?' Longer thrust extends the charge distance. Impact damage is assumed unchanged.':'';
   const prerequisites=n.requires.map(id=>t.tree.find(node=>node.id===id)).filter(Boolean);
   const needs=prerequisites.filter(p=>(tree(t)[p.id]||0)<p.ranks.length);
   const reasons=[];
@@ -56,10 +61,10 @@ function talentInspector(t,choice,current,index,deficit) {
     control('talent','Close','data-id="'+esc(n.id)+'" aria-label="Close talent details"')+'</div>'+
     (reasons.length?'<p class="lock-reason">'+esc(reasons.join(' · '))+'</p>':'')+
     (prerequisites.length?'<div class="prereq-links"><small>Requires</small> '+prerequisites.map(p=>control('prerequisite',esc(p.name)+' '+(tree(t)[p.id]||0)+'/'+p.ranks.length,'data-id="'+esc(p.id)+'"')).join(' ')+'</div>':'')+
-    '<p>'+esc(describeSource(n,Math.min(rank+1,max)))+'</p>'+conditionInputs(n.rules,'tech-'+n.id)+
+    '<p>'+esc(describeSource(n,Math.min(rank+1,max)))+reach+'</p>'+conditionInputs(n.rules,'tech-'+n.id)+
     '<div class="point-results">'+pointBreakdown(choice,index)+'</div>'+
     (rank&&removeIssue?'<p>Removing a point · '+esc(removeIssue)+'</p>':'')+
-    fold('talent-outcomes-'+n.id,'Combat outcomes',pointOutcomes(t,choice,current))+'</section>';
+    fold('talent-outcomes-'+n.id,outcomeLabel(choice),pointOutcomes(t,choice,current))+'</section>';
 }
 function updateTalentGains(t,current) {
   const choices=talentChoices(t,current);
@@ -71,6 +76,7 @@ function updateTalentGains(t,current) {
   if(inspector&&selected){
     const alternatives=indexAlternatives(choices.filter(c=>!c.addIssue),c=>c.next);
     inspector.querySelector('.point-results').innerHTML=pointBreakdown(selected,alternatives);
+    inspector.querySelector('summary').textContent=outcomeLabel(selected);
     inspector.querySelector('.outcomes').outerHTML=pointOutcomes(t,selected,current);
   }
 }

@@ -99,7 +99,14 @@ function componentAnalysis(choice,model) {
     return '<strong>'+gain(key,field.a,field.b,exact||U.relative)+'</strong>'+
       (exact?'<small>'+numberText(key,field.a)+' → '+numberText(key,field.b)+'</small>':'');
   };
-  const rows=fields.map(([key,byColumn])=>'<tr data-component-stat="'+esc(key)+'"><th scope="row">'+esc(labelOf(key))+
+  const label=key=>{
+    const text=esc(labelOf(key));
+    if(key!=='MaxSpeed')return text;
+    const context=column==='on'?'With tech':'No tech';
+    const ram=ramSummary(model.t,model.base[column],choice[column].result,context);
+    return ram?statTip(text,'Before → after adding '+choice.source.name+'.',ram):text;
+  };
+  const rows=fields.map(([key,byColumn])=>'<tr data-component-stat="'+esc(key)+'"><th scope="row">'+label(key)+
     (exact||key===primary?alternativeNote(choice.source,byColumn[column],options,'Only component that improves this stat'):'')+'</th>'+
     model.columns.map(col=>'<td data-gains="'+col+'">'+values(key,byColumn[col])+'</td>').join('')+'</tr>').join('');
   const table=rows?'<table class="component-stats" aria-label="'+esc(choice.source.name)+' effects"><thead><tr><th scope="col">Stat</th>'+

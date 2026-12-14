@@ -52,7 +52,10 @@ function comparisonResults(builds) {
       (advantage>1e-8?' class="stat-edge"':'')+'>'+showB+'</td><td>'+gain(k,a,b)+'</td></tr>';
   };
   const group=(title,rows)=>rows?'<tbody><tr class="stat-band"><th colspan="4" scope="rowgroup">'+title+'</th></tr>'+rows+'</tbody>':'';
-  const stat=k=>row(k,name(k),statValue(k,left),statValue(k,right));
+  const stat=k=>{
+    const ram=k==='MaxSpeed'?ramSummary(builds[0].tank,left,right,'Left → Right',builds[1].tank):'';
+    return row(k,ram?statTip(name(k),descriptors[k],ram):name(k),statValue(k,left),statValue(k,right));
+  };
   const values=builds.map(({result,ammo,slot})=>combatValues(result,ammo,slot,state.scene));
   const [a,b]=values;
   const combat=group('Combat estimates',

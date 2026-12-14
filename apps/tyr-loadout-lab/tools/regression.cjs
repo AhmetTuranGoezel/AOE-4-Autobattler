@@ -14,6 +14,22 @@ const near=(actual,expected)=>assert.ok(Number.isFinite(actual)&&Math.abs(actual
 const standard=catalog.ammo.find(x=>x.id==='standard');
 const scene={...baselineScene,motion:'moving',visibility:'spotted',energy:0,chargeCap:0,hot:false,spottedSeconds:0};
 const stock=(tank)=>calculate(tank,[],{},scene,standard,0);
+// The combined pool gates damage. Once over the threshold only the attacker's mass scales it.
+near(estimateRamDamage(45000,45000,20,.125),0);
+near(estimateRamDamage(45000,50000,20),25);
+near(estimateRamDamage(45000,45000,-40),100);
+near(estimateRamDamage(45000,45000,41),105.0625);
+near(estimateRamDamage(45000,45000,91),82**2/16);
+near(estimateRamDamage(45000,45000,0,0,true),41.4**2/16*1.15);
+assert.equal(estimateRamDamage(null,45000,40),null);
+assert.equal(ramEstimates({id:'ram'},{Mass:45000,MaxSpeed:null}),null);
+const fromRest=ramEstimates({id:'ram'},{Mass:45000,MaxSpeed:0});
+near(fromRest.abilitySpeed,95);
+near(fromRest.ability,488.014);
+near(ramEstimates({id:'ram'},{Mass:45000,MaxSpeed:0,RamBonus:.125}).ability,541.059);
+const fromSpeed=ramEstimates({id:'ram'},{Mass:45000,MaxSpeed:48});
+near(fromSpeed.abilitySpeed,138);
+near(fromSpeed.ability,540.27646875);
 for(const tank of catalog.tanks){
   const s=stock(tank), v=tank.stats;
   near(s.cycle,v.ReloadTime+(v.ClipSize-1)*v.IntraClipReloadTime);
@@ -21,6 +37,9 @@ for(const tank of catalog.tanks){
   near(s.dpm,60*v.ShellDamage*v.ClipSize/s.cycle);
   near(s.ehp,v.MaxHealth);
   near(s.forwardAcceleration,v.MaxSpeed/(3.8*v.AccelerationTime));
+  const impact=ramEstimates(tank,s);
+  near(impact.normal,estimateRamDamage(v.Mass,v.Mass,v.MaxSpeed));
+  assert.equal(Number.isFinite(impact.ability),tank.id==='ram');
   for(const node of tank.tree){
     const result=calculate(tank,[],{[node.id]:node.ranks.length},scene,standard,0);
     assert.ok(result.dpm===null || Number.isFinite(result.dpm),node.id);
@@ -30,6 +49,17 @@ for(const tank of catalog.tanks){
 // Fixed numerical anchors for the reviewed revision only. Future balance values
 // are checked independently against the equations above.
 if(catalog.cl===40062){
+  const maul=catalog.tanks.find(t=>t.id==='ram');
+  const maulHit=(ranks,parts=[],ammo=standard)=>ramEstimates(maul,calculate(maul,parts,ranks,scene,ammo,0));
+  for(let rank=0;rank<=5;rank++){
+    const hit=maulHit({'ram-talent023':rank});
+    near(hit.normal,100*(1+.025*rank));
+    near(hit.ability,maulHit({}).ability/1.15*(1.15+.025*rank));
+  }
+  assert.deepEqual(maulHit({'ram-talent027':1}),maulHit({}));
+  const mixed=maulHit({'ram-talent006':5,'ram-talent023':5},[catalog.components.find(c=>c.id==='frictioncapacitor')],catalog.ammo.find(a=>a.id==='mobility'));
+  near(mixed.normal,((40+3.5+2)*1.1)**2/16*1.125);
+  near(mixed.abilitySpeed,(40+3.5+2)*1.1+90);
   for(const [id,clip,cycle] of [['blink',110,2.5],['vtol',340,8.45],['recall',625,24]]){
     const tank=catalog.tanks.find(x=>x.id===id),s=stock(tank);
     near(s.burst,clip);near(s.cycle,cycle);near(s.dpm,60*clip/cycle);
@@ -99,5 +129,5 @@ const restored=hydratePlanner(cleared,legacy,legacy);
 assert.deepEqual(restored.ranks.blink,{});
 assert.equal(restored.resetUndo.blink['blink-talent001'],legacy.tanks.find(t=>t.id==='blink').tree.find(n=>n.id==='blink-talent001').ranks.length);
 `,context);
-console.log('Passed firing cycles, component interactions, match projections, survivability, ammo and migration checks for CL '+catalog.cl);
+console.log('Passed firing cycles, ram estimates, component interactions, match projections, survivability, ammo and migration checks for CL '+catalog.cl);
 

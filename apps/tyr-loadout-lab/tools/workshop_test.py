@@ -348,6 +348,96 @@ def check_missing_values(page):
     assert actual == [0, True, ["—"] * 6]
 
 
+def check_ram_estimates(browser, width):
+    mobile = width == 320
+    page = browser.new_page(viewport={"width": width, "height": 800}, has_touch=mobile)
+    page.set_default_timeout(5000)
+    page.goto(URL)
+    select_tank(page, "ram")
+    tip = page.locator("#tip")
+    estimate = page.locator("#talent-inspector .ram-estimate")
+
+    def show_speed(container):
+        speed = container.get_by_role("button", name=re.compile("Forward speed"))
+        speed.evaluate("el=>el.scrollIntoView({block:'center'})")
+        if mobile:
+            speed.tap()
+        else:
+            speed.focus()
+        expect(tip).to_be_visible()
+        expect(speed).to_have_attribute("aria-describedby", "tip")
+        expect(tip).to_contain_text("Estimated ram damage")
+        rect = tip.bounding_box()
+        assert rect["x"] >= 0 and rect["x"] + rect["width"] <= width
+        assert rect["y"] >= 0 and rect["y"] + rect["height"] <= 800
+
+    def inspect(node, tier):
+        toggle = page.locator(f'[data-work=tier][data-tier="{tier}"]')
+        if toggle.get_attribute("aria-expanded") == "false":
+            toggle.click()
+        action(page, "talent", node).click()
+        expect(estimate).to_be_hidden()
+        page.locator("#talent-inspector summary").click()
+
+    if mobile:
+        page.locator("#live-summary summary").click()
+    show_speed(page.locator("#live-summary"))
+    expect(tip).to_contain_text("Normal 100")
+    expect(tip).to_contain_text("Maul ability 531.38")
+    expect(tip.locator(".ram-estimate b")).to_have_count(0)
+    page.keyboard.press("Escape")
+    expect(tip).to_be_hidden()
+    if mobile:
+        page.locator("#live-summary summary").click()
+    inspect("ram-talent023", 5)
+    expect(estimate).to_contain_text("Normal 100 → 102.5 +2.5 (+2.5%)")
+    expect(estimate).to_contain_text("Maul ability 531.38 → 542.93 +11.55 (+2.17%)")
+    # Unlock Ram Damage without changing top speed, then exercise the actual stepper.
+    page.evaluate("""() => {
+        setRanks('ram',{'ram-talent002':5,'ram-talent003':5,'ram-talent007':5,
+          'ram-talent009':5,'ram-talent011':3,'ram-talent019':2});
+        render();
+    }""")
+    rank(page, "ram-talent023").click()
+    expect(estimate).to_contain_text("Normal 102.5 → 105")
+    for _ in range(4):
+        rank(page, "ram-talent023").click()
+    expect(estimate).to_contain_text("Normal 100 → 112.5 +12.5 (+12.5%)")
+    expect(estimate).to_contain_text("Maul ability 531.38 → 589.14 +57.76 (+10.87%)")
+    action(page, "resetRanks").click()
+    inspect("ram-talent015", 3)
+    expect(estimate).to_have_count(0)
+    page.locator('#talent-inspector [data-scene="road"]').check()
+    expect(estimate).to_be_visible()
+    expect(estimate).to_contain_text("Normal 100 → 112.36")
+    inspect("ram-talent027", 6)
+    expect(estimate).to_have_count(0)
+    no_overflow(page)
+
+    tab(page, "components")
+    part = component(page, "frictioncapacitor")
+    show_speed(part)
+    expect(tip).to_contain_text("Normal 100 → 110.25")
+    part.locator('[data-scene="landed"]').check()
+    show_speed(part)
+    expect(tip).to_contain_text("Normal 100 → 156.25")
+    tab(page, "stats")
+    page.locator("#work-slot").select_option("1")
+    page.locator("#work-shell").select_option("unstable")
+    show_speed(page.locator(".tank-stat-table"))
+    expect(tip).to_contain_text("Normal 100 → 42.25 -57.75 (-57.75%)")
+    tab(page, "compare")
+    page.locator("#compare-right").select_option("stock:blink")
+    show_speed(page.locator(".compare-table"))
+    expect(tip).to_contain_text("Maul ability (left)")
+    page.locator("#compare-left").select_option("stock:sonar")
+    show_speed(page.locator(".compare-table"))
+    expect(tip).not_to_contain_text("Maul")
+    no_overflow(page)
+    page.close()
+    print(f"Passed ram damage tooltips and upgrade previews at {width}px")
+
+
 def check_game_build_codes(browser):
     sample = (Path(__file__).parent / "fixtures" / "tricera.tyr").read_text().strip()
     page = browser.new_page(viewport={"width": 320, "height": 850})
@@ -408,6 +498,8 @@ def main():
     with sync_playwright() as pw, pw.chromium.launch() as browser:
         check_game_build_codes(browser)
         for width in [320, 390, 1440]:
+            if width != 390:
+                check_ram_estimates(browser, width)
             page = browser.new_page(viewport={"width": width, "height": 850})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))

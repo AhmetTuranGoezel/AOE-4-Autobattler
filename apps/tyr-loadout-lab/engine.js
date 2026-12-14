@@ -39,6 +39,34 @@ function realAcceleration(speed, seconds){
   return speed/(3.8*seconds);
 }
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+// Impact speeds in km/h, vehicle masses in kg. Maul's boost and bonus are estimates.
+const ramModel={
+  scale:0.000036,threshold:50,softCap:81,excessFactor:0.1,
+  maul:{firstMinimum:41.4,bonus:0.15,boostAtRest:95,boostAtSpeed:90,referenceSpeed:48}
+};
+function estimateRamDamage(ownMass,enemyMass,relativeImpactSpeed,ramBonus=0,firstMaulAbilityCollision=false){
+  if(![ownMass,enemyMass,relativeImpactSpeed,ramBonus].every(Number.isFinite)||ownMass<=0||enemyMass<=0)return null;
+  const {scale,threshold,softCap,excessFactor,maul}=ramModel;
+  let speed=Math.abs(relativeImpactSpeed);
+  if(speed>softCap)speed=softCap+(speed-softCap)*excessFactor;
+  if(firstMaulAbilityCollision)speed=Math.max(speed,maul.firstMinimum);
+  const perKg=0.5*(speed/3.6)**2*scale;
+  const base=(ownMass+enemyMass)*perKg>threshold?ownMass*perKg:0;
+  return base*(1+ramBonus+(firstMaulAbilityCollision?maul.bonus:0));
+}
+function ramEstimates(t,stats,enemyMass=stats.Mass){
+  const {Mass,MaxSpeed,RamBonus=0}=stats;
+  if(!Number.isFinite(MaxSpeed)||MaxSpeed<0)return null;
+  const normal=estimateRamDamage(Mass,enemyMass,MaxSpeed,RamBonus);
+  if(normal===null)return null;
+  if(t.id!=='ram')return {normal};
+  // Interpolate the observed boost between standstill and 48 km/h. Thrust duration only affects reach.
+  const {boostAtRest,boostAtSpeed,referenceSpeed}=ramModel.maul;
+  const boost=boostAtRest+(boostAtSpeed-boostAtRest)*clamp(MaxSpeed/referenceSpeed,0,1);
+  const abilitySpeed=MaxSpeed+boost;
+  return {normal,abilitySpeed,ability:estimateRamDamage(Mass,enemyMass,abilitySpeed,RamBonus,true)};
+}
 function gate(g,s,slot){
   switch(g){
     case 'always':return 1;

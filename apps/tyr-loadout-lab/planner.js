@@ -10,6 +10,8 @@ const durabilityStats=new Set(['MaxHealth','ehp','FlatDR','ReactiveDR','Adaptive
 const mobilityStats=new Set(['MaxSpeed','MaxReverseSpeed','MaxStrafingSpeed','AccelerationTime','forwardAcceleration','HullTraverseSpeed','TurretTraverseSpeed']);
 const betterHigh=new Set([...damageStats,...mobilityStats,'MaxHealth','ehp','CamoPercentage','ShellVelocity','VisionRadius','StartingSecondaryShellsCount','StartingTertiaryShellsCount','InitialAbilityResource','MaxAbilityResource','reverseAcceleration','ModuleBonus','FlatDR','AdaptiveDR','ReactiveDR']);
 betterHigh.add('survivalHits');
+betterHigh.add('RamBonus');
+betterHigh.add('ramDamage');
 const descriptors={MaxHealth:'Hit points before incoming damage reduction.',first:'Damage of the first penetrating shell in the opening magazine.',ShellPenetration:'Penetration of the selected shell in millimeters.',MaxSpeed:'Top forward speed with the current shell loaded.',MaxReverseSpeed:'Top reverse speed with the current shell loaded.',CamoPercentage:'The tank’s camouflage rating as a percentage.',gap:'Time between consecutive shots in one magazine.',AbilityCost:'Energy spent for one ability activation.'};
 const nameOf=k=>statTitles[k] || statName(k);
 const magazineStats=new Set(['burst','gap','gapCount']);
@@ -57,6 +59,26 @@ function gain(k,a,b,percentages=false) {
   return '<span class="'+(good>0?'positive':good<0?'negative':'neutral')+'">'+sign(amount)+(suffix?' '+suffix:'')+'</span>'+
     (percentages && ratio!==null?' <small>('+signed(ratio)+'%)</small>':'');
 }
+function ramSummary(t,before,after,context,otherTank=t) {
+  const left=ramEstimates(t,before),right=ramEstimates(otherTank,after);
+  if(!left||!right)return '';
+  const line=(label,a,b)=>{
+    if(a===undefined&&b===undefined)return '';
+    const changed=Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(b-a)>1e-8;
+    const values=changed?fmt(a)+' → '+fmt(b)+' <b>'+gain('ramDamage',a,b,true)+'</b>':fmt(b??a);
+    const side=a===undefined?' (right)':b===undefined?' (left)':'';
+    return '<span>'+label+side+' '+values+'</span>';
+  };
+  const same=left.normal===right.normal&&left.ability===right.ability;
+  return '<span class="ram-estimate"><strong>Estimated ram damage'+(same?'':' · '+esc(context))+'</strong>'+
+    line('Normal',left.normal,right.normal)+line('Maul ability',left.ability,right.ability)+
+    '<small>Head-on at top speed against a stationary tank of equal mass.'+
+    (left.ability!==undefined||right.ability!==undefined?' Maul’s first ability hit adds ~'+fmt(ramModel.maul.bonus*100)+'%.':'')+'</small></span>';
+}
+function statTip(label,description,extra='') {
+  return '<button type="button" class="stat-tip" data-tip="'+esc(description)+'">'+label+
+    (extra?'<template>'+extra+'</template>':'')+'</button>';
+}
 function metricTip(k,s,baseline) {
   let detail=descriptors[k] || nameOf(k)+' for the selected build.';
   if(k==='dpm')detail=numberText('clip',s.clip)+' sustained magazine damage × 60 ÷ '+numberText('cycle',s.cycle)+' seconds per cycle. Assumes repeated penetrating shots and full ammunition supply.';
@@ -70,8 +92,10 @@ function metricTip(k,s,baseline) {
 function statTable(keys,base,build,baseTitle='Stock',buildTitle='Build',baseline='Stock uses standard ammunition, zero ranks and empty slots under the same conditions.',sections=null) {
   const rows=list=>list.map(k=>{
     const stock=statValue(k,base),current=statValue(k,build);
-    return '<tr><th scope="row"><button class="stat-tip" data-tip="'+esc(metricTip(k,build,baseline))+'">'+
-    esc(labelOf(k))+(unit[k]?' <small>'+unit[k]+'</small>':'')+'</button></th><td>'+numberText(k,stock)+'</td><td>'+numberText(k,current)+'</td><td>'+gain(k,stock,current,true)+'</td></tr>';
+    const label=esc(labelOf(k))+(unit[k]?' <small>'+unit[k]+'</small>':'');
+    const ram=k==='MaxSpeed'?ramSummary(T(),base,build,baseTitle+' → '+buildTitle):'';
+    return '<tr><th scope="row">'+statTip(label,ram?descriptors[k]:metricTip(k,build,baseline),ram)+
+      '</th><td>'+numberText(k,stock)+'</td><td>'+numberText(k,current)+'</td><td>'+gain(k,stock,current,true)+'</td></tr>';
   }).join('');
   const bands=sections?sections.map(([title,list])=>list.length?'<tbody><tr class="stat-band"><th colspan="4" scope="rowgroup">'+esc(title)+'</th></tr>'+rows(list)+'</tbody>':'').join(''):'<tbody>'+rows(keys)+'</tbody>';
   return '<div class="scrollstats"><table class="stats"><thead><tr><th scope="col">Stat</th><th scope="col">'+esc(baseTitle)+'</th><th scope="col">'+esc(buildTitle)+'</th><th scope="col">Change</th></tr></thead>'+bands+'</table></div>';
@@ -187,11 +211,12 @@ function combatValues(result,shell,slot,scene) {
   }
   return {shots,ttk,hits,shotsText,timeText,hitsText,needed,supply};
 }
-function combatOutcomes(t,before,after,heading=true) {
+function combatOutcomes(t,before,after,heading=true,context='Swap') {
   const scene=state.scene,gear=kit(t),shell=A(gear.ammo[gear.slot]);
   const a=combatValues(before,shell,gear.slot,scene),b=combatValues(after,shell,gear.slot,scene);
   const row=(name,a,b)=>'<tr><th scope="row">'+name+'</th><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>';
-  return '<div class="outcomes">'+(heading?'<h4>Combat outcomes</h4>':'')+'<p>'+fmt(scene.hp)+' HP target · '+fmt(scene.incoming)+' incoming damage per hit · '+esc(shell.name)+' shell'+(limited(t)?' · starting supply':'')+'</p>'+
+  const ram=before.MaxSpeed!==after.MaxSpeed||before.RamBonus!==after.RamBonus?ramSummary(t,before,after,context):'';
+  return '<div class="outcomes">'+(heading?'<h4>Combat outcomes</h4>':'')+ram+'<p>'+fmt(scene.hp)+' HP target · '+fmt(scene.incoming)+' incoming damage per hit · '+esc(shell.name)+' shell'+(limited(t)?' · starting supply':'')+'</p>'+
     '<table><thead><tr><th>Outcome</th><th>Before</th><th>After</th></tr></thead><tbody>'+
     row('Shots to destroy target',a.shotsText,b.shotsText)+row('Time to destroy target',a.timeText,b.timeText)+
     row('Hits to destroy your tank',a.hitsText,b.hitsText)+'</tbody></table></div>';
@@ -502,17 +527,34 @@ document.addEventListener('change',e=>{
   render();
 });
 const tip=el('tip');
+let tipOwner=null,tipTop=0;
+function hideTip() {
+  tipOwner?.removeAttribute('aria-describedby');
+  tipOwner=null;
+  tip.hidden=true;
+}
 function showTip(target) {
-  tip.textContent=target.dataset.tip;tip.hidden=false;
+  if(tipOwner!==target)hideTip();
+  tipOwner=target;
+  tip.textContent=target.dataset.tip;
+  const extra=target.querySelector('template');
+  if(extra)tip.append(extra.content.cloneNode(true));
+  tip.hidden=false;
   target.setAttribute('aria-describedby','tip');
   const box=target.getBoundingClientRect();
+  tipTop=box.top;
   tip.style.left=Math.max(8,Math.min(box.left,innerWidth-tip.offsetWidth-8))+'px';
   tip.style.top=(box.bottom+tip.offsetHeight+8<innerHeight?box.bottom+4:Math.max(4,box.top-tip.offsetHeight-4))+'px';
 }
 for(const event of ['pointerover','focusin','click'])document.addEventListener(event,e=>{
-  const target=e.target.closest('[data-tip]');if(target)showTip(target);else tip.hidden=true;
+  const target=e.target.closest('[data-tip]');
+  if(target)showTip(target);
+  else if(event!=='pointerover')hideTip();
 });
-for(const event of ['focusout','pointerout'])document.addEventListener(event,e=>{if(e.target.closest('[data-tip]'))tip.hidden=true;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')tip.hidden=true;});
-window.addEventListener('scroll',()=>{tip.hidden=true;},true);
+for(const event of ['focusout','pointerout'])document.addEventListener(event,e=>{
+  if(tipOwner?.contains(e.target)&&!tipOwner.contains(e.relatedTarget))hideTip();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();});
+// Focusing a stat can deliver a scroll event after the tooltip has already been positioned.
+window.addEventListener('scroll',()=>{if(tipOwner&&tipOwner.getBoundingClientRect().top!==tipTop)hideTip();},true);
 render();
