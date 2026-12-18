@@ -3,7 +3,7 @@
   "cl": 40062,
   "snapshot": "2026-11-20T13:15:07.854787+00:00",
   "updated": "2026-11-29T21:52:27.382169+00:00",
-  "warning": null,
+  "warning": "Game-data update failed. Using CL 40062. Mechanics need review: Ammunition impact, Ammunition technical, Component frictioncapacitor, Component muzzledamp, Component phasemodule, Talent burn-talent015, Talent burn-talent026, Talent burn-talent027, Talent ranger-talent026",
   "changes": {
     "tanks": {
       "added": [
